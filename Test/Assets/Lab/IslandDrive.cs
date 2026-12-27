@@ -6,7 +6,7 @@ public partial class Lab {
  public bool IsIsland => scene==9||IsAtlas;
  public Vector3 SeatEye {get;private set;}=new Vector3(-.42f,1.635f,-.52f);
  public float seatPitch=11,seatFov=65;
- float shoulder,consoleGrip;
+ float shoulder,consoleGrip,restGrip,columnGrip,rockerSide;
  bool study;
  bool seatPanel,guide;
  readonly Dictionary<string,Transform> cabPoints=new();
@@ -65,6 +65,7 @@ public partial class Lab {
  }
  void BuildVehicle(){
   cabPoints.Clear();streetPoints.Clear();leaves.Clear();reaching=hover=null;HandProgress=0;
+  consoleGrip=restGrip=columnGrip=0;
   Leaf("door","LeftLeaf",new Vector3(-.92f,1,.606f),Vector3.up*60,new Vector3(-.95f,1.11f,-.64f));
   Leaf("passenger","RightLeaf",new Vector3(.92f,1,.606f),Vector3.down*60,new Vector3(.95f,1.11f,-.64f));
   Leaf("bonnet","Bonnet",new Vector3(0,1.24f,.715f),Vector3.left*58,new Vector3(0,1.26f,2.08f));
@@ -131,9 +132,16 @@ public partial class Lab {
    if(mode=="walk"){panel.open=!panel.open;Foley("door");return;}
   }
   if(mode!="drive"||!cabPoints.TryGetValue(id,out var button))return;
-  reaching=id;contacted=false;actionClock=0;reachPoint=car.InverseTransformPoint(button.position);
+  reaching=id;contacted=false;actionClock=0;
+  // Pick the proud half of a rocker before the detent changes. Follow that
+  // same patch of enamel through the full travel, leaving the pick ray centred.
+  rockerSide=0;
+  if(IsAtlas)for(int i=0;i<rockerKeys.Length;i++)if(rockerKeys[i]==id)
+   rockerSide=rockerLamps[i].activeSelf?.009f:-.009f;
+  reachPoint=CabContact(button);
   reachLeft=id=="horn"||id=="door"||reachPoint.x<-.445f;
  }
+ Vector3 CabContact(Transform button)=>car.InverseTransformPoint(button.position+button.up*rockerSide);
  string LabelCab(string id)=>id switch{
   "brake"=>handbrake?"Release parking brake":"Set parking brake",
   "manual"=>manual?"Automatic gearbox":"Manual gearbox",
@@ -185,14 +193,23 @@ public partial class Lab {
   lampGlow.SetColor("_EmissiveColor",new Color(1,.87f,.55f)*(lights?4100:0));
   TickIslandCab();
   TickGlass();
-  if(!Operating)consoleGrip=Mathf.MoveTowards(consoleGrip,study||ChartFocus||yaw>=14&&pitch+seatPitch>=22?1:0,Time.deltaTime*3.6f);
+  if(!Operating){
+   consoleGrip=Mathf.MoveTowards(consoleGrip,study||ChartFocus||yaw>=14&&pitch+seatPitch>=22?1:0,Time.deltaTime*3.6f);
+   if(IsAtlas){
+    // Rest low at a stop. Return to the driving grip when setting off.
+    bool parked=handbrake&&Mathf.Abs(speed)<.5f;
+    float dt=Time.deltaTime*3.6f;
+    restGrip=Mathf.MoveTowards(restGrip,parked?1:0,dt);
+    columnGrip=Mathf.MoveTowards(columnGrip,parked||yaw< -12&&pitch+seatPitch>16?1:0,dt);
+   }
+  }
   bool visible=mode=="drive"&&cockpit&&tool!="camera";
   armsRoot.gameObject.SetActive(visible);
   if(Operating){
    actionClock+=Time.deltaTime;
-   if(contacted&&actionClock<.49f)reachPoint=car.InverseTransformPoint(cabPoints[reaching].position);
+   if(contacted&&actionClock<.49f)reachPoint=CabContact(cabPoints[reaching]);
    if(!contacted){
-    reachPoint=car.InverseTransformPoint(cabPoints[reaching].position);
+    reachPoint=CabContact(cabPoints[reaching]);
     if(actionClock>=.295f){contacted=true;ApplyContact(reaching);}
    }
    HandProgress=Mathf.SmoothStep(0,1,Mathf.Min(actionClock/.295f,(.72f-actionClock)/.275f));

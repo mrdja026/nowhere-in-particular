@@ -139,11 +139,11 @@ public partial class Lab
         }
 
         public void Animate(Vector3 center, Quaternion wheel, Vector3 eye, Vector3 contact, float reach,
-                            float clear=0,int lever=0,Quaternion grasp=default,bool chartKey=false)
+                            float clear=0,int lever=0,Quaternion grasp=default,bool chartKey=false,bool column=false)
         {
             Flex(reach,lever);
             Quaternion angle=wheel*Quaternion.AngleAxis(side*(10-77*clear),Vector3.forward);
-            if(side<0&&clear>0)angle=Quaternion.Slerp(angle,Quaternion.Euler(18,0,-42),clear);
+            // clear slides along the leather rim in wheel-local coordinates.
             Vector3 position=center+angle*new Vector3(side*.177f,0,0);
             if (reach>0)
             {
@@ -154,7 +154,11 @@ public partial class Lab
                 if(chartKey)aim=new Vector3(.52f,-.20f,1);
                 if(contact.x>.28f)aim=new Vector3(.89f,-.12f,.56f);
                 if(contact.x<-.63f) aim=new Vector3(-1,-.43f,.56f);
-                Quaternion pointing=Quaternion.LookRotation(aim,new Vector3(-side*.48f,1,0));
+                // The door handle and the stalk share a side, but the stalk
+                // needs a forward press from below, clear of the left spoke.
+                if(column)aim=new Vector3(.01f,.24f,1);
+                var up=column?new Vector3(.08f,1,0):new Vector3(-side*.48f,1,0);
+                Quaternion pointing=Quaternion.LookRotation(aim,up);
                 Vector3 tip=new Vector3(side*.031f,.03616f,.07488f);
                 Vector3 end=contact-pointing*tip;
                 if(lever!=0){pointing=grasp;end=contact;}
@@ -222,11 +226,13 @@ public partial class Lab
         if (!armsRoot || !armsRoot.gameObject.activeSelf || !helm) return;
         Vector3 hub=car.InverseTransformPoint(helm.position);
         Quaternion rotation=Quaternion.Inverse(car.rotation)*helm.rotation;
-        float clear=consoleGrip*(1-Mathf.SmoothStep(0,1,reach));
+        float clear=IsAtlas?Mathf.Max(consoleGrip,restGrip*(62f/77)):
+            consoleGrip*(1-Mathf.SmoothStep(0,1,reach));
         int lever=!IsAtlas?0:reaching=="gear"?1:reaching=="brake"?2:0;
         Quaternion grasp=lever==1?coach["gear"].localRotation:
                          lever==2?coach["brake"].localRotation*Quaternion.Euler(90,0,0):Quaternion.identity;
-        leftArm.Animate(hub,rotation,SeatEye,contact,left?reach:0,IsAtlas?clear:0);
+        leftArm.Animate(hub,rotation,SeatEye,contact,left?reach:0,IsAtlas?columnGrip*(46f/77):0,
+                        column:IsAtlas&&reaching=="beam");
         bool chartKey=IsAtlas&&(reaching=="scale"||reaching=="north"||reaching=="places");
         rightArm.Animate(hub,rotation,SeatEye,contact,left?0:reach,clear,lever,grasp,chartKey);
     }

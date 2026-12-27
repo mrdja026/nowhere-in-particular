@@ -23,6 +23,7 @@ public partial class Lab
     readonly Transform[] rockers = new Transform[4];
     readonly GameObject[] telltales = new GameObject[4], rockerLamps = new GameObject[4];
     Transform helm;
+    Material beamJewel;
     float bladeSweep, hornPressedUntil, dashRPM;
     bool bladeMotor;
 
@@ -138,6 +139,17 @@ public partial class Lab
         Handle("brake", IsAtlas ? Vector3.back * .116f : Vector3.back * .137f + Vector3.up * .015f);
         Handle("locker",new Vector3(-.118f,.103f,-.089f));
         Handle("beam",new Vector3(-.224f,0,-.015f));
+        if (IsAtlas)
+        {
+            // Keep the column pivot fixed. The common child transform moves
+            // the ribbed tip, hit target and jewel outboard together.
+            var stalk=coach["beam"];
+            stalk.localScale=new Vector3(1.12f,1,1);
+            var bezel=Paint("Column / rim",new Color(.77f,.68f,.49f),.58f,.56f);
+            beamJewel=Paint("Column / high beam",new Color(.22f,.49f,.82f),.64f);
+            Disc("Beam bezel",stalk,new Vector3(-.206f,0,-.0145f),.017f,.003f,bezel,Vector3.right*90);
+            Disc("Blue telltale",stalk,new Vector3(-.206f,0,-.016f),.013f,.002f,beamJewel,Vector3.right*90);
+        }
         Handle("horn", Vector3.back * .005f);
         if (IsAtlas) BuildChart();
         TickIslandCab();
@@ -174,6 +186,8 @@ public partial class Lab
         }
         Move("locker",gloveOpen?-75:0,0);
         Move("beam",0,highBeams?-9:0);
+        if (IsAtlas) beamJewel.SetColor("_EmissiveColor",
+            new Color(.06f,.35f,1)*(lights&&highBeams?620:17));
         Move("radio", 0, radio ? -41 : 139);
         Move("ignition", 0, ignition ? -59 : 15);
         Move("brake", handbrake ? 34 : 3, 0);

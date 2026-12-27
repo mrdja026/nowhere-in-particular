@@ -34,6 +34,19 @@ public partial class Lab {
    listener.ruts=surface=="dirt"||surface=="mud"?1:0;
    listener.rolling=contacts*.25f;
    listener.storm=weather=="rain"&&temp>=0?precip:0;
+   if(!listener.legacy){
+    // Broad exposed cliffs carry the low surf further inland than spray.
+    listener.surf=area.coast*Mathf.InverseLerp(425,24,area.inland);
+    listener.breakers=area.coast*Mathf.InverseLerp(154,6,area.inland);
+    var here=cam.transform.position;
+    var poolDelta=here-atlas.pool;
+    poolDelta.y=0;
+    listener.lake=Mathf.Clamp01(1-Mathf.Abs(poolDelta.magnitude-28)/42);
+    listener.runoff=Mathf.Clamp01(flow*12);
+    listener.splash=surface=="water"?1:PoolDepth;
+    listener.frozen=CoatFrost;
+    listener.storm=weather!="fog"&&temp>=0?precip:0;
+   }
    var p=localSite;
    var road=p.road>=0?atlas.roads[p.road]:null;
    bool onDeck=road!=null&&p.distance<4.3f&&road.Bridge(p.station);
@@ -88,6 +101,13 @@ public partial class MotorSound {
    _=>env*(.19f*Mathf.Sin(k*note)+.34f*resonance+.14f*airy)
   };
   if(acoustics!=null)burst*=acoustics.ListenerGain*(playing==5?.46f:1);
+  if(playing==5&&acoustics!=null&&!acoustics.legacy){
+   // Wet rubber is soft except for a muted knock at reversal. Frozen
+   // glass adds a much longer, grainier drag over the stroke.
+   float ice=acoustics.frozen;
+   burst=burst*(.59f+.68f*ice)+acoustics.ListenerGain*(
+     .041f*Mathf.Sin(k*78)*Mathf.Exp(-51*t)+ice*resonance*.084f*Mathf.Sin(t*6.4f));
+  }
   return Mathf.Clamp(signal+burst,-.98f,.98f);
  }
 }
@@ -96,8 +116,10 @@ public partial class MotorSound {
  // Single writer for all delay lines, envelopes and sample history. Only targets
  // and event counters cross threads. No scene queries or allocations in Render.
  public sealed class Soundings {
+  public readonly bool legacy;
   public volatile float bore,deck,damp,loose,packed,ruts,storm,rolling;
   public volatile float surf,trees,dry,highland;
+  public volatile float breakers,lake,runoff,splash,frozen;
   volatile int hits;
   int lastDeck=-1;
   float previousJoint;
@@ -124,7 +146,14 @@ public partial class MotorSound {
   float crank,charge,fire,block,whir,intake,throb,rumble,grain,stone,slap,jointLow;
   float tide,low,mid,hiss,gust,slow,roadLow,roadHigh,roadBody,raindrop,glass,roof;
   float wallA,wallB,cabinTone,receiver,radioBand,click;
+  float exhaust,exhaustRate,induction,inductionRate,shiver,combustion,lag,torqueStep;
+  float foam,undertow,washLow,washHigh,backwash,beach,shore,surgeLow;
+  float scour,grains,gritLow,gritHigh,sheetWater,stream,bubble,bubbleRate,bubblePitch;
+  float lap,rollRate,cascade,pebbles,splatter,throwLow,throwHigh;
+  int firing;
+  static readonly float[] cycle={1f,.84f,.94f,1.09f,.87f,.99f};
   public Soundings(int sampleRate){
+   legacy=Lab.Arg("-nipMix")=="old";
    dt=1f/sampleRate;
    early=new float[Math.Max(1,(int)(sampleRate*.0297f))];
    late=new float[Math.Max(1,(int)(sampleRate*.0713f))];
@@ -136,6 +165,14 @@ public partial class MotorSound {
   static float Filter(ref float state,float target,float k){
    state+=Math.Min(1,k)*(target-state);
    return state;
+  }
+  // Damped second-order resonator, one integration per sample. The fixed
+  // modes belong to the shell and air path, independent of firing frequency.
+  float Mode(ref float x,ref float v,float excitation,float frequency,float damping){
+   float step=Math.Min(.66f,6.2831853f*frequency*dt);
+   v+=step*(excitation-x-damping*v);
+   x+=step*v;
+   return x;
   }
   // Non-uniform pulse energy over two crank revolutions, with broadband
   // induction and crankcase resonances rather than an oscillator chord.
@@ -149,6 +186,10 @@ public partial class MotorSound {
    if(crank>=1){
     crank-=1;
     charge=1+n*.20f;
+    if(!legacy){
+     firing=(firing+1)%cycle.Length;
+     charge=cycle[firing]*(1+n*(.38f-.17f*force));
+    }
    }
    float impulse=charge*(float)Math.Exp(-crank*(8+force*3));
    Filter(ref fire,impulse,2850*dt);
@@ -158,6 +199,18 @@ public partial class MotorSound {
    float rasp=whir*(.18f+.55f*fire)+intake*(1.7f+force);
    // Slow block resonance gives torque changes weight below the firing rate.
    float thump=Filter(ref throb,pulse+intake*2,590*dt);
+   if(!legacy){
+    float lift=force-Filter(ref lag,force,6*dt);
+    Filter(ref torqueStep,Math.Abs(lift),24*dt);
+    float grit=Filter(ref shiver,Noise(),7900*dt);
+    float body=Mode(ref exhaust,ref exhaustRate,pulse*.27f+intake*1.22f,86,.88f);
+    float tract=Mode(ref induction,ref inductionRate,whir-intake,341,.73f);
+    float clatter=(grit-whir)*(.01f+.041f*fire)*(.64f+.36f*force);
+    float pressure=Filter(ref combustion,Math.Abs(thump),125*dt);
+    float bark=tract*(.049f+.11f*force+.13f*torqueStep+pressure*.17f);
+    return power*1.24f*(body*.118f+thump*.068f+pulse*(.035f+.048f*force)+bark+
+                  rasp*(.077f+.071f*force)+clatter);
+   }
    return power*(pulse*(.082f+.064f*force)+thump*.115f+rasp*(.089f+.092f*force));
   }
   float Road(float speed){
@@ -175,6 +228,14 @@ public partial class MotorSound {
    if(heard!=hits){heard=hits;slap=1;}
    slap*=1-27*dt;
    float impact=(Filter(ref jointLow,Noise(),880*dt)*.77f+grain*.15f)*slap;
+   if(!legacy){
+    Filter(ref sheetWater,splash,21*dt);
+    float s=Noise();
+    if(s>1-78*dt)splatter=1;
+    splatter*=1-34*dt;
+    float spray=Filter(ref throwHigh,s,10200*dt)-Filter(ref throwLow,s,1060*dt);
+    wash+=sheetWater*(.37f*body+spray*(.079f+.19f*splatter));
+   }
    return contact*speed*((wash+asphalt+coarse)*(1-.29f*snow)+impact);
   }
   float Outside(){
@@ -192,6 +253,47 @@ public partial class MotorSound {
                  (hiss-mid)*(.004f+sand*.039f));
    float waves=sea*(.27f+.73f*swell*swell)*(low*.28f+mid*.14f+(hiss-mid)*.037f);
    float river=waterfall*(low*.45f+mid*.224f+hiss*.052f);
+   if(!legacy){
+    Filter(ref beach,breakers,4*dt);
+    Filter(ref shore,lake,4*dt);
+    Filter(ref stream,runoff,4*dt);
+    // A steep crest and delayed swash pass, separately excited from wind.
+    float crest=Math.Clamp((swell-.64f)*3.1f,0,1);
+    Filter(ref foam,crest,crest>foam?5*dt:.79f*dt);
+    Filter(ref backwash,foam,.92f*dt);
+    float water=Noise();
+    Filter(ref washLow,water,958*dt);
+    Filter(ref washHigh,water,11800*dt);
+    Filter(ref surgeLow,washLow,280*dt);
+    float roll=Mode(ref undertow,ref rollRate,surgeLow,111,.91f);
+    waves=sea*(roll*.43f+washLow*.16f)*(.52f+.85f*foam)+
+          beach*(washHigh-washLow)*(.013f+.082f*foam+.038f*backwash);
+
+    // Fast grains against a quieter, intermittent desert breeze.
+    float loose=Noise();
+    Filter(ref scour,Math.Clamp(.41f+gust*47+slow*90,0,1),8*dt);
+    Filter(ref gritLow,loose,1780*dt);
+    Filter(ref gritHigh,loose,10400*dt);
+    if(loose>1-194*dt)grains=.72f;
+    grains*=1-192*dt;
+    breeze=breeze*(1-.56f*sand)+sand*wind*(.28f+scour)*
+      ((gritHigh-gritLow)*(.091f+.096f*grains)+gritLow*.043f);
+
+    // Randomly tuned short bubbles intermittently break through the falls.
+    float splashNoise=Noise();
+    Filter(ref cascade,splashNoise,4970*dt);
+    if(splashNoise>1-65*dt){
+     bubblePitch=360+600*(1+Noise());
+     bubbleRate+=splashNoise>.9994f?.29f:-.29f;
+     pebbles=1;
+    }
+    pebbles*=1-44*dt;
+    float fizz=Mode(ref bubble,ref bubbleRate,0,bubblePitch,.093f);
+    Filter(ref lap,water,1350*dt);
+    river=waterfall*(.77f+.36f*stream)*
+      (low*.32f+mid*.156f+cascade*(.133f+.12f*pebbles)+fizz*.17f)+
+      shore*(.29f+.71f*(1-swell))*(lap*.18f+fizz*.104f+(washHigh-lap)*.017f);
+   }
    return (breeze+waves+river)*(1-.68f*inside)*(1-.94f*tunnel);
   }
   float Weather(){
