@@ -27,3 +27,13 @@ Open [a real-time example](../../evidence/phase2/native711/). `scenario.json` re
 - [Short matched scheduler runs](../../evidence/phase2/tile-comparison/table.md) and [full records](../../evidence/phase2/tile-comparison/metrics.json) use Beacon. All six passed the [preliminary validator](../../evidence/phase2/beacon-check/validation.json). These have a different build fingerprint from the final player.
 - [Accelerated drives](../../evidence/phase2/endurance/table.md), [individual counters](../../evidence/phase2/endurance-detail/details.md), [all measured crossings](../../evidence/phase2/endurance-detail/crossings.csv), [hitches](../../evidence/phase2/endurance-detail/hitches.csv) and [ordered gate positions](../../evidence/phase2/itineraries/gates.json) use Breakwater. Raw frames are linked by run in both tables.
 - [Windows qualification](Verification.md), [performance](Performance.md) and [history](History.md) link the remaining original and extracted tests, hash audits and frame statistics. Read failures alongside their replacements. A successful process exit alone cannot establish visual or performance acceptance.
+
+## Final audit
+
+[Fingerprint and package audit for all 27 runs](../../evidence/phase2/final-validation/validation.json) includes the actual scenario times, per-capture pixel and file hashes, matched restart sources, logs checked and protected artifacts. [Three additional diagnostic rides](../../evidence/phase2/repeats/table.md) are scored separately from [the primary runs](../../evidence/phase2/profiles/table.md). Their [raw summaries](../../evidence/phase2/repeats/metrics.json), [crossings](../../evidence/phase2/repeat-detail/crossings.csv) and [gates](../../evidence/phase2/repeat-gates/gates.json) cover the fresh extraction.
+
+Reproduce the package audit from this repository using a new result folder name. See [the validation procedure](Validation.md).
+
+```powershell
+python -B tools/phase2/validate.py ownerAudit Breakwater Portable walk07 survey07 trip07 return07 inland07 ridge07 native711 scaled711 scaled1823 native1823 native4819 scaled4819 reversal07 deck07 film07 verge711 verge712 verge1823 verge4819 verge715 replay07 reopen07 returnprint07 portable07 repass07 quiet711 quietscaled711
+```
