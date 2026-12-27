@@ -15,7 +15,7 @@ public partial class Lab
     void BuildRegion(){
         atlas=new Atlas(seed,roadB);
         startupIsland=(int)(((uint)seed+4)%5);
-        archipelago.name="Soundings • "+seed;
+        archipelago.name="Rime • "+seed;
         graphInfo=Atlas.Version+" / 4 islands • 4 straits • 4 passes";
         PrepareBotany();
         BuildStraits();

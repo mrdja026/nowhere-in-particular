@@ -75,3 +75,6 @@
 - NIP-0073 Qualification (implemented) Keep original failures alongside extracted diagnostics
 - NIP-0074 Phase 2 test handoff (implemented) Stop after local Windows archive and evidence delivery
 - NIP-0075 Phase 2 promotion (implemented, owner) Soundings ff21779d to Latest. Next phase builds in Test.
+- NIP-0076 Phase 3 invocation (accepted) Execute Environmental Depth and visible walking body in Test
+- NIP-0077 Isolation (implemented) Use Rime in NowherePhaseThreeTest with fresh run names
+- NIP-0078 Continuity (implemented) Retain existing trusted observers

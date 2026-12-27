@@ -19,12 +19,12 @@ public static class AtlasBuild {
   var target=UnityEditor.Build.NamedBuildTarget.Standalone;
   string id=PlayerSettings.GetApplicationIdentifier(target);
   try{
-   PlayerSettings.productName="NowherePhaseTwoTest";
-   PlayerSettings.SetApplicationIdentifier(target,"org.niplab.phasetwo.test");
+   PlayerSettings.productName="NowherePhaseThreeTest";
+   PlayerSettings.SetApplicationIdentifier(target,"org.niplab.phasethree.test");
    var run=Environment.GetEnvironmentVariable("NIP_BUILD");
-   if(string.IsNullOrEmpty(run)||!System.Text.RegularExpressions.Regex.IsMatch(run,@"\A[A-Za-z0-9_-]+\z"))throw new IOException("Use tools/phase2/build.ps1 with fresh name");
-   var path=Path.GetFullPath("../Builds/Test/Phase2/"+run+"/Nowhere.exe");
-   if(File.Exists(path))throw new IOException("Preserve delivered test player. Choose a fresh build destination.");
+   if(string.IsNullOrEmpty(run)||!System.Text.RegularExpressions.Regex.IsMatch(run,@"\A[A-Za-z0-9_-]+\z"))throw new IOException("Use tools/phase3/build.ps1 with fresh name");
+   var path=Path.GetFullPath("../Builds/Test/Phase3/"+run+"/Nowhere.exe");
+   if(Directory.Exists(Path.GetDirectoryName(path)))throw new IOException("Preserve delivered test player. Choose a fresh build destination.");
    Directory.CreateDirectory(Path.GetDirectoryName(path));
    var r=BuildPipeline.BuildPlayer(new[]{Scene},path,BuildTarget.StandaloneWindows64,BuildOptions.CompressWithLz4);
    Debug.Log($"ATLAS BUILD {r.summary.result} errors={r.summary.totalErrors} duration={r.summary.totalTime}");

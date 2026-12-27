@@ -1,7 +1,6 @@
-# Phase 2 / Latest
+# Phase 3 / phase_3_active
+Owner explicitly invoked GOAL_PHASE_3.md for autonomous test only. Recovered clean 9389796 and verified ff21779d plus 2217 protected files. Goal b0af977. Rime profile and test tools staged.
 
-Phase 2 Soundings / Breakwater ff21779d promoted to local Builds/Latest/Nowhere.exe plus the unchanged portable ZIP by owner direction. All 158 files and archive digest matched. Latest passed 8 parking and departure checks. See PHASE_2.md for the original limits and performance misses.
+Next — Integrate wildlife (fauna), walking body (stock), coat (weatherref). Lead owns hydrology, trails, events, world and runner. See GOAL_PHASE_3.md.
 
-Phase 3 is proposed Environmental depth. Use Test for the next phase when explicitly started. Protect Latest, Stable, older builds and personal data. No production approval or further promotion.
-
-New thread startup and real specialist receipt verified. Two automatic parent pairs and two pairs associated with specialist turns. See recovery-063535, thread-mid and thread-final in evidence/phase2. No trust changes or session restarts. Rechecked all eight manifests and the five handoff files before promotion. See evidence/phase2/latest-continuity. Never restart on a compaction count. Keep future test profiles separate from the Phase 2 NowherePhaseTwoTest profile used by Latest. Local commits only.
+Parent startup 09:31:43 UTC and real stock return at 09:33:32 UTC verified. No trust changes. See evidence/phase3/start and first. Check manifests after natural compaction. Never restart on count. Read GOAL_PHASE_3.md and Reports/Phase3. Keep earlier deliveries intact, unique evidence/phase3 runs, Builds/Test/Phase3 only. Lead handles builds, integration, local commits, ledger. No push, production, promotion or Phase 4.

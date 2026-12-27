@@ -212,7 +212,7 @@ public partial class Lab
         if(devPage==4) GUILayout.Label($"{hour:F2} h   {weather}   {temp:F1} °C   Wind {wind:F1}   Cloud {cloud:F1}   Precip {precip:F1}   x{rate}\nSnow {snow:F3}   Wet {wet:F3}   Mud {mud:F3}   Flow {flow:F3}   Rut {rut:F3}");
         if(devPage==5) GUILayout.Label($"{s.width} × {s.height}   {s.preset}   {s.scaling}   Shadows {shadows}   Vegetation {vegetation}\nCamera {s.camera:F1}   FOV {s.fov:F0}   Culling {cam.farClipPlane:F0} m   LOD ×{QualitySettings.lodBias:F1}");
         if(devPage==7&&IsIsland){
-            GUILayout.Label(IsAtlas?"Soundings / Select a crossing or enter route ID and distance":"Silver Inlet / Choose a reproducible road position");
+            GUILayout.Label(IsAtlas?"Rime / Select a crossing or enter route ID and distance":"Silver Inlet / Choose a reproducible road position");
             if(IsAtlas){GUILayout.BeginHorizontal();for(int i=0;i<4;i++)if(GUILayout.Button(atlas.names[i]))DevCommand("island "+i);GUILayout.EndHorizontal();}
             GUILayout.BeginHorizontal();
             foreach(string name in new[]{"start","bridge","tunnel","station","fork","cabin","lake","end"})
@@ -227,7 +227,7 @@ public partial class Lab
         if(devPage==9) GUILayout.Label(DevProfileText());
         if(devPage==10) {
             GUILayout.Label(devLast??"Run smoke to create a reproduction.");
-            if(IsAtlas)GUILayout.Label("Replay a run with tools/phase2/ride.ps1 -Replay <run> in a new output folder.");
+            if(IsAtlas)GUILayout.Label("Replay a run with tools/phase3/ride.ps1 -Replay <run> in a new output folder.");
             if(devLast!=null&&GUILayout.Button("Replay export"))DevStart("",devLast,false);
         }
         GUILayout.BeginHorizontal();

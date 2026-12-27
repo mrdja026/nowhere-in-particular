@@ -32,7 +32,11 @@
     "sound2": "/root/sound2 01a2b642-263f-7390-b5cd-4e87cfbc487c",
     "audit": "/root/audit 01a2b642-5213-7871-9d95-b3354a90e6fd",
     "metrics": "/root/metrics 01a2b643-e755-7b73-9c26-77eab0e5591e",
-    "listen": "/root/listen 01a2b648-3b38-7281-8600-6d9d33c0650b"
+    "listen": "/root/listen 01a2b648-3b38-7281-8600-6d9d33c0650b",
+    "lead3": "Lead /root 01a2b6d6-fb9d-75a2-bfa4-9b8729883b92",
+    "stock3": "/root/stock 01a2b6d7-f166-7f23-b4ca-c6e103093fd5 walking and references",
+    "fauna3": "/root/fauna wildlife",
+    "coat3": "/root/weatherref weather references and vehicle"
   },
   "decisions": [
     {
@@ -2043,6 +2047,88 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T09:26:36.420249+00:00"
+    },
+    {
+      "id": "NIP-0076",
+      "topic": "Phase 3 invocation",
+      "decision": "Execute Environmental Depth and visible walking body in Test",
+      "rationale": "Owner pasted Phase 3 brief with walking and free stock request in thread 01a2b6d6-fb9d-75a2-bfa4-9b8729883b92. No further promotion.",
+      "alternatives": [
+        "Maintain hold",
+        "Test only"
+      ],
+      "scope": "owner",
+      "status": "accepted",
+      "proposed_by": [
+        "owner"
+      ],
+      "decided_by": [
+        "owner"
+      ],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "GOAL_PHASE_3.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:36:08.161074+00:00"
+    },
+    {
+      "id": "NIP-0077",
+      "topic": "Isolation",
+      "decision": "Use Rime in NowherePhaseThreeTest with fresh run names",
+      "rationale": "Protect all older files including Phase 2 personal prints. No Unity MCP, CLI 1.4 verified current.",
+      "alternatives": [
+        "Separate product profile",
+        "Shared test profile"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "tools/phase3/protect.py",
+        "evidence/phase3/start/protected.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:36:08.161074+00:00"
+    },
+    {
+      "id": "NIP-0078",
+      "topic": "Continuity",
+      "decision": "Retain existing trusted observers",
+      "rationale": "Live parent startup and real reference specialist receipt. 13 synthetic tests passed.",
+      "alternatives": [
+        "Manual only",
+        "Observers plus lead updates"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/start/hooks.txt",
+        "evidence/phase3/start/discovery.txt",
+        "evidence/phase3/first/manifest.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:36:08.161074+00:00"
     }
   ]
 }

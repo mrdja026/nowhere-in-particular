@@ -123,7 +123,7 @@ public partial class Lab {
   bool photo=tool=="camera";
   var eye=cam.transform;
   if(input&&Input.GetMouseButton(1)){
-   yaw+=Input.GetAxis("Mouse X")*2.8f;pitch=Mathf.Clamp(pitch-Input.GetAxis("Mouse Y")*2.5f,-80,80);
+   yaw+=Input.GetAxis("Mouse X")*2.8f;pitch=Mathf.Clamp(pitch-Input.GetAxis("Mouse Y")*2.5f,-80,IsAtlas&&mode=="walk"?86:80);
   }
   if(input&&photo){
    zoom=Mathf.Clamp(zoom-Input.mouseScrollDelta.y*4,14,85);

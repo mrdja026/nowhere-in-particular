@@ -1,8 +1,8 @@
 {
-  "phase": 2,
-  "status": "phase_2_latest",
+  "phase": 3,
+  "status": "phase_3_active",
   "production_approved": false,
-  "promotion_approved": true,
+  "promotion_approved": false,
   "prototypes": {
     "P01": "verified_test_only",
     "P02": "verified_test_only",
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Phase 2 Soundings / Breakwater ff21779d promoted to local Builds/Latest/Nowhere.exe plus the unchanged portable ZIP by owner direction. All 158 files and archive digest matched. Latest passed 8 parking and departure checks. See PHASE_2.md for the original limits and performance misses.",
-  "next": "Phase 3 is proposed Environmental depth. Use Test for the next phase when explicitly started. Protect Latest, Stable, older builds and personal data. No production approval or further promotion.",
-  "utc": "2026-12-27T09:26:36.420249+00:00",
-  "live_hooks": "New thread startup and real specialist receipt verified. Two automatic parent pairs and two pairs associated with specialist turns. See recovery-063535, thread-mid and thread-final in evidence/phase2. No trust changes or session restarts.",
+  "progress": "Recovered clean 9389796 and verified ff21779d plus 2217 protected files. Goal b0af977. Rime profile and test tools staged.",
+  "next": "Integrate wildlife (fauna), walking body (stock), coat (weatherref). Lead owns hydrology, trails, events, world and runner. See GOAL_PHASE_3.md.",
+  "utc": "2026-12-27T09:36:08.161074+00:00",
+  "live_hooks": "Parent startup 09:31:43 UTC and real stock return at 09:33:32 UTC verified. No trust changes. See evidence/phase3/start and first.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,
