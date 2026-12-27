@@ -21,10 +21,25 @@ public partial class Lab
         var r=atlas.roads[1];
         var ahead=r.At(188);
         var ray=new Ray(ahead+Vector3.up,Vector3.down);
-        bool Deck()=>Physics.Raycast(ray,1.2f,1);
-        if(!Physics.Raycast(ray,out var hit,1.2f,1)||!(hit.collider is MeshCollider)){
+        // A bank can sit just 17 cm below the deck. Require a deck collider at
+        // design elevation, and independently prove a full gap over open water.
+        bool OnDeck(RaycastHit h)=>h.collider is MeshCollider&&h.collider.name.StartsWith("Causeway 1 · ")&&
+            Math.Abs(h.distance-1)<.02f;
+        if(!Physics.Raycast(ray,out var hit,1.2f,1)||!OnDeck(hit)){
             Verify(false,"reference deck absent");yield break;
         }
+        var span=new Ray(r.At(51)+Vector3.up,Vector3.down);
+        if(!Physics.Raycast(span,out var open,1.2f,1)||!OnDeck(open)){
+            Verify(false,"open span absent");yield break;
+        }
+        // This section can extend under the car. Restore before the next physics tick.
+        var under=open.collider;
+        try{
+            under.enabled=false;Physics.SyncTransforms();
+            Verify(!Physics.Raycast(span,1.2f,1),"open water interruption has no support");
+        }finally{under.enabled=true;Physics.SyncTransforms();}
+        Verify(Physics.Raycast(span,out var fixedSpan,1.2f,1)&&OnDeck(fixedSpan)&&fixedSpan.collider==under,
+               "open water support restored");
         var collider=hit.collider;
         var render=collider.GetComponent<Renderer>();
         SetMode("free");
@@ -33,12 +48,16 @@ public partial class Lab
         try{
             collider.enabled=false;render.enabled=false;Physics.SyncTransforms();
             fault=true;
-            Verify(!Deck(),"isolated deck interruption detected");
+            bool other=Physics.Raycast(ray,out var below,1.2f,1);
+            string observation=other?below.collider.name+" gap "+(below.distance-1)+" m":"no hit";
+            Verify(!other||(below.collider!=collider&&!OnDeck(below)&&below.distance>1.10f),
+                   "support beneath disabled road "+observation);
+            Verify(!other||!OnDeck(below),"isolated deck interruption detected");
             yield return Plate("fault");
         }finally{
             collider.enabled=true;render.enabled=true;Physics.SyncTransforms();fault=false;
         }
-        Verify(Deck(),"deck restored");
+        Verify(Physics.Raycast(ray,out var restored,1.2f,1)&&OnDeck(restored)&&restored.collider==collider,"deck restored");
         yield return Plate("restored");
         SetMode("drive");cockpit=false;
         Weather("clear");hour=14;

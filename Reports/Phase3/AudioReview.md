@@ -61,3 +61,7 @@ I used the chapter durations in Reel.cs to exclude setup between scenes. Whole-f
 | pane04 | 7.211 | −33.02 | −19.75 | 0 |
 
 The listening conclusions apply to these exact builds and windows. Different devices, spatial playback, extended comfort and owner acceptance remain untested.
+
+## Final listening check · Firth 28cb9451
+
+**Keep Firth for Test.** I compared the walk, roe and bridge chapters in [tune07](../../evidence/phase3/tune07/live-mix.wav) and [tune04](../../evidence/phase3/tune04/live-mix.wav) using their respective [Firth](../../evidence/phase3/tune07/cue.csv) and [Spindrift](../../evidence/phase3/tune04/cue.csv) cue times. The swell still comes forward at 22–24 s, but I can follow the motor more easily through it. Both deck knocks remain distinct. Bridge RMS is almost unchanged at −29.60 versus −29.58 dBFS. The roe alarm near 15.55 s has lost the electronic upward sweep. Its shorter, rougher attack still sounds much like a knock in isolation. Both walks registered 16 stamps, with individual impacts clearly separated. The brisk, regular jogging cadence remains. Firth’s complete 45.12 s tap measured −32.41 dBFS RMS, −14.43 dBFS peak and zero full-scale samples. This check covers the three passages above for listening and the whole recording for levels.

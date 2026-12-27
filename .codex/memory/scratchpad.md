@@ -1,6 +1,6 @@
-# Phase 3 / phase_3_qualification
-Owner explicitly invoked GOAL_PHASE_3.md for autonomous test only. Firth Windows x64 28cb9451 from 81d36a6. 22 Edit, 11 Play pass. First six scenarios passed 149 assertions in sample-validation. Firth film07 frames 14–24 clear, sight3 independently verified. Vertex compression 10.81 mm restored. Procedural mixer and flood recovery pass.
+# Phase 3 / phase_3_fault_correction
+Owner explicitly invoked GOAL_PHASE_3.md for autonomous test only. Firth 28cb9451 passed 22 Edit, 11 Play, six initial scenarios, walk07 (80), survey07, soak07, brake07. ZIP ac54e119 verified 158 but superseded. deck07 and video07 failed to detect gap over terrain 0.17 m below. Cancelled remaining Firth queues, retained all evidence. Only changes to candidate code are diagnostic probes at 188 and 51 m.
 
-Next — PowerShell session 89210 runs remaining batch7 on Firth (walk07 through ridge07 in load('batch7')). Session 95743 waits for ridge07/process.log then serial load('profiles7'). No overlapping benchmark work. Package Firth Rime-Windows-x64 Portable and run load('ex7') on Portable after scaled4819. Validate all via eval(load('names'))('batch7','profiles7','ex7'). Still need reports, handoff, hooks, protection.
+Next — Commit and build Headland e80893c5 -Tests. Run batch8 (includes exact replay of deck07 and video07), profiles8 and ex8 then extra8 with Rime-Test-x64 FieldCopy. Repoint reports where appropriate. Do not use Firth as final.
 
 Parent startup, SubagentStop and natural parent Pre/Post 09:55:16–09:57:42 observed. 13 receipts and six valid snapshot manifests at close-review including other turns. Automatic only. Check manifests after natural compaction. Never restart on count. Read GOAL_PHASE_3.md and Reports/Phase3. Keep earlier deliveries intact, unique evidence/phase3 runs, Builds/Test/Phase3 only. Lead handles builds, integration, local commits, ledger. No push, production, promotion or Phase 4.

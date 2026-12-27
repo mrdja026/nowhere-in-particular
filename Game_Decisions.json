@@ -2579,6 +2579,35 @@
         "sight3"
       ],
       "utc": "2026-12-27T10:08:48.138467+00:00"
+    },
+    {
+      "id": "NIP-0094",
+      "topic": "Bridge regression",
+      "decision": "Require actual road support and a second gap over open water",
+      "rationale": "Firth visual break was real but a 1.2 m ray reached the lower shore. Measure material identity and elevation and keep the full no-hit test over water.",
+      "alternatives": [
+        "any support",
+        "identity and elevation plus open span"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/deck07/checks.tsv",
+        "evidence/phase3/video07/checks.tsv",
+        "evidence/phase3/survey07/network-711.csv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:14:03.609614+00:00"
     }
   ]
 }
