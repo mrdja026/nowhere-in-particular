@@ -59,3 +59,6 @@
 - NIP-0057 Landforms (implemented) Layer licensed detail over slope pigments and blend asymmetric cover over the tunnel
 - NIP-0058 Physical revisit (implemented) Keep lamp state on a switch inside the furnished lodge
 - NIP-0059 Low traction test (implemented) Use grip-limited pace on the automated pass trials
+- NIP-0060 Rear visibility (implemented) Render separate wing feeds, staggering the three cameras
+- NIP-0061 Departure (implemented) Use five biome shoulders, brake set and physical release
+- NIP-0062 Verification (implemented) Exercise a continuous path through the lodge and print after a full lap

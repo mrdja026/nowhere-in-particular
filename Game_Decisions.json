@@ -1595,6 +1595,95 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T07:08:51.618390+00:00"
+    },
+    {
+      "id": "NIP-0060",
+      "topic": "Rear visibility",
+      "decision": "Render separate wing feeds, staggering the three cameras",
+      "rationale": "Player capture distinguishes shoulder from road in centre mirror",
+      "alternatives": [
+        "Shared crop",
+        "Three staggered views"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/atlas05/wheel.png",
+        "Reports/Phase2/VisualReview.md"
+      ],
+      "reviewed_by": [
+        "sight"
+      ],
+      "utc": "2026-12-27T07:15:00.246965+00:00"
+    },
+    {
+      "id": "NIP-0061",
+      "topic": "Departure",
+      "decision": "Use five biome shoulders, brake set and physical release",
+      "rationale": "Start park checks include holding three seconds then moving away",
+      "alternatives": [
+        "Engine alone",
+        "Parking lock"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/start711/",
+        "evidence/phase2/start712/",
+        "evidence/phase2/start715/",
+        "evidence/phase2/start1823/",
+        "evidence/phase2/start4819/"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:15:00.246965+00:00"
+    },
+    {
+      "id": "NIP-0062",
+      "topic": "Verification",
+      "decision": "Exercise a continuous path through the lodge and print after a full lap",
+      "rationale": "Inside poses alone cannot prove a doorway is clear",
+      "alternatives": [
+        "Pose survey",
+        "Locomotion check"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Test/Assets/Lab/AtlasField.cs",
+        "Test/Assets/Lab/AtlasTrial.cs"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:15:00.246965+00:00"
     }
   ]
 }

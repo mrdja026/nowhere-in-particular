@@ -63,6 +63,7 @@ public partial class Lab
             var p=atlas.pool+side*u+atlas.drain*v;
             float size=.47f+2.9f*R();
             p.y=atlas.Height(p.x,p.z)-size*.42f;
+            if(p.y>4)continue;
             crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(16*R(),360*R(),19*R()),new Vector3(size*1.4f,size,size)));
         }
         for(int j=-1;j<=1;j+=2)
@@ -72,7 +73,8 @@ public partial class Lab
             var p=atlas.pool+side*(across*j)+atlas.drain*f;
             float size=1.2f+2.8f*R();
             p.y=atlas.Height(p.x,p.z)-size*.56f;
-            p+=atlas.drain*size*.68f;
+            if(p.y>3&&p.y<35)continue;
+            p+=atlas.drain*size*.82f;
             crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(-12+R()*24,R()*360,-18+R()*36),new Vector3(size*1.6f,size,size*1.3f)));
         }
         waterfallRock=crags.ToArray();
@@ -86,19 +88,25 @@ public partial class Lab
             float d=Min(s-r.tunnelStart,r.tunnelEnd-s);
             float u=col*1.6f;
             Vector3 p=r.At(s)+r.Right(s)*u;
-            float cover=Clamp01((d-1)/11);
+            float cover=SmoothStep(0,1,Clamp01((d-1)/19));
             float scale=PerlinNoise(p.x*.15f,p.z*.13f);
-            float ridge=7.07f+cover*(12+7*scale+2*Sin(s*.12f)-.046f*(u-6)*(u-6))-.018f*u*u;
+            float seam=PerlinNoise(.06f*s,19f)*5;
+            float ridge=7.1f+cover*(7+4*scale+seam+1.6f*Sin(s*.14f)+.42f*u)-.008f*u*u;
+            // Let one flank meet the natural cliff above the cut.
+            ridge+=cover*SmoothStep(0,1,InverseLerp(2,26,u))*(9+7*scale);
+            if(Abs(u)>6)ridge+=Min(1,(Abs(u)-6)/8)*(scale-.5f)*6;
             float ground=atlas.Height(p.x,p.z);
-            float skirt=SmoothStep(0,1,InverseLerp(6,24,Abs(u)));
-            p.y=Lerp(p.y+Max(5,ridge),ground-2,skirt);
+            float skirt=SmoothStep(0,1,InverseLerp(8,40,Abs(u)));
+            float baseY=p.y;
+            p.y=Lerp(baseY+Max(5,ridge),ground-2,skirt);
+            if(Abs(u)>6)p.y=Lerp(p.y,ground-2,(1-cover)*InverseLerp(6,18,Abs(u)));
             if(Abs(u)>10)p.y=Max(p.y,ground-1.6f);
             return p;
         }
         for(int j=0;j<52;j++){
             float s=Lerp(r.tunnelStart+1,r.tunnelEnd-1,j/52f);
             float t=Lerp(r.tunnelStart+1,r.tunnelEnd-1,(j+1)/52f);
-            for(int i=-15;i<15;i++){
+            for(int i=-25;i<25;i++){
                 var a=Crest(s,i);var b=Crest(t,i);var c=Crest(t,i+1);var d=Crest(s,i+1);
                 cut.Quad(a,b,c,d,a.y>53?1:0);
                 if((j==0||j==51)&&Abs(i+.5f)>3){
@@ -124,7 +132,7 @@ public partial class Lab
         slate.SetFloat("_DetailAlbedoScale",.9f);
         slate.SetFloat("_DetailNormalScale",.96f);
         slate.SetFloat("_Smoothness",.2f);
-        slate.SetColor("_BaseColor",new Color(.35f,.33f,.29f));
+        slate.SetColor("_BaseColor",new Color(.33f,.345f,.37f));
         WorldMesh(sector,"Pass rock",m,new[]{slate,slate},true);
         KeepMesh(m);
     }

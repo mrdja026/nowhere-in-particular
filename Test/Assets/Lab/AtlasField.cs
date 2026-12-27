@@ -60,9 +60,15 @@ public partial class Lab
             Verify(discovered[k]&&ChartInfo().Contains(m.name),"observed "+m.id);
             SuppressUI=false;yield return Plate("observation"+k);SuppressUI=true;
             if(k==0){
-                player=m.position+Vector3.up*1.65f;
+                bool entered=true;
+                for(int step=0;step<110;step++){
+                    if(!WalkStep(-m.forward*.1f)){entered=false;break;}
+                    if(step%5==0)yield return null;
+                }
+                Verify(entered&&Vector3.Distance(player,m.position+Vector3.up*1.65f)<.29f,"walked through lodge entrance");
+                if(!entered)player=m.position+Vector3.up*1.65f;
                 yaw+=90;yield return Plate("interior");
-                player+=m.forward;
+                for(int step=0;step<10;step++)WalkStep(m.forward*.1f);
                 var switchView=Quaternion.LookRotation(lodgeLantern.position-player).eulerAngles;
                 yaw=switchView.y;pitch=Mathf.DeltaAngle(0,switchView.x);
                 yield return Settle(10);

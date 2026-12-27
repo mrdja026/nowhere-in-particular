@@ -179,5 +179,16 @@ public partial class Lab
         Verify(cursor2>=path.Count-6&&!crashed&&Rescues==0,"arrived without rescue or crash "+cursor2+"/"+path.Count+" peak deviation "+peak);
         File.WriteAllText(Path.Combine(output,"arrival.json"),JsonUtility.ToJson(InspectDev(),true));
         yield return Plate("arrival");
+        if(trial=="loop"){
+            yield return new WaitForSeconds(4);
+            Verify(Abs(speed)<1,"stop after circuit");
+            SetMode("walk");tool="camera";pitch=-6;zoom=62;focus=48;
+            yield return new WaitForSeconds(.6f);
+            TakePlate();yield return new WaitUntil(()=>!PhotoPending);
+            var state=JsonUtility.FromJson<DevState>(File.ReadAllText(Path.ChangeExtension(platePath,"json")));
+            Verify(state.journey==journey&&state.seed==seed&&state.region==atlas.names[0]&&
+                state.biome=="coast"&&state.weather==weather&&Abs(state.hour-hour)<.1f&&
+                Vector3.Distance(state.camera,player)<.1f,"coastal photograph after full circuit");
+        }
     }
 }

@@ -172,7 +172,7 @@ public partial class Lab
     }
 
     void StartTiles(){
-        groundPrototype=Resources.Load<Material>("BankLayer");
+        groundPrototype=new Material(Resources.Load<Material>("BankLayer"));
         groundPrototype.EnableKeyword("_DETAIL_MAP");
         groundPrototype.SetTexture("_DetailMap",CliffDetail());
         groundPrototype.SetFloat("_DetailAlbedoScale",.79f);
@@ -197,6 +197,7 @@ public partial class Lab
     void CloseRegion(){
         ChartClose();
         if(capRock)Destroy(capRock);
+        if(groundPrototype)Destroy(groundPrototype);
         foreach(var t in nearTiles.Values)t.Dispose();
         foreach(var t in horizonTiles.Values)t.Dispose();
         foreach(var mesh in regionMeshes)Destroy(mesh);

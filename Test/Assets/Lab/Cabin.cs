@@ -67,6 +67,13 @@ public partial class Lab {
   Paint("Gauge",Color.white).SetColor("_EmissiveColor",new Color(1,.7f,.32f)*(lights?285:38));
   for(int i=0;i<5;i++)toggles[i].localRotation=Quaternion.Euler((i switch{0=>ignition,1=>lights,2=>wipers,3=>radio,_=>handbrake})?29:-29,0,0);
  }
+ bool WalkStep(Vector3 step){
+  if(collision&&(IsIsland?!WalkClear(step):Physics.SphereCast(player-Vector3.up*.4f,.22f,step.normalized,out _,step.magnitude,trackMask)))return false;
+  var p=player+step;
+  if(Physics.Raycast(p+Vector3.up*.16f,Vector3.down,out var hit,4,trackMask))p.y=hit.point.y+1.65f;
+  else if(IsIsland)return false;
+  player=p;return true;
+ }
  public void SetMode(string m){
   mode=m;yaw=pitch=0;
   if(m=="walk"){player=car.TransformPoint(IsIsland?-1.85f:-1.53f,1.68f,IsIsland?-.78f:0);yaw=car.eulerAngles.y;}
@@ -158,11 +165,7 @@ public partial class Lab {
   if(mode=="walk"){
    if(input){
     var step=Quaternion.Euler(0,yaw,0)*new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical"))*Time.deltaTime*3.4f;
-    var p=player+step;
-    if(!collision||(IsIsland?WalkClear(step):!Physics.SphereCast(player-Vector3.up*.4f,.22f,step.normalized,out _,step.magnitude,trackMask))){
-     if(Physics.Raycast(p+Vector3.up*.16f,Vector3.down,out var hit,4,trackMask))p.y=hit.point.y+1.65f;else if(IsIsland)p=player;
-     player=p;
-    }
+    WalkStep(step);
    }
    eye.SetPositionAndRotation(player,look);return;
   }

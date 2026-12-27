@@ -1,6 +1,6 @@
 {
   "phase": 2,
-  "status": "phase_2_refinement",
+  "status": "phase_2_candidate",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "4d81750 ground detail, a44f468 physical proof. shelf fixed the lodge switch, map clipping and ice bend on 711. passes04 and back04 went wide in mud, now using grip in test pilot. No solver changes.",
-  "next": "Complete mirror, parking and photograph refinements. Recheck passes both ways, review pictures, compare workers and profile six 1440p runs. Finish all verification and packaging.",
-  "utc": "2026-12-27T07:08:51.618390+00:00",
+  "progress": "b799c79 Beacon passed 19 Edit and 10 Play, survey atlas05, 5 parked starts, both 10.24 km routes (passes05 and back05). Phase 0 smoke 18, Phase 1 full 41 and restart 6 passed preserved players. c2e326d packager. Extended coast ridge and physical walk checks.",
+  "next": "Finish field05 then matched worker/sync 711 1823 4819 on Beacon. Final build under Builds/Test/Phase2 with -Tests, four drives, six profiles, fault replay, video, extraction, validation and handoff. Never overwrite an existing run.",
+  "utc": "2026-12-27T07:15:00.246965+00:00",
   "live_hooks": "Parent startup, real agent delivery and first auto PreCompact/PostCompact observed. Both manifests, five sizes and SHA-256, live files and no warnings verified at recovery. See evidence/phase2/recovery-063535/compaction-2.json."
 }
