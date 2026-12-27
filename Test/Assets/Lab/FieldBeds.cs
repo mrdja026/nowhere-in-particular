@@ -162,7 +162,7 @@ public partial class MotorSound {
         internal int count,bytes;
         internal volatile float early,late;
         readonly int hz;
-        readonly float[] scratch=new float[16384];
+        readonly float[] scratch=new float[8192];
         readonly float[] echoes;
         int head;
         float closeSend,farSend,wall;

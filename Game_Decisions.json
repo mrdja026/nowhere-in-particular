@@ -43,7 +43,9 @@
     "lead4": "/root 01a2b72b-4e2c-7992-85c7-25ecbd62201e",
     "cutbank": "/root/cutbank",
     "foley": "/root/foley",
-    "field": "/root/field"
+    "field": "/root/field",
+    "silva": "/root/silva",
+    "skylight": "/root/skylight"
   },
   "decisions": [
     {
@@ -2923,6 +2925,124 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T11:07:04.158302+00:00"
+    },
+    {
+      "id": "NIP-0106",
+      "topic": "Alder Test isolation",
+      "decision": "Separate PhaseFour product and photo store",
+      "rationale": "Preserve deliveries and staff testing",
+      "alternatives": [
+        "Reuse profile",
+        "Isolate"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Test/Assets/Editor/AtlasBuild.cs",
+        "tools/phase4/build.ps1"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:18:12.448391+00:00"
+    },
+    {
+      "id": "NIP-0107",
+      "topic": "Road pilot",
+      "decision": "Layer metric scans on a crowned pass",
+      "rationale": "Replace permanent twin bands",
+      "alternatives": [
+        "Fixed panels",
+        "Layer blend"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "cutbank",
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "cutbank",
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Road.md",
+        "evidence/phase4/pilot01"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:18:12.448391+00:00"
+    },
+    {
+      "id": "NIP-0108",
+      "topic": "Foot plant",
+      "decision": "Walk at 1.42 m/s with shuffled recorded sources",
+      "rationale": "Current controls ran at 3.4 m/s",
+      "alternatives": [
+        "Synthetic pulse",
+        "Plant queue"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "foley",
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "foley",
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/FootageAudio.md",
+        "evidence/phase4/stride01/contacts.csv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:18:12.448391+00:00"
+    },
+    {
+      "id": "NIP-0109",
+      "topic": "Stereo",
+      "decision": "Tap two channels of the player DSP",
+      "rationale": "Both channels formerly identical",
+      "alternatives": [
+        "Mono procedural",
+        "Layered stereo"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "field",
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "field",
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Test/Assets/Lab/FieldBeds.cs",
+        "evidence/phase4/walkfilm01/sync.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:18:12.448391+00:00"
     }
   ]
 }

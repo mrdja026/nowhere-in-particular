@@ -173,10 +173,10 @@ public sealed class Atlas
         float high=Fade(45,365,land+70*(f-.5f));
         float h=4+13*n+4*f+1.6f*g+high*(i==1?164:i==0?108:i==2?78:57)*(ridge*ridge*.75f+.47f*n)*(.78f+.52f*Noise(x,z,.0014f));
         float fold=Noise(x+51*spine+9*f,z*.59f+37*n,.013f);
-        float channel=Fade(.128f,.014f,Abs(fold-.51f))*Fade(.31f,.75f,n);
-        h+=high*((f-.5f)*7+(g-.5f)*3+13*(fold-.5f)-14*channel)+2*(g-.5f);
-        float bed=h/9+x*.006f-z*.003f+f*.25f;
-        h+=high*(Fade(.32f,.69f,Repeat(bed,1))-Repeat(bed,1))*3.8f;
+        float incision=Fade(.128f,.014f,Abs(fold-.51f))*Fade(.31f,.75f,n);
+        h+=high*((f-.5f)*7+(g-.5f)*3+13*(fold-.5f)-14*incision)+2*(g-.5f);
+        float stratum=h/9+x*.006f-z*.003f+f*.25f;
+        h+=high*(Fade(.32f,.69f,Repeat(stratum,1))-Repeat(stratum,1))*3.8f;
         if(i==2)h=Lerp(h,Floor(h/13)*13+13*Fade(.25f,.82f,Repeat(h/13,1)),.68f);
         h=Lerp(-10,h,Fade(-35,57,land+17*(g-.5f)));
         float ceiling=Ceiling(x,z);

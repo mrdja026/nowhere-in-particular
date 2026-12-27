@@ -1,0 +1,40 @@
+Nowhere in Particular | Phase 4 | Environmental and vehicle audio
+CC0 1.0 Universal   https://creativecommons.org/publicdomain/zero/1.0/
+Recordings selected, edited, downmixed, filtered and level-matched.
+
+Nox_Sound_Design   Essentials Series
+https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound
+
+wind   Ambiance_Wind_Forest_Loop_Stereo.wav
+rain   Ambiance_Nature_Rain_Calm_Leaves_Loop_Stereo.wav
+falls   Ambiance_Waterfall_Strong_Loop_Stereo.wav
+stream   Ambiance_Stream_Calm_Loop_Stereo.wav
+idle   Vehicle_Truck_Idle_Exterior_Rear_Loop_Stereo_01.wav
+load   Vehicle_Car_Engine_2000_RPM_Rear_Exterior_Loop_Mono.wav
+coast   Vehicle_Car_Engine_2000_RPM_Front_Exterior_Loop_Mono.wav
+tyres   Vehicle_Truck_Drive_Exterior_Loop_Stereo_01.wav
+door   Vehicle_Truck_Door_Opening_Exterior_Mono_04.wav
+shut   Vehicle_Truck_Door_Closing_Exterior_Mono_04.wav
+switch   Vehicle_Truck_Buttons_Interior_Mono_09.wav
+bump   Vehicle_Truck_Drive_Dirty_Ground_Exterior_Loop_Stereo.wav
+wiper   Vehicle_Car_Wiper_Interior_Solo_Mono.wav
+start   Vehicle_Car_Start_Engine_Exterior_Mono.wav
+stop   Vehicle_Car_Stop_Engine_Exterior_Mono.wav
+brake   Vehicle_Car_Hand_Brake_Mono_02.wav
+horn   Vehicle_Car_Horn_Exterior_Mono.wav
+locker   Vehicle_Car_Glove_Box_Interior_Mono_01.wav
+latch   Vehicle_Car_Glove_Box_Interior_Mono_03.wav
+
+Additional sounds from BigSoundBank.com   https://bigsoundbank.com/licenses.html
+
+forest   Joseph Sardin   https://bigsoundbank.com/forest-on-the-edge-s0905.html
+glass   Joseph Sardin   https://bigsoundbank.com/rain-on-car-windshield-s1295.html
+roof   Joseph Sardin   https://bigsoundbank.com/rain-on-car-roof-s1293.html
+surf   Joseph Sardin   https://bigsoundbank.com/small-waves-rocks-and-beach-s1445.html
+room   Joseph Sardin   https://bigsoundbank.com/wind-from-inside-1-s1714.html
+gravel   Joseph Sardin   https://bigsoundbank.com/bike-on-gravel-mtb-2-s1285.html
+bird   Joseph Sardin   https://bigsoundbank.com/gulls-on-the-harbor-s2573.html
+bird2   Joseph Sardin   https://bigsoundbank.com/gulls-on-the-harbor-s2573.html
+bird3   Joseph Sardin   https://bigsoundbank.com/gulls-on-the-harbor-s2573.html
+cabinopen   Joseph Sardin   https://bigsoundbank.com/opening-and-closing-light-door-s0377.html
+cabinshut   Joseph Sardin   https://bigsoundbank.com/opening-and-closing-light-door-s0377.html

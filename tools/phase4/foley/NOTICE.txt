@@ -1,0 +1,16 @@
+Walking contacts - Test release
+Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+Credit is voluntary. No endorsement is implied.
+
+Nox_Sound_Design - Footsteps Essentials, 78 outdoor walking contacts
+https://nox-sound-design.itch.io/essentials-series-sfx-nox-sound
+Trimmed, filtered, balanced and converted to mono 48 kHz PCM16.
+Used for dirt, grass, gravel, leaves, mud, sand, snow, stone, timber and water.
+
+Lisework - Footsteps wind in treetops.WAV, 8 separate asphalt contacts
+https://freesound.org/people/Lisework/sounds/402801/
+From the CC0 sound file FSD50K.dev_audio/402801.wav distributed by
+E. Fonseca et al., FSD50K, https://doi.org/10.5281/zenodo.4060432
+Trimmed, wind attenuated, balanced and resampled to mono 48 kHz PCM16.
+Only this individually CC0-licensed recording is used from that dataset.

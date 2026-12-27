@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_active",
+  "status": "phase_4_pilot",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,9 +12,9 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Clean 4aff6fe, 15563 protected files verified. Owner invoked Test only. Holdouts 63817 and 97531. See Reports/Phase4/Plan.md.",
-  "next": "Isolate Alder player, build reference route and replay tooling. cutbank road, foley boots, field ambience. Lead integrates.",
-  "utc": "2026-12-27T11:07:04.158302+00:00",
+  "progress": "9a679f6 and 896fd4f. Spruce b034a9f1 (pre-import fingerprint, diagnostic) built and loaded 15 scans, 86 footsteps, 30 beds. pilot01 six-condition stills passed. stride01 reached lodge 69 plants, stereo sync walkfilm01. passage01 passed. Hard road edges and clone trees remain. Sound plugin jacket swish could not be saved after recovery, excluded.",
+  "next": "Collect serial player queue 16263 Spruce clips01 break01 (expected fault) snow01 views01. Check drivefilm01. Blind shuffle clips01 with tools/phase4/blind.py. Independent reviewers needed twice before rollout. Silva vegetation, skylight water, next cockpit body + performance QA. Finish regressions, circuits, benchmark, package, protection and handoff as GOAL_PHASE_4.md directs.",
+  "utc": "2026-12-27T11:18:12.448391+00:00",
   "live_hooks": "Parent startup and first agent verified. 13 tests passed. See evidence/phase4/start and first.",
   "promotion_scope": {
     "channel": "Latest",

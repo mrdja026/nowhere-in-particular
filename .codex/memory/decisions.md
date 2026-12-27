@@ -105,3 +105,7 @@
 - NIP-0103 Roadmap (owner accepted) Phase 4 Photorealism & Immersion, Phase 5 Complete Journey, Phase 6 Polish. Prepared goal only. No launch or promotion.
 - NIP-0104 Phase 4 invocation (accepted) Execute Photorealism and Immersion in Test
 - NIP-0105 Baseline (implemented) Protect all previous builds, evidence and NIPLab files
+- NIP-0106 Alder Test isolation (implemented) Separate PhaseFour product and photo store
+- NIP-0107 Road pilot (implemented) Layer metric scans on a crowned pass
+- NIP-0108 Foot plant (implemented) Walk at 1.42 m/s with shuffled recorded sources
+- NIP-0109 Stereo (implemented) Tap two channels of the player DSP

@@ -212,7 +212,7 @@ def drive(folder, info, fingerprint, spec, start, checks):
 def run(folder, record, fingerprint, hashes, selected):
     spec = load(folder / "scenario.json")
     trial = spec["trial"]
-    require(trial in "park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
+    require(trial in "alder stride passage contact survey4 repair park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
             "unknown trial")
     record.update(trial=trial, seed=spec["seed"], player=spec["build"], startUTC=spec["startUTC"])
     require(spec["build"] in selected, "scenario names a different player")
@@ -235,7 +235,7 @@ def run(folder, record, fingerprint, hashes, selected):
         require(epoch(spec["startUTC"]) <= p.stat().st_mtime <= epoch(spec["startUTC"]) + record["seconds"] + 1,
                 "timestamp outside launch interval " + name)
     with wave.open(str(folder / "live-mix.wav"), "rb") as audio:
-        require(audio.getnframes() > 0 and audio.getsampwidth() == 2, "empty or invalid audio")
+        require(audio.getnframes() > 0 and audio.getsampwidth() == 2 and audio.getnchannels()==2, "empty or invalid audio")
         record["audioSeconds"] = audio.getnframes() / audio.getframerate()
 
     expected = set()
@@ -302,6 +302,23 @@ def run(folder, record, fingerprint, hashes, selected):
         require(any(c.startswith("completed chapters ") for c in passed), "missing reel end")
         if trial == "film":
             require(len(list((folder / "motion").glob("*.jpg"))) == 780, "missing frames")
+    elif trial == "survey4":
+        expected={w+'-'+v for w in ('day','low','rain','fog','snow','night') for v in ('cab','chase','eye','ground')}
+        require("scanned material set" in passed, "missing maps")
+    elif trial in ("passage","stride","contact","repair"):
+        if trial=='repair':
+            expected={'probe'}
+            require("supporting road visible" in passed,"deck invisible")
+        if trial!='passage':
+            contacts=list(csv.DictReader((folder/'contacts.csv').open()))
+            require(contacts and all(r["status"]=="ok" for r in contacts),"bad contact log")
+            if trial=='contact':
+                require(len(contacts)==66 and len(set(r['surface'] for r in contacts))==11,"contact library")
+            if trial=='stride':
+                require({'timber','mud','gravel'}<={r['surface'] for r in contacts},"cross-surface walk")
+        if trial in ('passage','stride'):
+            sync=list(csv.DictReader((folder/'sync.csv').open()))
+            require(len(sync)==len(list((folder/'motion').glob("*.jpg")))>530,"real-time frame series")
     elif trial != "restart":
         expected = {"arrival"}
         check(record, "drive", lambda: drive(folder, record, fingerprint, spec, start, passed))

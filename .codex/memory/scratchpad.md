@@ -1,6 +1,6 @@
-# Phase 4 / phase_4_active
-Owner explicitly invoked GOAL_PHASE_4.md for autonomous test only. Clean 4aff6fe, 15563 protected files verified. Owner invoked Test only. Holdouts 63817 and 97531. See Reports/Phase4/Plan.md.
+# Phase 4 / phase_4_pilot
+Owner explicitly invoked GOAL_PHASE_4.md for autonomous test only. 9a679f6 and 896fd4f. Spruce b034a9f1 (pre-import fingerprint, diagnostic) built and loaded 15 scans, 86 footsteps, 30 beds. pilot01 six-condition stills passed. stride01 reached lodge 69 plants, stereo sync walkfilm01. passage01 passed. Hard road edges and clone trees remain. Sound plugin jacket swish could not be saved after recovery, excluded.
 
-Next — Isolate Alder player, build reference route and replay tooling. cutbank road, foley boots, field ambience. Lead integrates.
+Next — Collect serial player queue 16263 Spruce clips01 break01 (expected fault) snow01 views01. Check drivefilm01. Blind shuffle clips01 with tools/phase4/blind.py. Independent reviewers needed twice before rollout. Silva vegetation, skylight water, next cockpit body + performance QA. Finish regressions, circuits, benchmark, package, protection and handoff as GOAL_PHASE_4.md directs.
 
 Parent startup and first agent verified. 13 tests passed. See evidence/phase4/start and first. Check manifests after natural compaction. Never restart on count. Read GOAL_PHASE_4.md and Reports/Phase4. Keep earlier deliveries intact, unique evidence/phase4 runs, Builds/Test/Phase4 only. Lead handles builds, integration, local commits, ledger. No push, production, promotion or Phase 5.
