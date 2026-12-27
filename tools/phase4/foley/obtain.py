@@ -66,5 +66,3 @@ with zipfile.ZipFile(path) as z:
     assert z.testzip() is None
     filenames=z.namelist()
 (out/'archive.json').write_text(json.dumps(dict(creator='Nox_Sound_Design',license='CC0',url=source,date=dt.datetime.now(dt.timezone.utc).isoformat(),size=path.stat().st_size,sha256=sha.hexdigest(),names=filenames),indent=2)+'\n')
-
-

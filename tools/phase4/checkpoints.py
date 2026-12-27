@@ -36,4 +36,3 @@ out.mkdir()
 (out/'manifest.json').write_text(json.dumps(result,indent=2)+'\n')
 print(session.name,len(agents),'agent deliveries',len(records),'verified manifests')
 for r in records:print(r['path'][:15],(r['matchingAgentTurn'] or {}).get('agent_id','no matching agent record'))
-

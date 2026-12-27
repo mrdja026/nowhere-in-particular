@@ -135,3 +135,5 @@
 - NIP-0133 Tap and screen (implemented) Provide all seven original and two holdout films, plus constant gain comparison
 - NIP-0134 Editor isolation (implemented) Align editor product profile with dedicated player profile
 - NIP-0135 Rain control (implemented) Keep Brake12 as a diagnostic only
+- NIP-0136 Recovery verified (implemented) Retain five editor suites under Phase 4 evidence and use separate profile
+- NIP-0137 Alder handoff (implemented) Stop at local Phase 4 Test with failed criteria retained

@@ -17,4 +17,3 @@ The five linked Poly Haven item pages in the register identify the downloadable 
 ## Verification
 
 PASS source decode and byte equality. Gameplay comparison, timing, paint and branch inspection NOT RUN at author submission. Check the standalone log for 15 loaded maps, road 4 around 240 m before and after travel, boots near both edges, fork alignment and steep branches. Verify road 1 bridge support remains at the original elevation. Player observations and independent review govern rollout and acceptance.
-

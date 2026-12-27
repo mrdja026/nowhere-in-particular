@@ -148,5 +148,3 @@ def build():
         Path(__file__).with_name('contacts.json').write_text(json.dumps(records,indent=2)+'\n')
 if __name__=='__main__':
     build()
-
-

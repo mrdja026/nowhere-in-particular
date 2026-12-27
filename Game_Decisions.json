@@ -3804,6 +3804,69 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T12:59:20.210650+00:00"
+    },
+    {
+      "id": "NIP-0136",
+      "topic": "Recovery verified",
+      "decision": "Retain five editor suites under Phase 4 evidence and use separate profile",
+      "rationale": "New suite writes to Phase 4 and before and after inventories agree byte for byte",
+      "alternatives": [
+        "Shared editor output",
+        "Dedicated defaults"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/History.md",
+        "evidence/phase4/restored/protection.txt",
+        "evidence/phase4/EditorIsolation/PlayMode.xml"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T13:01:19.189763+00:00"
+    },
+    {
+      "id": "NIP-0137",
+      "topic": "Alder handoff",
+      "decision": "Stop at local Phase 4 Test with failed criteria retained",
+      "rationale": "Owner requested a playable test and controls further decisions",
+      "alternatives": [
+        "Production adoption",
+        "Isolated Test only"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "PHASE_4.md",
+        "Reports/Phase4/Verification.md",
+        "Reports/Phase4/Endurance.md",
+        "evidence/phase4/confirmed07/verified.json"
+      ],
+      "reviewed_by": [
+        "qa4",
+        "lens",
+        "ears"
+      ],
+      "utc": "2026-12-27T13:01:19.189763+00:00"
     }
   ]
 }
