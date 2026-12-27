@@ -26,3 +26,5 @@
 - NIP-0025 ADR-008 (proposed) Retain the command boundary and modularize simulation
 - NIP-0026 Windows hook race (implemented) Retry transient extended-path resolution before enforcing the same containment check
 - NIP-0027 Isolated handoff (implemented) Verify extracted archive and replay on desktop
+- NIP-0028 Phase 1 scope authorized, goal then paused by owner.
+- NIP-0029 Parent project observers installed. Personal trust and live validation pending.

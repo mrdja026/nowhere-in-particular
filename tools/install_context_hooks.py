@@ -1,4 +1,5 @@
 """Merge project-local hooks, preserving unrelated handlers. No trust changes."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -7,15 +8,16 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGET = ROOT / ".codex" / "hooks.json"
 HOOK = ROOT / "tools" / "nip_context_hook.py"
 MATCH = {"SessionStart": "^(startup|resume|clear|compact|fork)$",
          "PreCompact": "^(auto|manual)$", "PostCompact": "^(auto|manual)$",
          "SubagentStop": None}
 
 
-def command():
+def command(parent_project=False):
     args = [str(Path(sys.executable).resolve()), "-I", "-B", str(HOOK)]
+    if parent_project:
+        args.extend(["--parent-project", str(ROOT.parent)])
     if os.name == "nt":
         # Codex command hooks use PowerShell on Windows; single-quoted literals
         # prevent interpolation, and double embedded apostrophes.
@@ -24,18 +26,25 @@ def command():
     return shlex.join(args)
 
 
-def install():
-    if not TARGET.resolve().is_relative_to(ROOT):
+def install(parent_project=False):
+    scope = ROOT.parent if parent_project else ROOT
+    if parent_project and scope == scope.parent:
+        raise ValueError("Refusing to install at filesystem root")
+    target = scope / ".codex" / "hooks.json"
+    if target.resolve() != target:
         raise ValueError("Hook configuration outside project")
     if not HOOK.is_file():
         raise ValueError("Missing hook script")
-    cfg = json.loads(TARGET.read_text(encoding="utf-8-sig")) if TARGET.exists() else {}
+    original = target.read_bytes() if target.exists() else None
+    cfg = json.loads(original.decode("utf-8-sig")) if original is not None else {}
     events = cfg.setdefault("hooks", {})
-    cmd = command()
+    cmd = command(parent_project)
     changed = False
     for event, matcher in MATCH.items():
         groups = events.setdefault(event, [])
         handler = {"type": "command", "command": cmd, "timeout": 15}
+        if parent_project:
+            handler["statusMessage"] = "Nowhere in Particular / " + event
         entry = {"hooks": [handler]}
         if matcher:
             entry["matcher"] = matcher
@@ -54,28 +63,32 @@ def install():
             changed = True
     if not changed:
         return False
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    original = TARGET.read_bytes() if TARGET.exists() else None
-    with tempfile.NamedTemporaryFile(dir=TARGET.parent, delete=False) as f:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as f:
         tmp = Path(f.name)
         f.write((json.dumps(cfg, indent=2) + "\n").encode())
     try:
-        if (TARGET.read_bytes() if TARGET.exists() else None) != original:
+        if (target.read_bytes() if target.exists() else None) != original:
             raise ValueError("Configuration changed during installation; retry")
         if original is not None:
-            backup = TARGET.with_name("hooks.before-nip.json")
+            backup = target.with_name("hooks.before-nip.json")
             if not backup.exists():
                 with backup.open("xb") as f:
                     f.write(original)
-        os.replace(tmp, TARGET)
+        os.replace(tmp, target)
     finally:
         tmp.unlink(missing_ok=True)
     return True
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--parent-project", action="store_true",
+                        help="Install only for sessions rooted at the immediate parent of this repository")
+    parent = parser.parse_args().parent_project
     try:
-        print("Installed/merged" if install() else "Already installed", TARGET)
+        print("Installed/merged" if install(parent) else "Already installed",
+              (ROOT.parent if parent else ROOT) / ".codex" / "hooks.json")
         print("Review and trust the specific project commands in Codex /hooks; do not bypass trust.")
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print("Not installed:", exc, file=sys.stderr)

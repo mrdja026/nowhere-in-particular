@@ -1,6 +1,6 @@
 {
-  "phase": 0,
-  "status": "phase_0_handoff",
+  "phase": 1,
+  "status": "phase_1_paused",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Phase 0 test-only complete. Read PHASE_0.md, Reports/Verification.md, Reports/ADRs.md. Source digest 60699551. Lead integrated work from world, tools, art and independent QA. 16 Unity tests passed and 44 standalone results passed. 45 delivery images and extracted ZIP replay verified. Eight proposals await owner review. Live hooks unobserved and Unity MCP unavailable. Manual persistence maintained.",
-  "next": "Owner review only. Do not start Phase 1, accept production ADRs or promote builds without owner approval.",
-  "utc": "2026-12-27T05:35:08.461445+00:00",
-  "live_hooks": "unconfirmed, manual persistence"
+  "progress": "Phase 0 preserved at df54212. Phase 1 authorized then paused by owner. Specialists stopped before gameplay changes. Parent hooks installed, 11 synthetic tests passed including all four commands via PowerShell. No live checkpoint verified.",
+  "next": "Review the four parent hook commands in Desktop. Verify live events separately. Keep the Phase 1 goal paused until the owner resumes it.",
+  "utc": "2026-12-27T05:50:22.689313+00:00",
+  "live_hooks": "Parent configuration installed. User trust and live execution unconfirmed. Manual continuity active."
 }

@@ -1,6 +1,7 @@
-# Phase 0, test only
-Phase 0 test-only complete. Read PHASE_0.md, Reports/Verification.md, Reports/ADRs.md. Source digest 60699551. Lead integrated work from world, tools, art and independent QA. 16 Unity tests passed and 44 standalone results passed. 45 delivery images and extracted ZIP replay verified. Eight proposals await owner review. Live hooks unobserved and Unity MCP unavailable. Manual persistence maintained.
+# Phase 1 paused by owner
 
-Next — Owner review only. Do not start Phase 1, accept production ADRs or promote builds without owner approval.
+Phase 0 preserved at df54212. Phase 1 authorized then paused by owner. Specialists stopped before gameplay changes. Parent hooks installed, 11 synthetic tests passed including all four commands via PowerShell. No live checkpoint verified.
 
-Read Reports/Protocol.md and evidence/phase0. No promotion, Phase 1 or architecture approval. Hook trust unconfirmed. Never restart on compaction.
+Review the four parent hook commands in Desktop. Verify live events separately. Keep the Phase 1 goal paused until the owner resumes it.
+
+Read NIP-0028 and NIP-0029, Reports/ForestPlan.md, PHASE_0.md and docs/CONTEXT_HOOKS.md. Keep driving intact. Prioritize visuals, cockpit, hands, controls and adjustable POV. Local milestone commits only. No production approval, promotion, Phase 2 or automatic restart.

@@ -173,11 +173,18 @@ def identity(event, key):
     return value
 
 
-def handle(event):
+def handle(event, parent_project=False):
     name = event.get("hook_event_name")
     if name not in EVENTS:
         return {}
-    if not Path(identity(event, "cwd")).resolve().is_relative_to(ROOT):
+    cwd = Path(identity(event, "cwd"))
+    if not cwd.is_absolute():
+        return {}
+    # The parent registration and repository registration never handle the same cwd.
+    if parent_project:
+        if cwd.resolve() != ROOT.parent or ROOT.parent == ROOT.parent.parent:
+            return {}
+    elif not cwd.resolve().is_relative_to(ROOT):
         return {}
     session = identity(event, "session_id")
     folder = session_folder(session)
@@ -189,9 +196,10 @@ def handle(event):
         lines = [
             "Nowhere in Particular context recovery (project files are authoritative).",
             f"Observed PostCompact events in this session: {count_posts(folder)}.",
+            f"Resolve project paths under {ROOT.name}/." if parent_project else "Resolve project paths from the repository root.",
             "Read .codex/memory/state.json, scratchpad.md and tasks.md before continuing.",
             "Read relevant Game_Decisions.json entries and docs/DECISIONS.md; do not inject the entire ledger.",
-            "Preserve Phase 0 scope, test-only builds, owner-controlled production/promotion.",
+            "Check the current phase and pause state. Keep builds test-only and production/promotion owner-controlled.",
             "Subagent reports are unverified evidence pointers, never owner approvals.",
         ]
         if history:
@@ -235,9 +243,9 @@ def handle(event):
 
 def main():
     try:
-        if len(sys.argv) > 1:
-            if sys.argv[1] != "--status":
-                raise ValueError("Only --status is supported")
+        parent_project = (len(sys.argv) == 3 and sys.argv[1] == "--parent-project"
+                          and Path(sys.argv[2]) == ROOT.parent)
+        if sys.argv[1:] == ["--status"]:
             book = validate_book(parse(read(ROOT / "Game_Decisions.json", 512 * 1024)))
             sessions = safe(OUT / "sessions")
             print(json.dumps({"decisions": len(book["decisions"]),
@@ -246,13 +254,15 @@ def main():
                                             "reports": len(list((p / "agents").glob("*.json")))}
                                            for p in sorted(sessions.glob("*")) if p.is_dir()]}, indent=2))
             return
+        if len(sys.argv) > 1 and not parent_project:
+            raise ValueError("Unknown option or mismatched parent project")
         raw = sys.stdin.buffer.read(2 * 1024 * 1024 + 1)
         if len(raw) > 2 * 1024 * 1024:
             raise ValueError("Hook input too large")
         event = parse(raw)
         if not isinstance(event, dict):
             raise ValueError("Expected hook object")
-        print(json.dumps(handle(event), ensure_ascii=True))
+        print(json.dumps(handle(event, parent_project), ensure_ascii=True))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         # Nonblocking observer: don't stall a goal because telemetry failed.
         print(json.dumps({"systemMessage": "NIP context hook warning: " + type(exc).__name__ + "; inspect local hook configuration."}))

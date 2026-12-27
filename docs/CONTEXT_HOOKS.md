@@ -12,6 +12,20 @@ From the extracted project root, run:
 
 Use Python 3.10 or newer (on Windows, `py -3` works if `python` is unavailable). The installer uses the actual interpreter and project paths, quotes them for the platform, and adds the four events to local .codex/hooks.json. It preserves unrelated handlers and backs up a pre-existing configuration. A conflicting old hook or moved project requires manual inspection; don't overwrite other hooks. Review the actual commands in Codex /hooks and trust only after inspection. Start/resume the local project session if necessary. Do not circumvent trust. If the harness cannot run local hooks, report it and maintain the four memory files manually. Re-run installation after moving the project, resolving stale paths explicitly.
 
+## When Desktop opens the folder above the Git repository
+
+This workspace uses the immediate parent as the Codex project. From the nested repository run
+
+    python -I -B tools/install_context_hooks.py --parent-project
+    python -m unittest discover -s tests -v
+    python -I -B tools/nip_context_hook.py --status
+
+The first command merges four definitions into the parent's local `.codex/hooks.json`. It leaves the repository registration intact. Each parent command names the absolute Python executable, the repository script and the expected parent path. In Codex Desktop open **Settings → Hooks** or **Review hooks** in the composer and inspect the exact commands before trusting them. A moved checkout or a changed command requires renewed inspection. Do not grant trust programmatically.
+
+Only events whose working directory resolves to the exact parent are accepted by that registration. It ignores sibling projects and events in the repository itself. The original registration still handles repository sessions. Both use the same curated files and checkpoint store under this Git checkout. There is no second ledger. Nothing is registered globally.
+
+A session start returns a recovery pointer without writing a checkpoint. The status command counts saved compaction and subagent records only. An empty session list alone cannot confirm whether a startup hook ran. The parent tests exercise all four commands using temporary data and never count as live evidence.
+
 ## What runs
 
 | Event | Effect |

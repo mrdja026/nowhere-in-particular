@@ -17,8 +17,10 @@ class Hooks(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(prefix="nip hooks ")
         self.root = Path(self.tmp.name) / "project with spaces"
         self.root.mkdir()
-        for name in ("tools", ".codex", "Game_Decisions.json"):
+        for name in ("tools/nip_context_hook.py", "tools/install_context_hooks.py",
+                     ".codex/memory", "Game_Decisions.json"):
             source = PACKAGE / name
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
             if source.is_dir():
                 shutil.copytree(source, self.root / name)
             else:
@@ -115,6 +117,59 @@ class Hooks(unittest.TestCase):
         self.assertEqual(self.call("PreCompact", trigger="unknown"), {})
         self.base["cwd"] = str(self.root.parent)
         self.assertEqual(self.call("PreCompact", trigger="auto"), {})
+        self.assertFalse(self.out.exists())
+
+    def test_parent_install_and_all_four_commands(self):
+        parent = self.root.parent
+        target = parent / ".codex/hooks.json"
+        target.parent.mkdir()
+        other = {"hooks": [{"type": "command", "command": "unrelated"}]}
+        original = {"hooks": {"SessionStart": [other]}}
+        target.write_text(json.dumps(original))
+        installer = [sys.executable, "-I", "-B", str(self.root / "tools/install_context_hooks.py"), "--parent-project"]
+        subprocess.run(installer, check=True, capture_output=True)
+        first = target.read_bytes()
+        subprocess.run(installer, check=True, capture_output=True)
+        self.assertEqual(target.read_bytes(), first)
+        self.assertFalse((self.root / ".codex/hooks.json").exists())
+        self.assertEqual(json.loads(target.with_name("hooks.before-nip.json").read_bytes()), original)
+        events = json.loads(first)["hooks"]
+        self.assertEqual(events["SessionStart"][0], other)
+        self.assertEqual(set(events), {"SessionStart", "PreCompact", "PostCompact", "SubagentStop"})
+
+        def invoke(event, **fields):
+            cmd = events[event][-1]["hooks"][0]["command"]
+            args = (["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", cmd]
+                    if sys.platform == "win32" else ["/bin/sh", "-c", cmd])
+            payload = {**self.base, "cwd": str(parent), "hook_event_name": event, **fields}
+            result = subprocess.run(args, input=json.dumps(payload), cwd=parent,
+                                    text=True, check=True, capture_output=True)
+            return json.loads(result.stdout)
+
+        self.assertEqual(invoke("PreCompact", trigger="manual"), {})
+        self.assertEqual(invoke("PostCompact", trigger="auto"), {})
+        self.assertEqual(invoke("SubagentStop", agent_id="test-only"), {})
+        info = invoke("SessionStart", source="resume")["hookSpecificOutput"]["additionalContext"]
+        self.assertIn(self.root.name, info)
+        self.assertIn("session: 1", info)
+        self.assertFalse((target.parent / "checkpoints").exists())
+        self.assertEqual(len(list((self.session / "agents").glob("*.json"))), 1)
+        self.assertEqual(len(list(self.session.glob("*.checkpoint.json"))), 2)
+        self.assertEqual(len(list((self.out / "objects").iterdir())), 5)
+
+    def test_parent_scope_rejects_siblings_and_duplicate_events(self):
+        parent = self.root.parent
+        sibling = parent / "other"
+        sibling.mkdir()
+        for cwd in (sibling, parent.parent, self.root, self.root / "tools", Path(".")):
+            event = dict(self.base, cwd=str(cwd), hook_event_name="PreCompact", trigger="manual")
+            args = [sys.executable, "-I", "-B", str(self.script), "--parent-project", str(parent)]
+            out = subprocess.run(args, input=json.dumps(event), text=True, check=True, capture_output=True)
+            self.assertEqual(json.loads(out.stdout), {})
+        self.assertFalse(self.out.exists())
+        bad = [*args[:-1], str(parent.parent)]
+        out = subprocess.run(bad, input=json.dumps(event), text=True, check=True, capture_output=True)
+        self.assertIn("warning", json.loads(out.stdout)["systemMessage"])
         self.assertFalse(self.out.exists())
 
     def test_installer_merge_idempotence_conflict(self):
