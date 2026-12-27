@@ -2129,6 +2129,124 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T09:36:08.161074+00:00"
+    },
+    {
+      "id": "NIP-0079",
+      "topic": "Regional layout",
+      "decision": "Double island spacing, preserve 470 m straits and fixed departures",
+      "rationale": "D027/031 cadence was below 5 min. Update GPS to 32 m/pixel, invalid route probe now uses road length plus one.",
+      "alternatives": [
+        "Compressed layout",
+        "Wider island interior"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Test/Assets/Lab/Strait.cs",
+        "evidence/phase3/Floe3/EditMode.xml"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:44:13.451670+00:00"
+    },
+    {
+      "id": "NIP-0080",
+      "topic": "Wearing a body",
+      "decision": "Use planted boots and contact events on a fitted Blender rig",
+      "rationale": "User requested looking down on foot. Same contact drives sound and relief.",
+      "alternatives": [
+        "Distance-driven planting",
+        "Time loop"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "stock3",
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "stock3",
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Reports/Phase3/Walker.md",
+        "evidence/phase3/snow02/boots.png"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:44:13.451670+00:00"
+    },
+    {
+      "id": "NIP-0081",
+      "topic": "Wildlife staging",
+      "decision": "Pool roe, hares and gulls with distance-aware updates",
+      "rationale": "Solitary road trip with natural encounters and controlled repro.",
+      "alternatives": [
+        "Fixed tiers",
+        "All per frame"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "fauna3",
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "fauna3",
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Reports/Phase3/Wildlife.md",
+        "evidence/phase3/roe02/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:44:13.451670+00:00"
+    },
+    {
+      "id": "NIP-0082",
+      "topic": "Vehicle glazing",
+      "decision": "Follow blade sectors with progressive panel materials",
+      "rationale": "Compare swept area against coarse screen clearing.",
+      "alternatives": [
+        "Coarse",
+        "96 sectors"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "coat3",
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "coat3",
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Reports/Phase3/VehicleWeather.md",
+        "evidence/phase3/pane02/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:44:13.451670+00:00"
     }
   ]
 }

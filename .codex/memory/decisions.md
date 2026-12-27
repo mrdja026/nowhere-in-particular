@@ -78,3 +78,7 @@
 - NIP-0076 Phase 3 invocation (accepted) Execute Environmental Depth and visible walking body in Test
 - NIP-0077 Isolation (implemented) Use Rime in NowherePhaseThreeTest with fresh run names
 - NIP-0078 Continuity (implemented) Retain existing trusted observers
+- NIP-0079 Regional layout (implemented) Double island spacing, preserve 470 m straits and fixed departures
+- NIP-0080 Wearing a body (implemented) Use planted boots and contact events on a fitted Blender rig
+- NIP-0081 Wildlife staging (implemented) Pool roe, hares and gulls with distance-aware updates
+- NIP-0082 Vehicle glazing (implemented) Follow blade sectors with progressive panel materials

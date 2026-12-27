@@ -15,6 +15,7 @@ public partial class Lab {
  Mesh unitDrop;
  readonly Matrix4x4[] sheet=new Matrix4x4[720];
  void FreeGlass(){
+  FreeCoat();
   for(int i=0;i<2;i++){
    if(wingCams[i])wingCams[i].targetTexture=null;
    if(wingImages[i]){wingImages[i].Release();Destroy(wingImages[i]);}
@@ -77,6 +78,7 @@ public partial class Lab {
   light.gameObject.AddComponent<HDAdditionalLightData>();courtesy.color=new Color(1,.68f,.43f);
   courtesy.range=1.1f;courtesy.shadows=LightShadows.None;
   wetDrop=Paint("Rain on glass",new Color(.33f,.47f,.55f),.99f,.46f);
+  if(IsAtlas)BuildCoat();
   if(!unitDrop){
    var sphere=GameObject.CreatePrimitive(PrimitiveType.Sphere);unitDrop=sphere.GetComponent<MeshFilter>().sharedMesh;
    sphere.SetActive(false);Destroy(sphere);
@@ -96,6 +98,7 @@ public partial class Lab {
   }
   glassFinish.SetColor("_EmissiveColor",Color.white*Mathf.Lerp(88,470,Mathf.Clamp01(Mathf.Sin((hour-6)*Mathf.PI/12))));
   courtesy.enabled=inside;courtesy.intensity=lights?158:43;
+  if(IsAtlas){TickCoat();return;}
   int n=0;float dt=Time.deltaTime;
   if(!inside||weather!="rain")return;
   var matrix=car.localToWorldMatrix;
