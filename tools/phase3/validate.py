@@ -87,21 +87,15 @@ def payload(folder):
 
 
 def previous(report):
-    data = text(BASE / "recovery-063535/inventory.txt")
-    rows = json.loads(data[data.rindex("\n[") + 1:])
-    expected = {f"Builds/Test/{phase}{part}" for phase in ("", "Phase1/") for part in (EXE, DLL)}
-    expected.update(["Builds/Test/Nowhere-Phase0-Windows-x64.zip", "Builds/Test/Phase1/Silver-Inlet-Windows-x64.zip"])
+    baseline = load(BASE / "start/protected.json")
+    expected = {f"Builds/{phase}{part}" for phase in ("Latest/", "Test/", "Test/Phase1/", "Test/Phase2/Breakwater/") for part in (EXE, DLL)}
+    expected.update(["Builds/Test/Nowhere-Phase0-Windows-x64.zip", "Builds/Test/Phase1/Silver-Inlet-Windows-x64.zip",
+                     "Builds/Test/Phase2/Soundings-Windows-x64.zip", "Builds/Latest/Soundings-Windows-x64.zip"])
     prior = report["protected"] = {}
-    for row in rows:
-        item = Path(row["Path"]).relative_to(ROOT).as_posix()
-        if item == "Test/Assets/Lab/Chassis.cs":
-            report["editableChassisSource"] = dict(before=row["Hash"].lower(), current=sha(ROOT / item))
-            continue
-        require(item in expected, f"unexpected inventory entry {item}")
+    for item in sorted(expected):
         digest = check(report, item, lambda: sha(ROOT / item))
-        prior[item] = dict(before=row["Hash"].lower(), current=digest)
-        if digest != row["Hash"].lower():
-            report["errors"].append("Changed protected artifact " + item)
+        prior[item] = dict(before=baseline[item], current=digest)
+        require(digest == baseline[item], "Changed protected artifact " + item)
     require(prior.keys() == expected, "baseline missing " + str(expected - prior.keys()))
 
 
@@ -218,7 +212,7 @@ def drive(folder, info, fingerprint, spec, start, checks):
 def run(folder, record, fingerprint, hashes, selected):
     spec = load(folder / "scenario.json")
     trial = spec["trial"]
-    require(trial in "park survey views fault video brake restart field cross sound upload passes backroads loop reverse".split(),
+    require(trial in "park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
             "unknown trial")
     record.update(trial=trial, seed=spec["seed"], player=spec["build"], startUTC=spec["startUTC"])
     require(spec["build"] in selected, "scenario names a different player")
@@ -278,6 +272,34 @@ def run(folder, record, fingerprint, hashes, selected):
         expected = {"verge"}
         require(start["handbrake"] and "parking grip released" in passed and "move off" in passed and
                 any(c.startswith("rest on verge ") for c in passed), "parked departure checks")
+    elif trial in ("depth", "body"):
+        expected = set("boots stride prints return ruts".split())
+        require({"both feet visible", "surface dries and impressions weather away",
+                 "unloaded water and boot state retained"} <= passed, "missing trail evidence")
+        require(any(c.startswith("deformed bank republished ") for c in passed), "missing vertex displacement")
+    elif trial == "glass":
+        expected = set("coarse-ice fine-ice coarse-clear fine-clear snowcoat shed wash beads".split())
+        require("warm rinse" in passed and any(c.startswith("cold shedding at ") for c in passed), "missing shedding evidence")
+    elif trial == "sky":
+        expected = set("aurora meteor rainbow halo lenticular forecast".split())
+        require("optics recorded on exported print" in passed, "missing automatic forecast")
+    elif trial == "wild":
+        expected = set("herd deer hare gull drive-away walk-away".split())
+        require("grazing at rest" in passed and (folder / "wildlife.csv").is_file(), "missing behaviour comparison")
+    elif trial in ("soak", "ab"):
+        expected = set("local routed near layered".split())
+        if trial == "ab":
+            expected.update(("estuary-off", "estuary-on", "source", "wade", "ford"))
+            require("recovery from deep water" in passed and (folder / "tide.csv").is_file(), "missing water checks")
+        require((folder / "hydro.csv").is_file() and (folder / "canopy.csv").is_file(), "missing model checks")
+    elif trial in ("listen", "film"):
+        with (folder / "cue.csv").open(encoding="utf-8-sig") as f:
+            cues = list(csv.DictReader(f))
+        require([c["chapter"] for c in cues] == ["walk","snow","ice","rain","roe","bridge","falls"] +
+                (["sand","surf"] if trial=="listen" else []) + ["lights"], "wrong chapters")
+        require(any(c.startswith("completed chapters ") for c in passed), "missing reel end")
+        if trial == "film":
+            require(len(list((folder / "motion").glob("*.jpg"))) == 780, "missing frames")
     elif trial != "restart":
         expected = {"arrival"}
         check(record, "drive", lambda: drive(folder, record, fingerprint, spec, start, passed))
@@ -285,7 +307,7 @@ def run(folder, record, fingerprint, hashes, selected):
     seen = set()
     pngs = sorted(folder.glob("*.png"))
     prints = sorted((folder / "prints").glob("*.png"))
-    if trial in ("field", "survey", "views", "restart") and not prints:
+    if trial in ("field", "survey", "views", "restart", "sky", "loop") and not prints:
         record["errors"].append("missing print")
     if missing := expected - {p.stem for p in pngs}:
         record["errors"].append("missing captures " + str(sorted(missing)))
@@ -299,7 +321,7 @@ def run(folder, record, fingerprint, hashes, selected):
     for metadata in (folder / "prints").glob("*.json"):
         require(metadata.with_suffix(".png").is_file(), "orphan print metadata " + metadata.name)
     record["hashes"] = {p.name: sha(p) for p in sorted(folder.iterdir())
-                        if p.suffix in (".json", ".log", ".csv", ".tsv", ".wav")}
+                        if p.suffix in (".json", ".log", ".csv", ".tsv", ".wav", ".ndjson")}
 
 
 def compare(runs):

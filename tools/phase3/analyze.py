@@ -14,8 +14,9 @@ import statistics as stats
 BASE = Path(__file__).resolve().parents[2] / "evidence" / "phase3"
 BUDGET = 8.33
 FRAME = """frame ms cpu render gpu unity rss z speed contacts chunks chunkMs physicsMs x y
-surface index offset loads evictions queued alloc gc biome road bridge tunnel weather hour""".split()
-INTEGER = set("frame contacts chunks index loads evictions queued alloc gc road key seed live jobs pending".split())
+surface index offset loads evictions queued alloc gc biome road bridge tunnel weather hour simTime
+environmentMs wildlifeMs coatMs marks snow wet mud flow rut animals""".split()
+INTEGER = set("frame contacts chunks index loads evictions queued alloc gc road key seed live jobs pending marks animals".split())
 TEXT = set("biome weather surface event".split())
 BOOL = {"bridge", "tunnel"}
 
@@ -49,7 +50,7 @@ def columns(path, required):
         header = next(reader, [])
         if len(header) != len(set(header)) or not set(required).issubset(header):
             raise ValueError(f"{path.name} invalid columns, missing {set(required) - set(header)}")
-        cols = {k: [] for k in header if k in required or k == "simTime"}
+        cols = {k: [] for k in header if k in required or k == "waterMs"}
         converters = [(header.index(k), k, int if k in INTEGER else str if k in TEXT | BOOL else float)
                       for k in cols]
         for number, row in enumerate(reader, 2):
@@ -100,6 +101,7 @@ def memory(values):
         return None
     n = max(1, len(a)//10)
     return dict(n=len(a), first=a[0], last=a[-1], peak=max(a), delta=a[-1]-a[0],
+                decileMedians=[stats.median(a[len(a)*i//10:len(a)*(i+1)//10]) for i in range(10)] if len(a)>=10 else None,
                 medianGrowth=stats.median(a[-n:])-stats.median(a[:n]))
 
 
@@ -227,6 +229,9 @@ def audit(folder, record, c, issues):
     record.update(seed=spec["seed"], trial=spec["trial"], startUTC=spec["startUTC"],
                   timeScale=1 if spec["trial"] in {"cross", "sound"} else 3,
                   streamingMode="synchronous" if spec["sync"] else "worker", dryMix=spec.get("dry"),
+                  replay=spec.get("replay") or None, oldMix=spec.get("oldMix",False),
+                  tilePublication="single" if spec["sync"] or spec.get("atomic",True) else "staged",
+                  skipProcessSampling=spec.get("noCounters",False),
                   build=spec["build"], source=initial["build"], generator=initial["generator"],
                   journey=start["journey"], preset=initial["preset"], cockpit=initial["cockpit"],
                   output=[width, height], internal=[width*2//3, height*2//3] if scaled else [width, height],
@@ -314,19 +319,57 @@ def analyze(folder):
         r["timing"] = timing(c["ms"])
         for metric in ("cpu", "render", "gpu", "physicsMs"):
             r[metric] = distribution(x for x in c[metric] if x > 0)
+        # Retain zeros. A very short on-thread update can round to 0.0000 ms.
+        # The environment stopwatch contains wildlife. Never sum these counters.
+        r["environment"] = {}
+        for metric in ("environmentMs", "wildlifeMs", "coatMs", "waterMs",
+                       "marks", "animals", "snow", "wet", "mud", "flow", "rut"):
+            a = c.get(metric, [])
+            if a and (min(a)<0 or (metric in {"snow","wet","mud","rut"} and max(a)>1)):
+                issues.append(f"Out-of-range samples in {metric}")
+            r["environment"][metric] = distribution(a)
+        r["animalFrames"] = sum(x>0 for x in c["animals"])
+        r["marksEnd"] = c["marks"][-1]
+        r["fixedStepFrames"] = sum(abs(a-b-.06)<.0015 for b,a in itertools.pairwise(c["simTime"]))
         r["gc0"] = c["gc"][-1]-c["gc"][0]
         r["gcAllocBytes"] = distribution(x for x in c["alloc"] if x >= 0)
         r["unityMiB"] = memory(c["unity"])
         r["rssMiB"] = memory(c["rss"][::120])
         r["ride"] = travel(c)
         windows = defaultdict(list)
+        r["hitches"] = []
+        r["streamMisses"] = []
         for i, ms in enumerate(c["ms"]):
             # unscaledDeltaTime is the previous frame. Count the next sample after stream work.
             busy = i >= 2 and (c["loads"][i-1] != c["loads"][i-2] or
                                c["evictions"][i-1] != c["evictions"][i-2])
             windows["afterTileChange" if busy else "outsideTileChange"].append(ms)
+            if c["chunkMs"][i]>=4 or ms>BUDGET:
+                j=max(0,i-1)
+                k=max(0,i-2)
+                def change(name):
+                    return c[name][j]-c[name][k] if i>=2 else None
+                event=dict(frame=i, ms=ms, x=c["x"][i], y=c["y"][i], z=c["z"][i],
+                           road=c["road"][i],speed=c["speed"][i],
+                           previousStreamMs=c["chunkMs"][j] if i else None,
+                           previousLoads=change("loads"), previousEvictions=change("evictions"),
+                           pending=c["queued"][j] if i else None, previousGC=change("gc"),
+                           currentGC=c["gc"][i]-c["gc"][j] if i else None,
+                           currentStreamMs=c["chunkMs"][i],
+                           followingMs=c["ms"][i+1] if i+1<n else None,
+                           gpuPlus2=c["gpu"][i+2] if i+2<n and c["gpu"][i+2]>0 else None,
+                           nearbyGpuPeak=max((x for x in c["gpu"][j:i+5] if x>0),default=None),
+                           nearbyCpuPeak=max((x for x in c["cpu"][j:i+5] if x>0),default=None))
+                for key in ("environmentMs","coatMs","wildlifeMs","waterMs"):
+                    event["previous"+key[0].upper()+key[1:]]=c[key][j] if i and key in c else None
+                if ms>BUDGET:
+                    r["hitches"].append(event)
+                if c["chunkMs"][i]>=4:
+                    r["streamMisses"].append(event)
             if not (c["bridge"][i] or c["tunnel"][i] or busy):
                 windows["openRoad"].append(ms)
+            if i and c["chunkMs"][i-1]>=.1:
+                windows["afterStreamWork"].append(ms)
         r["windows"] = {k: timing(v) for k, v in windows.items()}
         r["slowest"] = [{k: c[k][i] for k in ("frame", "ms", "x", "y", "z", "road", "queued")}
                         for i in sorted(range(n), key=c["ms"].__getitem__, reverse=True)[:10]]
@@ -336,6 +379,8 @@ def analyze(folder):
                             if (folder/k).is_file()}
         if not issues:
             r["validity"] = "VALID"
+            r["streamBudget"] = "FAIL" if r["stream"]["atLeast4ms"] else "PASS"
+            r["rssInvestigation"] = (r["rssMiB"]["medianGrowth"]>100 if r["rssMiB"] else None)
             if r["output"] == [2560, 1440] and r["trial"] == "cross":
                 t = r["timing"]
                 r["stable1440p120"] = "PASS" if t["fps"] >= 120 and not t["over833"] else "FAIL"
@@ -373,6 +418,17 @@ def table(rows):
                f"{s['streamMs']['peak']:.2f} | {fmt(latency,'p95')} | "
                f"{fmt(r['cpu'],'mean')} / {fmt(r['gpu'],'mean')} | {(r['gpu'] or {}).get('n',0)} | "
                f"{fmt(r['rssMiB'],'peak')} / {fmt(r['rssMiB'],'medianGrowth')} | {r['gc0']} |")
+    yield ""
+    yield "| Run | Regional mean / p99 ms | Wildlife mean / p99 | Vehicle mean / p99 | Water mean / p99 | Animals peak | Marks peak | Stream <4 ms |"
+    yield "|---|---:|---:|---:|---:|---:|---:|---|"
+    for r in rows:
+        if "environment" not in r:
+            continue
+        e = r["environment"]
+        def pair(key):
+            return f"{e[key]['mean']:.4f} / {e[key]['p99']:.4f}" if e[key] else "—"
+        yield (f"| {r['run']} | {pair('environmentMs')} | {pair('wildlifeMs')} | {pair('coatMs')} | "
+               f"{pair('waterMs')} | {e['animals']['peak']} | {e['marks']['peak']} | {r.get('streamBudget','NOT RUN')} |")
     yield ""
     for r in rows:
         for issue in r["issues"]:

@@ -1,4 +1,4 @@
-NOWHERE IN PARTICULAR   /   SOUNDINGS
+NOWHERE IN PARTICULAR   /   RIME
 Phase 3   •   Windows x64   •   Isolated test
 
 Extract the whole folder. Keep Nowhere_Data, MonoBleedingEdge, D3D12 and the
@@ -25,5 +25,12 @@ effect on the exported print. Click to print. Esc opens the guide and last
 photograph. 2 selects the wrench. 3 selects the fuel can.
 Esc also changes quality, starts another trip or quits. F1 opens test tools.
 Only prints and their metadata are intended to survive a fresh journey.
+
+Right mouse and look down on foot to see your boots and walking gear.
+Try F1 then enter weather snow, temp -7 and advance 50 as separate commands.
+Walk out into the fresh snow. Look back at your prints. Return to the car
+and operate the blades. In deep water use R for recovery, then B to release.
+For the northern lights enter island 1, weather clear, time 23 and rare aurora.
+Look north and upwards. Use rare auto to restore the regional forecast.
 
 This test has four islands and a finite circuit. There are no objectives.

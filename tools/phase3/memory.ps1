@@ -15,7 +15,7 @@ do{
  if($rows -and !$player.HasExited){
   $d=$rows | Where-Object {$_.Path -like '*dedicated usage'} | Measure-Object -Property CookedValue -Sum
   $shared=$rows | Where-Object {$_.Path -like '*shared usage'} | Measure-Object -Property CookedValue -Sum
-  [pscustomobject]@{utc=[datetime]::UtcNow.ToString("o");pid=$targetId;dedicated_bytes=$d.Sum;shared_bytes=$shared.Sum;working_set=$player.WorkingSet64;private_bytes=$player.PrivateMemorySize64;cpu_seconds=$player.TotalProcessorTime.TotalSeconds} | Export-Csv -LiteralPath $csv -NoTypeInformation -Append
+  [pscustomobject]@{utc=[datetime]::UtcNow.ToString("o");pid=$targetId;dedicated_bytes=$d.Sum;shared_bytes=$shared.Sum;working_set=$player.WorkingSet64;private_bytes=$player.PrivateMemorySize64;cpu_seconds=$player.TotalProcessorTime.TotalSeconds} | Export-Csv -LiteralPath $csv -Append
  }
  Start-Sleep -Milliseconds 300
 }until ($player.HasExited -or (Get-Date) -gt $deadline)

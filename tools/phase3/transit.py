@@ -29,10 +29,18 @@ for name in args.runs:
     raw=folder/f'network-{seed}.csv'
     fingerprint=hashlib.sha256(raw.read_bytes()).hexdigest()
     if graphs.setdefault(seed,fingerprint)!=fingerprint:raise ValueError('Graph changed')
+    if case not in ('cross','loop','reverse','passes','backroads'):
+        raise ValueError(f'No acceptance gates defined for trial {case}')
+    if start['seed']!=seed or end['seed']!=seed or start['scenario']!=case or end['scenario']!=case:
+        raise ValueError('Drive metadata differs from requested run')
     tracks=[[] for _ in range(8)]
     with raw.open(encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
+            if int(row['seed'])!=seed:
+                raise ValueError('Seed differs from network')
             tracks[int(row['road'])].append((float(row['s']),xyz(row)))
+    if any(len(road)<2 for road in tracks):
+        raise ValueError('Network missing roads')
     gates=[]
     def gate(road,station,kind):
         arc,p=min(tracks[road],key=lambda r:abs(r[0]-station))
@@ -62,11 +70,18 @@ for name in args.runs:
     shortest=None
     lastPass=None
     times=[]
+    spacings=[]
     first=None
+    closestSupport=4
+    frame=0
     with (folder/'frames.csv').open(encoding='utf-8-sig') as f:
         for r in csv.DictReader(f):
             point=xyz(r)
             t=float(r['simTime'])
+            if int(r['frame'])!=frame or not all(math.isfinite(x) for x in (*point,t)):
+                raise ValueError('Missing or malformed position sample')
+            closestSupport=min(closestSupport,int(r['contacts']))
+            frame+=1
             if first is None:first=t
             if prev is not None:
                 step=math.dist(point,prev)
@@ -84,14 +99,31 @@ for name in args.runs:
                 gateIndex+=1
                 shortest=None
                 if current['kind']=='pass':
-                    if lastPass is not None:times.append(current['simSecond']-lastPass)
-                    lastPass=current['simSecond']
+                    if lastPass is not None:
+                        times.append(current['simSecond']-lastPass['simSecond'])
+                        spacings.append(current['km']-lastPass['km'])
+                    lastPass=current
+    checks=(folder/'checks.tsv').read_text(encoding='utf-8-sig').splitlines()
+    clean=(folder/'process.log').read_bytes()
+    status=clean.decode('utf16' if clean.startswith((b'\xff\xfe',b'\xfe\xff')) else 'utf-8-sig').strip()
     verified=(gateIndex==len(gates) and longest<=5 and start['journey']==end['journey'] and
-              end['collision'] and not end['crashed'] and end['damage']==0 and
-              start['build']==end['build'] and 'FAIL' not in (folder/'checks.tsv').read_text())
+              start['collision'] and end['collision'] and not end['crashed'] and end['damage']==0 and
+              start['build']==end['build'] and all(x.startswith('PASS\t') for x in checks) and
+              any('arrived without rescue or crash' in x for x in checks) and
+              checks[-1]=='PASS\tno player errors' and status.startswith('Exit 0 after '))
     results[name]=dict(passed=verified,measuredMetres=distance,maxStep=longest,simDuration=t-first,
-                       gatesPassed=gateIndex,intervals=times,journey=end['journey'],receiver=end['gps'],
+                       gatesPassed=gateIndex,intervals=times,intervalKm=spacings,
+                       secondsAt15=[km*1000/15 for km in spacings],samples=frame,
+                       minContacts=closestSupport,journey=end['journey'],receiver=end['gps'],
                        graph=fingerprint,source=end['build'],gates=gates)
     print(name,verified,gateIndex,'of',len(gates),round(distance,1),'m', round(longest,3),'m max step', [round(v,2) for v in times])
 (out/'gates.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf8')
+lines=['# Ordered physical gate checks','',
+       'Measured from vehicle coordinates. Intervals describe consecutive inland road midpoints crossed on this drive. Only the three complete intervals are included. The route survey separately estimates the closing interval.','',
+       '| Run | Reached | Distance km | Simulation s | Largest step m | Minimum wheels | Interval s | At 15 m/s | Result |',
+       '|---|---:|---:|---:|---:|---:|---:|---:|---|']
+for run,t in results.items():
+    fmt=lambda seq:', '.join(f'{v:.1f}' for v in seq) or '—'
+    lines.append(f"| [{run}](../{run}/frames.csv) | {t['gatesPassed']}/{len(t['gates'])} | {t['measuredMetres']/1000:.3f} | {t['simDuration']:.2f} | {t['maxStep']:.3f} | {t['minContacts']} | {fmt(t['intervals'])} | {fmt(t['secondsAt15'])} | {'PASS' if t['passed'] else 'FAIL'} |")
+(out/'gates.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
 if not all(t['passed'] for t in results.values()):raise SystemExit(1)
