@@ -22,7 +22,9 @@
     "hook_baseline": "/root/hook_baseline 01a2b627-22cf-74e2-8133-c1f9ae327077",
     "hook_live": "/root/hook_live 01a2b628-08f4-7e20-a25b-dd5ff293bb88",
     "hook_clean": "/root/hook_clean 01a2b629-a242-70a1-803c-7da8684013ff",
-    "hook_resume": "/root/hook_resume 01a2b632-5d31-7583-8962-87c527a6bfc5"
+    "hook_resume": "/root/hook_resume 01a2b632-5d31-7583-8962-87c527a6bfc5",
+    "lead2": "/root 01a2b635-fff1-7863-bc40-7c353c04c375",
+    "receipt": "/root/receipt 01a2b636-76e0-72d3-95d7-3be0c30ce49d"
   },
   "decisions": [
     {
@@ -1167,6 +1169,62 @@
         "stop_utc": "2026-12-27T06:31:26.642650+00:00",
         "result": "Original thread received recovery context and matching agent report. No compaction since restart."
       }
+    },
+    {
+      "id": "NIP-0046",
+      "topic": "Archipelago invocation",
+      "decision": "Authorize isolated Phase 2 development",
+      "rationale": "Explicit owner goal on the clean prepared checkout",
+      "alternatives": [
+        "Hold",
+        "Test only"
+      ],
+      "scope": "owner",
+      "status": "accepted",
+      "proposed_by": [
+        "owner"
+      ],
+      "decided_by": [
+        "owner"
+      ],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "GOAL_PHASE_2.md",
+        "Reports/Phase2/Protocol.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:38:11.825199+00:00"
+    },
+    {
+      "id": "NIP-0047",
+      "topic": "Live discovery",
+      "decision": "Retain existing observers and checkpoints",
+      "rationale": "Startup pointer and actual marker delivered. 13 tests passed.",
+      "alternatives": [
+        "Manual fallback",
+        "Trusted observers plus manual saves"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2",
+        "receipt"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2",
+        "receipt"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/recovery-063535/",
+        "Reports/Phase2/Protocol.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:38:11.825199+00:00"
     }
   ]
 }

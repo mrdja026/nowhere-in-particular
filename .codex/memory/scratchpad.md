@@ -1,9 +1,6 @@
-# Phase 1 / phase_1_handoff
+# Phase 2 / phase_2_active
+Owner explicitly invoked GOAL_PHASE_2.md for autonomous test only. Baseline recovered from 25a597c. Protocol and scope recorded.
 
-Silver Inlet 9cc2df2e remains ready for owner playtest. See PHASE_1.md and Reports/Phase1/Verification.md. Desktop hook path fixed and 13 tests passed.
+Next — Implement common graph, test tooling and separate build. Coordinate specialists.
 
-Next — Check manifests at the next natural compaction. Await owner direction. Phase 2, production and promotion remain on hold.
-
-Hooks — Automatic SessionStart recovery and SubagentStop verified in the original conversation after Desktop restart. PreCompact and PostCompact passed in an isolated runtime. See Reports/HookRepair.md.
-
-Read Reports/Phase1, Game_Decisions.json, docs/ROADMAP.md. Preserve df54212 driving, local commits only. Isolate in Test and Builds/Test/Phase1. No production approval, promotion, automatic restart or Phase 2.
+Parent startup and agent delivery confirmed here in e752c927. See Reports/Phase2/Protocol.md. Check manifests after natural compaction. Never restart on count. Read GOAL_PHASE_2.md and Reports/Phase2. Keep earlier deliveries intact, unique evidence/phase2 runs, Builds/Test/Phase2 only. Lead handles builds, integration, local commits, ledger. No push, production, promotion or Phase 3.

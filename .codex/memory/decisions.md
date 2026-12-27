@@ -45,3 +45,5 @@
 - NIP-0044 Isolated field handoff (implemented) Verify the archive and keep distribution local
 - NIP-0045 Desktop hook delivery (implemented) Compare directory identity and distinguish fresh trust checks from optional per-thread startup receipts.
 - NIP-0045 verification completed for resume and agent delivery in this conversation. See Reports/HookRepair.md.
+- NIP-0046 Archipelago invocation (accepted) Authorize isolated Phase 2 development
+- NIP-0047 Live discovery (implemented) Retain existing observers and checkpoints

@@ -1,6 +1,6 @@
 {
-  "phase": 1,
-  "status": "phase_1_handoff",
+  "phase": 2,
+  "status": "phase_2_active",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Silver Inlet 9cc2df2e remains ready for owner playtest. See PHASE_1.md and Reports/Phase1/Verification.md. Desktop hook path fixed and 13 tests passed.",
-  "next": "Check manifests at the next natural compaction. Await owner direction. Phase 2, production and promotion remain on hold.",
-  "utc": "2026-12-27T06:31:51.940216+00:00",
-  "live_hooks": "Automatic SessionStart recovery and SubagentStop verified in the original conversation after Desktop restart. PreCompact and PostCompact passed in an isolated runtime. See Reports/HookRepair.md."
+  "progress": "Baseline recovered from 25a597c. Protocol and scope recorded.",
+  "next": "Implement common graph, test tooling and separate build. Coordinate specialists.",
+  "utc": "2026-12-27T06:38:11.825199+00:00",
+  "live_hooks": "Parent startup and agent delivery confirmed here in e752c927. See Reports/Phase2/Protocol.md."
 }
