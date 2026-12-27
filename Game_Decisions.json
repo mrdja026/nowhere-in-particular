@@ -3685,6 +3685,67 @@
         "qa4"
       ],
       "utc": "2026-12-27T12:42:52.212436+00:00"
+    },
+    {
+      "id": "NIP-0132",
+      "topic": "Extracted holdouts",
+      "decision": "Retain 63817 and 97531 as visible regression examples",
+      "rationale": "Independent inspection exposed edge and lighting discrepancies",
+      "alternatives": [
+        "Survey only",
+        "Physical play, audio and ordinary surveys"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Listening.md",
+        "Reports/Phase4/VisualReview.md",
+        "evidence/phase4/stereo07/media.md"
+      ],
+      "reviewed_by": [
+        "lens",
+        "ears"
+      ],
+      "utc": "2026-12-27T12:54:05.447043+00:00"
+    },
+    {
+      "id": "NIP-0133",
+      "topic": "Tap and screen",
+      "decision": "Provide all seven original and two holdout films, plus constant gain comparison",
+      "rationale": "Offset and loudness are separate",
+      "alternatives": [
+        "Repeat the controls",
+        "Use same-take clocks and constant gain copies"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/guide01/result.json",
+        "evidence/phase4/sameLevel/meter.json",
+        "Reports/Phase4/FieldGuide.html"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T12:54:05.447043+00:00"
     }
   ]
 }

@@ -17,8 +17,8 @@ body{margin:auto;width:min(1320px,94%);padding:1.5em 0 4em}a{color:#fed399;text-
 <div id="movies" class="bar"></div>
 <video id="clip" controls preload="metadata" playsinline></video>
 <div class="row"><div id="moment"></div><a id="sync">Timing audit</a></div><div id="cues" class="bar"></div>
-<div class="row"><div><label for="tape">Uncompressed recordings</label><br><select id="tape"><option value="contact07">Boots only · 66 contacts</option><option value="turn07">Falls · spatial turn</option><option value="lodge07">Lodge · full mix</option><option value="drive07">Drive · full mix</option><option value="synth07">Lodge · procedural control</option><option value="old">Headland · previous mono control</option></select></div>
-<audio controls id="audio" preload="metadata"></audio><a id="raw">Original WAV</a></div>
+<div class="row"><div><label for="tape">Uncompressed recordings</label><br><select id="tape"><option value="synthetic">Lodge A / synthetic (-24 LUFS)</option><option value="threshold">Lodge B / recorded (-24 LUFS)</option><option value="stream">Source / stream</option><option value="forest">Source / woodland</option><option value="roof">Source / roof rain</option><option value="load">Source / loaded motor</option><option value="contact07">Boots only · 66 contacts</option><option value="turn07">Falls · spatial turn</option><option value="lodge07">Lodge · full mix</option><option value="drive07">Drive · full mix</option><option value="synth07">Lodge · procedural control</option><option value="old">Headland · previous mono control</option></select></div>
+<audio controls id="audio" preload="metadata"></audio><a id="raw">Open WAV</a></div>
 <p>Original levels vary. The solo reel follows the player’s material order. Muted or duplicated channels cannot demonstrate placement.</p></section>
 <section id="places"><div class="small">Field plates &nbsp; / &nbsp; full resolution</div><h2>Beyond the bend</h2>
 <p>Open a plate at full size. The two additional seeds use the extracted player.</p>
@@ -58,7 +58,7 @@ tabs('movies',names,([title,name,cues])=>{
  tabs('cues',cues.map((t,i)=>[t+' s'+(cues.length===6?' · '+['Day','Low sun','Rain','Fog','Snow','Night'][i]:''),t]),([l,t])=>{clip.currentTime=t;clip.play()})
 });$('movies').firstChild.click();
 clip.ontimeupdate=label;clip.onplay=()=>audio.pause();audio.onplay=()=>clip.pause();
-$('tape').onchange=()=>{let n=$('tape').value;audio.pause();$('raw').href=audio.src=(n==='old'?base+'phase3/tune08':phase+n)+'/live-mix.wav'};$('tape').onchange();
+$('tape').onchange=()=>{let n=$('tape').value;audio.pause();$('raw').href=audio.src=['threshold','synthetic'].includes(n)?phase+'sameLevel/'+n+'.wav':['stream','forest','roof','load'].includes(n)?'../../Test/Assets/Resources/FieldBeds/'+n+'.wav':(n==='old'?base+'phase3/tune08':phase+n)+'/live-mix.wav'};$('tape').onchange();
 const sets=['day','low','rain','fog','snow','night'].map(n=>[n.toUpperCase(),'pilot07',['cab','chase','eye','ground'].map(p=>n+'-'+p)]);
 sets.push(['Tyres','wear07',['untouched','first','repeat','wet','snow','thaw','dried']],['Wildlife','herd07',['deer','hare','gull','herd']],['Sky','sky07',['aurora','rainbow','meteor','halo','lenticular','forecast']],['On foot','body07',['boots','stride','can','wrench','prints','return']]);
 for(let [name,run] of [['711','survey07'],['63817','wildA'],['97531','wildB']])sets.push([name,run,['overlook','finder',...Array.from({length:8},(_,n)=>'road'+n)]]);

@@ -8,7 +8,7 @@ require(re.fullmatch('[A-Za-z0-9_-]+',name),'new output required')
 dest=BASE/name
 dest.mkdir()
 sources=[ROOT/'PHASE_4.md',*sorted((ROOT/'Reports/Phase4').glob('*.md'))]
-sources.extend(sorted(f for f in BASE.glob('*/*.md') if f.parent.name in ('climates','launch-index','stereo07','endurance','timing','costs','allGates','map07','circuits','crossings','guestTrips','diagnostic','events07')))
+sources.extend(sorted(f for f in BASE.glob('*/*.md') if f.parent.name in ('climates','launch-index','stereo07','endurance','timing','costs','allGates','map07','circuits','crossings','guestTrips','diagnostic','events07','paired07','longDrive','retry07','rainDrive','rainGates','originalGates')))
 results={}
 errors=[]
 for path in sources:

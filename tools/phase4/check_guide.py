@@ -45,7 +45,7 @@ with sync_playwright() as pw:
             });
             el.pause();return el.duration;
         }''')
-        require(duration>12,'duration')
+        require(duration>(.5 if 'FieldBeds' in m.get_attribute('src') else 12),'duration')
         durations[m.get_attribute('src')]=duration
     for n,button in enumerate(page.locator('#movies button').all()):
         button.click()
@@ -63,5 +63,5 @@ with sync_playwright() as pw:
     browser.close()
 report=dict(errors=errors,plates=plates,pairs=pairs,durations=durations,narrow=width)
 (out/'result.json').write_text(json.dumps(report,indent=2))
-require(not errors and width<=390 and pairs==12 and plates>=70 and len(durations)==15,report)
+require(not errors and width<=390 and pairs==12 and plates>=70 and len(durations)==21,report)
 print('PASS',pairs,plates,len(durations))

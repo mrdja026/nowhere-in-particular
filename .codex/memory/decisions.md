@@ -131,3 +131,5 @@
 - NIP-0129 Cohort (implemented) Retain original interval and stream failures
 - NIP-0130 Aural review (implemented) Keep recorded banks and disclose telemetry limits
 - NIP-0131 Repeat failure (implemented) Keep shipped build fixed and isolate a lower pilot target for comparison
+- NIP-0132 Extracted holdouts (implemented) Retain 63817 and 97531 as visible regression examples
+- NIP-0133 Tap and screen (implemented) Provide all seven original and two holdout films, plus constant gain comparison
