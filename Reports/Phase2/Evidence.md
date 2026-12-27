@@ -12,9 +12,11 @@ All paths are local to this workspace. Large player files, samples and raw recor
 ## Navigation, art and sound
 
 - [Road diagrams and lengths](../../evidence/phase2/geography/), [seed 711 graph](../../evidence/phase2/survey07/network-711.csv), [integrated pairs](../../evidence/phase2/survey07/civil.csv), [per-road survey](../../evidence/phase2/survey07/roads.csv), [offline stress](../../evidence/phase2/civil-stress1/) and [precision](../../evidence/phase2/survey07/precision.csv).
-- [Receiver placement and reach](../../evidence/phase2/chart-placement/), [vegetation spacing and models](../../evidence/phase2/botany03/), [rock texture receipts](../../evidence/phase2/stone01/), [source register](Provenance.md), [review sequence](VisualReview.md) and [offline gallery verification](../../evidence/phase2/guide01/checks.json).
+- [Receiver placement and reach](../../evidence/phase2/chart-placement/), [vegetation spacing and models](../../evidence/phase2/botany03/), [rock texture receipts](../../evidence/phase2/stone01/), [source register](Provenance.md), [review sequence](VisualReview.md) and [offline gallery verification](../../evidence/phase2/guide04/checks.json).
 - [Survey captures](../../evidence/phase2/survey07/), [interactions and tilted print](../../evidence/phase2/walk07/), [coast print after lap](../../evidence/phase2/trip07/prints/). Each original PNG has a sibling JSON with camera, frame, seed, journey and world state. Contact sheets are derived previews. They do not count as extra player captures.
 - [Previous mix](../../evidence/phase2/sound-dry/live-mix.wav), [regional mix](../../evidence/phase2/sound-main/live-mix.wav), [control revision](../../evidence/phase2/field03/live-mix.wav), [radio off](../../evidence/phase2/field05/live-mix.wav), [final player recording](../../evidence/phase2/walk07/live-mix.wav), [independent listening](AudioReview.md). The callback has a bounded recorder. Long runs do not imply full-length or synchronized audio.
+
+[Crossing film](../../evidence/phase2/crossing-movie/Crossing.mp4) contains 535 distinct 960 × 540 JPEG frames from the restored deck, encoded in order at 30 Hz without stretching the audio callback. The film is silent. [Frame digests and decode count](../../evidence/phase2/crossing-movie/audit.json) and [originals](../../evidence/phase2/film07/motion/) verify the exact sequence.
 
 ## What to inspect in a ride
 

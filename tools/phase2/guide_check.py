@@ -14,11 +14,11 @@ sheets=root/'Reports/Phase2/FieldGuide.html'
 checks=[]
 with sync_playwright() as api:
     browser=api.chromium.launch(headless=True)
-    page=browser.new_page(offline=True)
-    errors=[]
-    page.on("pageerror",lambda err:errors.append(str(err)))
-    page.on("requestfailed",lambda r:errors.append(r.url))
     for width,height in [(1440,950),(390,844)]:
+        page=browser.new_page(offline=True)
+        errors=[]
+        page.on("pageerror",lambda err:errors.append(str(err)))
+        page.on("requestfailed",lambda r:errors.append((r.url,r.failure)))
         page.set_viewport_size(dict(width=width,height=height))
         page.goto(sheets.as_uri())
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
@@ -43,8 +43,13 @@ with sync_playwright() as api:
             button.click()
             page.locator('#map').evaluate('(img)=>img.decode()')
             assert page.locator('#map').get_attribute('src').endswith(button.inner_text()+'.svg')
+        player=page.locator('video')
+        player.evaluate('(v)=>{v.muted=true;return v.play()}')
+        page.wait_for_function("document.querySelector('video').currentTime>.2",timeout=5000)
+        info=player.evaluate('(v)=>{v.pause();return [v.videoWidth,v.videoHeight,v.duration]}')
+        assert info[:2]==[960,540] and abs(info[2]-535/30)<.01,info
         assert len(urls)==20 and not errors,errors
-        checks.append(dict(width=width,images=urls,maps=3))
+        checks.append(dict(width=width,images=urls,maps=3,video=info))
         print(width,len(urls),'captures and three maps verified')
     browser.close()
 (out/'checks.json').write_text(json.dumps(checks,indent=2))
