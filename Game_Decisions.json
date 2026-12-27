@@ -24,7 +24,10 @@
     "hook_clean": "/root/hook_clean 01a2b629-a242-70a1-803c-7da8684013ff",
     "hook_resume": "/root/hook_resume 01a2b632-5d31-7583-8962-87c527a6bfc5",
     "lead2": "/root 01a2b635-fff1-7863-bc40-7c353c04c375",
-    "receipt": "/root/receipt 01a2b636-76e0-72d3-95d7-3be0c30ce49d"
+    "receipt": "/root/receipt 01a2b636-76e0-72d3-95d7-3be0c30ce49d",
+    "civil": "/root/civil",
+    "flora": "/root/flora",
+    "instrument": "/root/instrument"
   },
   "decisions": [
     {
@@ -1225,6 +1228,66 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T06:38:11.825199+00:00"
+    },
+    {
+      "id": "NIP-0048",
+      "topic": "Product isolation",
+      "decision": "Build under a fresh run folder, block previous delivery targets",
+      "rationale": "Earlier scripts shared test paths and could overwrite a delivery",
+      "alternatives": [
+        "Shared binary output",
+        "Named run directories"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "tools/phase2/build.ps1",
+        "tools/phase2/ride.ps1",
+        "evidence/phase2/baseline-0640/"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:43:37.823704+00:00"
+    },
+    {
+      "id": "NIP-0049",
+      "topic": "Regional contract",
+      "decision": "Use four connected islands with 3D road stations and named geographic features",
+      "rationale": "Retain free route choices with finite resource bounds",
+      "alternatives": [
+        "Extend linear strips",
+        "Close a regional loop"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2",
+        "civil"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2",
+        "civil"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Test/Assets/Lab/Atlas.cs",
+        "Test/Assets/Lab/Strait.cs",
+        "evidence/phase2/civil-offline/civil.csv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:43:37.823704+00:00"
     }
   ]
 }

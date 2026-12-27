@@ -47,3 +47,5 @@
 - NIP-0045 verification completed for resume and agent delivery in this conversation. See Reports/HookRepair.md.
 - NIP-0046 Archipelago invocation (accepted) Authorize isolated Phase 2 development
 - NIP-0047 Live discovery (implemented) Retain existing observers and checkpoints
+- NIP-0048 Product isolation (implemented) Build under a fresh run folder, block previous delivery targets
+- NIP-0049 Regional contract (implemented) Use four connected islands with 3D road stations and named geographic features
