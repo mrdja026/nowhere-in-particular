@@ -13,8 +13,12 @@ if(Test-Path $dir){throw 'Use a new run name'}
 if($Replay){
  $spec=Get-Content "$root/evidence/phase2/$Replay/scenario.json" -Raw | ConvertFrom-Json
  $Trial=$spec.trial; $Seed=$spec.seed; $Width=$spec.width; $Height=$spec.height
+ if(!$PrintSource -and $spec.printSource){$PrintSource=$spec.printSource}
  $Scaled=$spec.scaled; $Sync=$spec.sync; $Dry=$spec.dry
 }
+if($Trial -cnotin 'park','survey','views','fault','video','brake','restart','field','cross','sound','upload','passes','backroads','loop','reverse'){throw 'Unknown scenario'}
+if($Trial -eq 'restart' -and !$PrintSource){throw 'Provide -PrintSource or replay a restart with a recorded source'}
+if($PrintSource -and $PrintSource -notmatch '^[A-Za-z0-9_-]+$'){throw 'Invalid print source'}
 New-Item -ItemType Directory $dir | Out-Null
 Get-FileHash $exe,"$bin/Nowhere_Data/Managed/NIP.dll" | ConvertTo-Json | Set-Content "$dir/hashes.json"
 $prints="$dir/prints"
@@ -22,7 +26,7 @@ if($PrintSource){
  if($Trial -ne 'restart'){throw 'Restart only'}
  Copy-Item -LiteralPath "$root/evidence/phase2/$PrintSource/prints" -Destination $prints -Recurse
 }
-@{seed=$Seed;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
+@{seed=$Seed;printSource=$PrintSource;replay=$Replay;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
 $sample=$null
 if($Trial -in 'upload','cross','loop','reverse','passes','backroads'){
  $sample=Start-Job -FilePath "$PSScriptRoot/memory.ps1" -ArgumentList $dir,$exe

@@ -79,7 +79,9 @@ public partial class Lab
             yield return new WaitForSeconds(3);
             Verify(!crashed&&Rescues==0&&contacts==4&&Vector3.Distance(begin,body.position)<.45f&&localSite.distance>=4.2f,"rest on verge "+localSite.biome);
             yield return Plate("verge");
-            RequestCab("brake");yield return new WaitUntil(()=>!Operating);
+            Verify(TryStepOut(),"leave car on verge");StartPedal(1);
+            Verify(handbrake&&!Operating,"parking retained on foot");
+            leaves[exitPanel].open=false;SetMode("drive");StartPedal(1);yield return new WaitUntil(()=>!Operating);
             Verify(!handbrake,"parking grip released");
             pedalOverride=1;yield return new WaitForSeconds(.9f);pedalOverride=0;
             Verify(speed>1&&!crashed,"move off");
@@ -98,7 +100,8 @@ public partial class Lab
             }
             Verify(Array.IndexOf(discovered,true)<0,"locations hidden in new journey");
         }else if(trial=="field")yield return FieldChecks();
-        else yield return RunCourse(trial);
+        else if(trial is "loop" or "reverse" or "passes" or "backroads" or "upload" or "cross" or "sound")yield return RunCourse(trial);
+        else throw new ArgumentException("Unknown trial "+trial);
         transitions?.Flush();
         Verify(!devLogs.Exists(x=>x.StartsWith("Error")||x.StartsWith("Exception")),"no player errors");
     }
@@ -182,7 +185,7 @@ public partial class Lab
         if(trial=="loop"){
             yield return new WaitForSeconds(4);
             Verify(Abs(speed)<1,"stop after circuit");
-            SetMode("walk");tool="camera";pitch=-6;zoom=62;focus=48;
+            Verify(TryStepOut(),"exit after return");tool="camera";pitch=-6;zoom=62;focus=48;
             yield return new WaitForSeconds(.6f);
             TakePlate();yield return new WaitUntil(()=>!PhotoPending);
             var state=JsonUtility.FromJson<DevState>(File.ReadAllText(Path.ChangeExtension(platePath,"json")));

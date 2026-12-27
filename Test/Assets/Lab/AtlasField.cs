@@ -93,6 +93,11 @@ public partial class Lab
         Verify(discovered[0]&&journey==old&&Array.IndexOf(discovered,false)<0,"all four survive eviction");
         DevCommand("roll");DevCommand("recover");yield return new WaitForSeconds(.4f);
         Verify(contacts>=3&&car.up.y>.85f,"rolled recovery");
+        var span=atlas.roads[1];
+        Teleport(span.At(100)-span.Right(100)*2.72f);
+        yield return RestRegion();
+        Verify(TryStepOut()&&exitPanel=="passenger"&&atlas.Nearest(player.x,player.z).distance<2,"exit away from bridge rail");
+        leaves[exitPanel].open=false;SetMode("drive");
         Verify(DevCommand("weather rain").ok&&DevCommand("time 19").ok&&DevCommand("temp 8").ok,"dashboard overrides");
         Teleport(atlas.roads[4].At(105));yield return RestRegion();
         cockpit=false;handbrake=false;AutoDriving=false;

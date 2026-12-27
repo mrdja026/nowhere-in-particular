@@ -26,7 +26,7 @@ public partial class Lab
     }
     void ResetRegion(){
         ChartReset();
-        handbrake=parkedAtStart=true;
+        handbrake=parkedAtStart=true;exitPanel="door";
         tiltPrint=false;
         AutoDriving=false;manualTemp=false;
         gloveOpen=highBeams=shiftDown=false;

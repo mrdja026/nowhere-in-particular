@@ -127,7 +127,7 @@ public partial class Lab {
   }
   if(input&&photo){
    zoom=Mathf.Clamp(zoom-Input.mouseScrollDelta.y*4,14,85);
-   focus=Mathf.Clamp(focus+(Input.GetKey(KeyCode.Period)?1:Input.GetKey(KeyCode.Comma)?-1:0)*12*Time.deltaTime,.5f,100);
+   focus=Mathf.Clamp(focus+(Input.GetKey(KeyCode.Period)?1:Input.GetKey(KeyCode.Comma)?-1:0)*12*Time.deltaTime,.5f,IsAtlas?300:100);
    artExposure=Mathf.Clamp(artExposure+(Input.GetKey(KeyCode.Equals)?1:Input.GetKey(KeyCode.Minus)?-1:0)*Time.deltaTime,-3,3);
   }
   if(!photo)artExposure=0;

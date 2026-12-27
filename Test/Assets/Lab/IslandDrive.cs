@@ -158,7 +158,7 @@ public partial class Lab {
   switch(id){
    case "manual":manual=!manual;break;
    case "gear":gear=shiftDown?Mathf.Max(1,gear-1):manual?gear%5+1:1;manual=true;shiftDown=false;break;
-   case "brake":handbrake=!handbrake;break;
+   case "brake":parkedAtStart=false;handbrake=!handbrake;break;
    case "lock":diff=!diff;break;
    case "horn":CabHorn();break;
    case "locker":gloveOpen=!gloveOpen;break;

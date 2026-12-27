@@ -218,6 +218,8 @@ def drive(folder, info, fingerprint, spec, start, checks):
 def run(folder, record, fingerprint, hashes, selected):
     spec = load(folder / "scenario.json")
     trial = spec["trial"]
+    require(trial in "park survey views fault video brake restart field cross sound upload passes backroads loop reverse".split(),
+            "unknown trial")
     record.update(trial=trial, seed=spec["seed"], player=spec["build"], startUTC=spec["startUTC"])
     require(spec["build"] in selected, "scenario names a different player")
     runtime = BIN / spec["build"]

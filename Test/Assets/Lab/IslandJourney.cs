@@ -59,14 +59,36 @@ public partial class Lab {
   raiseLens=Mathf.MoveTowards(raiseLens,tool=="camera"?1:0,Time.deltaTime*4);
   if(tool=="camera"&&lens!=null)lens.active=true;
  }
+ string exitPanel="door";
+ bool TryStepOut(){
+  // Check the body path as well as the footprint. A deck can still be
+  // below the player on the wrong side of a rail.
+  var center=car.TransformPoint(0,0,-.78f);
+  for(int side=-1;side<=1;side+=2){
+   var delta=car.right*side;
+   var landing=center+delta*1.85f;
+   if(Physics.CapsuleCast(center+Vector3.up*.48f,center+Vector3.up*1.48f,.21f,delta,1.85f,trackMask,QueryTriggerInteraction.Ignore))continue;
+   if(!Physics.Raycast(landing+Vector3.up*.43f,Vector3.down,out var floor,1.06f,trackMask)||
+      floor.normal.y<.65f||floor.point.y<-.46f)continue;
+   if(Physics.CheckCapsule(floor.point+Vector3.up*.3f,floor.point+Vector3.up*1.48f,.21f,trackMask,QueryTriggerInteraction.Ignore))continue;
+   exitPanel=side<0?"door":"passenger";
+   leaves[exitPanel].open=true;SetMode("walk");player=floor.point+Vector3.up*1.65f;
+   return true;
+  }
+  Note("Move to clear ground before stepping out");
+  return false;
+ }
+ void StartPedal(float axis){
+  if(!handbrake)parkedAtStart=false;
+  if(parkedAtStart&&mode=="drive"&&!Operating&&tool=="none"&&axis!=0){
+   RequestCab("brake");parkedAtStart=false;
+  }
+ }
  void IslandInput(){
   if(IsAtlas){
    ChartInput();
    if(tool=="camera"&&Input.GetKeyDown(KeyCode.Y))tiltPrint=!tiltPrint;
-   if(parkedAtStart&&(!handbrake||mode!="drive"||Input.GetKeyDown(KeyCode.B)))parkedAtStart=false;
-   if(parkedAtStart&&!Operating&&tool=="none"&&Input.GetAxisRaw("Vertical")!=0){
-    RequestCab("brake");parkedAtStart=false;
-   }
+   if(!Input.GetKeyDown(KeyCode.B))StartPedal(Input.GetAxisRaw("Vertical"));
   }
   bool Key(KeyCode k)=>Input.GetKeyDown(k);
   if(Input.GetMouseButtonDown(1)){Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
@@ -79,8 +101,10 @@ public partial class Lab {
    if(mode=="drive"&&Mathf.Abs(speed)>1){Note("Stop to step out");return;}
    if(mode=="walk"&&Vector3.Distance(player,car.position)>3.7f){Note("Walk back to the vehicle");return;}
    tool="none";
-   if(mode=="drive"){leaves["door"].open=true;SetMode("walk");}
-   else{leaves["door"].open=false;SetMode("drive");cockpit=true;}
+   if(mode=="drive"){
+    if(IsAtlas){if(!TryStepOut())return;}
+    else{leaves["door"].open=true;SetMode("walk");}
+   }else{leaves[IsAtlas?exitPanel:"door"].open=false;SetMode("drive");cockpit=true;}
    Foley("door");
   }
   if(Key(KeyCode.G)){Weather(weather=="clear"?"rain":weather=="rain"?"snow":weather=="snow"?"fog":"clear");forecast=120;}

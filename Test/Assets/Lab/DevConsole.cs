@@ -132,7 +132,7 @@ public partial class Lab
         Add("rare","kind:none|aurora|rainbow|meteor","aurora",a=>rare=a[1]);
         Add("preset","quality:cinematic|performance scale:native|upscaled","performance native",a=>{cinematic=a[1]=="cinematic";upscale=a[2]=="upscaled";ApplyLook();});
         Toggle("shadows",v=>{shadows=v;ApplyLook();});
-        Scalar("focus","0.5/100","18",v=>focus=v);
+        Scalar("focus",IsAtlas?"0.5/300":"0.5/100","18",v=>focus=v);
         Scalar("exposure","-3/3","1",v=>artExposure=v);
         Scalar("zoom","14/85","41",v=>zoom=v);
         Scalar("clip","50/2500","900",v=>cam.farClipPlane=v);
@@ -151,7 +151,7 @@ public partial class Lab
         Add("mode","value:walk|drive|free","walk",a=>SetMode(a[1]));
         Add("tool","value:none|camera|wrench|can","camera",a=>tool=a[1]);
         Add("aim","target:ignition|lights|wipers|radio|handbrake","radio",a=>AimSwitch(a[1]));
-        Add("interact","target:ignition|lights|wipers|radio|handbrake|door|wrench|can|photo","lights",a=>Interact(a[1]));
+        Add("interact","target:ignition|lights|wipers|radio|handbrake|door|wrench|can|photo","lights",a=>{if(IsAtlas&&a[1]=="photo")DevCapture("photo");else Interact(a[1]);});
         Add("reset","","",a=>{tool="none";cockpit=lights=wipers=radio=handbrake=false;ignition=true;SetMode("drive");});
         Add("camera",xyz+" pitch:float yaw:float fov:float/10/120","-4 6 -7 13 22 60",a=>{
             SetMode("free");cam.transform.SetPositionAndRotation(DevXYZ(a),Quaternion.Euler(DevNum(a[4]),DevNum(a[5]),0));cam.fieldOfView=DevNum(a[6]);
@@ -160,7 +160,7 @@ public partial class Lab
             SetMode("free");cam.transform.SetPositionAndRotation(DevOnRoad(0)+DevXYZ(a),Quaternion.Euler(DevNum(a[4]),DevNum(a[5]),0));cam.fieldOfView=DevNum(a[6]);
         });
         Add("inside","","",a=>{ SetMode("walk");player=IsAtlas?atlas.marks[0].position+Vector3.up*1.65f:FindSite("cabin")+new Vector3(14,1.65f,0); });
-        Add("photo","","",a=>Photo());
+        Add("photo","","",a=>{if(IsAtlas)DevCapture("photo");else Photo();});
         Add("capture","","",a=>DevCapture());
         if(IsAtlas)Add("run","suite:cross|loop|reverse|passes|backroads|views|field|brake|fault|park|survey|upload","cross",a=>StartRegionTest(a[1]));
         else Add("run","suite:smoke|road|bench|looks|video|suite|experiments","smoke",a=>DevStart(a[1],null,false));
