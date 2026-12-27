@@ -145,3 +145,7 @@
 - NIP-0143 Physical approach (implemented) Keep weather-sensitive pilot and unchanged wheel model
 - NIP-0144 Mirror and coast (implemented) Use time-sliced stop probe, culling and depth rejection at shore
 - NIP-0145 Recorded layers (implemented) Use idle, pull and lift transfers at 48 kHz with load control
+- NIP-0146 Queue experiment (implemented) Keep default queue after a one-frame test
+- NIP-0147 Winter regression (implemented) Keep RGBA and wait through a full region load
+- NIP-0148 Moraine Test (implemented) Qualify c765d49 with the same archive and new unseen seeds
+- NIP-0149 Requalification (implemented) Retire Moraine after films and verify separate crests and wet shoulder

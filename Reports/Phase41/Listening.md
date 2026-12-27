@@ -36,3 +36,28 @@ I checked [Joseph SARDIN's truck](https://bigsoundbank.com/truck-engine-s1145.ht
 ```
 python -B tools/phase41/audition/inspect_mix.py fresh01 phase4/lodge07 phase41/stride01 phase41/motor03 phase41/older03
 ```
+
+
+## Moraine · Real-time player recheck
+
+**Keep the filtered diesel.** Compare [the original blend](../../evidence/phase41/audition/gain02/drivePrior.wav) and [the delivered blend](../../evidence/phase41/audition/gain02/drive08.wav) at equal programme loudness. I listened at WAV seconds 1–8.5, 15–22.5 and 25–32.5. I hear a more credible idle tick and a rough, breathing pull in the new version. The old one sustains a smoother pitched whine. Filtered acceleration retains its mechanical attack with a little less high-frequency rasp than [the first diesel pilot](../../evidence/phase41/audition/gain01/motor03.wav). Once the truck holds speed, a steady low engine note remains and the hiss of moving air can dominate. The view change opens up that hiss too quickly. The half-second broadband RMS rises only 0.12 dB across the change, so the conspicuous difference sounds mostly tonal. I heard no isolated click or dropout.
+
+The [new](../../evidence/phase41/drive08/scenario.json) and [control](../../evidence/phase41/drivePrior/scenario.json) scenario files differ only in launch time and the oldMotor switch. Both cover the same 32-second drive from rest through the surface change. [907 frames](../../evidence/phase41/drive08/checks.tsv) and [904 frames](../../evidence/phase41/drivePrior/checks.tsv) passed the live playback tests. Rendered frames and audio callback times vary slightly.
+
+| Original file | LUFS integrated | dBTP | Launch 2.2–6 kHz, dBFS | Strongest cruising line | Relative line level |
+|---|---:|---:|---:|---:|---:|
+| [Moraine prior](../../evidence/phase41/drivePrior/live-mix.wav) | −32.1 | −18.1 | −56.43 | 92.0 Hz | −50.1 dB |
+| [Knoll2 first diesel](../../evidence/phase41/motor03/live-mix.wav) | −31.5 | −19.6 | −48.55 | 117.4 Hz | −39.6 dB |
+| [Moraine filtered diesel](../../evidence/phase41/drive08/live-mix.wav) | −32.6 | −20.4 | −50.21 | 117.4 Hz | −42.0 dB |
+| [Moraine lodge](../../evidence/phase41/lodge08/live-mix.wav) | −29.9 | −7.6 | — | — | — |
+
+The 117.4 Hz cabin line fell 2.4 dB and launch-band energy fell 1.66 dB between diesel versions. The line is still the strongest in the cabin. These values come from the raw files, before the separate listening gains. No full-scale sample occurred in any of these four WAVs.
+
+**Moraine walking.** In the [matched lodge walk](../../evidence/phase41/audition/gain02/lodge08.wav), listen at 7–14.5 s, 15–22.5 s and 30–37.5 s. Light crunch gives way to wet suction, then a much duller double knock and an audible room change at the porch. On the way back, the lighter gravel sound returns. All 66 [plants](../../evidence/phase41/lodge08/contacts.csv) have OK status. The largest logged callback offset is 0.042 ms. This measures software timing only. The first wet sound is at 10.411 s on plant 14, with the [left toe entering the wet patch](../../evidence/phase41/lodge08/motion/00224.jpg). The [adjacent frames](../../evidence/phase41/audition/verified/lodge08.jpg) show no obvious whole-step lead. The visually sharp material boundary persists, and the return camera still hides the feet.
+
+[Inspection results](../../evidence/phase41/audition/verified/audit.json) · [Moraine loudness](../../evidence/phase41/audition/gain02/loudness.json) · [Earlier takes](../../evidence/phase41/audition/gain01/loudness.json). [compare.py](../../tools/phase41/audition/compare.py) uses FFmpeg ebur128 on the full raw WAV, then adds a constant gain targeting −24 LUFS with a −1 dBTP ceiling. The gain remains fixed through the entire take. No compression or limiting. Reproduce with fresh result names.
+
+```
+python -B tools/phase41/audition/inspect_mix.py fresh02 phase41/drive08 phase41/drivePrior phase41/lodge08
+python -B tools/phase41/audition/compare.py gain03 drive08 drivePrior lodge08
+```

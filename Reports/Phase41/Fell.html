@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fell · Kestrel field test</title>
+<style>
+:root{color-scheme:dark;--bg:#101912;--ink:#f3ead9;--soft:#bdc6b8;--accent:#ffb675;--hair:#405146}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,sans-serif;margin:0}
+main,header,footer{max-width:1232px;margin:auto;padding:0 5%}
+header{padding-top:2.4rem}nav,.line,.chooser{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+nav,.slug,small,.tag{font:600 .77rem/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.12em}
+nav,.slug,.tag{color:var(--accent)}nav{padding-bottom:1.3rem;border-bottom:1px solid var(--hair)}
+a{color:var(--accent);text-underline-offset:.28em}
+h1,h2{font:normal clamp(2.2rem,5.8vw,4.4rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:1.2rem 0}
+h2{font-size:clamp(1.95rem,4vw,3rem);margin-top:.7rem}
+p{color:var(--soft);margin:.65rem 0 1.4rem;max-width:78ch}
+select,button{border-radius:4px;background:#1c2a21;border:1px solid #53685c;color:var(--ink);padding:.68rem .87rem;font:inherit;max-width:100%;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+[aria-pressed=true]{color:var(--bg);background:var(--accent);border-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+section{border-bottom:1px solid var(--hair);padding:2.35rem 0}section:first-child{padding-top:1.2rem}
+#hero{aspect-ratio:16/9;display:block;object-fit:cover;width:100%}
+figure{padding:0;margin:0}img,video{width:100%;display:block;background:#080e0b}
+.tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}
+.tabs button{font-size:.87rem}
+#photos{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem}
+#photos button{padding:0;overflow:hidden;text-align:left;font-size:.77rem}
+#photos span{display:block;padding:.35rem .52rem}
+#photos img{aspect-ratio:16/9}
+#pair{margin-top:1rem;position:relative;aspect-ratio:16/9;overflow:hidden;--cut:43%}
+#pair img{position:absolute;inset:0;height:100%;object-fit:cover}
+#pair img:first-of-type{clip-path:inset(0 calc(100% - var(--cut)) 0 0);z-index:1}
+#pair:after{position:absolute;content:'';inset:0 auto 0 var(--cut);width:2px;background:var(--accent);z-index:2}
+#pair span{position:absolute;bottom:1rem;left:1rem;background:#101912ca;padding:.48rem .7rem;z-index:3}
+#pair span:last-child{left:auto;right:1rem}
+input{accent-color:var(--accent);width:100%;margin:1rem 0;cursor:ew-resize}
+audio{display:block;width:100%;margin:1rem 0}
+footer{color:var(--soft);padding-top:2rem;padding-bottom:3rem}
+figcaption{margin:.75rem 0;color:var(--soft)}#title{font-weight:600;color:var(--ink)}
+@media(max-width:720px){#photos{grid-template-columns:repeat(3,1fr)}section{padding:1.65rem 0}nav{font-size:.67rem}}
+</style>
+</head>
+<body>
+<header><nav><span>Nowhere in Particular &nbsp; / &nbsp; 04.1</span><span>Fell &nbsp; · &nbsp; Windows Test</span></nav>
+<h1>Kestrel in the field</h1>
+<p>Start at the left headlamp and follow the bonnet seam to the windscreen. Open the doors, look under the wheel arches and check the straps after a snowfall. Every frame comes from the running game.</p>
+</header>
+<main>
+<section>
+<figure><a id="original" href="#"><img id="hero" alt="Three-quarter view of the Kestrel on Alder Pass"></a>
+<figcaption class="line"><span id="title"></span><a id="facts" href="#">Camera and weather data</a></figcaption></figure>
+<div id="sets" class="tabs" aria-label="Picture sets"></div>
+<div id="photos"></div>
+<p>Click the large photograph for the full-size PNG. Images from the garage test use a free camera. The driving views use the regular cockpit and chase cameras.</p>
+</section>
+<section>
+<span class="slug">01 &nbsp; / &nbsp; Matched views</span>
+<div class="chooser"><h2>Slide through the changes</h2><select id="views" aria-label="Comparison scene"></select></div>
+<div id="pair"><img id="before" alt="Earlier player"><img id="after" alt="Moraine player"><span id="left" class="tag">Alder</span><span class="tag">Fell</span></div>
+<input id="wipe" type="range" min="0" max="100" value="43" aria-label="Amount of earlier image visible">
+<p id="note"></p>
+</section>
+<section>
+<span class="slug">02 &nbsp; / &nbsp; On the road</span><h2>Listen to the ground change</h2>
+<p>Use a comfortable stereo level. Each film pairs pictures with its own continuous game mix. On the lodge walk, listen for the last gravel crunch, the first soft step and the hollow sound of the boards.</p>
+<div id="movies" class="tabs"></div>
+<video controls playsinline preload="none" aria-label="On-road recordings"></video>
+<div class="tabs" id="cues" aria-label="Play from one second before the contact"></div>
+<div class="line"><a id="source">Uncompressed audio</a><a id="sync">Timing check</a></div>
+</section>
+<section><span class="slug">03 &nbsp; / &nbsp; Mixer desk</span><h2>Hear each layer</h2>
+<p>Compare the first engine with the updated mix, then isolate a shoe landing or listen to the water move from side to side. Before and After use a constant gain per take for a matched loudness comparison. The films preserve the in-game balance. The source loops are mono. The mixer renders in stereo.</p>
+<div id="tapes" class="tabs"></div><audio controls preload="none" aria-label="Source and mixed audio"></audio><p id="tapenote"></p>
+</section>
+</main>
+<footer><div class="line"><small>Local owner playtest · Moraine · 853bc638</small><a href="../../Builds/Test/Phase41/Moraine/START.txt">Driving controls</a><a href="../../Builds/Test/Phase41/Moraine/NOTICES.txt">Credits</a><a href="../../evidence/phase41/launch-index/players.md">Test catalogue</a></div></footer>
+<script>
+const $=x=>document.getElementById(x),root="../../evidence/phase41/",old="../../evidence/phase4/";
+const gallery={
+"Body":["garage08","nose:Front|tail:Rear|profile:Side|frontaxle:Tread|detail:Latch|rack:Roof load"],
+"Open panels":["garage08","open:Bonnet|step:Door|boot:Boot|fascia:Controls|wheel:Wheel|chase:Chase"],
+"Rain and snow":["garage08","low:Low sun|rain:Rain|night:Halogens|rain-rear:Mud|night-rear:Brake lamps|snow-rear:Snow"],
+"From the seat":["pilot08","day-cab:Day|low-cab:Low sun|rain-cab:Rain|fog-cab:Fog|snow-cab:Snow|night-cab:Night"],
+"Winter test":["winter08","dry:Before snow|basin:Snow|mountain:High pass|return:Return|edge:Road edge"],
+"Seed 63817":["lodgeVista","mark4:Lodge|road4:Approach|mark7:Light|mark6:Basin|road6:Dry road|overlook:Falls"],
+"Seed 35479":["guestCoast","mark4:Lodge|mark7:Light|mark6:Basin|overlook:Falls|road5:High road|road6:Dry road"],
+"Seed 84203":["guestRidge","mark4:Lodge|mark7:Light|mark6:Basin|overlook:Falls|road5:High road|road6:Dry road"]};
+function tab(parent,label,select){
+ const b=document.createElement("button");b.type="button";b.textContent=label;parent.append(b);
+ b.onclick=()=>{for(const x of parent.children)x.setAttribute("aria-pressed",x===b);select()};return b;
+}
+for(const [label,[dir,items]] of Object.entries(gallery))tab($("sets"),label,()=>{
+ const list=$("photos");list.replaceChildren();
+ for(const pair of items.split("|")){
+  const [id,name]=pair.split(":"),url=root+dir+"/"+id;
+  const b=tab(list,"",()=>{$("hero").src=$("original").href=url+".png";$("hero").alt=$("title").textContent=label+" · "+name;$("facts").href=url+".json"});
+  const img=document.createElement("img");img.src=url+".png";img.alt="";const caption=document.createElement("span");caption.textContent=name;b.append(img,caption);
+ }
+ list.firstChild.click();
+});
+$("sets").firstChild.click();
+const pairs=[
+["Roof and spare","pilot07/day-chase","pilot08/day-chase","Compare the tie-downs, curved roof corners, spare and rear glazing."],
+["Driver’s eye","pilot07/day-cab","pilot08/day-cab","Look at the steering wheel, gauge bezels and changes in light across the bonnet."],
+["Wet windscreen","pilot07/rain-cab","pilot08/rain-cab","Droplet patterns and moving blades vary between takes."],
+["Lodge cutting","wildA/mark4","lodgeVista/mark4","Seed 63817. Look behind the roof at the old wedge, rock placement and snow adhesion."],
+["Coastal light","wildA/mark7","lodgeVista/mark7","Seed 63817. Compare the horizon beneath the trees."],
+["Fall and pool","wildA/overlook","lodgeVista/overlook","Seed 63817. Inspect the lip, spray, repeated rock shapes and water colour."],
+["Basin vegetation","wildA/road6","lodgeVista/road6","The original dry planting included cacti. Fell uses juniper, snags and grass."],
+["Winter persistence","winter08/dry","winter08/basin","Seed 711. Same resident plants before and during the weather change.","Dry"],
+["Exterior finishes","glassB/nose","garage08/nose","The control uses simpler finishes and the earlier cabin on the same fitted body. The control is 1080p. The final image is 1440p.","Control"]];
+pairs.forEach(([label],i)=>$("views").add(new Option(label,i)));
+$("views").onchange=()=>{const [,a,b,text,left]=pairs[$("views").selectedIndex];$("before").src=(left?root:old)+a+".png";$("after").src=root+b+".png";$("left").textContent=left||"Alder";$("note").textContent=text};
+$("views").onchange();$("wipe").oninput=()=>$("pair").style.setProperty("--cut",$("wipe").value+"%");
+const video=document.querySelector("video"),audio=document.querySelector("audio");
+video.onplay=()=>audio.pause();audio.onplay=()=>video.pause();
+for(const [name,film,run] of [["Lodge walk","threshold","lodge08"],["Drive","drive","drive08"],["Earlier engine","previous","drivePrior"],["Ascent","ascent","grade08"],["Water turn","water","turn08"],["Six skies on foot","ramble","ramble08"],["Storm drive","squall","storm08"],["Legacy mix","synthetic","synth08"],["63817 walk","returnA","listenA"],["97531 drive","returnB","listenB"]]){
+ tab($("movies"),name,()=>{video.pause();$("cues").replaceChildren();
+ if(film==="threshold")for(const [surface,sec] of [["Gravel",1.27],["Mud",7.83],["Timber",14.67],["Outside",24.37],["Road",30.6]]){
+  tab($("cues"),surface+" · "+sec.toFixed(2)+" s",()=>{video.currentTime=sec-1;video.play()});
+ }
+ video.src=root+film+"/play.mp4";$("source").href=root+run+"/live-mix.wav";$("sync").href=root+film+"/sync.json"});
+}
+$("movies").firstChild.click();
+for(const [label,file,caption] of [["Idle","motor/idle","Edited idle from the first recording."],["Pull","motor/pull","Mechanical and combustion bands under load."],["Lift","motor/lift","Deceleration band from the second recording."],["Before","audition/gain02/drivePrior","Earlier engine layers in the current build."],["After","audition/gain02/drive08","New engine layers in the same driving scenario."],["Footfalls","contact08/live-mix","Six contacts per material across eleven surfaces."],["Water","turn08/live-mix","Field mix with a stationary listener turning near the falls."]]){
+ tab($("tapes"),label,()=>{audio.pause();audio.src=root+file+".wav";$("tapenote").textContent=caption});
+}
+$("tapes").firstChild.click();
+</script>
+</body>
+</html>

@@ -4118,6 +4118,124 @@
         "audition"
       ],
       "utc": "2026-12-27T13:37:09.378339+00:00"
+    },
+    {
+      "id": "NIP-0146",
+      "topic": "Queue experiment",
+      "decision": "Keep default queue after a one-frame test",
+      "rationale": "Default lead had 4 vs 677 long native intervals in the short experiment",
+      "alternatives": [
+        "Engine default",
+        "One frame queued"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "evidence/phase41/lead04/table.md"
+      ],
+      "reviewed_by": [
+        "axleqa"
+      ],
+      "utc": "2026-12-27T13:46:38.103594+00:00"
+    },
+    {
+      "id": "NIP-0147",
+      "topic": "Winter regression",
+      "decision": "Keep RGBA and wait through a full region load",
+      "rationale": "Glint returned black snow and Cairn still had 16 pending tiles at 180 frames",
+      "alternatives": [
+        "Alpha-only",
+        "RGBA with slope rejection"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "evidence/phase41/freeze04/basin.png",
+        "evidence/phase41/Cairn/PlayMode.xml",
+        "evidence/phase41/Moraine/PlayMode.xml"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T13:46:38.103594+00:00"
+    },
+    {
+      "id": "NIP-0148",
+      "topic": "Moraine Test",
+      "decision": "Qualify c765d49 with the same archive and new unseen seeds",
+      "rationale": "50 Unity tests passed before packaging",
+      "alternatives": [
+        "Keep Alder",
+        "Test separate follow-up"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "tools/phase41/series.json",
+        "evidence/phase41/Fell-Test-x64/archive.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T13:46:38.103594+00:00"
+    },
+    {
+      "id": "NIP-0149",
+      "topic": "Requalification",
+      "decision": "Retire Moraine after films and verify separate crests and wet shoulder",
+      "rationale": "pool08 kept foam but omitted all glass ripples. The listening and visual reviews agreed on wet onset but reported a visible seam.",
+      "alternatives": [
+        "Retain the failed water build",
+        "Repair and requalify from scratch"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "evidence/phase41/pool08/tide.csv",
+        "Reports/Phase41/Visual.md",
+        "Reports/Phase41/Listening.md"
+      ],
+      "reviewed_by": [
+        "optics",
+        "audition"
+      ],
+      "utc": "2026-12-27T14:00:58.424848+00:00"
     }
   ]
 }

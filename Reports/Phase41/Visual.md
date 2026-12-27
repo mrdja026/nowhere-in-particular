@@ -39,3 +39,43 @@ I inspected both photos in the browser on 27 December. They are reference only. 
 
 
 [Cross-check on 97531](../../evidence/phase41/optics/headland.jpg) pairs Alder and Knoll2 at the lodge, lighthouse and falls, then Knoll2 dry and snowy basin. The same corrections hold in these views. The [second winter log](../../evidence/phase41/freezeB03/checks.tsv) retains 1,684 junipers and finds 116 gravel and 217 muddy contacts with no support mismatch. The waterfall wall's repeated grooves and sharp edge between exposed sandstone and snow recur. Similar-looking trees are still visible in groups despite more varied crown heights.
+
+## Moraine Test review
+
+**Photorealism remains below the reference.** The visible fixes in the final body and storm response justify keeping them in Test. Exterior observations below use the parked camera. The body panel that looked like stained wood in the earlier trial now reads as painted metal. A truck at this distance still lacks the range of sharp and broad reflections in either hardtop photograph.
+
+I checked build `853bc638` against the original reference photographs above and the preserved Windows captures. The [14 matched camera pairs](../../evidence/phase41/optics/MorainePoses.csv) differ by at most 5.53 mm and 0.006° in yaw with identical fields of view in each pair. All use the cinematic preset.
+
+| Area | Finding |
+|---|---|
+| [Paint and lamps](../../evidence/phase41/optics/MoraineCoach.jpg) | **Improved.** Knoll2 left, Moraine right. Vertical door streaking and the ruler-straight dark scuff have receded. The unlit reflector looks silver. It still has a milky centre. The crown of the bonnet catches light more convincingly from inside than from the front. |
+| [Glazing and interior](../../evidence/phase41/garage08/detail.png) | **Improved.** The broad blue-grey sky reflection makes it clear the window is closed. Steering wheel, instruments and seats are still visible through it. The large rectangular rear panes and straight seals look manufactured with very little variation. |
+| [Tyres, cargo and hinges](../../evidence/phase41/optics/MoraineClose.jpg) | **Detail pass, physical presence partial.** Open panels expose the upholstery, hinges and underside reinforcement. Belts follow the bedroll. The front tyre has a strong ground shadow, very clean sidewall and nearly circular loaded profile. The mud layer goes from sparse to broad speckling with little evidence of directional spray. |
+| [Day, rain, night and snow](../../evidence/phase41/optics/MoraineSeat.jpg) | **Readability pass.** Alder left, Moraine right. Softer panel spill leaves dials and navigation distinguishable at night. The rain highlight on the bonnet is very bright. The foot of the conspicuously patterned cliff on the left is more visible from the seat than it was in Alder. |
+| [Low sun, rain, fog and snow](../../evidence/phase41/optics/MoraineWeather.jpg) | **Partial.** Haze separates near and far trees. The windscreen shows distinct wiped and packed areas. Rain streaks remain very uniform at eye height. Snow on the ground looks flat outside the exposed patches. |
+| [Lodge and basin](../../evidence/phase41/optics/MoraineWorld.jpg) | **Specific defect pass on 63817.** Alder left, Moraine right. The white wedge, floating disc rocks and upright cacti at the wind pump have gone. The cut at the pump loses the sharp bright plate seen in Knoll2. Blurry banks and clusters of similar tree shapes remain. |
+| [Lighthouse](../../evidence/phase41/lodgeVista/mark7.png) and [falls](../../evidence/phase41/lodgeVista/overlook.png) | **Coastal streak fix passes on 63817.** The sea is continuous behind the trees. The smaller ripples still repeat towards the horizon. Darker stone beside the falls cuts the glare from Knoll2. The bowl remains too symmetric and stretches vertically above the lip. |
+
+### Snow and mud
+
+The [winter comparison](../../evidence/phase41/optics/MoraineFrost.jpg) follows seed 711 on the left and 97531 on the right through dry basin, snowfall, mountain, return and a close look at the wet shoulder. **Cactus regression passes on both.** The sampled views contain shrubs, snags and tufts without the upright branched forms visible in Alder. The recorded population survives the weather change and eviction. Snow still meets the orange slope at a conspicuous serrated line.
+
+| Run | Junipers before and after | Gravel | Mud | Support mismatches |
+|---|---:|---:|---:|---:|
+| [711](../../evidence/phase41/winter08/checks.tsv) | 1,569 | 109 | 224 | 0 |
+| [97531](../../evidence/phase41/winterD/checks.tsv) | 1,684 | 116 | 217 | 0 |
+
+**Support classification passes. Visual blending remains partial.** All 666 recorded grid samples agree with the upper surface. The meeting of the two materials is wavy yet abrupt. Loose gravel and dark moisture could break up the transition on both sides.
+
+
+[Outward walk on 711](../../evidence/phase41/optics/MoraineMud.jpg) pairs the two last gravel contacts and first two mud contacts from Alder, left, and Moraine, right. I matched each logged plant to the closest camera frame on the audio clock. Moraine frame 209 still shows the right boot on gravel. At the first mud event the left boot straddles the material boundary with its toe over wet ground, unlike Alder frame 210. [Crops at original scale](../../evidence/phase41/optics/MoraineSole.png) show frames 223–225. The [motion log](../../evidence/phase41/lodge08/sync.csv) increases from 13 to 14 contacts between frames 223 and 224, bracketing the [10.410667 s plant](../../evidence/phase41/lodge08/contacts.csv) to about 21 ms either way. **The one-step lead appears resolved here.** The [return view](../../evidence/phase41/optics/MoraineMudBack.jpg) still faces the vehicle. It cannot establish where the boot lands.
+
+### Driving view
+
+[Ten frames from the 32-second drive](../../evidence/phase41/optics/MoraineDrive.jpg) show the driver's grip settle and the [switch to chase view](../../evidence/phase41/drive08/sync.csv) between frames 454 and 455. Mirrors, route and dials remain distinguishable in the cab. The roof load and spare stay legible at chase distance. Long, similar rows of narrow conifers and the smooth exposed banks are especially conspicuous along this straight. These sampled frames cannot establish motion smoothness.
+
+### Same-build vehicle comparison
+
+[The control sheet](../../evidence/phase41/optics/MoraineGlass.jpg) pairs [glassB](../../evidence/phase41/glassB/scenario.json) on the left with [garage08](../../evidence/phase41/garage08/scenario.json) on the right, both Moraine at seed 711. [Camera positions](../../evidence/phase41/optics/MoraineGlassPoses.csv) agree to 0.27 mm across the front, side, driver and wet rear views. The control enables both `stock` and `simple` at 1920 × 1080. The standard setup disables both at 2560 × 1440. Both [control](../../evidence/phase41/glassB/detail.json) and [standard](../../evidence/phase41/garage08/detail.json) detail records say `glassFine: true`. The comparison supports a judgement of the combined appearance only. Resolution and the two switches vary together.
+
+**Retain the standard finish in Test.** The left window looks open and the paint is flat. On the right the glazing picks up the sky, the lower door shows wear and the bonnet catches a shaped reflection. The road remains easy to see from inside. The darker grille and wheel spokes lose a little contrast. Both wet views expose similarly even spatter across the door and quarter panel. The wetting pattern and contact detail still fall short of the photographic target.
