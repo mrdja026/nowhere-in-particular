@@ -15,7 +15,7 @@ public partial class Lab
         atlas=new Atlas(seed,roadB);
         basins=new Catchments(atlas);
         startupIsland=(int)(((uint)seed+4)%5);
-        archipelago.name="Rime • "+seed;
+        archipelago.name="Alder • "+seed;
         graphInfo=Atlas.Version+" / 4 islands • 4 straits • 4 passes";
         PrepareBotany();
         BuildStraits();
@@ -105,7 +105,7 @@ public partial class Lab
         regionAir=MoveTowards(regionAir,p.desert-p.snow*.8f-p.forest*.33f,dt*.3f);
         if(p.distance<4.3f){
             var r=atlas.roads[p.road];
-            surface=r.surface=="track"?"dirt":r.surface;
+            surface=r.surface=="track"?"dirt":r.SurfaceAt(p.station);
         }else surface=pos.y<.02f?"water":wet>.36f?"mud":"dirt";
         if(snow>.24f||p.snow>.55f)surface="snow";
         if((wet>.43f||mud>.34f)&&surface=="dirt")surface="mud";
@@ -134,6 +134,7 @@ public partial class Lab
     }
     void RegisterRegion(Action<string,string,string,Action<string[]>> add){
         RegisterDepth(add);
+        RegisterAlder(add);
         add("island","id:0|1|2|3","1",a=>{SetMode("drive");Teleport(Shoulder(int.Parse(a[1])));});
         add("route","road:0|1|2|3|4|5|6|7 metres:float/0/9500","5 490",a=>{
             var r=atlas.roads[int.Parse(a[1])];float s=DevNum(a[2]);
@@ -155,7 +156,7 @@ public partial class Lab
         log.WriteLine("seed,road,island,s,x,y,z,ground,type,biome,moisture,bridge,tunnel");
         foreach(var r in atlas.roads)for(int i=0;i<r.points.Length;i++){
             var p=r.points[i];var n=atlas.Sample(p.x,p.z);float s=r.station[i];
-            log.WriteLine(FormattableString.Invariant($"{seed},{r.id},{r.island},{s:F3},{p.x:F3},{p.y:F3},{p.z:F3},{n.height:F3},{r.surface},{n.biome},{n.moisture:F2},{r.Bridge(s)},{r.Tunnel(s)}"));
+            log.WriteLine(FormattableString.Invariant($"{seed},{r.id},{r.island},{s:F3},{p.x:F3},{p.y:F3},{p.z:F3},{n.height:F3},{r.SurfaceAt(s)},{n.biome},{n.moisture:F2},{r.Bridge(s)},{r.Tunnel(s)}"));
         }
     }
 }

@@ -52,7 +52,8 @@ public partial class Lab
             for(float s=start;s<end;s+=2)path.Add(r.At(s));
         }
         bool passes=trial=="passes"||trial=="backroads";
-        if(trial=="cross"||trial=="sound"||trial=="upload"){
+        if(trial=="alder")Leg(4,60,2540);
+        else if(trial=="cross"||trial=="sound"||trial=="upload"){
             Leg(0,atlas.roads[0].length-365,atlas.roads[0].length);
             Leg(1,0,trial=="upload"?405:atlas.roads[1].length-278);
         }else{
@@ -77,7 +78,9 @@ public partial class Lab
         handbrake=true;
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
-        if(trial is "depth" or "sky" or "wild" or "body" or "soak" or "glass" or "ab" or "listen" or "film")yield return DepthTrial(trial);
+        if(trial=="alder")yield return RunCourse(trial);
+        else if(trial is "stride" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
+        else if(trial is "depth" or "sky" or "wild" or "body" or "soak" or "glass" or "ab" or "listen" or "film")yield return DepthTrial(trial);
         else if(trial=="park"){
             var begin=body.position;
             yield return new WaitForSeconds(3);
@@ -150,7 +153,7 @@ public partial class Lab
     }
 
     IEnumerator RunCourse(string trial){
-        bool fast=trial!="cross"&&trial!="sound";
+        bool fast=trial!="cross"&&trial!="sound"&&trial!="alder";
         upscale=Arg("-nipScale")=="1";cinematic=true;ApplyLook();
         ExportGraph();Course(trial);handbrake=true;cockpit=true;
         yield return Settle(160);
@@ -162,7 +165,7 @@ public partial class Lab
         AutoTarget=trial=="sound"?22:24;handbrake=false;AutoDriving=true;
         File.WriteAllText(Path.Combine(output,"initial.json"),JsonUtility.ToJson(InspectDev(),true));
         using var log=new StreamWriter(Path.Combine(output,"frames.csv"));
-        log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour,simTime,environmentMs,wildlifeMs,coatMs,marks,snow,wet,mud,flow,rut,animals,waterMs");
+        log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour,simTime,environmentMs,wildlifeMs,coatMs,marks,snow,wet,mud,flow,rut,animals,waterMs,audioMs,audioPeakMs");
         double rss=0;
         int n=0,last=0;
         while(cursor2<path.Count-6&&Time.realtimeSinceStartup-began<480){
@@ -170,7 +173,7 @@ public partial class Lab
             var p=car.position;var hit=localSite;
             var r=hit.road<0?null:atlas.roads[hit.road];
             var alloc=devAlloc.Valid&&devAlloc.Count>0?devAlloc.LastValue:-1;
-            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3},{Time.time:F3},{envMs:F4},{WildlifeMs:F4},{CoatMs:F4},{TrailCount},{snow:F3},{wet:F3},{mud:F3},{flow:F3},{rut:F3},{WildlifeCount},{WaterDetailMs:F4}"));
+            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3},{Time.time:F3},{envMs:F4},{WildlifeMs:F4},{CoatMs:F4},{TrailCount},{snow:F3},{wet:F3},{mud:F3},{flow:F3},{rut:F3},{WildlifeCount},{WaterDetailMs:F4},{motorSound.audioMs:F4},{motorSound.peakAudioMs:F4}"));
             if(cursor2>last+3){prev=Time.realtimeSinceStartup;last=cursor2;}
             if(contacts==0)stretch+=Time.deltaTime;else stretch=0;
             peak=Max(peak,deviation);

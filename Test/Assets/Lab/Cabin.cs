@@ -164,7 +164,7 @@ public partial class Lab {
   Quaternion look=Quaternion.Euler(pitch,yaw,0);
   if(mode=="walk"){
    if(input){
-    var step=Quaternion.Euler(0,yaw,0)*new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical"))*Time.deltaTime*3.4f;
+    var step=Quaternion.Euler(0,yaw,0)*Vector3.ClampMagnitude(new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical")),1)*Time.deltaTime*(IsAtlas?walkMps:3.4f);
     WalkStep(step);
    }
    eye.SetPositionAndRotation(player,look);return;

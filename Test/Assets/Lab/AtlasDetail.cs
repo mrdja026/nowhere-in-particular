@@ -42,6 +42,7 @@ public partial class Lab
         lodgeLantern.localRotation=Quaternion.Euler(on?24:-24,0,0);
     }
     void FinishLodge(Transform house){
+        FitLodge(house);
         shelter=house.GetComponentInChildren<Light>();
         lampShade=paints["Mantle"];
         var socket=atlas.marks[0].position+new Vector3(-2.30f,1.45f,.94f);

@@ -13,7 +13,10 @@ public partial class Lab
     {
         public string generator,region,gps;
         public int trailCount,boots,tyres,animals,fleeing,grazing,escapes;
-        public bool walker,glassFine;
+        public bool walker,glassFine,scans,doorClosed;
+        public int pebbles,mixMode,bedClips;
+        public string sole,stepClip;
+        public float lodBias,walkSpeed,callbackMs;
         public Vector3 leftSole,rightSole,animal;
         public float environmentMs,coatMs,wildlifeMs,vehicleMud,vehicleDirt,vehicleSnow,frost,glass,puddle,elapsedWeather;
         public int road,queue; public float station;
@@ -58,7 +61,16 @@ public partial class Lab
             terrainY=TerrainY(p.x,p.z),roadY=RoadY(p.z), cpuMs=devCPU,gpuMs=devGPU,frameMs=Time.unscaledDeltaTime*1000,
             chunkMs=chunkMs,memoryMiB=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576.0
         };
-        if(IsAtlas)InspectRegion(state);
+        if(IsAtlas){
+            InspectRegion(state);
+            state.lodBias=QualitySettings.lodBias;state.walkSpeed=walkMps;
+            state.scans=RoadMapsReady;state.pebbles=RoadScatterCount;state.doorClosed=lodgeClosed;
+            if(WalkerVisible)state.sole=SoleMaterial(LeftBoot);
+            if(motorSound){
+                state.mixMode=motorSound.solo;state.stepClip=motorSound.LastClip;
+                state.bedClips=motorSound.BedCount;state.callbackMs=motorSound.audioMs;
+            }
+        }
         return state;
     }
 
@@ -166,7 +178,7 @@ public partial class Lab
         Add("inside","","",a=>{ SetMode("walk");player=IsAtlas?atlas.marks[0].position+Vector3.up*1.65f:FindSite("cabin")+new Vector3(14,1.65f,0); });
         Add("photo","","",a=>{if(IsAtlas)DevCapture("photo");else Photo();});
         Add("capture","","",a=>DevCapture());
-        if(IsAtlas)Add("run","suite:film|listen|body|depth|wild|sky|glass|ab|soak|cross|loop|reverse|passes|backroads|views|field|brake|fault|park|survey|upload","cross",a=>StartRegionTest(a[1]));
+        if(IsAtlas)Add("run","suite:alder|stride|contact|passage|survey4|repair|film|listen|body|depth|wild|sky|glass|ab|soak|cross|loop|reverse|passes|backroads|views|field|brake|fault|park|survey|upload","cross",a=>StartRegionTest(a[1]));
         else Add("run","suite:smoke|road|bench|looks|video|suite|experiments","smoke",a=>DevStart(a[1],null,false));
         File.WriteAllText(Path.Combine(output,"catalogue.json"),JsonUtility.ToJson(catalogue,true));
     }
@@ -211,12 +223,13 @@ public partial class Lab
         GUILayout.EndHorizontal();
         GUILayout.Label($"Seed {seed}   •   {s.candidates}   •   {s.car:F1}   •   {speed:F1} m/s   •   {chunks} chunks");
         if(devPage==2&&IsAtlas)GUILayout.Label($"{s.region} / {s.biome}   R{s.road} @ {s.station:F0} m   Pending {s.queue}   {s.gps}");
+        if(IsAtlas&&devPage==2)GUILayout.Label($"Maps {s.scans}   •   scatter {s.pebbles}   •   LOD {s.lodBias:F2}   •   left {s.sole}   •   last {s.stepClip}   •   DSP {s.callbackMs:F2} ms");
         if(devPage==2) GUILayout.Label($"{graphInfo}\nRoad {s.roadY:F2} m   Terrain {s.terrainY:F2} m   Chunk {(IsAtlas?TileKey(s.car):Mathf.FloorToInt(s.car.z/80))}   {chunkMs:F2} ms");
         if(devPage==3) GUILayout.Label($"{contacts} contacts   {travel:F3} m travel   {torque:F0} Nm   {traction:F2} grip   {surface}\nGear {gear}   {rpm:F0} RPM   Fuel {fuel:F1}   Damage {damage:F1}   Manual {manual}   Lock {diff}");
         if(devPage==4) GUILayout.Label($"{hour:F2} h   {weather}   {temp:F1} °C   Wind {wind:F1}   Cloud {cloud:F1}   Precip {precip:F1}   x{rate}\nSnow {snow:F3}   Wet {wet:F3}   Mud {mud:F3}   Flow {flow:F3}   Rut {rut:F3}");
         if(devPage==5) GUILayout.Label($"{s.width} × {s.height}   {s.preset}   {s.scaling}   Shadows {shadows}   Vegetation {vegetation}\nCamera {s.camera:F1}   FOV {s.fov:F0}   Culling {cam.farClipPlane:F0} m   LOD ×{QualitySettings.lodBias:F1}");
         if(devPage==7&&IsIsland){
-            GUILayout.Label(IsAtlas?"Rime / Select a crossing or enter route ID and distance":"Silver Inlet / Choose a reproducible road position");
+            GUILayout.Label(IsAtlas?"Alder / Select a crossing or enter route ID and distance":"Silver Inlet / Choose a reproducible road position");
             if(IsAtlas){GUILayout.BeginHorizontal();for(int i=0;i<4;i++)if(GUILayout.Button(atlas.names[i]))DevCommand("island "+i);GUILayout.EndHorizontal();}
             GUILayout.BeginHorizontal();
             foreach(string name in new[]{"start","bridge","tunnel","station","fork","cabin","lake","end"})
@@ -231,7 +244,7 @@ public partial class Lab
         if(devPage==9) GUILayout.Label(DevProfileText());
         if(devPage==10) {
             GUILayout.Label(devLast??"Run smoke to create a reproduction.");
-            if(IsAtlas)GUILayout.Label("Replay a run with tools/phase3/ride.ps1 -Replay <run> in a new output folder.");
+            if(IsAtlas)GUILayout.Label("Replay a run with tools/phase4/ride.ps1 -Replay <run> in a new output folder.");
             if(devLast!=null&&GUILayout.Button("Replay export"))DevStart("",devLast,false);
         }
         GUILayout.BeginHorizontal();

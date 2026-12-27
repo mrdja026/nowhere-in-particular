@@ -9,7 +9,7 @@ public sealed class Atlas
 {
     public static float StreamBend(float v)=>v*(2.8f*Sin(v*6)-3.1f);
     public static float StreamWidth(float v)=>8.46f*(1-.44f*v+.09f*Sin(v*11));
-    public const string Version="rime.3";
+    public const string Version="alder.4";
     public readonly int seed;
     readonly float shift;
     public readonly Vector3[] centres={
@@ -26,6 +26,7 @@ public sealed class Atlas
         public float[] station;
         public float length,tunnelStart,tunnelEnd;
         public string surface;
+        public string SurfaceAt(float s)=>id==4 ? (s<160 ? "asphalt" : s>length*.5f+190 ? "dirt" : "gravel") : surface;
         public bool Bridge(float s)=>!branch && Min(s,length-s)<=235;
         public bool Tunnel(float s)=>tunnelStart>=0 && s>=tunnelStart && s<=tunnelEnd;
         public Vector3 At(float s){
@@ -165,10 +166,17 @@ public sealed class Atlas
         int i=p.island=x<0?(z<0?0:1):(z<0?3:2);
         float land=p.inland=Land(x,z);
         float n=Noise(x,z,.008f),f=Noise(x,z,.028f),g=Noise(x,z,.083f);
-        float ridge=1-Abs(Noise(x+37*f,z,.0038f)-.5f)*1.84f;
+        // Deform broad ridgelines along a common strike. Smaller drainage folds
+        // expose benches in the sides without repeating a point on every cell.
+        float spine=Noise(x+46*n,z+34*f,.0021f);
+        float ridge=1-Abs(spine-.47f)*1.62f;
         float high=Fade(45,365,land+70*(f-.5f));
         float h=4+13*n+4*f+1.6f*g+high*(i==1?164:i==0?108:i==2?78:57)*(ridge*ridge*.75f+.47f*n)*(.78f+.52f*Noise(x,z,.0014f));
-        h+=(4+high*20)*(g-.5f)+6*(f-.5f);
+        float fold=Noise(x+51*spine+9*f,z*.59f+37*n,.013f);
+        float channel=Fade(.128f,.014f,Abs(fold-.51f))*Fade(.31f,.75f,n);
+        h+=high*((f-.5f)*7+(g-.5f)*3+13*(fold-.5f)-14*channel)+2*(g-.5f);
+        float bed=h/9+x*.006f-z*.003f+f*.25f;
+        h+=high*(Fade(.32f,.69f,Repeat(bed,1))-Repeat(bed,1))*3.8f;
         if(i==2)h=Lerp(h,Floor(h/13)*13+13*Fade(.25f,.82f,Repeat(h/13,1)),.68f);
         h=Lerp(-10,h,Fade(-35,57,land+17*(g-.5f)));
         float ceiling=Ceiling(x,z);
@@ -182,8 +190,13 @@ public sealed class Atlas
             float shoulder=road.Tunnel(s)?10:8;
             float bench=p.gradeY-.17f-.026f*Max(0,p.distance-4);
             float grade=Lerp(bench,Min(bench,h-1),bridge);
-            float blend=Fade(shoulder,shoulder+29,p.distance);
-            h=Lerp(grade,h,blend);
+            // Keep the wheel envelope and departures clear. A shallow swale on
+            // the cut side drains to an irregular toe. The fill side runs out.
+            float toe=Fade(6,8.6f,p.distance)*Fade(12,8.6f,p.distance);
+            float cut=Fade(0,16,h-grade)*(1-bridge);
+            float away=road.branch?Fade(40,80,Min(s,road.length-s)):Fade(350,445,seat);
+            float blend=Fade(shoulder+away*(5*f-2),shoulder+29+8*n,p.distance);
+            h=Lerp(grade-toe*cut*away*(.18f+.29f*f),h,blend);
         }
         float r=Dist(marks[i].position,x,z);
         p.pad=r;

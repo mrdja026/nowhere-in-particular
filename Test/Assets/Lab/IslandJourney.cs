@@ -10,7 +10,7 @@ public partial class Lab {
  float raiseLens,forecast,hintUntil;
  bool exposing,writing,hud=true;
  string journey;
- public string Album=>Arg("-nipAlbum")??(IsAtlas&&DevBusy?Path.Combine(output,"prints"):Path.Combine(Application.persistentDataPath,IsAtlas?"Rime":"Silver Inlet","Prints"));
+ public string Album=>Arg("-nipAlbum")??(IsAtlas&&DevBusy?Path.Combine(output,"prints"):Path.Combine(Application.persistentDataPath,IsAtlas?"Alder":"Silver Inlet","Prints"));
  void InitIsland(){
   if(!int.TryParse(Arg("-nipSeed"),out seed))seed=Application.isEditor||Arg("-nipRun")!=null?711:UnityEngine.Random.Range(1,99999);
   cam.nearClipPlane=.022f;
@@ -41,7 +41,7 @@ public partial class Lab {
    Weather(weather=="clear"?"rain":weather=="rain"&&seed%2==0?"fog":"clear");forecast=75+Mathf.Repeat(seed,61);
   }
   var p=car.position;
-  if(IsAtlas)RegionTick(p);
+  if(IsAtlas){RegionTick(p);TickLodge();}
   else if(!DevBusy||AutoDriving){
    var d=p.x-RoadX(p.z);
    surface=snow>.24f?"snow":Mathf.Abs(d)<3.5f?"asphalt":Mathf.Abs(d-Branch(p.z))<3?"gravel":wet>.36f?"mud":"dirt";
@@ -135,6 +135,7 @@ public partial class Lab {
   hover=tool=="none"?PickControl(Input.GetMouseButton(1)?new Vector2(Screen.width*.5f,Screen.height*.5f):(Vector2)Input.mousePosition):null;
   if(Key(KeyCode.E)||Input.GetMouseButtonDown(0)){
    if(IsAtlas&&AtSwitch){SetLantern(!lanternOn);Foley("lights");}
+   else if(IsAtlas&&ByDoor)ToggleLodge();
    else if(tool=="camera")TakePlate();
    else if(tool!="none"){if(Vector3.Distance(player,car.position)<4){Interact(tool);Foley("gear");}else Note("Stand beside the vehicle");}
    else if(hover!=null)RequestCab(hover);

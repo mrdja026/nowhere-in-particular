@@ -305,6 +305,7 @@ public partial class Lab
         generationTime=(float)((Watch.GetTimestamp()-start)*1000.0/Watch.Frequency);
         if(lastDraw==Time.frameCount)return;
         lastDraw=Time.frameCount;
+        UpdateRoadWeather();
         if(vegetation&&canopyEnabled)Skyline(pos);
         if((pos-atlas.pool).sqrMagnitude<420*420)FirBatch(fernStone,fernBasalt,waterfallRock);
         foreach(var t in nearTiles.Values){

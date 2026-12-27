@@ -1,0 +1,9 @@
+Alder road and scree materials, via Poly Haven
+CC0 1.0 Universal. https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+Asphalt 02 by Rob Tuytel https://polyhaven.com/a/asphalt_02
+Rocks Ground 01 by Rob Tuytel https://polyhaven.com/a/rocks_ground_01
+Gravelly Sand by Dario Barresi https://polyhaven.com/a/gravelly_sand
+Gravel Road by Amal Kumar https://polyhaven.com/a/gravel_road
+Gravel by Dimitrios Savva https://polyhaven.com/a/gravel
+Original albedo, OpenGL normal and roughness maps. In-game tint, layering and weather.

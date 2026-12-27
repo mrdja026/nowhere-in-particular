@@ -1,0 +1,322 @@
+[
+  {
+    "id": "asphalt_02_diff",
+    "author": "Rob Tuytel",
+    "widthM": 3,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/asphalt_02",
+    "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/asphalt_02_diff.jpg",
+    "player": "Test/Assets/Resources/Cutbank/asphalt_02_diff.jpg",
+    "meanChannelValues": [
+      90.44491291046143,
+      89.80485248565674,
+      84.55150604248047
+    ],
+    "importer": "sRGB",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "asphalt_02_nor_gl",
+    "author": "Rob Tuytel",
+    "widthM": 3,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/asphalt_02",
+    "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/asphalt_02_nor_gl.jpg",
+    "player": "Test/Assets/Resources/Cutbank/asphalt_02_nor_gl.jpg",
+    "meanChannelValues": [
+      126.67682933807373,
+      126.95827007293701,
+      247.60550594329834
+    ],
+    "importer": "linear tangent normal",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "asphalt_02_rough",
+    "author": "Rob Tuytel",
+    "widthM": 3,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/asphalt_02",
+    "sha256": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/asphalt_02_rough.jpg",
+    "player": "Test/Assets/Resources/Cutbank/asphalt_02_rough.jpg",
+    "meanChannelValues": [
+      196.43054676055908
+    ],
+    "importer": "linear alpha from grayscale, inverted HDRP smoothness remap",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravelly_sand_diff",
+    "author": "Dario Barresi",
+    "widthM": 2.5,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravelly_sand",
+    "sha256": "bc1624594ce807f04eaa023f6f9df93ffefd20904570cd46ca302b954ef80eec",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_diff_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravelly_sand_diff.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravelly_sand_diff.jpg",
+    "meanChannelValues": [
+      145.77816200256348,
+      110.57401847839355,
+      76.1317024230957
+    ],
+    "importer": "sRGB",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravelly_sand_nor_gl",
+    "author": "Dario Barresi",
+    "widthM": 2.5,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravelly_sand",
+    "sha256": "7ccb08525d46520a6d00262f4f73483b3569cc6cbc2908da069f033290d1c2f8",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_nor_gl_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravelly_sand_nor_gl.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravelly_sand_nor_gl.jpg",
+    "meanChannelValues": [
+      128.74382972717285,
+      127.00669479370117,
+      228.03199195861816
+    ],
+    "importer": "linear tangent normal",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravelly_sand_rough",
+    "author": "Dario Barresi",
+    "widthM": 2.5,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravelly_sand",
+    "sha256": "57188f62c17950f96a5f2b8ce11bc9776e2b5bff8eff5c903402d89553ba3654",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_rough_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravelly_sand_rough.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravelly_sand_rough.jpg",
+    "meanChannelValues": [
+      201.066312789917
+    ],
+    "importer": "linear alpha from grayscale, inverted HDRP smoothness remap",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravel_road_diff",
+    "author": "Amal Kumar",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravel_road",
+    "sha256": "bccbb077a825bdd0eb6f607939578a6ee549822824278fb3a828f6eed3d05d45",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_road/gravel_road_diff_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravel_road_diff.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravel_road_diff.jpg",
+    "meanChannelValues": [
+      121.24228858947754,
+      88.33253574371338,
+      63.5248384475708
+    ],
+    "importer": "sRGB",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravel_road_nor_gl",
+    "author": "Amal Kumar",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravel_road",
+    "sha256": "0920996cab9f2d62a2eb73a3589804527aa0273c4ca61b9f526ce4cba37edebc",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_road/gravel_road_nor_gl_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravel_road_nor_gl.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravel_road_nor_gl.jpg",
+    "meanChannelValues": [
+      127.5385799407959,
+      127.56757640838623,
+      249.40468883514404
+    ],
+    "importer": "linear tangent normal",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravel_road_rough",
+    "author": "Amal Kumar",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravel_road",
+    "sha256": "de602a8ce72aea4ef931b25c9b15fb5e38636bfb32c7df91d0656f7aace193b0",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_road/gravel_road_rough_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravel_road_rough.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravel_road_rough.jpg",
+    "meanChannelValues": [
+      244.99087142944336
+    ],
+    "importer": "linear alpha from grayscale, inverted HDRP smoothness remap",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravel_diff",
+    "author": "Dimitrios Savva",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravel",
+    "sha256": "9f668e7926d2e8347eddc9090360da26848b55a12ba306e332cd08ac98c534cf",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel/gravel_diff_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravel_diff.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravel_diff.jpg",
+    "meanChannelValues": [
+      80.12754440307617,
+      62.276753425598145,
+      43.7656888961792
+    ],
+    "importer": "sRGB",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravel_nor_gl",
+    "author": "Dimitrios Savva",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravel",
+    "sha256": "c991b6a99a0f29c5096d2d502b33a8bd98ff643c536987427ef31276c6183f04",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel/gravel_nor_gl_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravel_nor_gl.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravel_nor_gl.jpg",
+    "meanChannelValues": [
+      127.65876007080078,
+      127.81929016113281,
+      223.55357360839844
+    ],
+    "importer": "linear tangent normal",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "gravel_rough",
+    "author": "Dimitrios Savva",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/gravel",
+    "sha256": "169e7d0d78cec8bbe271dfa80ed6d639a1d4bdcb042a7e274a52c0a80f707bda",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel/gravel_rough_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/gravel_rough.jpg",
+    "player": "Test/Assets/Resources/Cutbank/gravel_rough.jpg",
+    "meanChannelValues": [
+      238.67255973815918
+    ],
+    "importer": "linear alpha from grayscale, inverted HDRP smoothness remap",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "rocks_ground_01_diff",
+    "author": "Rob Tuytel",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/rocks_ground_01",
+    "sha256": "294214908cbb1785125954ac5e631cb12ad05f2c2960458cf5fc485799841294",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_01/rocks_ground_01_diff_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/rocks_ground_01_diff.jpg",
+    "player": "Test/Assets/Resources/Cutbank/rocks_ground_01_diff.jpg",
+    "meanChannelValues": [
+      135.21035861968994,
+      124.9301290512085,
+      109.82987117767334
+    ],
+    "importer": "sRGB",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "rocks_ground_01_nor_gl",
+    "author": "Rob Tuytel",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/rocks_ground_01",
+    "sha256": "3e4b405b57d3515169e585e005a0b8d6155a169350e6190124669ca6ed334c51",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_01/rocks_ground_01_nor_gl_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/rocks_ground_01_nor_gl.jpg",
+    "player": "Test/Assets/Resources/Cutbank/rocks_ground_01_nor_gl.jpg",
+    "meanChannelValues": [
+      141.84292221069336,
+      148.36174392700195,
+      228.93866729736328
+    ],
+    "importer": "linear tangent normal",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  },
+  {
+    "id": "rocks_ground_01_rough",
+    "author": "Rob Tuytel",
+    "widthM": 2,
+    "license": "CC0-1.0",
+    "licenseURL": "https://polyhaven.com/license",
+    "accessed": "2026-12-27",
+    "item": "https://polyhaven.com/a/rocks_ground_01",
+    "sha256": "cfdf41c4c78634f7fa11666ec39c190eb5f48880efe073fb20e9f243cb4e7398",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rocks_ground_01/rocks_ground_01_rough_1k.jpg",
+    "source": "evidence/phase4/cutbank/material2/rocks_ground_01_rough.jpg",
+    "player": "Test/Assets/Resources/Cutbank/rocks_ground_01_rough.jpg",
+    "meanChannelValues": [
+      196.1462516784668
+    ],
+    "importer": "linear alpha from grayscale, inverted HDRP smoothness remap",
+    "edits": "None. 1024 square source JPEG, Unity compressed mipmaps, trilinear, aniso 8. Layer gain in RoadFinish.cs.",
+    "credit": "Optional, see NOTICE.txt",
+    "review": "Reports/Phase4/Road.md"
+  }
+]

@@ -14,6 +14,71 @@ public partial class Lab
         readonly List<Vector3> collider=new();
         readonly List<int> triangles=new();
 
+        // Shared cross-section vertices keep lighting continuous through bends.
+        readonly List<Color32> layers=new();
+        int previousRow=-1;
+        static readonly float[] branchX={0,.11f,.22f,.34f,.46f,.69f,.84f,.93f,1};
+        static readonly float[] trunkX={0,.067f,.54f,1.42f,2.51f,3.48f,3.60f,3.81f,4.25f};
+        int RoadRow(CrossCut cut,System.Func<Vector3,bool,Vector3> clip){
+            int first=pos.Count;
+            for(int k=-9;k<=9;k++){
+                int i=Mathf.Abs(k);
+                float sign=k<0?-1:1;
+                float x=i>=8?cut.Edge(sign):sign*(cut.spur?branchX[i]*cut.width:trunkX[i]);
+                var p=clip(i==9?cut.Bank(sign):cut.Point(x),false);
+                pos.Add(p);
+                // World scale, rotated away from the major grid axes. The low
+                // frequency warp breaks rows without stretching the local stones.
+                uv.Add(new Vector2(.8f*p.x+.6f*p.z+.19f*Mathf.Sin(.27f*p.z),
+                    -.6f*p.x+.8f*p.z+.21f*Mathf.Cos(p.x*.21f)));
+                layers.Add(cut.Mixture(x,sign));
+            }
+            return first;
+        }
+        List<int> Cells(Material m){
+            if(!panels.TryGetValue(m,out var list))panels[m]=list=new List<int>();
+            return list;
+        }
+        public void Surface(CrossCut a,CrossCut b,System.Func<Vector3,bool,Vector3> clip,
+            Material finish,bool gate,bool continuous,int j){
+            int last=previousRow<0?RoadRow(a,clip):previousRow;
+            int next=previousRow=RoadRow(b,clip);
+            var bed=Cells(finish);
+            bool sealedRoad=!a.spur;
+            int patch=(int)(a.at.s/151);
+            bool repair=sealedRoad&&!continuous&&(a.at.s-151*patch)<4&&patch%3!=1;
+            for(int k=-9;k<9;k++){
+                int l=last+k+9,r=next+k+9;
+                if((pos[l]-pos[r]).sqrMagnitude<1e-9f&&(pos[l+1]-pos[r+1]).sqrMagnitude<1e-9f)continue;
+                if((pos[l]-pos[l+1]).sqrMagnitude<1e-9f&&(pos[r]-pos[r+1]).sqrMagnitude<1e-9f)continue;
+                bool edge=k==5||k==-6&&!gate;
+                bool center=(k==-1||k==0)&&(continuous||j%6<2);
+                if(sealedRoad&&(edge||center)){
+                    // A different blend attribute only on the thin paint itself.
+                    int index=pos.Count;
+                    void PaintAt(int i,float station){
+                        float value=.53f+.39f*Mathf.PerlinNoise(14+k,station*.37f);
+                        pos.Add(pos[i]);uv.Add(uv[i]);layers.Add(new Color(0,0,.25f+.5f*value,1));
+                    }
+                    PaintAt(l,a.at.s);PaintAt(r,b.at.s);PaintAt(r+1,b.at.s);PaintAt(l+1,a.at.s);
+                    Split(Cells(center?oldYellow:oldWhite),index);
+                }else{
+                    int lane=patch%2==0?k:-k-1;
+                    var list=repair&&lane>=2&&lane<=3?Cells(chipSeal):bed;
+                    list.Add(l);list.Add(r);list.Add(r+1);list.Add(r+1);list.Add(l+1);list.Add(l);
+                }
+            }
+            for(int sign=-1;sign<=1;sign+=2){
+                var x=clip(a.Point(a.Edge(sign)),true);
+                var y=clip(b.Point(b.Edge(sign)),true);
+                var z=clip(a.Point(0),true);var w=clip(b.Point(0),true);
+                if(sign<0)Solid(x,y,w,z);else Solid(z,w,y,x);
+                // Carry wheel support into the bank, beneath terrain height.
+                var v=clip(a.Bank(sign),true);var u=clip(b.Bank(sign),true);
+                if(sign<0)Solid(v,u,y,x);else Solid(x,y,u,v);
+            }
+        }
+
         public void Face(Material m,Vector3 a,Vector3 b,Vector3 c,Vector3 d)
         {
             // Project onto the dominant axis so the tunnel cheeks and abutments
@@ -23,7 +88,7 @@ public partial class Lab
             float x=Mathf.Abs(normal.x),z=Mathf.Abs(normal.z);
             bool floor=Mathf.Abs(normal.y)>=Mathf.Max(x,z);
             void Add(Vector3 p){
-                pos.Add(p);
+                pos.Add(p);layers.Add(Color.white);
                 uv.Add(floor?new Vector2(p.x,p.z):new Vector2(x>z?p.z:p.x,p.y));
             }
             int n=pos.Count;
@@ -61,6 +126,7 @@ public partial class Lab
                 mesh.SetTriangles(p.Value,k++,false);
             }
             mesh.RecalculateNormals();mesh.RecalculateBounds();
+            if(previousRow>=0){mesh.SetColors(layers);mesh.RecalculateTangents();mesh.UploadMeshData(true);}
             owner.KeepMesh(mesh);
             var solid=new Mesh{name=name+" • collision"};
             solid.SetVertices(collider);solid.SetTriangles(triangles,0);
@@ -72,7 +138,7 @@ public partial class Lab
             o.AddComponent<MeshRenderer>().sharedMaterials=mats;
             for(int j=0;j<mats.Length;j++){
                 var m=mats[j];
-                if(m==owner.gravel||m==owner.asphalt||m==owner.yellowLine||m==owner.whiteLine||
+                if(owner.RoadLayer(m)||m==owner.gravel||m==owner.asphalt||m==owner.yellowLine||m==owner.whiteLine||
                    m.name=="Burnt sand"||m.name=="Scree"||m.name=="Rutted wheel line"||m.name.StartsWith("Granular ice"))
                     owner.snowDecks.Add((mesh,j,mesh.bounds.center));
             }
@@ -91,6 +157,7 @@ public partial class Lab
 
     void BuildStraits()
     {
+        StartRoadFinish();
         Material Aggregate(string name,Color color,float scale,float smooth=.19f){
             var material=Paint(name,color,smooth);
             FernMap(material,"Shingle",scale);
@@ -118,6 +185,9 @@ public partial class Lab
         const float half=4.25f;
         foreach(var road in atlas.roads){
             bool spur=road.branch;
+            bool pilot=AlderRoad(road.id);
+            var random=new System.Random(unchecked(seed*8191+road.id*113));
+            GravelPocket stones=null;
             var trunk=atlas.roads[road.island];
             var pointCount=road.points.Length;
             var a=new Section(road,0);
@@ -160,7 +230,17 @@ public partial class Lab
                 }
                 bool waterSpan=road.Bridge(s);
                 bool tunnel=road.Tunnel(s);
-                if(spur){
+                if(pilot){
+                    bool gate=Mathf.Abs(end-Strait.Fork)<19||Bay(s)>0;
+                    var start=new CrossCut(road,a,RoadHalfWidth(road,a.s),spur?0:Bay(a.s));
+                    var finish=new CrossCut(road,b,RoadHalfWidth(road,b.s),spur?0:Bay(b.s));
+                    batch.Surface(start,finish,Clip,road.id==5?highLane:packedLane,gate,waterSpan||tunnel,j);
+                    if((j-1)%80==0){
+                        stones=new GravelPocket{center=road.At(Mathf.Min(road.length,a.s+80))};
+                        gravelPatches.Add(stones);
+                    }
+                    ScatterStone(stones,start,finish,random);
+                }else if(spur){
                     var path=road.id==6?dirt:road.id==5?track:gravel;
                     if(road.id==5){
                         float fraction=Mathf.InverseLerp(31,60,road.At(s).y-3*Mathf.Sin(s*.064f));
@@ -272,9 +352,11 @@ public partial class Lab
                         float h=spur?-.085f:0;
                         var l=Clip(a.At(x,h));var r=Clip(b.At(y,h));
                         var g=Clip(b.At(y+.63f*sign,-.29f));var f=Clip(a.At(x+.63f*sign,-.29f));
-                        if(sign>0)batch.Face(gravel,l,r,g,f);else batch.Face(gravel,f,g,r,l);
+                        if(!pilot){
+                            if(sign>0)batch.Face(gravel,l,r,g,f);else batch.Face(gravel,f,g,r,l);
+                        }
                         if(open)continue;
-                        if(j%12==0){
+                        if(pilot?(spur?road.id==5&&j%43==0:j%29==0):j%12==0){
                             Pillar(whiteLine,sign*(w+.55f),-.54f,.79f,.113f,.153f);
                             Pillar(zinc,sign*(w+.55f),.41f,.665f,.119f,.164f);
                             Pillar(enamel,sign*(w+.55f),.49f,.585f,.122f,.181f);
