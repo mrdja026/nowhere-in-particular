@@ -71,7 +71,7 @@ public partial class Lab {
   Leaf("bonnet","Bonnet",new Vector3(0,1.24f,.715f),Vector3.left*58,new Vector3(0,1.26f,2.08f));
   Leaf("boot","Tailgate",new Vector3(.633f,1,-2.045f),Vector3.down*87,new Vector3(-.496f,1.12f,-2.075f));
   tailGlow=Paint("Kestrel ruby",new Color(.76f,.043f,.018f),.66f);
-  lampGlow=Paint("Kestrel fluted crystal",new Color(.95f,.87f,.64f),.7f);
+  lampGlow=Paint("Kestrel fluted crystal",new Color(.96f,.97f,.945f),.7f);
   for(int i=0;i<2;i++){
    int side=i*2-1;
    LampLens("Stop lens",car,new Vector3(.743f*side,.920f,-2.078f),.096f,tailGlow,true);

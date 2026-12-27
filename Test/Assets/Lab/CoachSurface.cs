@@ -38,11 +38,10 @@ public partial class Lab
             m.SetColor("_BaseColor",tint);m.SetFloat("_NormalScale",.39f);
             SetPolish(m,0);
         }else if(tag[6]=='g'){
-            m=new Material(Resources.Load<Material>("Coach/CoachGlass")){name="Laminated "+tag};
-            var alpha=tag=="709399g"?.09f:.215f;
-            m.SetColor("_BaseColor",new Color(.088f,.166f,.174f,alpha));
-            m.SetFloat("_Smoothness",.965f);
-            m.SetFloat("_EnableBlendModePreserveSpecularLighting",1);
+            m=Arg("-finish")=="plain" ? new Material(Resources.Load<Material>("Coach/CoachGlass")) :
+                new Material(Resources.Load<Shader>("Coach/Triplex"));
+            m.name="Laminated "+tag;
+            if(m.HasProperty("_Transmission"))m.SetFloat("_Transmission",tag=="709399g"?.921f:.83f);
         }else{
             bool chrome=tag[6]=='m',metal=tag[6]=='s';
             m=Paint(key,tint,chrome?.79f:metal?.47f:.315f,chrome?.93f:metal?.57f:0);
@@ -56,8 +55,8 @@ public partial class Lab
         m.SetFloat("_Smoothness",.62f+rain*.27f);
         if(!m.IsKeywordEnabled("_MASKMAP"))return;
         m.SetFloat("_SmoothnessRemapMin",.105f+.34f*rain);
-        m.SetFloat("_SmoothnessRemapMax",.828f+.146f*rain);
-        m.SetFloat("_CoatMask",.39f+.52f*rain);
+        m.SetFloat("_SmoothnessRemapMax",.887f+.101f*rain);
+        m.SetFloat("_CoatMask",.59f+.38f*rain);
     }
 
     // The input is unindexed triangle soup. Keep the UV seams but average

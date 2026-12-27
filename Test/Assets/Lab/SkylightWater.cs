@@ -72,8 +72,8 @@ public partial class Lab {
                 float cleavage=PerlinNoise(width*.35f+81,level*.167f+3);
                 float split=PerlinNoise(width*.038f+17,level*.33f+29);
                 float flute=PerlinNoise(width*.266f+34,.038f*level+.56f*mantle);
-                float bed=Repeat(level*.225f+.51f*split+.15f*Sin(width*.105f),1);
-                float relief=.42f+3.1f*mantle+2.24f*flute+1.1f*cleavage;
+                float bed=Repeat(level*.153f+1.35f*split+.49f*Sin(width*.129f)+.061f*width,1);
+                float relief=-1.34f+4.21f*mantle+3.73f*flute+1.36f*cleavage+1.75f*Sin(5.2f*a);
                 relief+=1.3f*(SmoothStep(0,1,InverseLerp(.24f,.67f,bed))-bed);
                 relief+=.94f*SmoothStep(0,1,InverseLerp(.44f,.57f,split));
                 // Slot scars interrupt ledges. Mix vertical and horizontal
@@ -99,14 +99,14 @@ public partial class Lab {
             var delta=points[i]-atlas.pool;
             float a=Atan2(Vector3.Dot(delta,side),Vector3.Dot(delta,atlas.drain));
             float depth=Vector3.Dot(delta,atlas.drain*Cos(a)+side*Sin(a));
-            uv[i]=new Vector2(a*7.4f+.083f*depth,.181f*delta.y+.077f*depth);
+            uv[i]=new Vector2(a*6.4f+.171f*depth+.24f*Sin(a*9+.4f*delta.y),.143f*delta.y+.127f*depth+.41f*Sin(a*6));
             var broad=-(atlas.drain*Cos(a)+side*Sin(a))+Vector3.up*.28f;
             normals[i]=Vector3.Lerp(normals[i],broad,.23f).normalized;
         }
         mesh.normals=normals;
         mesh.uv=uv;
         mesh.RecalculateTangents();
-        var stone=SilvaMaterial("Spray-touched greywacke","Talus",new Color(1.61f,1.67f,1.68f));
+        var stone=SilvaMaterial("Spray-touched greywacke","Talus",new Color(.83f,.87f,.89f));
         var basin=new Sector{root=archipelago};
         WorldMesh(basin,mesh.name,mesh,new[]{stone},false);
         regionMeshes.AddRange(basin.owned);

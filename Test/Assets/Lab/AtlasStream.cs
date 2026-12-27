@@ -45,7 +45,7 @@ public partial class Lab
         public Material mat;
         Texture2D image;
         Vector3[] points;
-        Vector2[] tex;
+        Vector2[] tex,grain;
         Vector3[] normals;
         Color32[] pigment;
         int size,res;
@@ -80,7 +80,7 @@ public partial class Lab
             var rock=Color.Lerp(new Color(.172f,.169f,.163f),new Color(.587f,.578f,.555f),.56f*strata+.44f*a);
             rock*=.91f+.22f*pocket;
             var dune=Color.Lerp(new Color(.62f,.31f,.185f),new Color(.937f,.718f,.443f),a);
-            float band=.5f+.5f*Sin(p.y*.83f+.026f*p.x+2*a);
+            float band=.27f+.19f*Sin(p.y*.63f+.054f*p.x+4*a+1.5f*pocket)+.39f*strata+.21f*pocket;
             var cliff=Color.Lerp(new Color(.388f,.172f,.115f),new Color(.788f,.427f,.244f),band);
             var mix=(grass* (s.forest+s.coast)+Color.Lerp(grass,rock,.64f)*s.alpine+new Color(.83f,.903f,.965f)*s.snow+dune*s.desert);
             mix=Color.Lerp(mix,Color.Lerp(rock,cliff,s.desert),stone);
@@ -144,7 +144,7 @@ public partial class Lab
                     if(up<.74f){
                         // A steep face spans several vertical metres per texel.
                         // Sample fractured bedding in height as well as plan.
-                        float seam=Repeat(h*.265f+px*.036f-pz*.021f+.47f*rough,1);
+                        float seam=Repeat(h*.215f+px*.042f-pz*.067f+.61f*rough,1);
                         float cleavage=SmoothStep(.46f,1,InverseLerp(.018f,.34f,seam));
                         c*=Lerp(cleavage*(.90f+.36f*PerlinNoise(px*.38f+h*.26f,pz*.19f)),1,InverseLerp(.18f,.74f,up));
                     }
@@ -157,10 +157,20 @@ public partial class Lab
                 }
                 c.a=1;t.pigment[i+res*j]=c;
             }
-            if(fine){t.CutFaces(sites);t.Scatter(map);}
+            if(fine){t.MapGrain();t.CutFaces(sites);t.Scatter(map);}
             else t.Canopy(map);
             t.elapsed=(float)timer.Elapsed.TotalMilliseconds;
             return t;
+        }
+        void MapGrain(){
+                grain=new Vector2[points.Length];
+                for(int i=0;i<grain.Length;i++){
+                    var p=points[i];
+                    float scarp=Clamp01((.93f-normals[i].y)*3);
+                    float warp=.48f*Sin(.29f*p.x+.52f*p.z)+.33f*Sin(.58f*p.y+.21f*p.z);
+                    grain[i]=new Vector2(p.x-x*Span+.43f*p.y+warp*scarp,
+                        p.z-z*Span+.73f*p.y-.61f*warp*scarp)*.5f;
+                }
         }
         public void Prepare(Lab lab,bool detailed){
             root=new GameObject((detailed?"Bank ":"Headland ")+key).transform;
@@ -174,15 +184,7 @@ public partial class Lab
             if(detailed){
                 // Preserve UV0 for per-tile pigment and snow. Project the 2 m
                 // scan obliquely into UV1 so a cutting has vertical detail.
-                var grain=new Vector2[points.Length];
-                for(int i=0;i<grain.Length;i++){
-                    var p=points[i];
-                    float scarp=Clamp01((.93f-normals[i].y)*3);
-                    float warp=.48f*Sin(.29f*p.x+.52f*p.z)+.33f*Sin(.58f*p.y+.21f*p.z);
-                    grain[i]=new Vector2(p.x-x*Span+.43f*p.y+warp*scarp,
-                        p.z-z*Span+.73f*p.y-.61f*warp*scarp)*.5f;
-                }
-                mesh.uv2=grain;
+                mesh.uv2=grain;grain=null;
                 mat.SetFloat("_UVDetail",1);
                 mat.SetFloat("_LinkDetailsWithBase",0);
                 mat.SetVector("_UVDetailsMappingMask",new Vector4(0,1,0,0));
@@ -217,8 +219,9 @@ public partial class Lab
             // until the next slice has attached the trunk proxies as well.
             if(supported)return;
             driftMask=new Texture2D(res,res,TextureFormat.RGBA32,true,false){wrapMode=TextureWrapMode.Clamp};
-            driftMask.SetPixels32(crust);driftMask.Apply(true,true);crust=null;
+            driftMask.SetPixelData(crust,0);driftMask.Apply(true,true);crust=null;
             driftCover=CoatMaterial("Trapped snow",driftMask,.88f);
+            driftCover.SetColor("_BaseColor",new Color(.92f,.95f,1));
             driftCover.SetFloat("_Smoothness",.26f);
             root.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
             supported=true;
@@ -237,7 +240,7 @@ public partial class Lab
         }
         public void Dispose(){
             if(root){root.gameObject.SetActive(false);Destroy(root.gameObject);}
-            if(face)Destroy(face);
+            if(face)Destroy(face);if(exposedRock)Destroy(exposedRock);
             if(driftMask)Destroy(driftMask);if(driftCover)Destroy(driftCover);
             if(support)Destroy(support);Destroy(mesh);Destroy(image);Destroy(mat);
         }
@@ -372,12 +375,16 @@ public partial class Lab
         if(lastDraw==Time.frameCount)return;
         lastDraw=Time.frameCount;
         UpdateRoadWeather();
+        if(vegetation)GeometryUtility.CalculateFrustumPlanes(cam,viewPlanes);
         if(vegetation&&canopyEnabled)Skyline(pos);
         if((pos-atlas.pool).sqrMagnitude<420*420)FirBatch(fernStone,fernBasalt,waterfallRock);
         foreach(var t in nearTiles.Values){
             var delta=pos-t.center;
             TintBank(t);
-            if(vegetation)DrawBotany(t,Sqrt(delta.x*delta.x+delta.z*delta.z));
+            if(vegetation){
+                float distance=Sqrt(delta.x*delta.x+delta.z*delta.z);
+                if(InSight(t,distance))DrawBotany(t,distance);
+            }
         }
         if(mantle[0]){
             foreach(var d in snowDecks){
@@ -389,6 +396,14 @@ public partial class Lab
             asphalt.SetColor("_BaseColor",Color.Lerp(asphaltColor*(1-.26f*wet),new Color(.78f,.82f,.865f),snow));
             asphalt.SetFloat("_Smoothness",Lerp(.17f,.73f,wet));
         }
+    }
+    readonly Plane[] viewPlanes=new Plane[6];
+    bool InSight(Tile t,float distance){
+        // Mirror/probe far bounds plus tile diagonal, sway and shadow range.
+        if(distance<350 || !cam)return true;
+        Bounds b=t.mesh.bounds;
+        b.Expand(new Vector3(45,96,45));
+        return GeometryUtility.TestPlanesAABB(viewPlanes,b);
     }
     bool canopyEnabled=true;
     readonly Matrix4x4[] skylineBatch=new Matrix4x4[511];
@@ -404,7 +419,7 @@ public partial class Lab
             if(!horizonTiles.TryGetValue(Key2(i,j),out var tile)||tile.skyline==null)continue;
             Vector3 d=tile.center-eye;
             float dist=Sqrt(d.x*d.x+d.z*d.z);
-            if(dist>=790)continue;
+            if(dist>=790||!InSight(tile,dist))continue;
             float sink=SmoothStep(0,28,InverseLerp(618,790,dist));
             foreach(var tree in tile.skyline){
                 skylineBatch[count]=tree;skylineBatch[count].m13-=sink;

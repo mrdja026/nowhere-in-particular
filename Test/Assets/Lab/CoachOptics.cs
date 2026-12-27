@@ -9,6 +9,19 @@ public partial class Lab
     float lastExposureHour;
     int glassDelay;
 
+    void WindowLight(bool inside)
+    {
+        if(!atelierSky||!atelierSun)return;
+        bool valid=roadside && roadside.enabled && roadside.texture;
+        if(valid)Shader.SetGlobalTexture("_WindowView",roadside.texture);
+        float light=Pow(2,atelierSky.exposure.value);
+        var sky=atelierSky.middle.value.linear*light;
+        var top=atelierSky.top.value.linear*light;
+        var sun=-atelierSun.transform.forward;
+        Shader.SetGlobalVector("_WindowSky",new Vector4(sky.r,sky.g,sky.b,valid?1:0));
+        Shader.SetGlobalVector("_WindowTop",new Vector4(top.r,top.g,top.b,inside?0:1));
+        Shader.SetGlobalVector("_WindowSun",new Vector4(sun.x,sun.y,sun.z,atelierSun.intensity*.0014f));
+    }
     void ReflectionAtRest()
     {
         // World-fixed while parked. Never drag a capture of the previous
@@ -51,7 +64,7 @@ public partial class Lab
     }
 
     // Shallow pressed reflector with vertical flutes and radial optical rings.
-    // Tangents are explicit so both lamp sizes can share one curved lens.
+    // Tangents follow the disc so both lamp sizes can share one curved lens.
     static Mesh optic;
     static Texture2D silvering;
     static Transform LampLens(string name,Transform frame,Vector3 where,float diameter,Material m,bool rear)
@@ -82,9 +95,10 @@ public partial class Lab
             for(int x=0;x<pixels;x++){
                 float u=(x-128)/128f,v=(y-128)/128f,r=Sqrt(u*u+v*v);
                 float cell=Repeat(u*10+.06f*Floor(v*6),1);
-                float mirror=.52f+.22f*Cos((r-.36f)*6)+.19f*cell+.08f*Sin(v*47);
+                float mirror=.76f+.20f*Cos((r-.36f)*6)+.12f*cell+.075f*Sin(v*47);
                 float value=mirror+.24f*Pow(Abs(Sin(PI*cell)),9)+.20f*Cos(115*r)*InverseLerp(.63f,.93f,r);
-                if(r<.16f)value=.98f;
+                if(r<.16f)value=.5f+3*r;
+                if(Abs(v-.24f)<.038f||Abs(u+.29f)<.03f)value=1;
                 if(r>.948f)value=.36f;
                 silvering.SetPixel(x,y,new Color(value,value,value));
             }
@@ -93,7 +107,7 @@ public partial class Lab
         m.SetTexture("_BaseColorMap",silvering);
         m.SetFloat("_AlbedoAffectEmissive",1);
         m.SetFloat("_Smoothness",.88f);
-        m.SetFloat("_Metallic",rear?.08f:.37f);
+        m.SetFloat("_Metallic",rear?.08f:.11f);
         var t=new GameObject(name).transform;
         t.SetParent(frame,false);t.localPosition=where;t.localScale=Vector3.one*diameter;
         if(rear)t.localRotation=Quaternion.Euler(0,180,0);

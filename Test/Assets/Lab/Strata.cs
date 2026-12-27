@@ -11,7 +11,8 @@ public partial class Lab
     {
         Mesh face;
         Vector3[] crag;
-        Vector2[] rockUV;
+        Vector2[] rockUV,toneUV;
+        Material exposedRock;
         List<int> strata;
 
         void CutFaces(Atlas.Site[] sites)
@@ -23,6 +24,7 @@ public partial class Lab
             var index=new int[points.Length];
             var coords=new List<Vector3>(512);
             var uv=new List<Vector2>(512);
+            var tone=new List<Vector2>(512);
             strata=new List<int>(2048);
             int Vertex(int i)
             {
@@ -40,7 +42,8 @@ public partial class Lab
                              InverseLerp(9,14,sites[i].distance)*InverseLerp(9,13,sites[i].pad);
                 var delta=n*Lerp(-.42f,h,factor);
                 coords.Add(p+delta);
-                uv.Add(new Vector2(u+.41f*v+1.2f*vein,p.y+.17f*v+.23f*u+.61f*vein)*.233f);
+                tone.Add(tex[i]);
+                uv.Add(new Vector2(u+.41f*v+1.2f*vein,p.y+.17f*v+.23f*u+.61f*vein)*.178f);
                 index[i]=coords.Count;
                 return index[i]-1;
             }
@@ -50,22 +53,30 @@ public partial class Lab
                 if(Max(points[a].y,Max(points[b].y,points[c].y))<1)continue;
                 strata.Add(Vertex(a));strata.Add(Vertex(b));strata.Add(Vertex(c));
             }
-            crag=coords.ToArray();rockUV=uv.ToArray();
+            crag=coords.ToArray();rockUV=uv.ToArray();toneUV=tone.ToArray();
+        }
+        public void RockWeather(float wetness){
+            if(!exposedRock)return;
+            exposedRock.SetColor("_BaseColor",Color.white*(1-.31f*wetness));
+            exposedRock.SetFloat("_Smoothness",.23f+.32f*wetness);
         }
         void HangFaces()
         {
             if(strata==null||strata.Count==0)return;
             var node=new GameObject("Exposed strata");
             node.transform.SetParent(root,false);
-            face=new Mesh{name="Escarpment",vertices=crag,uv=rockUV};
+            face=new Mesh{name="Escarpment",vertices=crag,uv=toneUV,uv2=rockUV};
             face.SetTriangles(strata,0);
             face.RecalculateNormals();face.RecalculateTangents();face.UploadMeshData(true);
             node.AddComponent<MeshFilter>().sharedMesh=face;
-            bool copper=x>=0&&z>=0;
-            node.AddComponent<MeshRenderer>().sharedMaterial=copper?
-                SilvaMaterial("Copper bluff","Talus",new Color(1.84f,1.08f,.73f)):
-                SilvaMaterial("Folded schist","Talus",new Color(1.16f,1.19f,1.24f));
-            crag=null;rockUV=null;strata=null;
+            // Carry the same world pigment across the junction. Only the
+            // metre-scale stone relief uses the second UV channel.
+            exposedRock=new Material(mat){name="Exposed cut"};
+            exposedRock.SetTexture("_DetailMap",CliffDetail());
+            exposedRock.SetFloat("_DetailNormalScale",1.77f);
+            exposedRock.SetFloat("_DetailAlbedoScale",2.35f);
+            node.AddComponent<MeshRenderer>().sharedMaterial=exposedRock;
+            crag=null;rockUV=null;toneUV=null;strata=null;
         }
     }
 }

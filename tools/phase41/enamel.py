@@ -25,7 +25,7 @@ edge=clip((.94-y+.14*wide)/.39)
 arches=exp(abs(x)-1.32,y-.45,.6,.46)
 handle=exp(x+.60,y-1.12,.16,.068)
 seam=exp(x,y-1.253,6,.024)+exp(x,y-.78,6,.012)
-dust=clip(.11+.18*wide+.08*grain+.13*streak+.56*edge+.41*arches+.25*handle+.34*seam)
+dust=clip(.064+.12*wide+.071*grain+.031*streak+.38*edge+.21*arches+.26*handle+.12*seam)
 # Thin scoring in the scrub band and tiny areas where primer has broken through.
 scratch=np.zeros_like(x)
 for i in range(125):
@@ -36,17 +36,17 @@ for i in range(125):
  segment=(slice(int((2.4-cy)*320)-26,int((2.4-cy)*320)+26),slice(max(0,int((cx+2.4)*320)-118),int((cx+2.4)*320)+118))
  dx=x[segment]-cx
  scratch[segment]+=exp(dx,y[segment]-cy+sl*dx,rx,.0015)*rng.uniform(.18,.95)
-chip=clip((.32*edge+.32*handle+.26*seam+grain+.43*orange-.79)*15)
+chip=clip((.32*edge+.32*handle+.14*seam+grain+.43*orange-.79)*15)
 oxide=clip(.46*scratch+chip)
 base=clip(1-.42*dust-.58*oxide+.04*orange)
-smooth=clip(.85-.72*dust+.074*grain+.06*orange-.34*oxide)
+smooth=clip(.86-.52*dust+.074*grain+.06*orange-.34*oxide)
 def write(name,*channels):
  data=np.stack([np.broadcast_to(c,(h,w)) for c in channels],axis=-1)
  dest=root/(name+'.bytes')
  Image.fromarray((clip(data)*255).round().astype('uint8')).save(dest,format='PNG')
  meta(dest.name)
 write('Lacquer',base,base-.029*dust,base-.053*dust)
-write('Polish',.035+.45*chip,1-.2*seam-.13*chip,0,smooth)
+write('Polish',.035+.45*chip,1-.084*seam-.13*chip,0,smooth)
 # A packed tangent normal for the fine, shallow pebbled coat.
 a,b=np.gradient(.077*orange+.024*grain-.13*oxide)
 write('Peel',.5-b,.5+a,1,1)

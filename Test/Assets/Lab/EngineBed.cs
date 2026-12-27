@@ -32,7 +32,7 @@ public partial class MotorSound
         readonly short[] idle, pull, lift;
         readonly float sourceRate, fade;
         double rest, rise, fall;
-        float enabled, loadSmooth, previousLoad;
+        float enabled, loadSmooth, previousLoad, mechanicalLow, subBand;
         public DieselBed(byte[] bytes, int deviceRate)
         {
             using var stream = new BinaryReader(new MemoryStream(bytes));
@@ -82,6 +82,10 @@ public partial class MotorSound
             float coast = ReadLoop(lift,ref fall,step);
             float driven = power*(.076f+.236f*loadSmooth+.064f*tip);
             driven += coast*(.188f-.153f*loadSmooth+.077f*release);
+            // Soften the high mechanical rasp in the pull and lift layers.
+            mechanicalLow += Math.Min(1f,.24f*sourceRate)*(driven-mechanicalLow);
+            subBand += Math.Min(1f,.024f*sourceRate)*(driven-subBand);
+            driven=.68f*driven+.32f*mechanicalLow-.41f*subBand*(1-loadSmooth);
             float mix = chug*(.193f-.168f*runs)+driven*runs;
             return .55f*motor+enabled*mix;
         }

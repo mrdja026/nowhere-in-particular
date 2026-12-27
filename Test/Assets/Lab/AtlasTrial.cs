@@ -181,7 +181,7 @@ public partial class Lab
         log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour,simTime,environmentMs,wildlifeMs,coatMs,marks,snow,wet,mud,flow,rut,animals,waterMs,audioMs,audioPeakMs,presentMs,mainMs,frameStart,allocatedBytes,tapSec");
         double rss=0;
         var row=new FrameRow();
-        int n=0,last=0;
+        int n=0,last=0;bool guardTripped=false;
         while(cursor2<path.Count-6&&Time.realtimeSinceStartup-began<480){
             if(n%120==0)rss=WorkingSetBytes()/1048576.0;
             var p=car.position;var hit=localSite;
@@ -210,13 +210,13 @@ public partial class Lab
                 if(weather!=w)Weather(w);wipers=weather!="clear";
             }
             if(stretch>.5f||Time.realtimeSinceStartup-prev>6||Rescues>0||crashed||deviation>5){
-                yield return Plate("failure");break;
+                guardTripped=true;yield return Plate("failure");break;
             }
             n++;yield return null;
         }
         Time.captureDeltaTime=0;Time.timeScale=1;
         log.Flush();AutoDriving=false;handbrake=true;
-        Verify(cursor2>=path.Count-6&&!crashed&&Rescues==0,"arrived without rescue or crash "+cursor2+"/"+path.Count+" peak deviation "+peak);
+        Verify(!guardTripped&&cursor2>=path.Count-6&&!crashed&&Rescues==0,"arrived without rescue or crash "+cursor2+"/"+path.Count+" peak deviation "+peak);
         File.WriteAllText(Path.Combine(output,"arrival.json"),JsonUtility.ToJson(InspectDev(),true));
         yield return Plate("arrival");
         if(trial=="loop"){

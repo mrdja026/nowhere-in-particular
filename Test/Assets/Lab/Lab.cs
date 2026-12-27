@@ -89,6 +89,7 @@ public partial class Lab:MonoBehaviour
   int q=cinematic?0:2;
   if(QualitySettings.GetQualityLevel()!=q)QualitySettings.SetQualityLevel(q,true);
   QualitySettings.vSyncCount=0;
+  if(IsAtlas && Arg("-leadFrames")=="1")QualitySettings.maxQueuedFrames=1;
   hd.antialiasing=cinematic?HDAdditionalCameraData.AntialiasingMode.TemporalAntialiasing:HDAdditionalCameraData.AntialiasingMode.FastApproximateAntialiasing;
   if(scaled){cam.targetTexture=null;scaled.Release();Destroy(scaled);scaled=null;}
   if(upscale){
