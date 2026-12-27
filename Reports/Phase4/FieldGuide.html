@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alder Pass · Nowhere in Particular</title>
+<style>
+*{box-sizing:border-box}html{background:#112220;color:#e5ebe2;font:16px/1.55 system-ui,sans-serif;scroll-behavior:smooth}
+body{margin:auto;width:min(1320px,94%);padding:1.5em 0 4em}a{color:#fed399;text-underline-offset:.3em}nav,.row,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1em}nav{border-bottom:1px solid #495954;padding-bottom:1.25em}nav b,.small,small,label{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase;color:#efc187}nav a{font-size:.9em;text-decoration:none;color:#ecf4ec}h1,h2{font:normal clamp(2.7rem,5vw,5.1rem)/1.08 Georgia,serif;letter-spacing:-.045em;margin:.13em 0}h2{font-size:clamp(2rem,4vw,3.8rem)}header,section{padding:2.4em 0 0}header p,p{margin:.45em 0 1.2em;color:#b9cac3;max-width:70ch}button,select{color:#e7ebdf;background:#223b35;border:1px solid #516760;padding:.58em .98em;border-radius:4px;font:inherit;cursor:pointer}button:hover,button.on{background:#f5c783;color:#142621}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid white}figure{position:relative;aspect-ratio:16/9;background:#0a1917;margin:.8em 0;overflow:hidden}img,video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}figure img,figure a{position:absolute;inset:0}#old{clip-path:inset(0 calc(100% - var(--p)) 0 0)}figure a{inset:auto 1em 1em auto;padding:.45em .8em;background:#0c191ae6;color:white;text-decoration:none}figure a:first-of-type{right:auto;left:1em}figure:after{content:"";position:absolute;top:0;bottom:0;left:var(--p);background:#fff;width:2px;pointer-events:none}#wipe{width:100%;accent-color:#ffcf8b;cursor:ew-resize;margin:0}section{margin-top:1.8em;border-top:1px solid #52625a}.bar{justify-content:flex-start;gap:.55em;margin:.7em 0}.bar button{font-size:.88rem}video{background:#081310}#clip{max-height:72vh;object-fit:contain}#moment{font-variant-numeric:tabular-nums;color:#f4c88f}audio{max-width:100%;width:510px}#atlas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,445px),1fr));gap:1.35em}#atlas img{margin-bottom:.35em}#atlas a{text-decoration:none}footer{margin-top:3em;border-top:1px solid #52625a;padding-top:1em}
+</style>
+<nav><b>Nowhere in Particular &nbsp; / &nbsp; 04</b><div class="row"><a href="#proof">Before &amp; after</a><a href="#ride">Picture &amp; sound</a><a href="#places">Field plates</a></div></nav>
+<header id="proof"><div class="row"><div><div class="small">Silver Inlet &nbsp; · &nbsp; Seed 711 &nbsp; · &nbsp; Test</div><h1>Alder Pass</h1></div><select aria-label="Comparison" id="pair"></select></div>
+<p>Move the divider to compare the two players. Open either label for the original. The same scenario can shift slightly with suspension, terrain height and light.</p></header>
+<figure id="compare" style="--p:38%"><img id="now" alt="Watershed capture"><img id="old" alt="Headland capture"><a id="before">03 &nbsp; Headland</a><a id="after">04 &nbsp; Watershed</a></figure>
+<input id="wipe" type="range" value="38" min="0" max="100" aria-label="Percentage showing Phase 3">
+<div class="row"><span id="difference"></span><a id="metadata">Camera &amp; world state</a></div>
+<section id="ride"><div class="small">Live player &nbsp; / &nbsp; stereo</div><h2>Through the doorway</h2>
+<p>Use headphones at a comfortable level. Each cut is a single take. Choose a take and press play, or jump to a cue. The walking readout uses contact times at the audio callback.</p>
+<div id="movies" class="bar"></div>
+<video id="clip" controls preload="metadata" playsinline></video>
+<div class="row"><div id="moment"></div><a id="sync">Timing audit</a></div><div id="cues" class="bar"></div>
+<div class="row"><div><label for="tape">Uncompressed recordings</label><br><select id="tape"><option value="contact07">Boots only · 66 contacts</option><option value="turn07">Falls · spatial turn</option><option value="lodge07">Lodge · full mix</option><option value="drive07">Drive · full mix</option><option value="synth07">Lodge · procedural control</option><option value="old">Headland · previous mono control</option></select></div>
+<audio controls id="audio" preload="metadata"></audio><a id="raw">Original WAV</a></div>
+<p>Original levels vary. The solo reel follows the player’s material order. Muted or duplicated channels cannot demonstrate placement.</p></section>
+<section id="places"><div class="small">Field plates &nbsp; / &nbsp; full resolution</div><h2>Beyond the bend</h2>
+<p>Open a plate at full size. The two additional seeds use the extracted player.</p>
+<div id="sets" class="bar"></div><div id="atlas"></div></section>
+<footer class="row"><small>Watershed &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; owner test</small><a href="../../PHASE_4.md">Test handoff</a><a href="../../tools/phase4/START.txt">Controls</a></footer>
+<script>
+const $=id=>document.getElementById(id),base='../../evidence/',phase=base+'phase4/';
+const pairs=[
+['Pass road','survey08','survey07','road4','Look for the change from painted wheel lines to displaced aggregate.'],
+['Forest slopes','survey08','survey07','rise4','Compare the canopy, road cut and transition to bare rock.'],
+['Behind the wheel','survey08','survey07','wheel','Check wheel depth, grips and mirror views.'],
+['Bridge approach','survey08','survey07','road0','Inspect the surface edge and join to the bridge deck.'],
+['Tunnel','survey08','survey07','road1','Look at pavement, portal and shadow transition.'],
+['After a pass','snow08','snow07','ruts','Actual tyre contacts on wet soil. Compare with the untouched plate below.'],
+['At rest','snow08','snow07','boots','Check boot outline, sleeve fit and stance.'],
+['In stride','snow08','snow07','stride','Same displacement cue. Animation phase is not locked.'],
+['Water source','tide08','pool07','source','Follow the flow past the lip.'],
+['Shallows','tide08','pool07','wade','Bank geometry affects the first available wading point.'],
+['Roe','roe08','herd07','deer','Inspect ground contact and joint shapes.'],
+['Front panels','walk08','walk07','panels','Look at seals, wheel detail and open doors.']];
+pairs.forEach(([title],i)=>$('pair').add(new Option(title,i)));
+function pair(){const [title,a,b,c,d]=pairs[+$('pair').value];$('before').href=$('old').src=base+'phase3/'+a+'/'+c+'.png';$('after').href=$('now').src=phase+b+'/'+c+'.png';$('difference').textContent=d;$('metadata').href=phase+b+'/'+c+'.json'}
+$('pair').onchange=pair;pair();$('wipe').oninput=e=>$('compare').style.setProperty('--p',e.target.value+'%');
+function tabs(el,rows,fn){
+ $(el).replaceChildren();rows.forEach(row=>{let b=document.createElement('button');b.textContent=row[0];b.onclick=()=>{for(let t of $(el).children)t.classList.toggle('on',b===t);fn(row)};$(el).append(b)});
+}
+const clip=$('clip'),audio=$('audio');
+const names=[['Lodge','threshold',[0,6,13,18,21,25,32]],['Road','drive',[0,8,16,24]],['Grade','ascent',[0,7,11,16]],['Water','water',[0,4,9,15]],['Walk · six climates','ramble',[0,12,24,36,48,60]],['Drive · six climates','squall',[0,12,24,36,48,60]],['Old step voice','synthetic',[0,6,13,18,21]],['63817','returnA',[0,6,13,18,21]],['97531','returnB',[0,8,16]]];
+let active='';
+const plants=[[1.2467, "R", "gravel_06"], [1.7587, "L", "gravel_07"], [2.292, "R", "gravel_03"], [2.7827, "L", "gravel_01"], [3.124, "R", "gravel_08"], [3.6573, "L", "gravel_05"], [4.1693, "R", "gravel_04"], [4.6813, "L", "gravel_02"], [5.2147, "R", "gravel_01"], [5.748, "L", "gravel_08"], [6.26, "R", "gravel_02"], [6.7933, "L", "gravel_05"], [7.3053, "R", "mud_03"], [7.8173, "L", "mud_07"], [8.3293, "R", "mud_02"], [8.8627, "L", "mud_04"], [9.3747, "R", "mud_08"], [9.8867, "L", "mud_05"], [10.42, "R", "mud_01"], [10.932, "L", "mud_06"], [11.4653, "R", "mud_08"], [11.9773, "L", "mud_05"], [12.4893, "R", "mud_03"], [13.0227, "L", "mud_04"], [13.5347, "R", "mud_01"], [14.068, "L", "mud_06"], [14.58, "R", "timber_06"], [15.1133, "L", "timber_02"], [15.6467, "R", "timber_03"], [16.1587, "L", "timber_01"], [16.6707, "R", "timber_04"], [17.1187, "L", "timber_07"], [22.26, "L", "timber_05"], [22.772, "R", "timber_08"], [23.284, "L", "timber_01"], [23.8387, "R", "timber_08"], [24.3507, "L", "mud_07"], [24.884, "R", "mud_02"], [25.396, "L", "mud_04"], [25.9293, "R", "mud_03"], [26.4413, "L", "mud_05"], [26.9533, "R", "mud_08"], [27.4867, "L", "mud_07"], [27.9987, "R", "mud_01"], [28.532, "L", "mud_06"], [29.0653, "R", "mud_02"], [29.5773, "L", "mud_06"], [30.1107, "R", "mud_05"], [30.6227, "L", "mud_08"], [31.156, "R", "mud_07"], [31.7107, "L", "gravel_06"], [32.2013, "R", "gravel_03"], [32.7133, "L", "gravel_04"], [33.2467, "R", "gravel_07"], [33.78, "L", "gravel_06"], [34.3133, "R", "gravel_05"], [34.8253, "L", "gravel_01"], [35.3373, "R", "gravel_04"], [35.8707, "L", "gravel_08"], [36.3613, "R", "gravel_03"], [36.8733, "L", "gravel_07"], [37.3853, "R", "gravel_02"], [37.8547, "L", "gravel_04"], [38.292, "R", "gravel_06"], [38.8787, "L", "gravel_08"]];
+function label(){
+ let t=clip.currentTime,p=active==='threshold'?plants.filter(x=>x[0]<=t).at(-1):null;
+ $('moment').textContent=t.toFixed(2)+' s'+(p&&t-p[0]<.65?'   /   '+p[1]+'   /   '+p[2]:'')
+}
+tabs('movies',names,([title,name,cues])=>{
+ active=name;clip.pause();clip.src=phase+name+'/play.mp4';$('sync').href=phase+name+'/sync.json';label();
+ tabs('cues',cues.map((t,i)=>[t+' s'+(cues.length===6?' · '+['Day','Low sun','Rain','Fog','Snow','Night'][i]:''),t]),([l,t])=>{clip.currentTime=t;clip.play()})
+});$('movies').firstChild.click();
+clip.ontimeupdate=label;clip.onplay=()=>audio.pause();audio.onplay=()=>clip.pause();
+$('tape').onchange=()=>{let n=$('tape').value;audio.pause();$('raw').href=audio.src=(n==='old'?base+'phase3/tune08':phase+n)+'/live-mix.wav'};$('tape').onchange();
+const sets=['day','low','rain','fog','snow','night'].map(n=>[n.toUpperCase(),'pilot07',['cab','chase','eye','ground'].map(p=>n+'-'+p)]);
+sets.push(['Tyres','wear07',['untouched','first','repeat','wet','snow','thaw','dried']],['Wildlife','herd07',['deer','hare','gull','herd']],['Sky','sky07',['aurora','rainbow','meteor','halo','lenticular','forecast']],['On foot','body07',['boots','stride','can','wrench','prints','return']]);
+for(let [name,run] of [['711','survey07'],['63817','wildA'],['97531','wildB']])sets.push([name,run,['overlook','finder',...Array.from({length:8},(_,n)=>'road'+n)]]);
+tabs('sets',sets,([title,run,keys])=>{
+ $('atlas').replaceChildren();for(let k of keys){const a=document.createElement('a'),im=new Image();im.alt=k;a.href=im.src=phase+run+'/'+k+'.png';a.append(im,document.createTextNode(k.replaceAll('-',' ')+'  ↗'));$('atlas').append(a)}
+});$('sets').firstChild.click();
+</script></html>
