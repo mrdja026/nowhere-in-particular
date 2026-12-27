@@ -6,6 +6,7 @@ using UnityEngine;
 public partial class MotorSound:MonoBehaviour {
  public volatile float rev,air,load,rough,rain,tuner;
  public int hz;
+ public volatile Soundings acoustics;
  public float[] tap;
  int cursor;
  public void SaveTap(string folder){
@@ -54,7 +55,8 @@ public partial class MotorSound:MonoBehaviour {
  void OnAudioFilterRead(float[] data,int channels){
   if(hz==0)return;
   for(int i=0;i<data.Length;i+=channels){
-   var x=voice.Next(hz,rev,air,load,rough,rain,tuner);
+   var region=acoustics;
+   var x=region!=null?region.Render(this):voice.Next(hz,rev,air,load,rough,rain,tuner);
    if(breeze>0)x=MixIsland(x);
    for(int k=0;k<channels;k++)data[i+k]=x;
    if(tap!=null&&cursor<tap.Length){tap[cursor]=x;System.Threading.Volatile.Write(ref cursor,cursor+1);}
@@ -80,7 +82,10 @@ public partial class Lab{
   if(!motorSound){
    var source=gameObject.AddComponent<AudioSource>();source.loop=true;
    motorSound=gameObject.AddComponent<MotorSound>();motorSound.hz=AudioSettings.outputSampleRate;
-   if(Arg("-nipRun")!=null)motorSound.tap=new float[motorSound.hz*12];source.Play();
+   if(IsAtlas&&Arg("-nipDry")!="1")motorSound.acoustics=new MotorSound.Soundings(motorSound.hz);
+   if(IsAtlas&&Arg("-nipTrial")!=null)motorSound.tap=new float[motorSound.hz*130];
+   else if(Arg("-nipRun")!=null)motorSound.tap=new float[motorSound.hz*12];
+   source.Play();
   }
   motorSound.rev=rpm;motorSound.air=Mathf.Abs(speed);motorSound.load=throttle;motorSound.rough=surface switch{"asphalt"=>.05f,"snow"=>.12f,"mud"=>.59f,"water"=>.35f,"dirt"=>.74f,_=>1};
   motorSound.rain=weather=="rain"?precip:0;motorSound.tuner=radio?(IsIsland?.46f:1):0;

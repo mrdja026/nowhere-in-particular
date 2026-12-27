@@ -3,7 +3,7 @@ param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Build,
  [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Trial='survey',
  [int]$Width=2560,[int]$Height=1440,[int]$Seed=711,
  [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$PrintSource,
- [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Replay,[switch]$Scaled,[switch]$Sync)
+ [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Replay,[switch]$Scaled,[switch]$Sync,[switch]$Dry)
 $ErrorActionPreference='Stop'
 $root=Split-Path (Split-Path $PSScriptRoot)
 $bin=Join-Path $root "Builds/Test/Phase2/$Build"
@@ -13,7 +13,7 @@ if(Test-Path $dir){throw 'Use a new run name'}
 if($Replay){
  $spec=Get-Content "$root/evidence/phase2/$Replay/scenario.json" -Raw | ConvertFrom-Json
  $Trial=$spec.trial; $Seed=$spec.seed; $Width=$spec.width; $Height=$spec.height
- $Scaled=$spec.scaled; $Sync=$spec.sync
+ $Scaled=$spec.scaled; $Sync=$spec.sync; $Dry=$spec.dry
 }
 New-Item -ItemType Directory $dir | Out-Null
 Get-FileHash $exe,"$bin/Nowhere_Data/Managed/NIP.dll" | ConvertTo-Json | Set-Content "$dir/hashes.json"
@@ -22,11 +22,12 @@ if($PrintSource){
  if($Trial -ne 'restart'){throw 'Restart only'}
  Copy-Item -LiteralPath "$root/evidence/phase2/$PrintSource/prints" -Destination $prints -Recurse
 }
-@{seed=$Seed;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
+@{seed=$Seed;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
 $watch=[Diagnostics.Stopwatch]::StartNew()
-& $exe -screen-width $Width -screen-height $Height -screen-fullscreen 0 -popupwindow -logFile "$dir/player.log" -nipOut $dir -nipAlbum $prints -nipSeed $Seed -nipTrial $Trial -nipScale ([int][bool]$Scaled) -nipSync ([int][bool]$Sync) | Out-Host
+& $exe -screen-width $Width -screen-height $Height -screen-fullscreen 0 -popupwindow -logFile "$dir/player.log" -nipOut $dir -nipAlbum $prints -nipSeed $Seed -nipTrial $Trial -nipDry ([int][bool]$Dry) -nipScale ([int][bool]$Scaled) -nipSync ([int][bool]$Sync) | Out-Host
 $code=$LASTEXITCODE
 "Exit $code after $($watch.Elapsed.TotalSeconds) s" | Tee-Object "$dir/process.log"
 if(!(Test-Path "$dir/checks.tsv")){throw 'No assertions'}
 Get-Content "$dir/checks.tsv" | Select-Object -Last 5
+if(Select-String -Path "$dir/player.log" -Pattern "Exception:|CollisionMeshData|Fatal error|Assertion failed"){throw "Review player log"}
 if($code -or (Select-String -Path "$dir/checks.tsv" -Pattern '^FAIL')){throw 'Player regression'}
