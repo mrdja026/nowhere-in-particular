@@ -8,6 +8,9 @@ for p in root.rglob("*.log"):
  src=p.read_bytes()
  dest=re.sub(rb'(?im)^(-(?:accessToken|refreshToken|hubSessionId|serial|password|username|authToken)\s*?\r?\n)[^\r\n]+',rb'\1[redacted]',src)
  dest=re.sub(rb'(?im)^((?:\[Licensing[^\r\n]+?\]\s*)?(?:access token|session id|correlation id|machine id|external correlation id|serial number|user id|license id)\s*[:=]\s*)[^\r\n]+',rb'\1[redacted]',dest)
+ if root.name=='phase2':
+  dest=re.sub(rb'(?im)^(\[Licensing[^\r\n]+?\]\s*Successfully updated the access token)[ \t]+[^\r\n]+',rb'\1 [redacted]',dest)
+  dest=re.sub(rb'(?im)^(\[Licensing[^\r\n]+?\]\s*License group:[ \t]*\r?\n[ \t]+Id:[ \t]+)[^\r\n]+',rb'\1[redacted]',dest)
  if dest!=src:
   p.write_bytes(dest)
   print('Sanitized',p.relative_to(root))
