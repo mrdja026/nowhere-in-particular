@@ -272,6 +272,10 @@ def run(folder, record, fingerprint, hashes, selected):
         sequence = [load(folder / f"{label}.json") for label in ("fault", "restored", "clear")]
         require([m["fault"] for m in sequence] == [True, False, False], "invalid fault flag sequence")
         require(sequence[0]["frame"] < sequence[1]["frame"] < sequence[2]["frame"], "invalid fault frame order")
+    elif trial == "park":
+        expected = {"verge"}
+        require(start["handbrake"] and "parking grip released" in passed and "move off" in passed and
+                any(c.startswith("rest on verge ") for c in passed), "parked departure checks")
     elif trial != "restart":
         expected = {"arrival"}
         check(record, "drive", lambda: drive(folder, record, fingerprint, spec, start, passed))

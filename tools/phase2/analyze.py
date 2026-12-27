@@ -282,6 +282,16 @@ def audit(folder, record, c, issues):
         else:
             record.update(launchToStartupFileSeconds=launch, launchToInitialFileSeconds=predrive)
     record["stream"] = streaming(c, folder, spec["seed"], issues)
+    counters=folder/"process-memory.csv"
+    if counters.exists():
+        rows=list(csv.DictReader(read(counters).splitlines()))
+        if rows and len({i["pid"] for i in rows})==1:
+            record["processSamples"]=len(rows)
+            record["processCounterSha256"]=digest(counters)
+            for label,field in (("vramMiB","dedicated_bytes"),("sharedGpuMiB","shared_bytes"),
+                                ("privateMiB","private_bytes"),("workingSetMiB","working_set")):
+                record[label]=memory([float(i[field])/1048576 for i in rows])
+            record["processCpuSeconds"]=float(rows[-1]["cpu_seconds"])-float(rows[0]["cpu_seconds"])
 
 
 def analyze(folder):

@@ -1,0 +1,29 @@
+NOWHERE IN PARTICULAR   /   SOUNDINGS
+Phase 2   •   Windows x64   •   Isolated test
+
+Extract the whole folder. Keep Nowhere_Data, MonoBleedingEdge, D3D12 and the
+DLLs together with Nowhere.exe. Launch Nowhere.exe for a fresh road trip.
+For a repeatable start run .\Nowhere.exe -nipSeed 711 in PowerShell here.
+No installer. Personal photographs go into the separate test profile.
+
+You are parked beside the road. W or S releases the initial parking brake.
+Give the driver a moment to reach down. Use B for the handbrake thereafter.
+WASD drives or walks. Space brakes. Right mouse looks. F recentres.
+C looks down at the controls. Click to operate. Tab adjusts the seat.
+V changes view. R returns the car to the nearest road. Q steps out when
+stopped or gets back in beside the car. E or click to use a nearby control.
+I ignition    H lamps    J wipers    K radio    N horn    L diff lock
+M automatic/manual    [ and ] gears    G weather    T time    U HUD
+P looks at the GPS. O changes scale. Y rotates the map. Z recalls places.
+Pale roads cross the islands. Blue spans cross water. Gold roads are passes.
+On 711 keep straight through the first fork for a bridge and a tunnel.
+Slow down well before forks and icy descents. Try the gold roads on return.
+
+1 raises or lowers the camera. Wheel zooms. X focuses. Comma and period
+fine-tune focus. Minus and plus adjust exposure. Y toggles a tilt-shift
+effect on the exported print. Click to print. Esc opens the guide and last
+photograph. 2 selects the wrench. 3 selects the fuel can.
+Esc also changes quality, starts another trip or quits. F1 opens test tools.
+Only prints and their metadata are intended to survive a fresh journey.
+
+This test has four islands and a finite circuit. There are no objectives.
