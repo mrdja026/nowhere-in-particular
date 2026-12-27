@@ -100,3 +100,5 @@
 - NIP-0098 Wildlife and water (proposed) Propose distance scheduling and local crests
 - NIP-0099 Regional streaming (proposed) Propose keeping cubic routes and staged publication
 - NIP-0100 Sky and sound (proposed) Propose a directional sky and the load-sensitive procedural mixer
+- NIP-0101 Benchmark gate (implemented) Keep separate native and scaled failures and repeat 4819 without memory sampler
+- NIP-0102 Headland Test handoff (implemented) Deliver the verified Headland build and fresh FieldCopy for local playtest, with frame-time and memory findings open

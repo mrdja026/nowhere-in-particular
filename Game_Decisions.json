@@ -37,9 +37,9 @@
     "stock3": "/root/stock 01a2b6d7-f166-7f23-b4ca-c6e103093fd5 walking and references",
     "fauna3": "/root/fauna 01a2b6d8-1338-7c30-bb5b-8c3927e9af0d wildlife and water",
     "coat3": "/root/weatherref 01a2b6d8-020d-7113-8bef-837e630554f0 stock reference vehicle and audio",
-    "sight3": "/root/sight3 visual review",
-    "listen3": "/root/listen3 audio review",
-    "metrics3": "/root/metrics3 telemetry analysis"
+    "sight3": "/root/sight3 01a2b6e5-a4aa-7e51-b8fa-9b8fe5fcb745 visual review",
+    "listen3": "/root/listen3 01a2b6e7-5a3e-7ff0-a8a4-3e909bccce9f audio review",
+    "metrics3": "/root/metrics3 01a2b6e7-daee-7f52-837c-46f3860d17aa telemetry analysis"
   },
   "decisions": [
     {
@@ -2773,6 +2773,68 @@
         "sight3"
       ],
       "utc": "2026-12-27T10:23:44.589161+00:00"
+    },
+    {
+      "id": "NIP-0101",
+      "topic": "Benchmark gate",
+      "decision": "Keep separate native and scaled failures and repeat 4819 without memory sampler",
+      "rationale": "All four slow primary intervals had elevated delayed GPU timings despite low streaming times. Need diagnostic comparison.",
+      "alternatives": [
+        "re-score averages",
+        "preserve thresholds and repeat"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/native4819/frames.csv",
+        "evidence/phase3/scaled4819/frames.csv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:40:54.899264+00:00"
+    },
+    {
+      "id": "NIP-0102",
+      "topic": "Headland Test handoff",
+      "decision": "Deliver the verified Headland build and fresh FieldCopy for local playtest, with frame-time and memory findings open",
+      "rationale": "The diagnostic repeats changed the missed intervals. One scaled miss survived without the sampler. Native memory reached a similar final median. Original scores stand.",
+      "alternatives": [
+        "withhold evidence until a full driver trace",
+        "hand off with measured limitations and no promotion"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "PHASE_3.md",
+        "Reports/Phase3/Verification.md",
+        "Reports/Phase3/Performance.md",
+        "Reports/Phase3/History.md",
+        "Reports/Phase3/VisualReview.md",
+        "Reports/Phase3/AudioReview.md",
+        "evidence/phase3/final-validation/validation.json",
+        "evidence/phase3/diag-check/validation.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:49:55.031050+00:00"
     }
   ]
 }

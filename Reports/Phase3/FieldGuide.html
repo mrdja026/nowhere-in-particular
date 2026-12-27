@@ -72,8 +72,14 @@ const el=id=>document.getElementById(id), base='../../evidence/phase3/'
 const chapters=[['Walk',0],['Prints',4],['Ice',6],['Rain',9],['Roe',12],['Bridge',15],['Falls',19],['Aurora',22]]
 function button(parent,name,action){const item=document.createElement('button');item.textContent=name;item.onclick=action;el(parent).append(item);return item}
 const film=document.querySelector('video')
-for (const [label,t] of chapters) button('seek',label,()=>{film.currentTime=t;film.play()})
-for (const [label,t] of [["Walk", 1.2587], ["Snow", 5.248], ["Ice", 7.2533], ["Rain", 10.2827], ["Roe", 13.8027], ["Bridge", 17.3653], ["Falls", 28.935], ["Sand", 32.448], ["Surf", 36.928], ["Lights", 40.9813]]) button('cues',label,()=>{const m=el('mix');m.currentTime=t;m.play()})
+async function playFrom(player,t) {
+  for (const other of document.querySelectorAll('audio,video')) if(other!==player) other.pause()
+  player.currentTime=t
+  try { await player.play() }
+  catch(error) { if(error.name!=='AbortError' || !player.paused) throw error }
+}
+for (const [label,t] of chapters) button('seek',label,()=>playFrom(film,t))
+for (const [label,t] of [["Walk", 1.2587], ["Snow", 5.248], ["Ice", 7.2533], ["Rain", 10.2827], ["Roe", 13.8027], ["Bridge", 17.3653], ["Falls", 28.935], ["Sand", 32.448], ["Surf", 36.928], ["Lights", 40.9813]]) button('cues',label,()=>playFrom(el('mix'),t))
 const sheets={
 'On foot':['snow08/boots|Looking down','snow08/stride|Mid-stride','snow08/prints|Looking back','snow08/return|After eviction and return','tide08/wade|Walking the shallows','walk08/interior|Inside the lodge'],
 'Weather':['glass08/snowcoat|Cold soak','glass08/fine-ice|Before the blades','glass08/fine-clear|Cleared arcs','glass08/shed|Shedding at speed','glass08/wash|Warm rinse','snow08/ruts|Wet gravel'],
@@ -116,5 +122,5 @@ function compare(){
 el('pair').onchange=compare;compare()
 el('wipe').oninput=()=>el('comparison').style.setProperty('--split',el('wipe').value+'%')
 for(const seed of [711,1823,4819])photo('maps','Seed '+seed,base+'network/route-'+seed+'.svg',false)
-document.querySelectorAll('audio,video').forEach(p=>p.addEventListener('play',()=>document.querySelectorAll('audio,video').forEach(q=>{if(q!==p)q.pause()})))
+document.querySelectorAll('audio,video').forEach(p=>p.addEventListener('play',()=>!p.paused && document.querySelectorAll('audio,video').forEach(q=>{if(q!==p)q.pause()})))
 </script></body></html>
