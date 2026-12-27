@@ -83,7 +83,8 @@ public partial class Lab
         handbrake=true;
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
-        if(trial=="garage")yield return Garage();
+        if(trial=="winter")yield return WinterCheck();
+        else if(trial=="garage")yield return Garage();
         else if(trial=="alder")yield return RunCourse(trial);
         else if(trial is "nostalgia" or "stride" or "footing" or "wear" or "listenbank" or "ramble" or "squall" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
         else if(trial is "depth" or "sky" or "wild" or "body" or "soak" or "glass" or "ab" or "listen" or "film")yield return DepthTrial(trial);

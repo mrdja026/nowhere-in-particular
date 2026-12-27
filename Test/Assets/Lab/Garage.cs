@@ -20,6 +20,7 @@ public partial class Lab
         bool plain=Arg("-finish")=="plain";
         Verify(plain||wetEnamel.IsKeywordEnabled("_MATERIAL_FEATURE_CLEAR_COAT")&&
             wetEnamel.GetTexture("_MaskMap")==rub&&rub.width==1536,"automotive material maps");
+        Verify(plain || roadside && roadside.texture && roadside.texture.width==128,"parked environment probe");
         using(var log=new StreamWriter(Path.Combine(output,"vehicle.tsv"))){
             log.WriteLine("object\tvertices\tindices\tsubmeshes\tmaterials");
             foreach(var f in car.GetComponentsInChildren<MeshFilter>()){

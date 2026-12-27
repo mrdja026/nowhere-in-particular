@@ -6,7 +6,7 @@ using UnityEngine;
 // Static road-distance detail tiers remain stable under camera motion.
 public partial class Lab
 {
-    enum Species { Fir, FirFar, Hemlock, Pine, Hoarfrost, Snag, Deadfall, Column, Young, Agave, Stone, Ochre, Scree, Sedge, Straw, Fern, Count }
+    enum Species { Fir, FirFar, Hemlock, Pine, Hoarfrost, Snag, Deadfall, Column, Young, Agave, Juniper, Stone, Ochre, Scree, Sedge, Straw, Fern, Count }
 
     static readonly Dictionary<string,Prop> pressed = new();
     readonly Prop[] species = new Prop[(int)Species.Count];
@@ -52,9 +52,20 @@ public partial class Lab
     {
         if (species[0]!=null && species[0].mesh && species[0].slots[0]) return;
         PrepareSilva();
-        species[(int)Species.Column] = Herbarium("Column");
-        species[(int)Species.Young] = Herbarium("Young");
-        species[(int)Species.Agave] = Herbarium("Rosette");
+        // The weather control can bring snow to any resident tile. Keep the
+        // three old succulent slots vacant under all climates. A permanent
+        // cold-tolerant planting keeps its collision and silhouette in winter.
+    }
+
+    public int ResidentSucculents() => ResidentPlants(Species.Column) +
+        ResidentPlants(Species.Young) + ResidentPlants(Species.Agave);
+    public int ResidentJunipers() => ResidentPlants(Species.Juniper);
+    int ResidentPlants(Species kind)
+    {
+        int count=0;
+        foreach(var tile in nearTiles.Values)
+            count += tile.growth?[(int)kind]?.Length ?? 0;
+        return count;
     }
 
     static Material PaintLeaves(string texture,string name,float cut,Color tint)
@@ -71,8 +82,37 @@ public partial class Lab
         [ThreadStatic] static List<Matrix4x4>[] sow;
         public Matrix4x4[][] growth;
         public Matrix4x4[] skyline;
-        // Retain a sparse generation of mature trees across near tile swaps.
-        // Use the same regional lattice at either resolution.
+        // Test a complete root collar on the same published triangles as the
+        // ground mesh. Do not clamp an out-of-tile point back onto the rim.
+        bool Footing(float px,float pz,float level,float radius,float minUp,
+                     float maxDrop,out float drop)
+        {
+            drop=0;
+            float u=px-x*Span,v=pz-z*Span;
+            if(u<radius||u>Span-radius||v<radius||v>Span-radius)return false;
+            for(int i=0;i<8;i++){
+                float d=i<4?radius:radius*.70710678f;
+                float a=i<4 ? (i==0?d:i==1?-d:0) : ((i&1)==0?d:-d);
+                float b=i<4 ? (i==2?d:i==3?-d:0) : (i<6?d:-d);
+                float delta=level-Ground(px+a,pz+b,out float up);
+                if(up<minUp||delta>maxDrop||delta< -1.5f*maxDrop)return false;
+                if(delta>drop)drop=delta;
+            }
+            return true;
+        }
+
+        // Keep the approach from road to landmark clear of crowns. Allow
+        // for lean and the full mature canopy, including horizon geometry.
+        static bool InApproach(Atlas map,Atlas.Site site,float px,float pz,float reach)
+        {
+            if(site.pad>64)return false;
+            var mark=map.marks[site.island];
+            float dx=px-mark.position.x,dz=pz-mark.position.z;
+            float along=dx*mark.forward.x+dz*mark.forward.z;
+            float across=Mathf.Abs(dx*mark.forward.z-dz*mark.forward.x);
+            return along> -reach && along<42+reach && across<5.5f+reach;
+        }
+
         public void Canopy(Atlas atlas){
             var trees=new List<Matrix4x4>(40);
             var random=new System.Random(unchecked(atlas.seed*2129+key*7919));
@@ -80,15 +120,42 @@ public partial class Lab
             for(int i=0;i<100;i++){
                 float px=x*Span+9.6f*(i%10+.12f+.76f*R()),pz=z*Span+9.6f*(i/10+.12f+.76f*R());
                 float y=Ground(px,pz,out float up);
-                if(y<2||y>128||up<.73f)continue;
+                if(y<2||y>128||up<.80f)continue;
                 var s=atlas.Sample(px,pz);
                 if(s.pad<37||s.distance<78||R()>.43f*s.forest+.11f*(s.alpine+s.coast))continue;
-                var h=.78f+.77f*R();
-                trees.Add(Matrix4x4.TRS(new Vector3(px,y-.61f,pz),Quaternion.Euler(0,360*R(),0),new Vector3(h*.93f,h,h*.93f)));
+                // A coarse skyline tile can overlap its fine successor. Stay
+                // under both surfaces and discard the sharpest ridge breaks.
+                if(Mathf.Abs(s.height-y)>.78f || !Footing(px,pz,y,.42f,.74f,.42f,out _))continue;
+                float h=.48f+.94f*R(),spread=.63f+.48f*R();
+                if(InApproach(atlas,s,px,pz,5.5f*h))continue;
+                trees.Add(Matrix4x4.TRS(new Vector3(px,Mathf.Min(y,s.height)-.61f,pz),
+                    Quaternion.Euler(0,360*R(),4*R()-2),new Vector3(h*spread,h,h*(.62f+.41f*R()))));
             }
             if(trees.Count>0)skyline=trees.ToArray();
         }
         public List<(Vector3 center,float radius,float height)> trunks;
+
+        // No rock is attached to a cliff face. Accumulate a low, fractured
+        // pile on supported ground at its foot, on beaches and on flatter
+        // ledges. Dimensions are multipliers on the Joint and Shelf meshes.
+        bool Talus(float px,float pz,float radius,float rise,float width,float angle,
+                   Species stone,bool solid)
+        {
+            var stones=sow[(int)stone];
+            if(stones.Count>=214)return false;
+            float h=Ground(px,pz,out float up);
+            if(up<.77f||h<-.75f||
+               !Footing(px,pz,h,.80f*radius,.69f,.48f*rise,out float drop))return false;
+            float sink=Mathf.Max(.28f*rise,drop+.055f*rise);
+            var origin=new Vector3(px,h-sink,pz);
+            stones.Add(Matrix4x4.TRS(origin,Quaternion.Euler(0,angle,0),
+                                     new Vector3(radius,rise,width*radius)));
+            if(solid&&radius>.62f){
+                trunks ??= new List<(Vector3,float,float)>();
+                trunks.Add((origin+Vector3.up*(.42f*rise),.72f*radius,1.11f*rise));
+            }
+            return true;
+        }
 
         // Local xorshift makes every placement repeatable on a revisit, with no
         // dependency on UnityEngine.Random state or background generation order.
@@ -126,17 +193,19 @@ public partial class Lab
                 for(int k=0;k<n;k++){
                     float u=a+.88f*(Roll()-.5f),v=b+.88f*(Roll()-.5f);
                     if(u<x0||u>=x0+Span||v<z0||v>=z0+Span)continue;
-                    float floor=Ground(u,v,out _);
+                    float floor=Ground(u,v,out float localUp);
+                    if(localUp<.82f||floor<.20f)continue;
                     float r=Roll();
                     bool chip=r<.12f;
                     var kind=chip?Species.Scree:r<.23f&&band>.53f&&p.moisture>.54f?
                         Species.Fern:shade>.57f||p.desert>.24f?Species.Straw:Species.Sedge;
                     var list=sow[(int)kind];
                     if(list.Count>=494)continue;
-                    float width=chip?.036f+Roll()*.19f:.62f+Roll()*1.02f;
-                    float high=chip?width*.71f:(.31f+band*.76f)*(.38f+Roll()*.94f);
-                    list.Add(Matrix4x4.TRS(new Vector3(u,floor-(chip?.28f*high:.023f),v),
-                        Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,width)));
+                    float width=chip?.036f+Roll()*.19f:.40f+Roll()*.93f;
+                    float high=chip?width*.86f:(.29f+band*.77f)*(.44f+Roll()*.83f);
+                    float depth=width*(.66f+.47f*Roll());
+                    list.Add(Matrix4x4.TRS(new Vector3(u,floor-(chip?.37f*high:.026f),v),
+                        Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,depth)));
                 }
             }
             const int cells=20;
@@ -174,68 +243,93 @@ public partial class Lab
                             var edge=atlas.Sample(a,b);
                             if (edge.pad<20 || edge.distance<7) continue;
                         }
-                        var kind=dry&&j==0 ? Species.Agave : salt||dry||patch>.68f&&j%3==0 ? Species.Straw :
+                        var kind=salt||dry||patch>.68f&&j%3==0 ? Species.Straw :
                             shelter>.46f&&j%3==0?Species.Fern:Species.Sedge;
-                        float width=.61f+.94f*Roll(), high=(.28f+patch*Roll()*1.26f)*(dry?.69f:1);
+                        float width=.43f+.83f*Roll(), high=(.27f+patch*Roll()*1.16f)*(dry?.69f:1);
+                        float depth=width*(.61f+.55f*Roll());
                         var tuft=sow[(int)kind];
                         if (tuft.Count<492)
-                            tuft.Add(Matrix4x4.TRS(new Vector3(a,h-.024f,b),Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,width)));
+                            tuft.Add(Matrix4x4.TRS(new Vector3(a,h-.029f,b),Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,depth)));
                     }
                 }
 
-                bool outcrop=y<1.66f || up<.57f || Roll()<.092f+.099f*p.alpine+.078f*p.desert;
-                float size, height, sink;
-                float angle=Roll()*360, roll=0;
-                Species type;
-                if(up>.38f&&up<.68f&&p.distance>18&&p.distance<125&&patch>.42f){
-                    // Bedded rock on a scarp. Project the root into the hillside
-                    // and orient the longest axis along the contour.
-                    float dx=Ground(x-.58f,z,out _)-Ground(x+.58f,z,out _);
-                    float dz=Ground(x,z-.58f,out _)-Ground(x,z+.58f,out _);
-                    var outward=new Vector3(dx,1.16f,dz).normalized;
-                    float extent=1.05f+Roll()*2.04f;
-                    var seat=new Vector3(x,y,z)-outward*(extent*.39f);
-                    seat.y=Mathf.Min(seat.y,Ground(seat.x,seat.z,out _)-extent*.37f);
-                    var along=Quaternion.LookRotation(new Vector3(dx,0,dz)+Vector3.forward*.0001f);
-                    var dims=new Vector3(extent*1.69f,extent*(.28f+.57f*patch),extent*1.05f);
-                    sow[(int)(dry?Species.Ochre:Species.Stone)].Add(Matrix4x4.TRS(seat,along,dims));
+                if(up<.77f)continue;
+                // Probe for a change of grade just uphill. The tall face
+                // stays clear. Talus collects on a flatter apron below it.
+                float climb=0;
+                if(p.distance<94&&p.distance>10&&x>x0+4&&x<x0+Span-4&&z>z0+4&&z<z0+Span-4){
+                    climb=Mathf.Max(Mathf.Max(Ground(x+4,z,out _),Ground(x-4,z,out _)),
+                                    Mathf.Max(Ground(x,z+4,out _),Ground(x,z-4,out _)))-y;
+                }
+                bool apron=climb>2.55f&&patch>.31f;
+                bool outcrop=y<1.66f || Roll()<(apron?.68f:.066f+.105f*p.alpine+.086f*p.desert);
+                if (outcrop) {
+                    if ((p.pad<65 && p.snow>.25f)||InApproach(atlas,p,x,z,3.2f))continue;
+                    float limit=Mathf.Min((p.distance-4)*.44f,apron?2.46f:y<2.2f?2.09f:dry?1.81f:1.39f);
+                    float radius=.31f+(limit-.31f)*(apron?.34f+.66f*Roll():Roll()*Roll());
+                    float rise=radius*(.84f+.55f*Roll());
+                    float width=.69f+.38f*Roll();
+                    float yaw=Roll()*360;
+                    Species rock=dry ? Species.Ochre : Species.Stone;
+                    bool solid=p.distance<23;
+                    if(!Talus(x,z,radius,rise,width,yaw,rock,solid))continue;
+                    int count=apron?4:y<2.2f?2:radius>.67f?1:0;
+                    if(p.pad<24||p.distance<10||p.distance>99)continue;
+                    for(int j=0;j<count;j++){
+                        float angle=(yaw+117*j+Roll()*54)*Mathf.Deg2Rad;
+                        float r=radius*(.71f+.62f*Roll());
+                        float chip=Mathf.Min(.58f,radius*(.18f+Roll()*.39f));
+                        Talus(x+r*Mathf.Cos(angle),z+r*Mathf.Sin(angle),chip,
+                              chip*(.84f+.55f*Roll()),.69f+.38f*Roll(),
+                              yaw+Roll()*114,rock,false);
+                    }
                     continue;
                 }
-                if (outcrop) {
-                    if (up<.62f || Roll()>.81f || (p.pad<65 && p.snow>.25f)) continue;
-                    type=dry ? Species.Ochre : Species.Stone;
-                    float limit=Mathf.Min((p.distance-4)*.51f,y<2.2f?3.9f:dry?3.2f:2.4f);
-                    size=.38f+(limit-.38f)*Roll()*Roll();
-                    height=size*(.59f+.77f*Roll());
-                    roll=Roll()*27-13.5f;
-                    sink=(.22f+.47f*(1-up))*height;
-                    // Reject unsupported ledges rather than placing a lone block
-                    // across the air below the convex edge of a cutting.
-                    float bearing=size*.56f;
-                    if(x-x0<bearing||x0+Span-x<bearing||z-z0<bearing||z0+Span-z<bearing)continue;
-                    if(Mathf.Min(Mathf.Min(Ground(x-bearing,z,out _),Ground(x+bearing,z,out _)),
-                        Mathf.Min(Ground(x,z-bearing,out _),Ground(x,z+bearing,out _)))<y-sink-height*.31f)continue;
-                } else {
-                    if (patch<.31f || up<.58f) continue;
+                float size,height,sink;
+                float angleTree=Roll()*360,roll;
+                Species type;
+                {
+                    if (patch<.31f || up<.79f) continue;
                     float chance = dry ? .153f : salt ? .176f : frost ? .128f :
                         mountain ? .38f : .27f+shelter*.54f;
                     if (Roll()>chance || y>109 && !frost) continue;
-                    float age=Roll();
+                    // A small stand shares exposure and age, with juvenile
+                    // trees at open edges and occasional emergent crowns.
+                    float cohort=Mathf.PerlinNoise(x*.031f+78,z*.036f-63);
+                    float age=Mathf.Clamp01(.68f*Roll()+.70f*cohort-.21f);
+                    if(!dry&&patch<.43f)age*=.62f;
                     float lottery2=Roll();
-                    type=dry ? (age<.51f ? Species.Young : Species.Column) :
+                    type=dry ? (lottery2<.16f ? Species.Snag : Species.Juniper) :
                         p.distance>73?Species.FirFar : frost ? Species.Hoarfrost :
-                        lottery2<.045f?Species.Snag : salt||lottery2>.76f?Species.Pine :
+                        salt ? (lottery2<.08f?Species.Snag:lottery2<.53f?Species.Juniper:
+                                lottery2<.71f?Species.Fir:Species.Pine) :
+                        lottery2<.045f?Species.Snag : lottery2>.76f?Species.Pine :
                         shelter>.44f&&lottery2<.43f?Species.Hemlock:Species.Fir;
-                    size=.38f+age*1.02f;
-                    height=(.33f+age*.99f)*(.83f+.4f*Roll());
+                    size=(.32f+age*1.01f)*(.73f+.42f*Roll());
+                    height=(.26f+age*1.04f)*(.81f+.42f*Roll());
+                    if (dry||type==Species.Juniper) {
+                        // Broad low juniper or a short wind-killed snag.
+                        size=.63f+age*.72f;
+                        height=type==Species.Snag?.23f+.28f*age:.56f+.74f*age;
+                    }
                     if (frost) {size*=.68f; height*=.45f;}
                     if (mountain) height*=.81f;
-                    roll=Roll()*7-3.5f;
-                    float reach=(dry?1.38f:4.2f)*size+height*(dry?.36f:1);
-                    if (reach>p.distance-4.1f) continue;
-                    sink=dry?height*.179f:.036f;
-                    if(!dry&&!frost&&up>.87f&&p.distance<67&&Roll()<.17f){
-                        var f=Quaternion.Euler(0,angle,0);
+                    roll=Roll()*6-3;
+                    if(salt){
+                        // Exposed headlands carry shorter, wind-pruned crowns.
+                        // The local +X axis points roughly toward the island.
+                        var centre=atlas.centres[p.island];
+                        angleTree=Mathf.Atan2(z-centre.z,centre.x-x)*Mathf.Rad2Deg+roll*11;
+                        roll=-2.5f-Mathf.Abs(roll);
+                        height*=.65f+.32f*patch;
+                    }
+                    bool compact=dry||type==Species.Juniper;
+                    float reach=(compact?1.88f:5.2f)*size+height*(compact?.60f:salt?2.07f:1.13f);
+                    if (reach>p.distance-4.1f||InApproach(atlas,p,x,z,reach)) continue;
+                    if(!Footing(x,z,y,.55f*size,.72f,.37f*height+.12f,out float drop))continue;
+                    sink=Mathf.Max(.058f,drop-.18f*height);
+                    if(!dry&&!frost&&type!=Species.Juniper&&up>.87f&&p.distance<67&&Roll()<.17f){
+                        var f=Quaternion.Euler(0,angleTree,0);
                         var centerLog=new Vector3(x,y,z)+f*Vector3.forward*1.49f;
                         var a=centerLog+f*Vector3.right*1.76f;
                         var b=centerLog-f*Vector3.right*1.76f;
@@ -251,12 +345,14 @@ public partial class Lab
                     }
                 }
                 var position=new Vector3(x,y-sink,z);
-                var rotation=Quaternion.Euler(0,angle,roll);
-                sow[(int)type].Add(Matrix4x4.TRS(position,rotation,new Vector3(size,height,size)));
-                if (p.distance<23 && (size>.62f || !outcrop)) {
+                var rotation=Quaternion.Euler(0,angleTree,roll);
+                float breadth=dry?size:size*(.67f+.36f*Roll());
+                sow[(int)type].Add(Matrix4x4.TRS(position,rotation,new Vector3(size,height,breadth)));
+                if (p.distance<23) {
                     trunks ??= new List<(Vector3,float,float)>();
-                    trunks.Add((position+Vector3.up*(outcrop?.48f:1.84f)*height,
-                        (outcrop?.79f:dry?.32f:.21f)*size,(outcrop?1.16f:3.97f)*height));
+                    bool shrub=type==Species.Juniper;
+                    trunks.Add((position+Vector3.up*(shrub?.51f:1.84f)*height,
+                        (shrub?.27f:.21f)*size,(shrub?1.02f:3.97f)*height));
                 }
             }
             growth=new Matrix4x4[sow.Length][];
@@ -284,7 +380,7 @@ public partial class Lab
             if (!vegetation && i!=(int)Species.Stone && i!=(int)Species.Ochre) continue;
             if (i>=(int)Species.Sedge && distance>162) continue;
             if(i==(int)Species.Scree&&distance>125)continue;
-            if (i==(int)Species.Agave && distance>230) continue;
+            if(i>=(int)Species.Column && i<=(int)Species.Agave)continue;
             var p=species[i];
             bool ground=i>=(int)Species.Sedge;
             bool shade=distance<204&&(!ground||distance<105);

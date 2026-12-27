@@ -9,7 +9,7 @@ public sealed class Atlas
 {
     public static float StreamBend(float v)=>v*(2.8f*Sin(v*6)-3.1f);
     public static float StreamWidth(float v)=>8.46f*(1-.44f*v+.09f*Sin(v*11));
-    public const string Version="alder.4";
+    public const string Version="fell.41";
     public readonly int seed;
     readonly float shift;
     public readonly Vector3[] centres={
@@ -200,6 +200,23 @@ public sealed class Atlas
         }
         float r=Dist(marks[i].position,x,z);
         p.pad=r;
+        // Split the sudden rise behind the lodge into a drainage apron,
+        // tilted outcrops and a broader upper slope. Preserve the pad, the
+        // carriageway, the shore opposite and the local water table.
+        if(i==0 && r<165){
+            var mark=marks[0];
+            float dx=x-mark.position.x,dz=z-mark.position.z;
+            float inland=-dx*mark.forward.x-dz*mark.forward.z;
+            float strike=dz*mark.forward.x-dx*mark.forward.z;
+            float folded=Noise(x+7*g,z+5*f,.046f)-.5f;
+            float foot=r+4*(f-.5f)+6*folded;
+            float ramp=Max(0,foot-13);
+            float ledge=Repeat(.089f*ramp+.036f*strike+.71f*folded,1);
+            float toe=mark.position.y+.52f*ramp+.0028f*ramp*ramp;
+            toe+=(Fade(.19f,.76f,ledge)-ledge)*6.4f+10*folded+3.7f*(g-.5f);
+            float side=Fade(1,16,inland)*Fade(165,88,r)*Fade(10,21,p.distance);
+            h=Lerp(h,Min(h,toe),side);
+        }
         h=Lerp(h,marks[i].position.y,Fade(42,14,r));
         if(i==0){
             float station=Dist(pump,x,z);
@@ -241,8 +258,10 @@ public sealed class Atlas
         if(i==0)p.coast*=1-Fade(247,284,Min(p.station,roads[0].length-p.station))*Fade(130,55,p.distance);
         float rest=1-p.coast;
         float elevation=h+15*(f-.5f)+9*(n-.5f);
-        p.desert=i==2?rest*Fade(.54f,.24f,p.moisture):0;rest-=p.desert;
+        // A dry plateau can still be cold. Reserve the high snow belt
+        // first and let the exposed basin fade out below it.
         p.snow=rest*Fade(i==1?30:94,i==1?60:135,elevation);rest-=p.snow;
+        p.desert=i==2?rest*Fade(.54f,.24f,p.moisture)*Fade(94,65,elevation):0;rest-=p.desert;
         p.alpine=rest*Fade(i==1?9:37,i==1?23:78,elevation);rest-=p.alpine;
         p.forest=Max(0,rest);
         return p;

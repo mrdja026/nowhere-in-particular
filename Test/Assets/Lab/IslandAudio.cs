@@ -344,6 +344,7 @@ public partial class MotorSound {
    float rush=Filter(ref spray,Noise(),2037*dt);
    Filter(ref mist,rush,558*dt);
    float slipstream=speed*speed*(.089f*rush+.16f*mist)*(1+.72f*bridge);
+   motor=a.BlendEngine(motor,smoothRev,force);
    float direct=Tunnel(motor+tyres+slipstream);
    float tone=Filter(ref cabinTone,direct,4440*dt);
    float car=(direct*(1-.73f*inside)+tone*.52f*inside)*level;

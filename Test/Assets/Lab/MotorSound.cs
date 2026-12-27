@@ -101,7 +101,8 @@ public partial class Lab{
    if(IsAtlas&&Arg("-nipDry")!="1")motorSound.acoustics=new MotorSound.Soundings(motorSound.hz);
    if(IsAtlas&&Arg("-nipTrial")!=null)motorSound.tap=new float[motorSound.hz*2*(Arg("-nipTrial")=="alder"?300:130)];
    else if(Arg("-nipRun")!=null)motorSound.tap=new float[motorSound.hz*12];
-   if(IsAtlas){motorSound.PrepareSteps(seed);PrepareBeds(motorSound);}
+   if(IsAtlas){motorSound.PrepareSteps(seed);PrepareBeds(motorSound);
+    if(motorSound.fieldBank!=null && Arg("-motor")!="original")motorSound.PrepareEngineBed();}
    source.Play();
   }
   motorSound.rev=rpm;motorSound.air=Mathf.Abs(speed);motorSound.load=throttle;motorSound.rough=surface switch{"asphalt"=>.05f,"snow"=>.12f,"mud"=>.59f,"water"=>.35f,"dirt"=>.74f,_=>1};

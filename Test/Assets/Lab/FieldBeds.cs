@@ -132,6 +132,7 @@ public partial class Lab {
         float block=FieldPan(car.position+car.forward*1.35f+car.up)*.76f;
         float rolling=listener.rolling*drive*directLevel*(1-.69f*house)*(1-.63f*listener.packed);
         float loose=Max(listener.loose,listener.ruts*.71f);
+        if(a.HasEngineBed)power*=.46f;
         b.Set(MotorSound.FieldId.idle,.175f*power*(1-running),block,Clamp(a.rev/815,.89f,1.65f),motorFilter);
         b.Set(MotorSound.FieldId.load,(.103f+.198f*a.load)*power*running,block,pitch,motorFilter);
         b.Set(MotorSound.FieldId.coast,(.082f+.072f*(1-a.load))*power*running,block,pitch,.68f*motorFilter);

@@ -99,7 +99,7 @@ public partial class Lab {
   }
   glassFinish.SetColor("_EmissiveColor",Color.white*Mathf.Lerp(88,470,Mathf.Clamp01(Mathf.Sin((hour-6)*Mathf.PI/12))));
   courtesy.enabled=inside;courtesy.intensity=lights?158:43;
-  if(IsAtlas){TickCoat();TickPorter();return;}
+  if(IsAtlas){TickCoat();TickPorter();ReflectionAtRest();return;}
   int n=0;float dt=Time.deltaTime;
   if(!inside||weather!="rain")return;
   var matrix=car.localToWorldMatrix;

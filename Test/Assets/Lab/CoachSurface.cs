@@ -42,9 +42,11 @@ public partial class Lab
             var alpha=tag=="709399g"?.09f:.215f;
             m.SetColor("_BaseColor",new Color(.088f,.166f,.174f,alpha));
             m.SetFloat("_Smoothness",.965f);
+            m.SetFloat("_EnableBlendModePreserveSpecularLighting",1);
         }else{
             bool chrome=tag[6]=='m',metal=tag[6]=='s';
             m=Paint(key,tint,chrome?.79f:metal?.47f:.315f,chrome?.93f:metal?.57f:0);
+            if(tag[6]=='l')CoachStock(m,false,1000,.72f);
             if(tag[6]=='t'||tag[6]=='w')m.SetTexture("_BaseColorMap",Grain(tag[6]));
         }
         return paints[key]=m;

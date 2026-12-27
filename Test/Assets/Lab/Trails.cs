@@ -268,10 +268,10 @@ public partial class Lab {
             trail.TryGetValue(t.key,out var stamps);
             t.Compact(stamps,erosion);
         }
-        DrawMantle(t.mesh,0,t.center,true);
+        t.DrawSnow(basins.state[Catchments.Index(t.center)].powder);
         if((Time.frameCount+t.key)%13!=0)return;
         var s=basins.state[Catchments.Index(t.center)];
-        t.mat.SetColor("_BaseColor",Color.Lerp(Color.white*(1-.31f*s.water),new Color(2.25f,2.11f,2.04f),s.powder));
+        t.mat.SetColor("_BaseColor",Color.Lerp(Color.white*(1-.31f*s.water),new Color(1.19f,1.17f,1.14f),s.powder));
         t.mat.SetFloat("_Smoothness",.22f+.38f*s.water);
     }
 }

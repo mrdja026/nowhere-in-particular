@@ -132,6 +132,7 @@ public partial class Lab
                 shades[k]=GroundTint(sites[k],p,norm[k].y);
             }
             t.pigment=new Color32[res*res];
+            if(fine)t.crust=new Color32[res*res];
             for(int j=0;j<res;j++)for(int i=0;i<res;i++){
                 int a=Min(i/steps,n-1),b=Min(j/steps,n-1),k=a+b*w;
                 float u=i/(float)steps-a,v=j/(float)steps-b;
@@ -148,10 +149,15 @@ public partial class Lab
                         c*=Lerp(cleavage*(.90f+.36f*PerlinNoise(px*.38f+h*.26f,pz*.19f)),1,InverseLerp(.18f,.74f,up));
                     }
                     c*=.77f+.32f*rough;
+                    // Retain cover in shallow hollows. An upward translation
+                    // of a complete snow mesh painted steep cliff faces white.
+                    float drift=.30f+.31f*rough+.24f*PerlinNoise(.13f*px,.13f*pz);
+                    float adhesion=SmoothStep(0,1,InverseLerp(.60f,.88f,up));
+                    t.crust[i+res*j]=new Color32(244,249,255,(byte)(255*Clamp01(adhesion*drift)));
                 }
                 c.a=1;t.pigment[i+res*j]=c;
             }
-            if(fine)t.Scatter(map);
+            if(fine){t.CutFaces(sites);t.Scatter(map);}
             else t.Canopy(map);
             t.elapsed=(float)timer.Elapsed.TotalMilliseconds;
             return t;
@@ -171,7 +177,10 @@ public partial class Lab
                 var grain=new Vector2[points.Length];
                 for(int i=0;i<grain.Length;i++){
                     var p=points[i];
-                    grain[i]=new Vector2(p.x-x*Span+.43f*p.y,p.z-z*Span+.73f*p.y)*.5f;
+                    float scarp=Clamp01((.93f-normals[i].y)*3);
+                    float warp=.48f*Sin(.29f*p.x+.52f*p.z)+.33f*Sin(.58f*p.y+.21f*p.z);
+                    grain[i]=new Vector2(p.x-x*Span+.43f*p.y+warp*scarp,
+                        p.z-z*Span+.73f*p.y-.61f*warp*scarp)*.5f;
                 }
                 mesh.uv2=grain;
                 mat.SetFloat("_UVDetail",1);
@@ -192,11 +201,25 @@ public partial class Lab
             pigment=null;normals=null;tex=null;
         }
         public double prepMs;
+        Color32[] crust;
+        Texture2D driftMask;
+        Material driftCover;
+        public void DrawSnow(float snow){
+            if(snow<.02f || !driftCover)return;
+            driftCover.SetFloat("_AlphaCutoff",.899f-.62f*Sqrt(snow));
+            Graphics.RenderMesh(new RenderParams(driftCover){
+                shadowCastingMode=ShadowCastingMode.Off,receiveShadows=true},
+                mesh,0,Matrix4x4.Translate(Vector3.up*.005f));
+        }
         public bool supported;
         public void FitSupport(){
             // Cook while this tile is hidden. Keep the live terrain unchanged
             // until the next slice has attached the trunk proxies as well.
             if(supported)return;
+            driftMask=new Texture2D(res,res,TextureFormat.RGBA32,true,false){wrapMode=TextureWrapMode.Clamp};
+            driftMask.SetPixels32(crust);driftMask.Apply(true,true);crust=null;
+            driftCover=CoatMaterial("Trapped snow",driftMask,.88f);
+            driftCover.SetFloat("_Smoothness",.26f);
             root.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
             supported=true;
         }
@@ -204,6 +227,7 @@ public partial class Lab
             if(!root)Prepare(lab,detailed);
             if(detailed){
                 FitSupport();
+                HangFaces();
                 lab.Grow(this);
                 root.gameObject.SetActive(true);
             }
@@ -213,6 +237,8 @@ public partial class Lab
         }
         public void Dispose(){
             if(root){root.gameObject.SetActive(false);Destroy(root.gameObject);}
+            if(face)Destroy(face);
+            if(driftMask)Destroy(driftMask);if(driftCover)Destroy(driftCover);
             if(support)Destroy(support);Destroy(mesh);Destroy(image);Destroy(mat);
         }
     }
