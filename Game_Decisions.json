@@ -1684,6 +1684,64 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T07:15:00.246965+00:00"
+    },
+    {
+      "id": "NIP-0063",
+      "topic": "Exit and tools",
+      "decision": "Check the landing on both sides and separate F1 photos and tests from personal prints",
+      "rationale": "Review found a rail-side exit over open water and two commands reaching the handheld album",
+      "alternatives": [
+        "Single left exit",
+        "Check both sides"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Test/Assets/Lab/IslandJourney.cs",
+        "evidence/phase2/walk06/checks.tsv"
+      ],
+      "reviewed_by": [
+        "audit"
+      ],
+      "utc": "2026-12-27T07:23:36.948021+00:00"
+    },
+    {
+      "id": "NIP-0064",
+      "topic": "Return stop",
+      "decision": "Start braking on approach to the photo stop",
+      "rationale": "23.34 m/s on wet tyres needed more distance than the four second window. Keep the same stop criterion.",
+      "alternatives": [
+        "Late handbrake",
+        "Anticipatory deceleration"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/trip06/arrival.json",
+        "evidence/phase2/trip06/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:23:36.948021+00:00"
     }
   ]
 }

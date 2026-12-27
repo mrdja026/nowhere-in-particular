@@ -62,3 +62,5 @@
 - NIP-0060 Rear visibility (implemented) Render separate wing feeds, staggering the three cameras
 - NIP-0061 Departure (implemented) Use five biome shoulders, brake set and physical release
 - NIP-0062 Verification (implemented) Exercise a continuous path through the lodge and print after a full lap
+- NIP-0063 Exit and tools (implemented) Check the landing on both sides and separate F1 photos and tests from personal prints
+- NIP-0064 Return stop (implemented) Start braking on approach to the photo stop

@@ -1,6 +1,6 @@
 {
   "phase": 2,
-  "status": "phase_2_candidate",
+  "status": "phase_2_regression",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "b799c79 Beacon passed 19 Edit and 10 Play, survey atlas05, 5 parked starts, both 10.24 km routes (passes05 and back05). Phase 0 smoke 18, Phase 1 full 41 and restart 6 passed preserved players. c2e326d packager. Extended coast ridge and physical walk checks.",
-  "next": "Finish field05 then matched worker/sync 711 1823 4819 on Beacon. Final build under Builds/Test/Phase2 with -Tests, four drives, six profiles, fault replay, video, extraction, validation and handoff. Never overwrite an existing run.",
-  "utc": "2026-12-27T07:15:00.246965+00:00",
+  "progress": "be4cc86 Soundings passed Unity tests, walk06 including entrance, avoidance of bridge rail and 80 total checks, survey06. trip06 completed the loop without incident then failed the fixed four second photo stop from 23.34 m/s. Added advance braking to the test driver only and guard before exit. Reviewed end captures and adjusted foam, rock contact and lens.",
+  "next": "Build and qualify Breakwater with new suffix 07. Existing session 10529 finishing reverse, inland06, ridge06 on earlier Soundings. Run full acceptance including profiles from Breakwater only. Update Runner and gallery references to new run IDs then package and verify.",
+  "utc": "2026-12-27T07:23:36.948021+00:00",
   "live_hooks": "Parent startup, real agent delivery and first auto PreCompact/PostCompact observed. Both manifests, five sizes and SHA-256, live files and no warnings verified at recovery. See evidence/phase2/recovery-063535/compaction-2.json."
 }

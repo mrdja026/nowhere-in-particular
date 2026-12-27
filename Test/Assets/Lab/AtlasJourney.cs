@@ -150,6 +150,9 @@ public partial class Lab
         waterSheet.RecalculateTangents();
         WorldMesh(sector,"Tide",waterSheet,new[]{fernWater},false).GetComponent<Renderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
         var curtain=new Faces(2);
+        var spindrift=Paint("Silver spindrift",new Color(.82f,.91f,.93f),.4f);
+        spindrift.SetColor("_EmissiveColor",new Color(180,235,255));
+        FernMap(spindrift,"Spume",.76f);
         var side=Vector3.Cross(Vector3.up,atlas.drain);
         Vector3 At(float u,float drop,float offset){
             float v=52-19*drop-.83f*Sin(u*1.8f)-1.7f*Sin(drop*PI);
@@ -168,10 +171,17 @@ public partial class Lab
             var p=atlas.pool+atlas.drain*(30+2*Sin(i*7.31f)+4*Pow(Sin(i*3.77f),2))+side*(12*Sin(i*3.77f))+Vector3.up*(.08f+.08f*Sin(i*.75f));
             curtain.Quad(p,p+atlas.drain*.54f,p+atlas.drain*.54f+side*1.2f,p+side*1.2f,1);
         }
+        for(int i=0;i<80;i++){
+            float q=i*.25f-10;
+            var v=atlas.pool+atlas.drain*(29+.21f*Sin(2*q)+.72f*Cos(q))+side*q;
+            var a=v+Vector3.up*(.16f+.11f*Cos(i));
+            var b=v+atlas.drain*(2+.5f*Cos(q))+Vector3.up*(.32f+.29f*Sin(3.8f*q));
+            curtain.Quad(a,b,b+side*.33f,a+side*.4f,1);
+        }
         var falls=curtain.Mesh();
         falls.uv=Array.ConvertAll(falls.vertices,p=>new Vector2(.28f*Vector3.Dot(p,side),.085f*p.y+.031f*Vector3.Dot(p,atlas.drain)));
         falls.RecalculateTangents();
-        WorldMesh(sector,"Veil",falls,new[]{fernFalls,fernFoam},false);
+        WorldMesh(sector,"Veil",falls,new[]{fernFalls,spindrift},false);
         regionMeshes.AddRange(sector.owned);
         // Rotate the existing furnished lodge about its footprint. The local door faces west.
         var p0=atlas.marks[0];

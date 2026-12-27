@@ -40,6 +40,9 @@ public partial class Lab
             goal=Min(goal,Sqrt(safe*safe+Max(0,k*2-4)*(winter?1.7f:6.8f*grip)));
         }
         if(!winter&&localSite.road==5)goal=Min(goal,9);
+        // Leave stopping distance before the full-circuit photography halt.
+        // About 2 m/s² requested, below the measured 3.6 m/s² on the damp span.
+        if(devCase=="loop")goal=Min(goal,Sqrt(9+8*Max(0,path.Count-6-cursor2)));
         drive=Clamp01((goal-speed)*.51f);brake=speed>goal+(winter?.35f:.85f);
     }
     void Course(string trial){
@@ -184,7 +187,8 @@ public partial class Lab
         yield return Plate("arrival");
         if(trial=="loop"){
             yield return new WaitForSeconds(4);
-            Verify(Abs(speed)<1,"stop after circuit");
+            Verify(Abs(speed)<1,"stop after circuit at "+Abs(speed)+" m/s");
+            if(Abs(speed)>=1)yield break;
             Verify(TryStepOut(),"exit after return");tool="camera";pitch=-6;zoom=62;focus=48;
             yield return new WaitForSeconds(.6f);
             TakePlate();yield return new WaitUntil(()=>!PhotoPending);
