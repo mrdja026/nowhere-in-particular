@@ -73,8 +73,8 @@ public partial class Lab
             // metre-scale stone relief uses the second UV channel.
             exposedRock=new Material(mat){name="Exposed cut"};
             exposedRock.SetTexture("_DetailMap",CliffDetail());
-            exposedRock.SetFloat("_DetailNormalScale",1.77f);
-            exposedRock.SetFloat("_DetailAlbedoScale",2.35f);
+            exposedRock.SetFloat("_DetailNormalScale",1.07f);
+            exposedRock.SetFloat("_DetailAlbedoScale",.82f);
             node.AddComponent<MeshRenderer>().sharedMaterial=exposedRock;
             crag=null;rockUV=null;toneUV=null;strata=null;
         }

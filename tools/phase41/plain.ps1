@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][ValidateSet('Cairn','FellCopy')][string]$Build,
+param([Parameter(Mandatory)][ValidateSet('Moraine','FellCopy')][string]$Build,
  [Parameter(Mandatory)][ValidatePattern('^plain[A-Za-z0-9]+$')][string]$Run)
 # Ordinary interactive entry. No seed, pilot, trial, replay or saved journey.
 $ErrorActionPreference='Stop'

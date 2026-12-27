@@ -25,7 +25,10 @@ namespace FellQA
                 Assert.True(lab.GetComponent<MotorSound>().HasEngineBed);
                 var basin=lab.atlas.roads[6];
                 lab.Teleport(basin.At(.5f*basin.length-58));
-                for(int i=0;i<180 && lab.Pending>0;i++)yield return null;
+                // Same budget as RestRegion. A cold 9 by 9 window needs up to
+                // three publications per outer tile before the storm begins.
+                for(int i=0;i<600 && lab.Pending>0;i++)yield return null;
+                for(int i=0;i<20;i++)yield return null;
                 Assert.AreEqual(0,lab.Pending);
                 Assert.AreEqual(0,lab.ResidentSucculents());
                 int count=lab.ResidentJunipers();
