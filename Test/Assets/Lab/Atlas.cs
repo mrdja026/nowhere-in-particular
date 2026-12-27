@@ -7,11 +7,11 @@ using static UnityEngine.Mathf;
 // The graph, spatial index and scalar fields can be read from worker threads.
 public sealed class Atlas
 {
-    public const string Version="soundings.2";
+    public const string Version="rime.3";
     public readonly int seed;
     readonly float shift;
     public readonly Vector3[] centres={
-        new(-700,0,-700),new(-700,0,700),new(700,0,700),new(700,0,-700)};
+        new(-1400,0,-1400),new(-1400,0,1400),new(1400,0,1400),new(1400,0,-1400)};
     public readonly List<Road> roads=new();
     public readonly Mark[] marks=new Mark[4];
     public readonly Vector3 pump, pool, lip, drain;
@@ -119,28 +119,28 @@ public sealed class Atlas
     static float Dist(Vector3 p,float x,float z)=>Sqrt((p.x-x)*(p.x-x)+(p.z-z)*(p.z-z));
     float Noise(float x,float z,float scale)=>PerlinNoise(x*scale+shift,z*scale+273.15f);
     public float Land(float x,float z){
-        float u=Abs(x)-700,v=Abs(z)-700;
-        return 560-Sqrt(u*u+v*v)+112*(Noise(x,z,.005f)-.5f)+38*(Noise(x,z,.021f)-.5f);
+        float u=Abs(x)-1400,v=Abs(z)-1400;
+        return 1260-Sqrt(u*u+v*v)+182*(Noise(x,z,.0025f)-.5f)+38*(Noise(x,z,.021f)-.5f);
     }
     // Precompute the lowest slope envelope on a 12 m lattice. An exact
     // centreline search is still used at the road and for recovery.
-    const int Grid=241;
+    const int Grid=481;
     readonly float[] limits=new float[Grid*Grid];
     void SlopeSurvey(){
         Array.Fill(limits,230f);
         foreach(var r in roads)for(int i=0;i<r.points.Length;i+=4){
             var p=r.points[i];
-            int x=RoundToInt(p.x/12)+120,z=RoundToInt(p.z/12)+120;
+            int x=RoundToInt(p.x/12)+240,z=RoundToInt(p.z/12)+240;
             for(int j=Max(0,z-13);j<=Min(Grid-1,z+13);j++)
             for(int k=Max(0,x-13);k<=Min(Grid-1,x+13);k++){
-                float u=(k-120)*12-p.x,v=(j-120)*12-p.z;
+                float u=(k-240)*12-p.x,v=(j-240)*12-p.z;
                 float d=Sqrt(u*u+v*v);
                 limits[j*Grid+k]=Min(limits[j*Grid+k],p.y+d*(.62f+.006f*d));
             }
         }
     }
     float Ceiling(float x,float z){
-        float u=Clamp(x/12+120,0,239),v=Clamp(z/12+120,0,239);
+        float u=Clamp(x/12+240,0,479),v=Clamp(z/12+240,0,479);
         int k=(int)u+(int)v*Grid;
         u-=(int)u;v-=(int)v;
         return Lerp(Lerp(limits[k],limits[k+1],u),Lerp(limits[k+Grid],limits[k+Grid+1],u),v);
@@ -152,9 +152,9 @@ public sealed class Atlas
         int i=p.island=x<0?(z<0?0:1):(z<0?3:2);
         float land=p.inland=Land(x,z);
         float n=Noise(x,z,.008f),f=Noise(x,z,.028f),g=Noise(x,z,.083f);
-        float ridge=1-Abs(Noise(x+17*f,z,.006f)-.5f)*1.84f;
+        float ridge=1-Abs(Noise(x+37*f,z,.0038f)-.5f)*1.84f;
         float high=Fade(45,365,land+70*(f-.5f));
-        float h=4+13*n+4*f+1.6f*g+high*(i==1?164:i==0?108:i==2?78:57)*(ridge*ridge*.75f+.47f*n);
+        float h=4+13*n+4*f+1.6f*g+high*(i==1?164:i==0?108:i==2?78:57)*(ridge*ridge*.75f+.47f*n)*(.78f+.52f*Noise(x,z,.0014f));
         h+=(4+high*20)*(g-.5f)+6*(f-.5f);
         if(i==2)h=Lerp(h,Floor(h/13)*13+13*Fade(.25f,.82f,Repeat(h/13,1)),.68f);
         h=Lerp(-10,h,Fade(-35,57,land+17*(g-.5f)));

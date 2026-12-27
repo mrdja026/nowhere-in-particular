@@ -23,7 +23,9 @@ public static partial class Strait
             var rand=new System.Random(unchecked(map.seed*77617+id*3097));
             float Pick(float lo,float hi)=>Mathf.Lerp(lo,hi,(float)rand.NextDouble());
             var knots=new List<Vector3>();
-            void Add(float x,float z)=>knots.Add(x*u+z*v);
+            // Preserve bridge lengths and departure geometry in physical metres.
+            // Extend the quiet approach before the first turn of each pass.
+            void Add(float x,float z)=>knots.Add(2*(x*u+z*v));
             if(!pass){
                 float bend=Pick(-52,134);
                 // A sweep to the coast or a deep inland cut between the heads.
@@ -32,7 +34,7 @@ public static partial class Strait
                 Add(Pick(-38,48)+.32f*bend,186); Add(0,252); Add(0,325); Add(0,398); Add(0,700);
             }
             else{
-                Add(700-Fork,0);
+                Add(700-Fork*.5f,0); Add(436,-32);
                 switch(n){
                     case 0:
                         // The flat midway tangent borders the old falls and lodge.
@@ -71,10 +73,10 @@ public static partial class Strait
                         }
                         break;
                 }
-                Add(0,700-Fork);
+                Add(-32,436); Add(0,700-Fork*.5f);
             }
             var points=Fair(knots,alternative,out float length);
-            float inset=pass?53:397;
+            float inset=pass?53:471;
             float rise=pass?n switch {0=>3,1=>59,2=>27,_=>4}:n switch {0=>10,1=>18,2=>13,_=>3};
             float ramp=.5f*length-inset-(pass?53:16);
             // Parabolic vertical easements bracketing a uniform grade.

@@ -75,6 +75,7 @@ public partial class Lab
             p.y=atlas.Height(p.x,p.z)-size*.56f;
             if(p.y>1.6f&&p.y<35)continue;
             p+=atlas.drain*size*.82f;
+            p.y=Min(p.y,atlas.Height(p.x,p.z)-size*.56f);
             if(p.y>0)p.y-=size*.44f;
             crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(-12+R()*24,R()*360,-18+R()*36),new Vector3(size*1.6f,size,size*1.3f)));
         }

@@ -4,7 +4,7 @@ using UnityEngine;
 // Roads, discovery marks and vehicle use a common transform, including rotation.
 sealed class ChartMap
 {
-    const int Width=320, Height=200, Grid=384;
+    const int Width=320, Height=200, Grid=768;
     const float Cell=8;
     readonly Color32[] image=new Color32[Width*Height];
     readonly Color32[] ground=new Color32[Grid*Grid];
@@ -17,7 +17,7 @@ sealed class ChartMap
         paper=new(255,241,205,255), trail=new(255,175,69,255), bridge=new(73,237,245,255),
         coral=new(255,74,38,255), found=new(238,206,89,255);
     Vector2 center, east=Vector2.right, north=Vector2.up;
-    float metres=16;
+    float metres=32;
 
     public ChartMap(Atlas atlas)
     {
@@ -115,9 +115,9 @@ sealed class ChartMap
         north=heading?fwd:Vector2.up;
         east=new Vector2(north.y,-north.x);
         center=scale==0?Vector2.zero:new Vector2(car.x,car.z);
-        metres=scale==0?(heading?22:16):scale==1?6:2;
+        metres=scale==0?(heading?44:32):scale==1?6:2;
         if(place>=0){
-            if(scale==0)metres=heading?31:23;
+            if(scale==0)metres=heading?62:46;
             center-=north*(33*metres);
         }
         if(place<0&&scale==0&&!heading)System.Array.Copy(region,image,image.Length);

@@ -100,7 +100,7 @@ public partial class Lab
             }
             foreach (var batch in sow) batch.Clear();
             float x0=this.x*Span, z0=this.z*Span;
-            const int cells=16;
+            const int cells=18;
             for (int i=0;i<cells*cells;i++) {
                 float x=x0+(Span/(float)cells)*((i%cells)+.15f+.7f*Roll());
                 float z=z0+(Span/(float)cells)*((i/cells)+.15f+.7f*Roll());
@@ -120,7 +120,7 @@ public partial class Lab
                 // Short plants grow in clumps, not an unbroken carpet. Stay in the
                 // tile whose triangles were sampled even where the ground is steep.
                 if (y>.16f && up>.66f && p.distance<58 && !frost && patch>.29f) {
-                    int n=p.distance<21 ? 9 : 3;
+                    int n=p.distance<21 ? 11 : 4;
                     for (int j=0;j<n;j++) {
                         float a=x+6*Roll()-3, b=z+6*Roll()-3;
                         if (a<x0 || a>=x0+Span || b<z0 || b>=z0+Span) continue;
@@ -130,7 +130,7 @@ public partial class Lab
                             var edge=atlas.Sample(a,b);
                             if (edge.pad<20 || edge.distance<7) continue;
                         }
-                        var kind=dry&&j==0 ? Species.Agave : salt||dry ? Species.Straw : Species.Sedge;
+                        var kind=dry&&j==0 ? Species.Agave : salt||dry||patch>.68f&&j%3==0 ? Species.Straw : Species.Sedge;
                         float width=.61f+.94f*Roll(), high=(.28f+patch*Roll()*1.26f)*(dry?.69f:1);
                         var tuft=sow[(int)kind];
                         if (tuft.Count<492)
@@ -149,7 +149,7 @@ public partial class Lab
                     size=.38f+(limit-.38f)*Roll()*Roll();
                     height=size*(.59f+.77f*Roll());
                     roll=Roll()*34-17;
-                    sink=.51f*height;
+                    sink=(.56f+.36f*(1-up))*height;
                 } else {
                     if (patch<.285f || up<.63f) continue;
                     float chance = dry ? .153f : salt ? .176f : frost ? .128f :

@@ -46,7 +46,7 @@ public partial class Lab {
   }else if(guide){
    float x=60,y=(h-695)*.5f;
    Fill(28,y,482,695,panelColor);Fill(x,y+33,30,3,amber);
-   TypeAt((IsAtlas?"S O U N D I N G S     /     ":"S I L V E R   I N L E T     /     ")+seed,x+45,y+23,14,seaGlass,true);
+   TypeAt((IsAtlas?"R I M E     /     ":"S I L V E R   I N L E T     /     ")+seed,x+45,y+23,14,seaGlass,true);
    TypeAt("Nowhere in Particular",x,y+50,34,cream,true);
    string[] lines={"WASD      Drive or walk      /      Space   Brake","Hold right mouse to look     /     F   Face ahead","C   Console view     /     Click a switch or lever","Tab   Adjust seat     /     Wheel   Change view","V   Chase view    Q   Get in or out    R   Recover","I   Ignition   H   Lamps   J   Wipers   K   Radio","B   Park   N   Horn   L   Diff   M   Auto   [ ]   Shift","G   Weather   T   Time   U   HUD   F1   Tools","1   Camera      2   Wrench      3   Fuel can","X   Focus   , .   Fine focus   – +   EV   Click   Save"};
    for(int i=0;i<lines.Length;i++)TypeAt(lines[i],x,y+123+31*i,16,cream);

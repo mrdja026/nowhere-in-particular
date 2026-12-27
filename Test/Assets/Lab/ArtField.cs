@@ -212,7 +212,7 @@ public partial class Lab
         atelierSky.top.Override(Color.Lerp(new Color(.013f,.034f,.13f),zenith,day));
         atelierSky.middle.Override(Color.Lerp(new Color(.20f,.32f,.6f),horizon,day));
         atelierSky.gradientDiffusion.Override(artB?1.9f:2.16f);
-        atelierFog.meanFreePath.Override(Mathf.Lerp(IsAtlas?343+regionAir*44:artB?170:215,63,weatherMix));
+        atelierFog.meanFreePath.Override(Mathf.Lerp(IsAtlas?465+regionAir*62:artB?170:215,IsAtlas&&weather=="fog"?44:72,IsAtlas&&weather=="fog"?Mathf.Clamp01(skyCover*1.1f):weatherMix));
         foreach(var f in finishes.Values)
         {
             if(!f.mat) continue;

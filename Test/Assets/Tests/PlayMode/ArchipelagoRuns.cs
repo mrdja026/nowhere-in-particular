@@ -65,7 +65,7 @@ namespace PhaseTwo.QA
             Assert.GreaterOrEqual(lab.contacts, 3);
             Assert.AreEqual(0, lab.Rescues);
             Assert.IsFalse(lab.DevCommand("route 8 90").ok);
-            Assert.IsFalse(lab.DevCommand("route 5 5000").ok);
+            Assert.IsFalse(lab.DevCommand("route 5 "+(Mathf.CeilToInt(lab.atlas.roads[5].length)+1)).ok);
             Assert.IsFalse(lab.DevCommand("tile 123 23 load").ok);
         }
 
@@ -79,7 +79,7 @@ namespace PhaseTwo.QA
             foreach (var road in lab.atlas.roads)
             {
                 var p = road.At(road.length * .5f);
-                var overview = origin + new Vector2(p.x, p.z) / 16;
+                var overview = origin + new Vector2(p.x, p.z) / 32;
                 Assert.Less(Vector2.Distance(overview, lab.ChartPixel(p)), .01f);
             }
             float saved = Time.captureDeltaTime;
