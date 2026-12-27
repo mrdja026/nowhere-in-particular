@@ -34,3 +34,26 @@ For the northern lights enter island 1, weather clear, time 23 and rare aurora.
 Look north and upwards. Use rare auto to restore the regional forecast.
 
 This test has four islands and a finite circuit. There are no objectives.
+
+ALDER PASS    /    First five minutes
+Use F1. Enter seed 711 in the field and click Run. Press F1 to dismiss.
+F7 offers Alder start, bend, lodge, lookout and dirt. Close with F7.
+At start, release the brake and drive forward. About 100 m later listen
+for gravel. Follow the pass for another 1.55 km. Stop by the cabin on
+the right. The opposite bank looks out across the pool. The driving
+sample ends after 2.48 km. The road itself continues to the next fork.
+For a shorter test use F7 and choose Alder lodge. Turn off the engine,
+step out with Q, hold right mouse to look down and cross behind the car.
+Try weather rain then advance 45 using F1. Listen across the wet ground,
+sill and boards. Step just inside and use E near the jamb, clear of the
+swing. Look away from the lamp switch when trying the door. Open again
+before leaving. Use 1 and X to photograph the falls from the road bank.
+
+Use stereo headphones or two speakers. Start at a comfortable low level.
+F1 accepts mix boots, mix field, mix legacy and mix all. Switch back to
+mix all for normal play. Field includes recorded engine and effects.
+Pace is 1.42 metres per second. Try pace 0.9 for a slower walk.
+F2 and F5 display material, sound and rendering data. F8 saves a test
+capture. The F1 trials can relocate you. Run formal tests separately.
+
+See NOTICES.txt for credits. Local owner test only.

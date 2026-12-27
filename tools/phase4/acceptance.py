@@ -17,7 +17,7 @@ for run,r in rows.items():
     spec=load(BASE/run/'scenario.json')
     flag=spec.get('replay') or spec.get('printSource')
     if flag:
-        require(flag in rows or flag in ['video07','deck07'],flag)
+        require(flag in rows or flag in ['grade06','press05'],flag)
         prev=load(BASE/flag/'scenario.json')
         if spec.get('replay'):
             for key in ('seed','height','width','trial','atomic','oldMix','sync','scaled','dry','noCounters','pilotOnly','layerSky','oldWater','settle'):

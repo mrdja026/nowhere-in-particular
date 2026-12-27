@@ -16,6 +16,10 @@ namespace PhaseFour.QA
             var map = new Atlas(seed);
             var road = map.roads[4];
             Assert.Greater(road.length, 2490f, "Lookout would clamp to the junction");
+            float maximumGrade=0;
+            for(int i=210;i<road.length*.5f-100;i+=8)
+                maximumGrade=Mathf.Max(maximumGrade,Mathf.Abs(road.At(i+12).y-road.At(i).y)/12);
+            Assert.That(maximumGrade,Is.InRange(.056f,.090f),"Alder ascent");
             var changes = new List<string>();
             for (int i = 60; i <= 2490; i += 3)
             {

@@ -3284,6 +3284,94 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T11:36:37.874107+00:00"
+    },
+    {
+      "id": "NIP-0118",
+      "topic": "Body and stereo",
+      "decision": "Use actual ankle plants with independent tyre and ambient offsets",
+      "rationale": "Listening review found chase nearly mono",
+      "alternatives": [
+        "Shared playhead",
+        "Separated positions"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4",
+        "coach"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4",
+        "coach"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Listening.md",
+        "Test/Assets/Lab/FieldBeds.cs"
+      ],
+      "reviewed_by": [
+        "ears"
+      ],
+      "utc": "2026-12-27T11:44:43.882492+00:00"
+    },
+    {
+      "id": "NIP-0119",
+      "topic": "Ground response",
+      "decision": "Keep the experimental resistance only in isolated wear tests",
+      "rationale": "Frozen clock caused empty intervention in press05",
+      "alternatives": [
+        "Fixed support",
+        "Bounded additional rolling resistance"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/press05/wear.csv",
+        "evidence/phase4/loaded06/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:44:43.882492+00:00"
+    },
+    {
+      "id": "NIP-0120",
+      "topic": "Alder ascent",
+      "decision": "Add eased vertical crests preserving the lake bench and fork stations",
+      "rationale": "Walk 06 found only 2.7 cm change on the steepest part",
+      "alternatives": [
+        "Low valley",
+        "Twin saddles"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/grade06/checks.tsv",
+        "Test/Assets/Lab/Strait.cs"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:44:43.882492+00:00"
     }
   ]
 }

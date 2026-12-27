@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_regional",
+  "status": "phase_4_correction",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,9 +12,9 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "5ae91e6. Limited rollout supported after six-climate walking ramble04 and driving squall03. Glen 22 Edit passed, 10/11 Play, R4 section 543.52 beyond 75 mm. Glen standalone pilot, walk, drive, body, field all passed. Adjusted profile, windscreen, blocks and threshold. Basin 9e7cc0f7 in verification.",
-  "next": "Collect Basin Unity 3827 and serial player queue views05 through prior05 (load basin). Check deck, weather, wildlife, tools, wear and survey. Verify alternatives, altitude, listening and ordinary roads. Full cohort/ZIP/replay/holdouts/profiles and PHASE_4.md pending. No push or work after Phase 4.",
-  "utc": "2026-12-27T11:36:37.874107+00:00",
+  "progress": "Basin 9e7cc0f7 1cd814f matched all 33 plus eight added Unity cases. sample05 PASS. press05 returned 0 loaded in frozen climate. Fixed interval clock, loaded06 had 663 loaded. Summit 419a2826 at 0c97813 passed Unity suites but grade06 showed 2.7 cm ascent. R4 now climbs a pair of hills either side of lodge. No push.",
+  "next": "Collect Summit queue 38659 through video06. Build Watershed c1f07ba8 -Tests and qualify using tools/phase4/series.json (also load('safety'), 'journeys', 'profiles', 'extra', 'external' helpers). All previous sessions collected. Plan player and package Alder-Test-x64 fresh AlderCopy. Complete evidence, benchmarks, independent visual and audio review of final package and both unseen seeds, local handoff, protection and hook audits. See GOAL_PHASE_4.md.",
+  "utc": "2026-12-27T11:44:43.882492+00:00",
   "live_hooks": "Startup, first cutbank and discovery confirmed, 13 tests. recovery1 verified matched Pre/Post turn 01a2b72b-557c-7e20-ace3-39cd237a0eaf, ten objects, warnings empty, actual recovery text and memory read.",
   "promotion_scope": {
     "channel": "Latest",

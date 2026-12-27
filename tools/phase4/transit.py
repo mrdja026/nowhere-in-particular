@@ -29,7 +29,7 @@ for name in args.runs:
     raw=folder/f'network-{seed}.csv'
     fingerprint=hashlib.sha256(raw.read_bytes()).hexdigest()
     if graphs.setdefault(seed,fingerprint)!=fingerprint:raise ValueError('Graph changed')
-    if case not in ('cross','loop','reverse','passes','backroads'):
+    if case not in ('cross','loop','reverse','passes','backroads','alder','repeat'):
         raise ValueError(f'No acceptance gates defined for trial {case}')
     if start['seed']!=seed or end['seed']!=seed or start['scenario']!=case or end['scenario']!=case:
         raise ValueError('Drive metadata differs from requested run')
@@ -45,7 +45,10 @@ for name in args.runs:
     def gate(road,station,kind):
         arc,p=min(tracks[road],key=lambda r:abs(r[0]-station))
         gates.append(dict(road=road,station=arc,kind=kind,position=p))
-    if case=='cross':
+    if case=='alder':
+        for s,kind in [(90,'approach'),(160,'gravel'),(700,'forest'),(tracks[4][-1][0]*.5,'lodge'),(tracks[4][-1][0]*.5+190,'dirt'),(2490,'exit')]:
+            gate(4,s,kind)
+    elif case=='cross':
         gate(0,tracks[0][-1][0]-300,'approach')
         gate(1,0,'strait')
         gate(1,300,'landing')
@@ -61,6 +64,7 @@ for name in args.runs:
             j=i+4 if branch else i
             gate(j,tracks[j][-1][0]*.5,'pass' if branch else 'main')
             gate(i,length-352,'merge')
+        if case=='repeat':gates.extend(dict(g) for g in gates[:])
         gate(0,30,'strait')
         if case in ('reverse','backroads'):gates.reverse()
     gateIndex=0

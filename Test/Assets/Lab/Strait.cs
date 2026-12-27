@@ -85,7 +85,15 @@ public static partial class Strait
                 float d=length*Math.Min(i,points.Length-1-i)/(points.Length-1);
                 float t=Mathf.Clamp01((d-inset)/ramp);
                 float h=t<.2f?2.5f*t*t:t>.8f?.8f-2.5f*(1-t)*(1-t):t-.1f;
-                points[i]+=origin+Vector3.up*(8+rise*h/.8f);
+                // Two wooded saddles flank the falls. Preserve the inlet's
+                // junctions, passing bays and low bench through the lodge.
+                float crest=0;
+                if(id==4){
+                    float run=Mathf.Max(1,.5f*length-575);
+                    float slope=Mathf.Sin(Mathf.PI*Mathf.Clamp01((d-305)/run));
+                    crest=Mathf.Min(28,.025f*run)*slope*slope;
+                }
+                points[i]+=origin+Vector3.up*(8+crest+rise*h/.8f);
             }
             if(pass){
                 var trunk=map.roads[n];

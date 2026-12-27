@@ -310,6 +310,7 @@ def run(folder, record, fingerprint, hashes, selected):
         expected=set("untouched first repeat wet snow thaw dried".split())
         require(len(list(csv.DictReader((folder/'wear.csv').open())))==580,"missing soil trace")
     elif trial in ("passage","stride","contact","repair","listenbank","ramble","squall","footing","nostalgia"):
+        if trial=='footing':expected={'incline'}
         if trial=='repair':
             expected={'probe'}
             require("supporting road visible" in passed,"deck invisible")

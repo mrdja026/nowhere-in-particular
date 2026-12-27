@@ -117,3 +117,6 @@
 - NIP-0115 Vehicle (implemented) Use revised fittings and tool grips
 - NIP-0116 Fauna (implemented) Use articulated toes and ground checks
 - NIP-0117 QA (implemented) Add regressions and trace present waits, allocator and tap
+- NIP-0118 Body and stereo (implemented) Use actual ankle plants with independent tyre and ambient offsets
+- NIP-0119 Ground response (implemented) Keep the experimental resistance only in isolated wear tests
+- NIP-0120 Alder ascent (implemented) Add eased vertical crests preserving the lake bench and fork stations

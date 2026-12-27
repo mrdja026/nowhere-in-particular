@@ -50,7 +50,7 @@ def columns(path, required):
         header = next(reader, [])
         if len(header) != len(set(header)) or not set(required).issubset(header):
             raise ValueError(f"{path.name} invalid columns, missing {set(required) - set(header)}")
-        cols = {k: [] for k in header if k in required or k == "waterMs"}
+        cols = {k: [] for k in header if k in required or k in {"waterMs","audioMs","audioPeakMs","mainMs","presentMs"}}
         converters = [(header.index(k), k, int if k in INTEGER else str if k in TEXT | BOOL else float)
                       for k in cols]
         for number, row in enumerate(reader, 2):
@@ -317,12 +317,12 @@ def analyze(folder):
             if any(a > b for a, b in itertools.pairwise(c["simTime"])):
                 issues.append("Simulation clock moved backwards")
         r["timing"] = timing(c["ms"])
-        for metric in ("cpu", "render", "gpu", "physicsMs"):
+        for metric in ("cpu", "render", "gpu", "physicsMs","mainMs","presentMs"):
             r[metric] = distribution(x for x in c[metric] if x > 0)
         # Retain zeros. A very short on-thread update can round to 0.0000 ms.
         # The environment stopwatch contains wildlife. Never sum these counters.
         r["environment"] = {}
-        for metric in ("environmentMs", "wildlifeMs", "coatMs", "waterMs",
+        for metric in ("environmentMs", "wildlifeMs", "coatMs", "waterMs", "audioMs", "audioPeakMs",
                        "marks", "animals", "snow", "wet", "mud", "flow", "rut"):
             a = c.get(metric, [])
             if a and (min(a)<0 or (metric in {"snow","wet","mud","rut"} and max(a)>1)):

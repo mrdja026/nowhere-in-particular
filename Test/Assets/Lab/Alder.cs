@@ -112,7 +112,33 @@ public partial class Lab {
                 if(mps!=0)WalkStep(dir*mps*Time.deltaTime);
                 hi=Max(hi,player.y);lo=Min(lo,player.y);
             });
-            Verify(hi-lo>.1f&&motorSound.StepCount>slopeStart+14&&motorSound.StepsHealthy(slopeStart),"grade, reverse and pivot "+(hi-lo)+" m elevation change");
+            Verify(hi-lo>.45f&&motorSound.StepCount>slopeStart+14&&motorSound.StepsHealthy(slopeStart),"grade, reverse and pivot "+(hi-lo)+" m elevation change");
+            // Separate cross-slope test on local terrain, after the single
+            // uncut take. Reject the bench and any faces near vertical.
+            bool traversed=false;
+            for(int flank=-1;flank<=1&&!traversed;flank+=2)
+            for(int z=-42;z<=42&&!traversed;z+=3){
+                var from=r.At(baseS+z);
+                for(int off=14;off<=32;off+=2){
+                    var point=from+r.Right(baseS+z)*(off*flank);
+                    point.y=TreadFloor(point);
+                    if(!Physics.Raycast(point+Vector3.up,Vector3.down,out var surfaceHit,1.1f,1))continue;
+                    var normal=surfaceHit.normal;
+                    if(normal.y>.91f||normal.y<.77f||point.y<2)continue;
+                    var uphill=Vector3.ProjectOnPlane(-normal,Vector3.up).normalized;
+                    player=surfaceHit.point+Vector3.up*1.65f;
+                    yaw=Quaternion.LookRotation(uphill).eulerAngles.y;
+                    float startHeight=player.y;
+                    for(int q=0;q<45;q++){
+                        if(!WalkStep(uphill*.025f))break;
+                        yield return null;
+                    }
+                    if(player.y-startHeight<.39f)continue;
+                    yield return Settle(24);yield return Plate("incline");
+                    traversed=true;break;
+                }
+            }
+            Verify(traversed,"walked a steep bank");
             yield break;
         }
         if(trial=="wear"){
