@@ -3746,6 +3746,64 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T12:54:05.447043+00:00"
+    },
+    {
+      "id": "NIP-0134",
+      "topic": "Editor isolation",
+      "decision": "Align editor product profile with dedicated player profile",
+      "rationale": "Old Unity editor default wrote test diagnostics outside Phase 4. Archived all new artifacts and restored original XML by verified hash.",
+      "alternatives": [
+        "Leave shared default",
+        "Isolate editor as well as player"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/finish/protection.txt",
+        "evidence/phase4/editorProof/plan.json",
+        "tools/phase4/preserve_editor.ps1",
+        "Test/ProjectSettings/ProjectSettings.asset"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T12:59:20.210650+00:00"
+    },
+    {
+      "id": "NIP-0135",
+      "topic": "Rain control",
+      "decision": "Keep Brake12 as a diagnostic only",
+      "rationale": "Both laps finished at 12 m/s pilot target",
+      "alternatives": [
+        "Change normal driving",
+        "Limit diagnostic driver only"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/Brake12/control.json",
+        "evidence/phase4/rainGates/gates.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T12:59:20.210650+00:00"
     }
   ]
 }

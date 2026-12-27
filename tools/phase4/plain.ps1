@@ -1,5 +1,5 @@
 param([Parameter(Mandatory)][ValidateSet('Watershed','AlderCopy')][string]$Build,
- [Parameter(Mandatory)][ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Run)
+ [Parameter(Mandatory)][ValidatePattern('^plain[A-Za-z0-9]+$')][string]$Run)
 # Ordinary interactive entry. No seed, pilot, trial, replay or saved journey.
 $ErrorActionPreference='Stop'
 $root=Split-Path (Split-Path $PSScriptRoot)
@@ -23,7 +23,8 @@ Start-Sleep -Seconds 7
 $player.Refresh()
 $open=(-not $player.HasExited) -and ($player.Path -eq $exe)
 $alive=$open -and $player.Responding
-$message=$open -and $player.CloseMainWindow()
+. "$PSScriptRoot/window.ps1"
+$message=$open -and (Request-AlderWindowClose $player.Id $Build $Run)
 $end=$player.WaitForExit(20000)
 $code=if($end){$player.ExitCode}else{$null}
 @{pid=$player.Id;build=$Build;started=$start.ToString("o");observed=[DateTime]::UtcNow.ToString("o");ready=$ready;responding=$alive;closed=$message;exited=$end;exitCode=$code;parameters=$arguments} | ConvertTo-Json | Tee-Object -FilePath "$folder/startup.json"

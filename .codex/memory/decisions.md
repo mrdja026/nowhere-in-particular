@@ -133,3 +133,5 @@
 - NIP-0131 Repeat failure (implemented) Keep shipped build fixed and isolate a lower pilot target for comparison
 - NIP-0132 Extracted holdouts (implemented) Retain 63817 and 97531 as visible regression examples
 - NIP-0133 Tap and screen (implemented) Provide all seven original and two holdout films, plus constant gain comparison
+- NIP-0134 Editor isolation (implemented) Align editor product profile with dedicated player profile
+- NIP-0135 Rain control (implemented) Keep Brake12 as a diagnostic only
