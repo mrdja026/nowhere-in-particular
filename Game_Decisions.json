@@ -1955,6 +1955,65 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T07:33:52.868444+00:00"
+    },
+    {
+      "id": "NIP-0073",
+      "topic": "Qualification",
+      "decision": "Keep original failures alongside extracted diagnostics",
+      "rationale": "One native miss among 70301 primary frames, no scaled misses, one stress frame and a separate 4.3156 ms streaming call. No recurrence in three replays.",
+      "alternatives": [
+        "Pool retries",
+        "Separate diagnostic repeats"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Reports/Phase2/Performance.md",
+        "evidence/phase2/repeat-detail/details.md",
+        "evidence/phase2/profile-detail/hitches.csv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:48:27.212954+00:00"
+    },
+    {
+      "id": "NIP-0074",
+      "topic": "Phase 2 test handoff",
+      "decision": "Stop after local Windows archive and evidence delivery",
+      "rationale": "The package audit passed 27 runs. Fixed topology and compressed cadence, visual and listening issues and strict timing misses remain. Owner review pending.",
+      "alternatives": [
+        "Keep the isolated test build",
+        "Wait for a separate decision on any promotion"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "PHASE_2.md",
+        "Reports/Phase2/Verification.md",
+        "Reports/Phase2/History.md",
+        "evidence/phase2/final-validation/validation.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:48:27.212954+00:00"
     }
   ]
 }

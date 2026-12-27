@@ -7,7 +7,7 @@ This matrix applies to the isolated **Breakwater** Windows player, fingerprint *
 | Criterion | Status | Result and evidence |
 |---|---|---|
 | Real startup, agent delivery and trust | PASS | [Recovery](Protocol.md) recorded the current session, timing, trusted discovery and the report count change with the matching unique marker. No synthetic event entered the live store. |
-| Natural compaction | PASS | All five files matched byte counts and SHA-256 for the first automatic pair. The recovery pointer appeared in the parent conversation. Two additional pairs match specialist turns. [Snapshot audit](../../evidence/phase2/thread-mid/manifest.json). No restarts. |
+| Natural compaction | PASS | Two parent pairs and two specialist pairs, all five files checked against recorded lengths and SHA-256 for every manifest. Automatic recovery pointers appeared in the parent conversation. [Snapshot audit](../../evidence/phase2/thread-final/manifest.json). No restarts. |
 | Separate product, runner and previous deliveries | PASS | org.niplab.phasetwo.test and NowherePhaseTwoTest. Previous release builders refuse replacement. Six protected executable, library and ZIP hashes matched in [independent checks](../../evidence/phase2/beacon-check/validation.json). |
 | Regression baseline | PASS | Original 12 Edit and 7 Play before integration. Previous players passed 18, 41 and 6 checks. [Evidence](Regression.md) includes solver method hashes and source differences. |
 | Editor tests | PASS | [19 Edit](../../evidence/phase2/Breakwater/EditMode.xml) in 0.738 s and [10 Play](../../evidence/phase2/Breakwater/PlayMode.xml) in 18.195 s, zero skipped. Play Mode loads actual scenes. [QA scope](QA.md). |

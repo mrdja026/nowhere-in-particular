@@ -72,3 +72,5 @@
 - NIP-0070 ADR-206 (proposed) Keep speed and surface synthesis with environmental sends
 - NIP-0071 Portable release verification (implemented) Package Breakwater under a fresh Phase 2 test folder only
 - NIP-0072 Traversal proof (implemented) Measure gate positions and direct vehicle displacements on top of player checks
+- NIP-0073 Qualification (implemented) Keep original failures alongside extracted diagnostics
+- NIP-0074 Phase 2 test handoff (implemented) Stop after local Windows archive and evidence delivery

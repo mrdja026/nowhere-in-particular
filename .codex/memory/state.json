@@ -1,6 +1,6 @@
 {
   "phase": 2,
-  "status": "phase_2_measurement",
+  "status": "phase_2_handoff",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Breakwater ff21779d, build from 12678f7, metadata 4573a52. Both Unity modes passed. 80 walk07, 17 survey07. Four no-teleport drives passed 17 gates each, 30.96 km and 157818 frames with four contacts. 4.32 ms streaming maximum (miss), 17.27 ms one frame on inland07 without tile activity. ZIP and fresh Portable compared 158 files, 416fbe51. Field guide tested.",
-  "next": "Session 44136 runs six 1440p cross profiles then reversal07 deck07 film07 verge711/712/1823/4819/715. Session 19256 waits for verge715 then Portable replay07 reopen07 returnprint07 portable07. Repass07 replays inland07 when portable07 completes. Check and collect. Use load('all7')+' '+load('exnames')+' repass07' with validate.py. Endurance and itineraries ready. Analyze six profiles via load('pnames'), digest performance and gate checks. Finish film encode, acceptance, performance, history, PHASE_2.md and hook checks. No push.",
-  "utc": "2026-12-27T07:33:52.868444+00:00",
-  "live_hooks": "Startup, receipt and real outputs verified in recovery-063535. First natural parent pair at 07:01/07:03. Two specialist pairs observed and all hashes checked, see thread-mid/manifest.json. No trust changes or restarts."
+  "progress": "Soundings / Breakwater ff21779d from 12678f7, resource 4573a52. Windows EXE, 416fbe51 portable ZIP, 158 verified files. See PHASE_2.md. 19 Edit, 10 Play, 27 player runs, 243 assertions and six previous artifact hashes passed. 30.96 km on four physical laps. Strict native gate failed one interval, scaled passed. Separate stress frame and stream misses, compressed scale and visual/audio limits in Verification and Performance. All earlier queued sessions collected.",
+  "next": "Stop. Await owner playtest and explicit direction. No further phase, production adoption, distribution or promotion authorized.",
+  "utc": "2026-12-27T07:48:27.212954+00:00",
+  "live_hooks": "New thread startup and real specialist receipt verified. Two automatic parent pairs and two pairs associated with specialist turns. See recovery-063535, thread-mid and thread-final in evidence/phase2. No trust changes or session restarts."
 }
