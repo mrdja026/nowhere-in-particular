@@ -6,7 +6,8 @@ public partial class Lab {
  public bool IsIsland => scene==9;
  public Vector3 SeatEye {get;private set;}=new Vector3(-.42f,1.635f,-.52f);
  public float seatPitch=11,seatFov=65;
- float shoulder;
+ float shoulder,consoleGrip;
+ bool study;
  bool seatPanel,guide;
  readonly Dictionary<string,Transform> cabPoints=new();
  readonly Dictionary<string,Transform> streetPoints=new();
@@ -34,8 +35,16 @@ public partial class Lab {
  void DriveView(bool input,bool photo){
   if(input&&!photo&&!Input.GetMouseButton(1))seatFov=Mathf.Clamp(seatFov-Input.mouseScrollDelta.y*3,48,88);
   shoulder=Mathf.MoveTowards(shoulder,input&&Input.GetKey(KeyCode.LeftShift)?-.205f:0,Time.deltaTime);
+  if(input&&Input.GetMouseButton(1))study=false;
+  if(study&&!photo){
+   // Keep the entire switch bank in view at both seating limits.
+   var target=Quaternion.LookRotation(new Vector3(-.074f,1.169f,.143f)-SeatEye).eulerAngles;
+   yaw=Mathf.MoveTowardsAngle(yaw,target.y,220*Time.deltaTime);
+   pitch=Mathf.MoveTowards(pitch,Mathf.DeltaAngle(0,target.x)-seatPitch,180*Time.deltaTime);
+  }
   yaw=Mathf.Clamp(yaw,-135,135);
-  player=car.TransformPoint(SeatEye+Vector3.right*shoulder);
+  float leanOver=reaching=="locker"?HandProgress:0;
+  player=car.TransformPoint(SeatEye+Vector3.right*shoulder+new Vector3(.12f,0,.06f)*leanOver);
   cam.fieldOfView=photo?zoom:seatFov;
   cam.transform.SetPositionAndRotation(player,car.rotation*Quaternion.Euler(pitch+(photo?0:seatPitch),yaw,0));
  }
@@ -67,7 +76,23 @@ public partial class Lab {
    var l=beams[i]=t.gameObject.AddComponent<Light>();l.type=LightType.Spot;t.gameObject.AddComponent<HDAdditionalLightData>();
    l.range=66;l.spotAngle=56;l.color=new Color(1,.84f,.58f);l.intensity=260000;l.enabled=false;
   }
-  BuildIslandCab();BuildIslandHands();
+  BuildIslandCab();BuildIslandHands();BuildGlass();
+  var graphite=Paint("Powdercoat",new Color(.147f,.159f,.168f),.27f,.42f);
+  var nickel=Paint("Hub alloy",new Color(.716f,.661f,.528f),.68f,.71f);
+  var rust=Paint("Oxide cap",new Color(.674f,.287f,.079f),.32f,.48f);
+  for(int i=0;i<4;i++){
+   var side=Vector3.right*(i%2==0?-1:1);var axis=Vector3.forward*90;
+   var t=rims[i];
+   Disc("Inset",t,side*.146f,.34f,.012f,graphite,axis);
+   Disc("Retainer",t,side*.16f,.194f,.026f,nickel,axis);
+   Disc("Cap",t,side*.182f,.111f,.022f,graphite,axis);
+   Disc("Spline",t,side*.194f,.058f,.004f,rust,axis);
+   for(int j=0;j<6;j++){
+    var o=Quaternion.Euler(j*60,0,0)*Vector3.up;
+    Disc("Stud",t,side*.157f+o*.125f,.031f,.024f,nickel,axis);
+    Disc("Vent",t,side*.143f+o*.195f,.038f,.006f,graphite,axis);
+   }
+  }
  }
  public Vector2 ProjectButton(string id){
   var p=cam.WorldToViewportPoint(cabPoints[id].position);
@@ -90,7 +115,7 @@ public partial class Lab {
   return id;
  }
  public void AimIsland(string id){
-  SetMode("drive");cockpit=true;tool="none";
+  study=false;SetMode("drive");cockpit=true;tool="none";
   var q=Quaternion.LookRotation(car.InverseTransformPoint(cabPoints[id].position)-SeatEye).eulerAngles;
   pitch=Mathf.DeltaAngle(0,q.x)-seatPitch;yaw=Mathf.DeltaAngle(0,q.y);
   shoulder=0;DriveView(false,false);
@@ -115,6 +140,8 @@ public partial class Lab {
   "radio"=>radio?"Radio off":"Radio on",
   "wipers"=>wipers?"Park wipers":"Run wipers",
   "horn"=>"Sound horn",
+  "locker"=>gloveOpen?"Close glovebox":"Open glovebox",
+  "beam"=>highBeams?"Dipped beam":"High beam",
   null=>"",
   _=>(leaves[id].open?"Close ":"Open ")+(id=="passenger"?"passenger door":id)
  };
@@ -127,6 +154,8 @@ public partial class Lab {
    case "brake":handbrake=!handbrake;break;
    case "lock":diff=!diff;break;
    case "horn":CabHorn();break;
+   case "locker":gloveOpen=!gloveOpen;break;
+   case "beam":highBeams=!highBeams;lights=true;break;
    case "door":leaves[id].open=!leaves[id].open;break;
    case "down":manual=true;gear=Mathf.Max(1,gear-1);break;
    default:Interact(id);break;
@@ -137,19 +166,28 @@ public partial class Lab {
    x.swing=Mathf.MoveTowards(x.swing,x.open?1:0,Time.deltaTime*1.85f);
    x.pivot.localRotation=Quaternion.Euler(x.angle*Mathf.SmoothStep(0,1,x.swing));
   }
-  foreach(var l in beams)l.enabled=lights;
+  foreach(var l in beams){
+   l.enabled=lights;
+   l.intensity=highBeams?480000:245000;
+   l.range=highBeams?110:66;
+   l.spotAngle=highBeams?37:56;
+   l.transform.localRotation=Quaternion.Euler(highBeams?1.5f:6,l.transform.localPosition.x*5,0);
+  }
   tailGlow.SetColor("_EmissiveColor",new Color(1,.028f,.003f)*(handbrake||Input.GetKey(KeyCode.Space)?3400:lights?1100:5));
   lampGlow.SetColor("_EmissiveColor",new Color(1,.87f,.55f)*(lights?4100:0));
   TickIslandCab();
+  TickGlass();
+  if(!Operating)consoleGrip=Mathf.MoveTowards(consoleGrip,study||yaw>=14&&pitch+seatPitch>=22?1:0,Time.deltaTime*3.6f);
   bool visible=mode=="drive"&&cockpit&&tool!="camera";
   armsRoot.gameObject.SetActive(visible);
   if(Operating){
    actionClock+=Time.deltaTime;
+   if(contacted&&actionClock<.49f)reachPoint=car.InverseTransformPoint(cabPoints[reaching].position);
    if(!contacted){
     reachPoint=car.InverseTransformPoint(cabPoints[reaching].position);
     if(actionClock>=.295f){contacted=true;ApplyContact(reaching);}
    }
-   HandProgress=Mathf.SmoothStep(0,1,Mathf.Min(actionClock/.295f,(.72f-actionClock)/.315f));
+   HandProgress=Mathf.SmoothStep(0,1,Mathf.Min(actionClock/.295f,(.72f-actionClock)/.275f));
    if(actionClock>=.72f)reaching=null;
   }
   if(visible)TickIslandHands(reachPoint,HandProgress,reachLeft);

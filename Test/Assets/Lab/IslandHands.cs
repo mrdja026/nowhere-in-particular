@@ -123,10 +123,10 @@ public partial class Lab
             sleeve.localScale=new Vector3(1,1,line.magnitude/length);
         }
 
-        public void Animate(Vector3 center, Quaternion wheel, Vector3 eye, Vector3 contact, float reach)
+        public void Animate(Vector3 center, Quaternion wheel, Vector3 eye, Vector3 contact, float reach, float clear=0)
         {
             Flex(reach);
-            Quaternion angle=wheel*Quaternion.AngleAxis(side*10,Vector3.forward);
+            Quaternion angle=wheel*Quaternion.AngleAxis(side*(10-77*clear),Vector3.forward);
             Vector3 position=center+angle*new Vector3(side*.177f,0,0);
             if (reach>0)
             {
@@ -134,6 +134,7 @@ public partial class Lab
                 bool behind=contact.z>center.z+.035f;
                 bool low=contact.y<1.16f;
                 Vector3 aim=new Vector3(behind?-side*.25f:0,low?-.86f:-.12f,1);
+                if(contact.x>.28f)aim=new Vector3(.89f,-.12f,.56f);
                 if(contact.x<-.63f) aim=new Vector3(-1,-.43f,.56f);
                 Quaternion pointing=Quaternion.LookRotation(aim,new Vector3(-side*.48f,1,0));
                 Vector3 tip=new Vector3(side*.031f,.03616f,.07488f);
@@ -202,7 +203,6 @@ public partial class Lab
         Vector3 hub=car.InverseTransformPoint(helm.position);
         Quaternion rotation=Quaternion.Inverse(car.rotation)*helm.rotation;
         leftArm.Animate(hub,rotation,SeatEye,contact,left?reach:0);
-        rightArm.Animate(hub,rotation,SeatEye,contact,left?0:reach);
+        rightArm.Animate(hub,rotation,SeatEye,contact,left?0:reach,consoleGrip*(1-Mathf.SmoothStep(0,1,reach)));
     }
 }
-

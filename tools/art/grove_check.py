@@ -60,3 +60,10 @@ door=(lo[:,2]<3.2)&(hi[:,2]>-.68)&(hi[:,1]>.09)&(lo[:,1]<1.98)
 w=np.minimum(np.abs(lo[door,0]),np.abs(hi[door,0]))
 assert not np.any((lo[door,0]<.6)&(hi[door,0]>-.6))
 print('Cabin centre walk clear width at y=.09..1.98, z=3.2..-.68',round(float(2*w.min()),4))
+# The lining and the three external boulders share a rotation and origin.
+# Expand to the worst scale over all trigonometric phases.
+stone=np.fromfile(target/'GroveBasalt.bytes',dtype='<f4',offset=12,count=162*8).reshape(-1,8)[:,:3]
+clear_x=14-5.94*float(abs(stone[:,0]).max())
+clear_y=12.36+(7.35+2)*float(stone[:,1].min())
+print('Tunnel outer rocks min |x| and cap y, local metres',round(clear_x,3),round(clear_y,3))
+assert clear_x>5.75 and clear_y>6.45

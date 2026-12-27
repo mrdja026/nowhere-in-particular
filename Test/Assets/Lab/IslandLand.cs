@@ -98,8 +98,8 @@ public partial class Lab
         int n=firProfile.Length*2-1;
         c.fernProfile=firProfile;c.origin=start;c.heights=new float[21,n];
         var pos=new Vector3[21*n];var uv=new Vector2[pos.Length];
-        var sub=new List<int>[5];
-        for(int i=0;i<sub.Length;i++)sub[i]=new List<int>();
+        var sub=new List<int>(20*(n-1)*6);
+        int width=4*(n-1)+1,height=8*20+1;
         for(int j=0;j<=20;j++){
             float z=start+4*j;
             float center=c.rowCenters[j]=RoadX(z);
@@ -110,24 +110,73 @@ public partial class Lab
                 c.heights[j,k]=y;
                 int v=k+j*n;
                 pos[v]=new Vector3(x,y,z);
-                uv[v]=new Vector2(x*.213f+.037f*y,z*.203f+.127f*y);
+                uv[v]=new Vector2((k*4+.5f)/width,(j*8+.5f)/height);
                 if(k==0||j==0)continue;
-                float slope=Mathf.Max(Mathf.Abs(y-pos[v-n].y)*.25f,
-                    Mathf.Abs(y-pos[v-1].y)/(x-pos[v-1].x));
-                float border=Mathf.Abs(.5f*(pos[v-1].x+x)-center);
-                float noise=Mathf.PerlinNoise(x*.038f,z*.047f);
-                int mat=y>115+noise*23?4:
-                    slope>1.04f||y>71+noise*17?3:
-                    y<.75f||border<5.5f&&z>=0&&z<=644?2:
-                    noise>.49f?0:1;
-                var t=sub[mat];
-                t.Add(v-n-1);t.Add(v-1);t.Add(v);
-                t.Add(v);t.Add(v-n);t.Add(v-n-1);
+                sub.Add(v-n-1);sub.Add(v-1);sub.Add(v);
+                sub.Add(v);sub.Add(v-n);sub.Add(v-n-1);
             }
         }
-        var mesh=new Mesh{name="Hearth / continuous banks",vertices=pos,uv=uv,subMeshCount=5};
-        for(int i=0;i<sub.Length;i++)mesh.SetTriangles(sub[i],i,false);
+        var mesh=new Mesh{name="Hearth / continuous banks",vertices=pos,uv=uv};
+        mesh.SetTriangles(sub,0);
         mesh.RecalculateBounds();mesh.RecalculateNormals();mesh.RecalculateTangents();
-        WorldMesh(c,"Ridges",mesh,new[]{turf,moss,gravel,stone,ice},true);
+        var normal=mesh.normals;
+        // Adjacent strips share the same edge texels and slope estimates.
+        for(int i=0;i<2;i++)for(int x=0;x<n;x++){
+            int index=x+i*20*n;
+            var p=pos[index];
+            float sx=TerrainY(p.x-1,p.z)-TerrainY(p.x+1,p.z);
+            float sz=TerrainY(p.x,p.z-1)-TerrainY(p.x,p.z+1);
+            normal[index]=new Vector3(sx,2,sz).normalized;
+        }
+        mesh.normals=normal;
+        // Bake one non-repeating, slope-aware pigment field per sector.
+        // Each texel samples the same triangles as the physics surface.
+        var pixels=new Color32[width*height];
+        for(int j=0;j<height;j++){
+            int row=Mathf.Min(j/8,19);
+            float v=(j-row*8)*.125f;
+            float center=Mathf.Lerp(c.rowCenters[row],c.rowCenters[row+1],v);
+            for(int k=0;k<width;k++){
+                int col=Mathf.Min(k/4,n-2);
+                float u=(k-col*4)*.25f;
+                int a=col+n*row,b=a+n+1,d=v>u?a+n:a+1;
+                float low=1-Mathf.Max(u,v),high=Mathf.Min(u,v),inner=Mathf.Abs(u-v);
+                var p=pos[a]*low+pos[b]*high+pos[d]*inner;
+                float up=normal[a].y*low+normal[b].y*high+normal[d].y*inner;
+                pixels[k+width*j]=FernPigment(p.x,p.y,p.z,Mathf.Abs(p.x-center),up);
+            }
+        }
+        c.relief=new Texture2D(width,height,TextureFormat.RGBA32,true,false){
+            name="Pigments "+start,wrapMode=TextureWrapMode.Clamp,anisoLevel=4
+        };
+        c.relief.SetPixels32(pixels);c.relief.Apply(true,true);
+        c.crag=new Material(Resources.Load<Material>("LabLit")){name="Gneiss "+start};
+        c.crag.SetTexture("_BaseColorMap",c.relief);
+        c.crag.SetFloat("_Smoothness",.19f);
+        WorldMesh(c,"Ridges",mesh,new[]{c.crag},true);
+    }
+
+    Color32 FernPigment(float x,float y,float z,float dx,float up)
+    {
+        if(y< -7)return new Color32(37,55,58,255);
+        float patch=Mathf.PerlinNoise(x*.047f+island.offset,z*.056f);
+        float veil=Mathf.PerlinNoise(.192f*x+.045f*y,z*.214f);
+        float chips=Mathf.PerlinNoise(.91f*x+y*.201f,z*.92f);
+        float grit=Mathf.PerlinNoise(.31f*x-.54f*z,1.44f*y+.51f*x+.71f*z);
+        float mottling=.64f*veil+.36f*chips-.5f;
+        float shade=.87f+(.26f*patch+.33f*mottling+.18f*(grit-.5f));
+        var heath=Color.Lerp(new Color(.176f,.271f,.162f),new Color(.55f,.548f,.276f),patch+.53f*mottling);
+        var slate=Color.Lerp(new Color(.222f,.274f,.309f),new Color(.561f,.504f,.427f),.42f*patch+.58f*veil);
+        slate*=.79f+.38f*grit;
+        float high=EaseFern(52,96,y+19*patch);
+        float hard=Mathf.Max(high,EaseFern(.904f,.48f,up+.22f*mottling));
+        var land=Color.Lerp(heath,slate,hard);
+        float shore=EaseFern(1.92f,-.42f,y+.64f*mottling);
+        float shoulder=z>=0&&z<=640?EaseFern(5.9f,4.15f,dx+.75f*mottling):0;
+        land=Color.Lerp(land,new Color(.456f,.401f,.308f),Mathf.Max(shore,shoulder));
+        float frost=EaseFern(75,121,y+28*(patch-.53f)+37*mottling+33*(up-.68f));
+        land=Color.Lerp(land,new Color(.82f,.88f,.95f),frost);
+        land*=shade;land.a=1;
+        return land;
     }
 }

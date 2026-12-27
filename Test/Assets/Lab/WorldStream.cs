@@ -16,6 +16,8 @@ public partial class Lab
         public Transform root;
         public MeshCollider deck;
         public GameObject detailed, silhouette;
+        public Material crag;
+        public Texture2D relief;
         public int origin;
         public float[] rowCenters=new float[21];
         public float[,] heights=new float[21,profile.Length*2-1];
@@ -43,10 +45,12 @@ public partial class Lab
             return a+t*gx+v*gz;
         }
         public readonly List<Mesh> owned=new List<Mesh>();
-        public Matrix4x4[] trees, rocks, grass, horizon, bluffs;
+        public Matrix4x4[] trees, rocks, grass, horizon, bluffs, bank;
         public void Release()
         {
             if(root){root.gameObject.SetActive(false);UnityEngine.Object.Destroy(root.gameObject);}
+            if(crag)UnityEngine.Object.Destroy(crag);
+            if(relief)UnityEngine.Object.Destroy(relief);
             foreach(var mesh in owned)if(mesh)UnityEngine.Object.Destroy(mesh);
         }
     }
@@ -66,6 +70,7 @@ public partial class Lab
         foreach(var c in sectors.Values)c.Release();
         sectors.Clear();
         if(farPine)Destroy(farPine);
+        if(fernSpray){Destroy(fernSpray);fernSpray=null;}
         if(archipelago){archipelago.gameObject.SetActive(false);Destroy(archipelago.gameObject);}
     }
     public void BuildWorld()

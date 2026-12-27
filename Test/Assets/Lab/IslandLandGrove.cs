@@ -53,7 +53,7 @@ public partial class Lab
         FernMap(asphalt,"Shingle",.37f);FernMap(gravel,"Shingle",.66f);
         FernMap(turf,"Schist",1.3f);FernMap(moss,"Schist",1.3f);
         FernMap(stone,"Schist",.68f);
-        fernWater=Paint("Hearth glacial",new Color(.16f,.54f,.584f),.81f,.13f);
+        fernWater=Paint("Hearth glacial",new Color(.094f,.466f,.506f),.58f,.036f);
         fernFoam=Paint("Tidal lace",new Color(.78f,.89f,.826f),.53f);
         fernFalls=Paint("Bridal veil",new Color(.78f,.96f,1),.64f);
         FernMap(fernWater,"Current");FernMap(fernFoam,"Spume");FernMap(fernFalls,"Spume");
@@ -85,6 +85,7 @@ public partial class Lab
     void DrawFernSector(Sector c,float distance)
     {
         FirBatch(fernStone,fernBasalt,c.bluffs);
+        FirBatch(fernStone,fernBasalt,c.bank);
         if(!vegetation)return;
         // Permanent density bands follow topography. No sector-wide
         // replacement as the camera drives past a visibility threshold.
@@ -118,9 +119,13 @@ public partial class Lab
             if(z>350&&z<385&&dx>0&&dx<22)continue;
             if(Mathf.Abs(z-hut.z)<7&&Mathf.Abs(x-hut.x)<9)continue;
             if(z>401&&z<561&&Mathf.Abs(dx-Branch(z))<(meadow?4.65f:7))continue;
-            if(z>507&&z<576&&Mathf.Abs(x-93)<12)continue;
+            // Protect both the shared waterfall bed and the view cone
+            // from the gravel turnout, across all seeded road alignments.
+            if(z>505&&z<579&&Mathf.Abs(x-93)<24)continue;
+            if(z>480&&z<552&&dx>19&&x<117&&!meadow&&!rock)continue;
+            if(z>488&&z<503&&dx>27&&dx<41)continue;
             if(z>236&&z<316&&Mathf.Abs(dx)<13)continue;
-            if(z>450&&z<522&&dx>22&&x<83&&!meadow&&!rock)continue;
+            if(z>450&&z<480&&dx>22&&x<83&&!meadow&&!rock)continue;
             float y=c.Ground(x,z,out float upright);
             if(meadow){
                 if(grass.Count>=497||y<.34f||upright<.72f||Mathf.Abs(dx)<4.96f)continue;
@@ -140,7 +145,7 @@ public partial class Lab
             var pos=new Vector3(x,y-size*(rock?.29f:.17f),z);
             var rot=Quaternion.Euler(rock?Roll()*18:0,Roll()*360,rock?Roll()*23:Roll()*6-3);
             var pose=Matrix4x4.TRS(pos,rot,new Vector3(size,height,size));
-            bool close=Mathf.Abs(dx)<41||Mathf.Abs(z-480)<60&&dx<66&&dx>0;
+            bool close=Mathf.Abs(dx)<41||Mathf.Abs(z-510)<64&&dx<125&&dx>0;
             if(rock)rocks.Add(pose);
             else (close?canopy:far).Add(pose);
             if(close&&Mathf.Abs(dx)<38){
@@ -157,11 +162,13 @@ public partial class Lab
     void TickIslandLand()
     {
         float t=Time.time;
+        FernSpray(t);
         fernFalls.SetTextureOffset("_BaseColorMap",new Vector2(.023f*t,1.12f*t));
         fernWater.SetTextureOffset("_BaseColorMap",new Vector2(-.022f*t,.034f*t));
         fernFoam.SetTextureOffset("_BaseColorMap",new Vector2(.04f*t,.16f*t));
         if(Mathf.Abs(lastFirSnow-snow)<.02f)return;
         lastFirSnow=snow;
+        foreach(var c in sectors.Values)if(c.crag)c.crag.SetColor("_BaseColor",Color.Lerp(Color.white,new Color(1.85f,1.91f,2.32f),snow));
         var winter=new Color(2.19f,1.84f,2.08f,1);
         fernNeedles[1].SetColor("_BaseColor",Color.Lerp(Color.white,winter,snow));
         fernMeadow[0].SetColor("_BaseColor",Color.Lerp(Color.white,winter,snow));

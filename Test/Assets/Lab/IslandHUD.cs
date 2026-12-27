@@ -48,7 +48,7 @@ public partial class Lab {
    Fill(28,y,482,695,panelColor);Fill(x,y+33,30,3,amber);
    TypeAt("S I L V E R   I N L E T     /     "+seed,x+45,y+23,14,seaGlass,true);
    TypeAt("Nowhere in Particular",x,y+50,34,cream,true);
-   string[] lines={"WASD      Drive or walk      /      Space   Brake","Hold right mouse to look     /     F   Face ahead","Click a switch or lever to reach for it","Tab   Adjust seat     /     Wheel   Change view","V   Chase view    Q   Get in or out    R   Recover","I   Ignition   H   Lamps   J   Wipers   K   Radio","B   Park   N   Horn   L   Diff   M   Auto   [ ]   Shift","G   Weather   T   Time   U   HUD   F1   Tools","1   Camera      2   Wrench      3   Fuel can","X   Focus   , .   Fine focus   – +   EV   Click   Save"};
+   string[] lines={"WASD      Drive or walk      /      Space   Brake","Hold right mouse to look     /     F   Face ahead","C   Console view     /     Click a switch or lever","Tab   Adjust seat     /     Wheel   Change view","V   Chase view    Q   Get in or out    R   Recover","I   Ignition   H   Lamps   J   Wipers   K   Radio","B   Park   N   Horn   L   Diff   M   Auto   [ ]   Shift","G   Weather   T   Time   U   HUD   F1   Tools","1   Camera      2   Wrench      3   Fuel can","X   Focus   , .   Fine focus   – +   EV   Click   Save"};
    for(int i=0;i<lines.Length;i++)TypeAt(lines[i],x,y+123+31*i,16,cream);
    if(IslandButton("Back to road   /   Esc",x,y+461,218,true))guide=false;
    if(IslandButton("Last photograph",x+229,y+461,188))LastPrint();
@@ -63,6 +63,15 @@ public partial class Lab {
    if(photo||Input.GetMouseButton(1)){
     Fill(w/2-5,h/2,10,1,cream);Fill(w/2,h/2-5,1,10,cream);
    }
+   if(study&&mode=="drive"&&tool=="none"){
+    foreach(var pair in cabPoints){
+     Vector2 q=ProjectButton(pair.Key)/s;
+     if(q.x<10||q.x>w-10||q.y<10||q.y>h-10)continue;
+     var tint=hover==pair.Key?amber:seaGlass;
+     Fill(q.x-6,h-q.y-6,12,2,tint);Fill(q.x-6,h-q.y+5,12,2,tint);
+    }
+    TypeAt("C    Return to road",32,28,16,cream,true);
+   }
    if(hover!=null&&!Operating){
     var pt=Input.GetMouseButton(1)?new Vector2(w/2,h/2):new Vector2(Input.mousePosition.x/s,h-Input.mousePosition.y/s);
     float x=Mathf.Clamp(pt.x+18,15,w-248),y=Mathf.Clamp(pt.y-21,15,h-60);
@@ -76,7 +85,7 @@ public partial class Lab {
     TypeAt($"{Mathf.Abs(speed)*3.6f:0} km/h      {(manual?"M":"A")}{gear}      {fuel:0}%      {(handbrake?"PARK":!ignition?"OFF":diff?"4WD":"")}",42,h-56,17,cream,true);
    }
    if(!photo&&Time.unscaledTime<hintUntil){
-    Fill(w-564,24,539,40,hintColor);TypeAt("Tab   Seat      RMB   Look      Click   Operate      Esc   Guide",w-548,31,16,cream,true);
+    Fill(w-564,24,539,40,hintColor);TypeAt("Tab   Seat    C   Console    RMB   Look    Click   Use    Esc   Guide",w-548,31,16,cream,true);
    }
    if(tool=="wrench"||tool=="can"){Fill(24,25,320,38,hintColor);TypeAt("Click by vehicle   /   "+tool,40,32,16,cream);}
   }

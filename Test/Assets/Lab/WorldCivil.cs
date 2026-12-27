@@ -23,6 +23,8 @@ public partial class Lab
     }
     void Civil(Sector c,int start)
     {
+        var tunnelLamp=IsIsland?Paint("Portal sodium",new Color(.99f,.623f,.28f)):yellowLine;
+        if(IsIsland)tunnelLamp.SetColor("_EmissiveColor",new Color(2880,1470,516));
         var paving=new Faces(1);
         var marks=new Faces(3);
         float local=Mathf.Repeat(start,640);
@@ -79,7 +81,7 @@ public partial class Lab
                 for(int side=-1;side<=1;side+=2){
                     var q=Box("Haunch",c.root,centre+rot*new Vector3(4*side,5,0),new Vector3(1.6f,1.6f,length+.11f),stone,true);
                     q.transform.rotation=rot*Quaternion.Euler(0,0,45);
-                    Box("Lamp",c.root,centre+rot*new Vector3(2.7f*side,5.14f,0),new Vector3(.23f,.17f,2.45f),yellowLine).transform.rotation=rot;
+                    Box("Lamp",c.root,centre+rot*new Vector3(2.7f*side,5.14f,0),new Vector3(.23f,.17f,2.45f),tunnelLamp).transform.rotation=rot;
                 }
                 for(int flank=-1;flank<=1;flank+=2){
                     if(IsIsland)continue;

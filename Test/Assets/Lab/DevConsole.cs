@@ -95,7 +95,7 @@ public partial class Lab
         if(IsIsland){
             Add("site","name:start|coast|bridge|tunnel|station|fork|cabin|falls|lake|end","lake",a=>Teleport(IslandSite(a[1])));
             Add("seat","distance:float/33/69 height:float/154/171 pitch:float/0/27 fov:float/48/88","52 164 11 65",a=>AdjustSeat(DevNum(a[1])*.01f,DevNum(a[2])*.01f,DevNum(a[3]),DevNum(a[4])));
-            Add("press","name:ignition|lights|wipers|radio|brake|gear|manual|lock|horn|door|passenger|bonnet|boot","lights",a=>RequestCab(a[1]));
+            Add("press","name:ignition|lights|wipers|radio|brake|gear|manual|lock|horn|beam|locker|door|passenger|bonnet|boot","lights",a=>RequestCab(a[1]));
         }
         Add("seed","value:int","711",a=>ResetLab(int.Parse(a[1],invDev)));
         Add("regenerate","","",a=>ResetLab(seed));
@@ -204,7 +204,14 @@ public partial class Lab
         if(devPage==3) GUILayout.Label($"{contacts} contacts   {travel:F3} m travel   {torque:F0} Nm   {traction:F2} grip   {surface}\nGear {gear}   {rpm:F0} RPM   Fuel {fuel:F1}   Damage {damage:F1}   Manual {manual}   Lock {diff}");
         if(devPage==4) GUILayout.Label($"{hour:F2} h   {weather}   {temp:F1} °C   Wind {wind:F1}   Cloud {cloud:F1}   Precip {precip:F1}   x{rate}\nSnow {snow:F3}   Wet {wet:F3}   Mud {mud:F3}   Flow {flow:F3}   Rut {rut:F3}");
         if(devPage==5) GUILayout.Label($"{s.width} × {s.height}   {s.preset}   {s.scaling}   Shadows {shadows}   Vegetation {vegetation}\nCamera {s.camera:F1}   FOV {s.fov:F0}   Culling {cam.farClipPlane:F0} m   LOD ×{QualitySettings.lodBias:F1}");
-        if(devPage==7) {
+        if(devPage==7&&IsIsland){
+            GUILayout.Label("Silver Inlet / Choose a reproducible road position");
+            GUILayout.BeginHorizontal();
+            foreach(string name in new[]{"start","bridge","tunnel","station","fork","cabin","lake","end"})
+                if(GUILayout.Button(name))DevCommand("site "+name);
+            GUILayout.EndHorizontal();
+        }
+        if(devPage==7&&!IsIsland) {
             GUILayout.BeginHorizontal();
             foreach(string name in new[]{"smoke","road","looks","bench","video","experiments"}) if(GUILayout.Button(name))DevStart(name,null,false);
             GUILayout.EndHorizontal();

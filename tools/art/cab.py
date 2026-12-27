@@ -125,16 +125,19 @@ C(metal,-420,1313,149,43,9,p=18)
 for x in [-711,724]:vent(x)
 # Passenger glovebox and rail
 B(black,452,1182,319,363,155,21,8)
-B(orange,452,1182,309,353,146,18,8)
-for x in [308,596]:
-    B(metal,x,1211,268,23,29,82,8)
-    screw(x,1211,226)
-B(rubber,452,1212,231,281,25,25,11)
-B(black,452,1145,299,222,38,9,4)
-decal(452,1145,293,211,32,3,872,1011,146)
-for x in [291,613]:
-    screw(x,1125,299)
-    screw(x,1234,299)
+for x in [278,626]:
+    B(black,x,1182,289,16,155,45,4)
+for y in [1111,1250]:
+    B(black,452,y,290,348,12,43,3)
+# Folded topographic charts and bound field book
+for j in range(4):
+    B(cream,416+j*7,1120+j*5,292,205,5,36,1)
+    B(teal,401,1120+j*5,273,13,5,3)
+B(buckskin,425,1157,289,243,33,33,5)
+B(cream,429,1157,274,228,22,8,2)
+for x in [363,487]:B(rubber,x,1157,270,14,35,9,3)
+C(metal,587,1141,289,22,40,32)
+C(black,587,1141,267,15,6,32)
 # Rockers
 B(black,24,1245,313,344,131,39,15)
 B(teal,24,1245,299,332,123,24,10)
@@ -176,6 +179,26 @@ for x in (-807,807):
 B(black,0,1864,667,1614,15,45,5)
 for x in (-702,82):C(rubber,x,1340,703,16,54)
 save("fascia")
+
+# Hinged lid, pivot below the passenger rail
+B(orange,0,73,0,353,146,18,8)
+for x in [-144,144]:
+    B(metal,x,102,-41,23,29,82,8)
+    screw(x,102,-83)
+B(rubber,0,103,-78,281,25,25,11)
+B(black,0,36,-10,222,38,9,4)
+decal(0,36,-16,211,32,3,872,1011,146)
+for x in [-161,161]:
+    screw(x,16,-10)
+    screw(x,125,-10)
+save("locker",(452,1109,255))
+# Column stalk for the main beam
+B(metal,-102,0,0,204,10,12,4)
+B(black,-221,0,0,59,27,28,9)
+for j in range(4):
+    B(rubber,-242+j*6,0,0,3,28,29,1)
+B(cream,-204,0,-14,10,4,1)
+save("beam",(-449,1279,182))
 
 # Three-spoke dished wheel with wrapped leather, stitched inner return
 T(buckskin,0,0,0,177,17,144,20)
@@ -256,4 +279,3 @@ for i in (0,1):
         B(black,0,266+j*92,-7,7,93,9)
     save('blade'+str(i),(-702+784*i,1340,711+12*i))
 out.close()
-

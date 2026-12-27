@@ -100,7 +100,7 @@ public partial class Lab
     void BuildIslandCab()
     {
         if (fittings.Count == 0 || !fittings[0].mesh || !printedFaces || !lacqueredPointers) ReadCoach();
-        coach.Clear();
+        coach.Clear();gloveOpen=highBeams=false;
         bladeSweep = hornPressedUntil = dashRPM = 0;
         bladeMotor = false;
         foreach (var part in fittings)
@@ -136,10 +136,13 @@ public partial class Lab
         Handle("radio", Vector3.back * .020f);
         Handle("gear", Vector3.up * .145f);
         Handle("brake", Vector3.back * .137f + Vector3.up * .015f);
+        Handle("locker",new Vector3(-.118f,.103f,-.089f));
+        Handle("beam",new Vector3(-.224f,0,-.015f));
         Handle("horn", Vector3.back * .005f);
         TickIslandCab();
     }
 
+    bool gloveOpen,highBeams;
     void CabHorn() => hornPressedUntil = Time.time + .21f;
 
     void TickIslandCab()
@@ -168,6 +171,8 @@ public partial class Lab
             var control = coach[key];
             control.localRotation = Quaternion.Slerp(control.localRotation, Quaternion.Euler(pitch, 0, roll), action);
         }
+        Move("locker",gloveOpen?-75:0,0);
+        Move("beam",0,highBeams?-9:0);
         Move("radio", 0, radio ? -41 : 139);
         Move("ignition", 0, ignition ? -59 : 15);
         Move("brake", handbrake ? 34 : 3, 0);

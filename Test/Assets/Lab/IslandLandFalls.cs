@@ -17,6 +17,7 @@ public partial class Lab
             WorldMesh(c,"Tidal water",sea,new[]{fernWater},false).GetComponent<Renderer>().shadowCastingMode=ShadowCastingMode.Off;
         }
         if(i==5)FernHut(c);
+        if(i==6)FernRest(c);
         if(i==0||i==7)FernTurn(c,i==7);
         if(i==6||i==7)FernFall(c,i);
         if(i>=0&&i<8)FernRoadside(c,i);
@@ -125,22 +126,29 @@ public partial class Lab
         var apron=new Faces(3);
         int first=i==6?519:560,last=i==6?560:571;
         Vector3 Shelf(float j,float z,float rise){
-            float width=.45f+.25f*EaseFern(546,522,z);
-            float x=93+j*width+.74f*Mathf.Sin(.22f*z);
-            float y=c.Ground(x,z,out _)+rise+.046f*Mathf.Sin(j*1.43f+z*.29f);
+            float width=.56f+.19f*EaseFern(546,522,z);
+            float x=93+j*width+.74f*Mathf.Sin(.22f*z)+.18f*Mathf.Sin(.49f*j+.32f*z);
+            float y=c.Ground(x,z,out _)+rise+.112f*Mathf.Sin(j*.67f+z*.32f)+.058f*Mathf.Sin(j*1.51f-z*.47f);
+            if(z>=536&&z<=548){
+                float drop=(548-z)/12;
+                float arc=32.18f-24.4f*drop*drop;
+                float roll=.21f*Mathf.Sin(j*.49f+z*.51f)+.27f*Mathf.Cos(j*.78f);
+                y=Mathf.Max(y,arc+roll);
+            }
             return new Vector3(x,y,z);
         }
         for(int j=-14;j<14;j++){
             for(int z=first;z<last;z++){
-                if((j==-3||j==7)&&z<546&&z>526)continue;
-                float crown=.38f+.13f*Mathf.Cos(j*.84f);
+                if((j==-4||j==7)&&z<546&&z>526)continue;
+                float crown=.64f;
                 var a=Shelf(j,z,crown);var b=Shelf(j,z+1,crown);
                 var d=Shelf(j+1,z+1,crown);var e=Shelf(j+1,z,crown);
-                apron.Quad(a,b,d,e,j%4==0?1:0);
+                apron.Quad(a,b,d,e,z>550||z<=521?1:0);
                 // Rolling threads over the crest break up the broad sheet.
-                if(j%3!=0&&z<549){
-                    var lift=Vector3.up*.139f-Vector3.forward*.097f;
-                    apron.Quad(a+lift,b+lift,Vector3.Lerp(b,d,.29f)+lift,Vector3.Lerp(a,e,.24f)+lift,2);
+                if(j%2!=0&&z<549){
+                    var lift=Vector3.up*.107f-Vector3.forward*(.126f+.11f*Mathf.Cos(j*1.68f));
+                    float swell=.42f+.34f*Mathf.Sin(j*1.37f+z*.57f);
+                    apron.Quad(a+lift,b+lift,Vector3.Lerp(b,d,swell)+lift,Vector3.Lerp(a,e,swell)+lift,2);
                 }
             }
         }
@@ -148,12 +156,13 @@ public partial class Lab
             for(int k=0;k<220;k++){
                 float x=93+9.42f*Mathf.Sin(k*2.4f),z=521-7.4f*Mathf.Sin(k*.165f);
                 var a=new Vector3(x,.11f+.09f*Mathf.Sin(k),z);
+                a.y+=.62f*EaseFern(518,522,z)*Mathf.Abs(Mathf.Sin(k*.84f));
                 var b=a+Vector3.forward*(.31f+.15f*Mathf.Sin(k));
                 apron.Quad(a,b,b+Vector3.right*1.25f,a+Vector3.right*.78f,2);
             }
         }
         var sheet=apron.Mesh();var p=sheet.vertices;var uv=new Vector2[p.Length];
-        for(int k=0;k<p.Length;k++)uv[k]=new Vector2(p[k].x*.17f,p[k].y*.087f+p[k].z*.059f);
+        for(int k=0;k<p.Length;k++)uv[k]=new Vector2(p[k].x*.29f+.031f*Mathf.Sin(p[k].z*1.2f),p[k].y*.098f+p[k].z*.066f);
         sheet.uv=uv;sheet.RecalculateTangents();
         WorldMesh(c,"Twin ravine",sheet,new[]{fernFalls,fernWater,fernFoam},false);
     }
@@ -182,10 +191,12 @@ public partial class Lab
             if(z>=240&&z<312){
                 var center=(a+b)*.5f;
                 for(int side=-1;side<=1;side+=2){
-                    Vector3 p=center+new Vector3(side*13,5,0);
-                    bluffs.Add(Matrix4x4.TRS(p,q*Quaternion.Euler(0,side*11,0),new Vector3(6.8f,13+5*Mathf.Sin(z),8)));
+                    // The rock bounds stay outside the bore in the same
+                    // local frame as the liner. No world-axis or yaw drift.
+                    Vector3 p=center+q*new Vector3(side*14,5,0);
+                    bluffs.Add(Matrix4x4.TRS(p,q,new Vector3(5.94f,13+5*Mathf.Sin(z),7)));
                 }
-                bluffs.Add(Matrix4x4.TRS(center+Vector3.up*10.7f,q,new Vector3(8.4f,7.35f+2*Mathf.Cos(z),7)));
+                bluffs.Add(Matrix4x4.TRS(center+q*(Vector3.up*12.36f),q,new Vector3(8.4f,7.35f+2*Mathf.Cos(z),7)));
                 if(z==240||z==304){
                     var lintel=center+q*(Vector3.forward*(z==240?-4.15f:4.15f));
                     for(int side=-1;side<=1;side+=2){

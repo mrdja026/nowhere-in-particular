@@ -83,6 +83,6 @@ public partial class Lab{
    if(Arg("-nipRun")!=null)motorSound.tap=new float[motorSound.hz*12];source.Play();
   }
   motorSound.rev=rpm;motorSound.air=Mathf.Abs(speed);motorSound.load=throttle;motorSound.rough=surface switch{"asphalt"=>.05f,"snow"=>.12f,"mud"=>.59f,"water"=>.35f,"dirt"=>.74f,_=>1};
-  motorSound.rain=weather=="rain"?precip:0;motorSound.tuner=radio?1:0;
+  motorSound.rain=weather=="rain"?precip:0;motorSound.tuner=radio?(IsIsland?.46f:1):0;
  }
 }

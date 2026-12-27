@@ -17,7 +17,7 @@ public partial class Lab {
  }
  void ResetIsland(){
   journey=Guid.NewGuid().ToString("N");
-  cockpit=true;hour=16.3f;seatPanel=guide=false;forecast=96;
+  study=false;cockpit=true;hour=16.3f;seatPanel=guide=false;forecast=96;
   hover=null;raiseLens=0;ContactCount=0;LastContact=null;
   hintUntil=Time.unscaledTime+13;
  }
@@ -27,12 +27,12 @@ public partial class Lab {
    StartCoroutine(DevGuard(IslandTrial(Arg("-nipTrial")),true));
   }
  }
- void CloseIsland(){if(albumPreview)Destroy(albumPreview);}
+ void CloseIsland(){FreeGlass();if(albumPreview)Destroy(albumPreview);}
  void IslandUpdate(){
   if(Input.GetMouseButtonUp(1)||DevPanel||seatPanel||guide){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
   if(!DevBusy&&!DevPanel&&!exposing){
    if(Input.GetKeyDown(KeyCode.Escape)){guide=!guide&&!seatPanel;seatPanel=false;}
-   if(Input.GetKeyDown(KeyCode.Tab)&&mode=="drive"){seatPanel=!seatPanel;guide=false;cockpit=true;tool="none";yaw=pitch=0;}
+   if(Input.GetKeyDown(KeyCode.Tab)&&mode=="drive"){seatPanel=!seatPanel;study=false;guide=false;cockpit=true;tool="none";yaw=pitch=0;}
    if(!guide&&!seatPanel)IslandInput();
   }
   if(guide||seatPanel||DevPanel)hover=null;
@@ -59,11 +59,12 @@ public partial class Lab {
  void IslandInput(){
   bool Key(KeyCode k)=>Input.GetKeyDown(k);
   if(Input.GetMouseButtonDown(1)){Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
-  if(Key(KeyCode.F)||Key(KeyCode.Home)){if(mode!="walk")yaw=0;pitch=0;}
+  if(Key(KeyCode.C)&&mode=="drive"){study=!study;cockpit=true;tool="none";if(!study)yaw=pitch=0;}
+  if(Key(KeyCode.F)||Key(KeyCode.Home)){study=false;if(mode!="walk")yaw=0;pitch=0;}
   if(Key(KeyCode.U))hud=!hud;
-  if(Key(KeyCode.V)){tool="none";if(mode=="drive"){cockpit=!cockpit;yaw=pitch=0;}else if(mode=="free")SetMode("drive");}
+  if(Key(KeyCode.V)){study=false;tool="none";if(mode=="drive"){cockpit=!cockpit;yaw=pitch=0;}else if(mode=="free")SetMode("drive");}
   if(Key(KeyCode.R)){Recover();tool="none";}
-  if(Key(KeyCode.Q)&&!Operating){
+  if(Key(KeyCode.Q)&&!Operating){study=false;
    if(mode=="drive"&&Mathf.Abs(speed)>1){Note("Stop to step out");return;}
    if(mode=="walk"&&Vector3.Distance(player,car.position)>3.7f){Note("Walk back to the vehicle");return;}
    tool="none";
