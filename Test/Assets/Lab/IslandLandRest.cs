@@ -48,7 +48,9 @@ public partial class Lab
     Mesh fernSpray;
     void FernSpray(float t)
     {
-        if(!sectors.ContainsKey(6)||(cam.transform.position-new Vector3(93,5,522)).sqrMagnitude>156*156)return;
+        if(IsAtlas){
+            if((cam.transform.position-atlas.pool).sqrMagnitude>180*180)return;
+        }else if(!sectors.ContainsKey(6)||(cam.transform.position-new Vector3(93,5,522)).sqrMagnitude>156*156)return;
         if(!fernSpray){
             var f=new Faces(1);
             for(int j=0;j<4;j++){
@@ -66,7 +68,9 @@ public partial class Lab
             float py=(upper?7.32f:.17f)+rise*(.6f+.071f*(j%23));
             float pz=(upper?535.5f:522.8f)-w*(2.3f+j%7*.21f);
             float r=(.056f+j%9*.012f)*(1-.74f*w);
-            fernSplashes[j]=Matrix4x4.TRS(new Vector3(px,py,pz),Quaternion.identity,new Vector3(r,r*1.65f,r));
+            Vector3 pos=IsAtlas?atlas.pool+atlas.drain*(34-4*w+Mathf.Sin(j*13))+
+                Vector3.Cross(Vector3.up,atlas.drain)*(px-93)+Vector3.up*(.21f+rise*(.48f+.085f*(j%23))):new Vector3(px,py,pz);
+            fernSplashes[j]=Matrix4x4.TRS(pos,Quaternion.identity,new Vector3(r,r*1.65f,r));
         }
         var rp=new RenderParams(fernFoam){shadowCastingMode=ShadowCastingMode.Off};
         Graphics.RenderMeshInstanced(rp,fernSpray,0,fernSplashes);

@@ -54,8 +54,8 @@ public partial class Lab
         if (species[0]!=null && species[0].mesh && species[0].slots[0]) return;
         species[(int)Species.Fir] = new Prop{mesh=fernFir,slots=fernNeedles};
         species[(int)Species.FirFar] = new Prop{mesh=fernFar,slots=fernNeedles};
-        var frost = PaintLeaves("Bough","Rime / ice",.18f,new Color(4.06f,2.48f,3.86f));
-        species[(int)Species.Hoarfrost] = new Prop{mesh=fernFar,slots=new[]{fernNeedles[0],frost}};
+        var frost = PaintLeaves("Bough","Rime / ice",.18f,new Color(2.61f,1.89f,1.84f));
+        species[(int)Species.Hoarfrost] = new Prop{mesh=fernFir,slots=new[]{fernNeedles[0],frost}};
         species[(int)Species.SaltPine] = Herbarium("Flag");
         species[(int)Species.Column] = Herbarium("Column");
         species[(int)Species.Young] = Herbarium("Young");
@@ -125,7 +125,7 @@ public partial class Lab
                         float a=x+6*Roll()-3, b=z+6*Roll()-3;
                         if (a<x0 || a>=x0+Span || b<z0 || b>=z0+Span) continue;
                         float h=Ground(a,b,out float upright);
-                        if (h<.24f || upright<.65f) continue;
+                        if (h<.24f || upright<.87f) continue;
                         if (p.pad<23 || p.distance<10) {
                             var edge=atlas.Sample(a,b);
                             if (edge.pad<20 || edge.distance<7) continue;
@@ -134,7 +134,7 @@ public partial class Lab
                         float width=.61f+.94f*Roll(), high=(.28f+patch*Roll()*1.26f)*(dry?.69f:1);
                         var tuft=sow[(int)kind];
                         if (tuft.Count<492)
-                            tuft.Add(Matrix4x4.TRS(new Vector3(a,h-.026f,b),Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,width)));
+                            tuft.Add(Matrix4x4.TRS(new Vector3(a,h-.097f,b),Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,width)));
                     }
                 }
 
@@ -143,13 +143,13 @@ public partial class Lab
                 float angle=Roll()*360, roll=0;
                 Species type;
                 if (outcrop) {
-                    if (up<.35f || Roll()>.7f) continue;
+                    if (up<.68f || Roll()>.7f) continue;
                     type=dry ? Species.Ochre : Species.Stone;
                     float limit=Mathf.Min((p.distance-4)*.51f,y<2.2f?3.9f:dry?3.2f:2.4f);
                     size=.38f+(limit-.38f)*Roll()*Roll();
                     height=size*(.59f+.77f*Roll());
                     roll=Roll()*34-17;
-                    sink=.34f*height;
+                    sink=.51f*height;
                 } else {
                     if (patch<.285f || up<.63f) continue;
                     float chance = dry ? .153f : salt ? .176f : frost ? .128f :
@@ -158,7 +158,7 @@ public partial class Lab
                     float age=Roll();
                     type=dry ? (age<.51f ? Species.Young : Species.Column) : salt ? Species.SaltPine : frost ? Species.Hoarfrost :
                         p.distance<42 ? Species.Fir : Species.FirFar;
-                    if (salt) angle=42+Roll()*34;
+                    if (salt) {angle=18+Roll()*126; if(Roll()<.40f)type=Species.Fir;}
                     size=.48f+age*.89f;
                     height=(.53f+age*.82f)*(.8f+.49f*Roll());
                     if (frost) {size*=.62f; height*=.32f;}

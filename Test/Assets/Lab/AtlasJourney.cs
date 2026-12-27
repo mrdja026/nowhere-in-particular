@@ -18,6 +18,8 @@ public partial class Lab
         graphInfo=Atlas.Version+" / 4 islands • 4 straits • 4 passes";
         PrepareBotany();
         BuildStraits();
+        TunnelRock(atlas.roads[1]);
+        CliffScatter();
         BuildCoast();
         StartTiles();
     }
@@ -143,13 +145,14 @@ public partial class Lab
         var curtain=new Faces(2);
         var side=Vector3.Cross(Vector3.up,atlas.drain);
         Vector3 At(float u,float drop,float offset){
-            float v=52-19*drop;
+            float v=52-19*drop-.83f*Sin(u*1.8f)-1.7f*Sin(drop*PI);
             float h=37.8f-39*drop*drop+.23f*Sin(u*7.1f+4*drop);
             return atlas.pool+atlas.drain*(v+offset+.35f*Sin(u*2))+side*u*(.8f+drop*.43f)+Vector3.up*h;
         }
         for(int i=-17;i<17;i++){
             float x=i*.5f;
             for(int j=0;j<26;j++){
+                if((i==-9||i==6||i==8)&&j>5&&j<21)continue;
                 float v=j/25f,w=(j+1)/25f;
                 curtain.Quad(At(x,w,0),At(x,v,0),At(x+.5f,v,0),At(x+.5f,w,0),0);
                 if(i%3!=0)curtain.Quad(At(x,w,-.082f),At(x,v,-.082f),At(x+.18f,v,-.082f),At(x+.18f,w,-.082f),1);
@@ -168,6 +171,7 @@ public partial class Lab
         var p0=atlas.marks[0];
         var house=Knob(archipelago,Vector3.zero,"Silver Inlet");
         FernHut(new Sector{root=house});
+        FinishLodge(house);
         house.rotation=Quaternion.FromToRotation(Vector3.left,p0.forward);
         house.position=p0.position-house.rotation*p0.position;
         var gas=Knob(archipelago,Vector3.zero,"Petrol");

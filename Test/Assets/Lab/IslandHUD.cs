@@ -86,6 +86,10 @@ public partial class Lab {
     TypeAt($"{Mathf.Abs(speed)*3.6f:0} km/h      {(manual?"M":"A")}{gear}      {fuel:0}%      {(handbrake?"PARK":!ignition?"OFF":diff?"4WD":"")}",42,h-56,17,cream,true);
    }
    if(!photo&&IsAtlas)ChartToast(w,h);
+   if(IsAtlas&&AtSwitch){
+    Fill(w*.5f-104,h-98,208,40,panelColor);
+    TypeAt(lanternOn?"E    Extinguish lamp":"E    Light the lamp",w*.5f-87,h-91,16,cream,true);
+   }
    if(!photo&&Time.unscaledTime<hintUntil){
     Fill(w-564,24,539,40,hintColor);TypeAt(IsAtlas?"P   GPS     Tab   Seat     C   Console     RMB   Look     Esc   Guide":"Tab   Seat    C   Console    RMB   Look    Click   Use    Esc   Guide",w-548,31,16,cream,true);
    }

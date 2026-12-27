@@ -149,6 +149,8 @@ public partial class Lab
             image.SetPixels32(pigment);image.Apply(true,true);
             mat=new Material(lab.groundPrototype);
             mat.SetTexture("_BaseColorMap",image);
+            mat.SetTextureScale("_DetailMap",Vector2.one*(8f*res/(res-1)));
+            mat.SetTextureOffset("_DetailMap",-Vector2.one*(4f/(res-1)));
             root.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=root.gameObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterial=mat;
@@ -167,7 +169,13 @@ public partial class Lab
     }
 
     void StartTiles(){
-        groundPrototype=Paint("Outcrops",Color.white,.18f);
+        groundPrototype=Resources.Load<Material>("BankLayer");
+        groundPrototype.EnableKeyword("_DETAIL_MAP");
+        groundPrototype.SetTexture("_DetailMap",CliffDetail());
+        groundPrototype.SetFloat("_DetailAlbedoScale",.79f);
+        groundPrototype.SetFloat("_DetailNormalScale",.77f);
+        groundPrototype.SetFloat("_DetailSmoothnessScale",.24f);
+        groundPrototype.SetFloat("_Smoothness",.22f);
         synchronous=Arg("-nipSync")=="1";
         focusKey=int.MinValue;
         Loads=Evictions=Rescues=0;
@@ -268,6 +276,7 @@ public partial class Lab
         generationTime=(float)((Watch.GetTimestamp()-start)*1000.0/Watch.Frequency);
         if(lastDraw==Time.frameCount)return;
         lastDraw=Time.frameCount;
+        if((pos-atlas.pool).sqrMagnitude<420*420)FirBatch(fernStone,fernBasalt,waterfallRock);
         foreach(var t in nearTiles.Values){
             var delta=pos-t.center;
             if(vegetation)DrawBotany(t,Sqrt(delta.x*delta.x+delta.z*delta.z));

@@ -10,7 +10,7 @@ public partial class Lab {
  float raiseLens,forecast,hintUntil;
  bool exposing,writing,hud=true;
  string journey;
- public string Album=>Arg("-nipAlbum")??Path.Combine(Application.persistentDataPath,IsAtlas?"Soundings":"Silver Inlet","Prints");
+ public string Album=>Arg("-nipAlbum")??(IsAtlas&&DevBusy?Path.Combine(output,"prints"):Path.Combine(Application.persistentDataPath,IsAtlas?"Soundings":"Silver Inlet","Prints"));
  void InitIsland(){
   if(!int.TryParse(Arg("-nipSeed"),out seed))seed=Application.isEditor||Arg("-nipRun")!=null?711:UnityEngine.Random.Range(1,99999);
   cam.nearClipPlane=.022f;
@@ -95,7 +95,8 @@ public partial class Lab {
   }
   hover=tool=="none"?PickControl(Input.GetMouseButton(1)?new Vector2(Screen.width*.5f,Screen.height*.5f):(Vector2)Input.mousePosition):null;
   if(Key(KeyCode.E)||Input.GetMouseButtonDown(0)){
-   if(tool=="camera")TakePlate();
+   if(IsAtlas&&AtSwitch){SetLantern(!lanternOn);Foley("lights");}
+   else if(tool=="camera")TakePlate();
    else if(tool!="none"){if(Vector3.Distance(player,car.position)<4){Interact(tool);Foley("gear");}else Note("Stand beside the vehicle");}
    else if(hover!=null)RequestCab(hover);
   }
