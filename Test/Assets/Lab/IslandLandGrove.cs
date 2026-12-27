@@ -161,7 +161,8 @@ public partial class Lab
     float lastFirSnow=-5;
     void TickIslandLand()
     {
-        float t=Time.time;
+        if(IsAtlas)TickTide(Time.deltaTime*rate);
+        float t=IsAtlas?tideClock:Time.time;
         FernSpray(t);
         fernFalls.SetTextureOffset("_BaseColorMap",new Vector2(.023f*t,1.12f*t));
         fernWater.SetTextureOffset("_BaseColorMap",new Vector2(-.022f*t,.034f*t));

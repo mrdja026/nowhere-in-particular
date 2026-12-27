@@ -51,7 +51,7 @@ public partial class Lab {
    }
   }
   Stream(mode=="free"?cam.transform.position:mode=="walk"?player:p);
-  Climate();ArtLook();MixEngine();TickIslandLand();Soundscape();
+  if(!IsAtlas)Climate();ArtLook();MixEngine();TickIslandLand();Soundscape();
  }
  void IslandLate(){
   TickDriver();

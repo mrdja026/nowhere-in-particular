@@ -12,6 +12,10 @@ public partial class Lab
     [Serializable] public class DevState
     {
         public string generator,region,gps;
+        public int trailCount,boots,tyres,animals,fleeing,grazing,escapes;
+        public bool walker,glassFine;
+        public Vector3 leftSole,rightSole,animal;
+        public float environmentMs,coatMs,wildlifeMs,vehicleMud,vehicleDirt,vehicleSnow,frost,glass,puddle,elapsedWeather;
         public int road,queue; public float station;
         public int frame, seed, scene, gear, contacts, chunks, width, height;
         public string journey,build, scenario, weather, surface, preset, scaling, mode, tool, biome, graph, rare, candidates;
@@ -129,7 +133,7 @@ public partial class Lab
         Scalar("flow","0/1","0.3",v=>{flow=v;cells[123].y=v;if(envB)front?.SetData(cells);});
         Scalar("rut","0/1","0.15",v=>{rut=v;for(int i=0;i<1024;i++)if(Mathf.Abs(i%32-16)==3)cells[i].z=v;if(envB)front?.SetData(cells);});
         Scalar("rate","0/1000","0",v=>rate=v);
-        Add("rare","kind:none|aurora|rainbow|meteor","aurora",a=>rare=a[1]);
+        Add("rare",IsAtlas?"kind:auto|none|aurora|rainbow|meteor|lenticular|halo":"kind:none|aurora|rainbow|meteor","aurora",a=>{rare=a[1];skyAuto=rare=="auto";});
         Add("preset","quality:cinematic|performance scale:native|upscaled","performance native",a=>{cinematic=a[1]=="cinematic";upscale=a[2]=="upscaled";ApplyLook();});
         Toggle("shadows",v=>{shadows=v;ApplyLook();});
         Scalar("focus",IsAtlas?"0.5/300":"0.5/100","18",v=>focus=v);
@@ -162,7 +166,7 @@ public partial class Lab
         Add("inside","","",a=>{ SetMode("walk");player=IsAtlas?atlas.marks[0].position+Vector3.up*1.65f:FindSite("cabin")+new Vector3(14,1.65f,0); });
         Add("photo","","",a=>{if(IsAtlas)DevCapture("photo");else Photo();});
         Add("capture","","",a=>DevCapture());
-        if(IsAtlas)Add("run","suite:cross|loop|reverse|passes|backroads|views|field|brake|fault|park|survey|upload","cross",a=>StartRegionTest(a[1]));
+        if(IsAtlas)Add("run","suite:body|depth|wild|sky|glass|ab|soak|cross|loop|reverse|passes|backroads|views|field|brake|fault|park|survey|upload","cross",a=>StartRegionTest(a[1]));
         else Add("run","suite:smoke|road|bench|looks|video|suite|experiments","smoke",a=>DevStart(a[1],null,false));
         File.WriteAllText(Path.Combine(output,"catalogue.json"),JsonUtility.ToJson(catalogue,true));
     }

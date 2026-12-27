@@ -70,6 +70,12 @@ public partial class Lab
             o.AddComponent<MeshCollider>().sharedMesh=solid;
             o.AddComponent<MeshFilter>().sharedMesh=mesh;
             o.AddComponent<MeshRenderer>().sharedMaterials=mats;
+            for(int j=0;j<mats.Length;j++){
+                var m=mats[j];
+                if(m==owner.gravel||m==owner.asphalt||m==owner.yellowLine||m==owner.whiteLine||
+                   m.name=="Burnt sand"||m.name=="Scree"||m.name=="Rutted wheel line"||m.name.StartsWith("Granular ice"))
+                    owner.snowDecks.Add((mesh,j,mesh.bounds.center));
+            }
         }
     }
 

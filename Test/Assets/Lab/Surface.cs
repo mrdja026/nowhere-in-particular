@@ -12,7 +12,7 @@ public partial class Lab {
  int printIndex;
  Vector3 lastPrint;
  public void Weather(string name){
-  weather=name;precip=name=="clear"?0:.9f;temp=name=="snow"?-6:12;
+  weather=name;precip=name=="clear"||IsAtlas&&name=="fog"?0:.9f;if(!IsAtlas||!manualTemp)temp=name=="snow"?-6:12;
   cloud=name=="clear"?.14f:.91f;wind=name=="clear"?2:11;
  }
  void FreeGrid(){front?.Release();back?.Release();front=back=null;}

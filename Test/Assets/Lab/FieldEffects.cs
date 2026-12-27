@@ -31,7 +31,8 @@ public partial class Lab {
    }
    if(n>0)Graphics.RenderMeshInstanced(new RenderParams(mat){shadowCastingMode=ShadowCastingMode.Off},bead,0,drops,n);
   }
-  if(rare!="none"){
+  if(IsAtlas)SkyEvents();
+  else if(rare!="none"){
    var edge=Paint("Sky test",Color.white);
    edge.SetColor("_EmissiveColor",rare=="aurora"?new Color(62,540,380):new Color(1240,915,543));
    int count=rare=="meteor"?1:72;

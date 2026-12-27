@@ -58,6 +58,7 @@ public partial class MotorSound:MonoBehaviour {
    var region=acoustics;
    var x=region!=null?region.Render(this):voice.Next(hz,rev,air,load,rough,rain,tuner);
    if(breeze>0)x=MixIsland(x);
+   if(region!=null)x=MixWildlife(x)+Footstep();
    for(int k=0;k<channels;k++)data[i+k]=x;
    if(tap!=null&&cursor<tap.Length){tap[cursor]=x;System.Threading.Volatile.Write(ref cursor,cursor+1);}
   }

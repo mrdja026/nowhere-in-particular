@@ -140,6 +140,7 @@ public partial class Lab
                 c.a=1;t.pigment[i+res*j]=c;
             }
             if(fine)t.Scatter(map);
+            else t.Canopy(map);
             t.elapsed=(float)timer.Elapsed.TotalMilliseconds;
             return t;
         }
@@ -187,7 +188,7 @@ public partial class Lab
             transitions.WriteLine("frame,time,seed,event,key,ms,worker,latency,live,jobs,pending");
         }
         var keys=new List<int>();
-        for(int z=-14;z<14;z++)for(int x=-14;x<14;x++){
+        for(int z=-30;z<30;z++)for(int x=-30;x<30;x++){
             if(atlas.Land((x+.5f)*Span,(z+.5f)*Span)>-230)keys.Add(Key2(x,z));
         }
         var far=new Tile[keys.Count];
@@ -195,6 +196,7 @@ public partial class Lab
         foreach(var t in far){t.Publish(this,false);horizonTiles.Add(t.key,t);}
     }
     void CloseRegion(){
+        snowDecks.Clear();
         ChartClose();
         if(capRock)Destroy(capRock);
         if(groundPrototype)Destroy(groundPrototype);
@@ -281,16 +283,46 @@ public partial class Lab
         generationTime=(float)((Watch.GetTimestamp()-start)*1000.0/Watch.Frequency);
         if(lastDraw==Time.frameCount)return;
         lastDraw=Time.frameCount;
+        if(vegetation&&canopyEnabled)Skyline(pos);
         if((pos-atlas.pool).sqrMagnitude<420*420)FirBatch(fernStone,fernBasalt,waterfallRock);
         foreach(var t in nearTiles.Values){
             var delta=pos-t.center;
+            TintBank(t);
             if(vegetation)DrawBotany(t,Sqrt(delta.x*delta.x+delta.z*delta.z));
+        }
+        if(mantle[0]){
+            foreach(var d in snowDecks){
+                if((pos-d.center).sqrMagnitude<380*380)DrawMantle(d.mesh,d.slot,d.center,false);
+            }
         }
         if(Abs(snow-frost)>.01f||Abs(wet-damp)>.01f){
             frost=snow;damp=wet;
             asphalt.SetColor("_BaseColor",Color.Lerp(asphaltColor*(1-.26f*wet),new Color(.78f,.82f,.865f),snow));
             asphalt.SetFloat("_Smoothness",Lerp(.17f,.73f,wet));
         }
+    }
+    bool canopyEnabled=true;
+    readonly Matrix4x4[] skylineBatch=new Matrix4x4[511];
+    void Skyline(Vector3 eye){
+        int x=Col2(focusKey),z=Row2(focusKey),count=0;
+        void Flush(){
+            if(count==0)return;
+            for(int i=0;i<fernNeedles.Length;i++)
+                Graphics.RenderMeshInstanced(new RenderParams(fernNeedles[i]){shadowCastingMode=ShadowCastingMode.Off},fernFar,i,skylineBatch,count);
+            count=0;
+        }
+        for(int j=z-8;j<=z+8;j++)for(int i=x-8;i<=x+8;i++){
+            if(!horizonTiles.TryGetValue(Key2(i,j),out var tile)||tile.skyline==null)continue;
+            Vector3 d=tile.center-eye;
+            float dist=Sqrt(d.x*d.x+d.z*d.z);
+            if(dist>=790)continue;
+            float sink=SmoothStep(0,28,InverseLerp(618,790,dist));
+            foreach(var tree in tile.skyline){
+                skylineBatch[count]=tree;skylineBatch[count].m13-=sink;
+                if(++count==511)Flush();
+            }
+        }
+        Flush();
     }
     void RegionOverlay(){
         int n=0;

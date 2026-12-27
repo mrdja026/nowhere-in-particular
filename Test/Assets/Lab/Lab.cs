@@ -145,13 +145,15 @@ public partial class Lab:MonoBehaviour
   Climate();UpdateBed();ArtLook();MixEngine();AnimateDash();
  }
  bool Variant()=>scene switch{1=>geoB,2=>roadB,3=>vehicleB,4=>streamB,5=>envB,6=>interactB,7=>artB,_=>false};
- void LateUpdate(){if(ready){Follow(scene>0&&!DevPanel&&!DevBusy&&!seatPanel&&!guide);if(IsIsland)IslandLate();Atmosphere();}}
+ void LateUpdate(){if(ready){Follow(scene>0&&!DevPanel&&!DevBusy&&!seatPanel&&!guide);if(IsIsland)IslandLate();if(IsAtlas)TickWalker();Atmosphere();}}
  void OnDestroy(){
   if(!ready)return;
   Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
   if(scene>0)DevShutdown();
   if(IsIsland)CloseIsland();
   if(scaled){scaled.Release();Destroy(scaled);}
+  if(polar)Destroy(polar);
+  if(tread){Destroy(tread);Destroy(sole);Destroy(pond);}
   FreeGrid();ReleaseWorld();if(testBed)Destroy(testBed);
  }
  public IEnumerator RunExperiments(string folder){

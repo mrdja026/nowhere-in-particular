@@ -82,6 +82,24 @@ public partial class Lab
     {
         [ThreadStatic] static List<Matrix4x4>[] sow;
         public Matrix4x4[][] growth;
+        public Matrix4x4[] skyline;
+        // Retain a sparse generation of mature trees across near tile swaps.
+        // Use the same regional lattice at either resolution.
+        public void Canopy(Atlas atlas){
+            var trees=new List<Matrix4x4>(40);
+            var random=new System.Random(unchecked(atlas.seed*2129+key*7919));
+            float R()=>(float)random.NextDouble();
+            for(int i=0;i<100;i++){
+                float px=x*Span+9.6f*(i%10+.12f+.76f*R()),pz=z*Span+9.6f*(i/10+.12f+.76f*R());
+                float y=Ground(px,pz,out float up);
+                if(y<2||y>128||up<.73f)continue;
+                var s=atlas.Sample(px,pz);
+                if(s.pad<37||s.distance<26||R()>.43f*s.forest+.11f*(s.alpine+s.coast))continue;
+                var h=.78f+.77f*R();
+                trees.Add(Matrix4x4.TRS(new Vector3(px,y-.61f,pz),Quaternion.Euler(0,360*R(),0),new Vector3(h*.88f,h,h*.88f)));
+            }
+            if(trees.Count>0)skyline=trees.ToArray();
+        }
         public List<(Vector3 center,float radius,float height)> trunks;
 
         // Local xorshift makes every placement repeatable on a revisit, with no
@@ -108,6 +126,9 @@ public partial class Lab
                 if (y<-.75f) continue;
                 var p=atlas.Sample(x,z);
                 if (p.pad<20 || p.distance<7.2f) continue;
+                var lakeOffset=new Vector3(x,0,z)-atlas.pool;
+                float front=Vector3.Dot(lakeOffset,atlas.drain);
+                if(front<0&&front>-57&&(lakeOffset-front*atlas.drain).sqrMagnitude<81)continue;
                 bool bore=p.road>=0 && p.distance<15 && atlas.roads[p.road].Tunnel(p.station);
                 if (bore) continue;
 
