@@ -3,7 +3,7 @@ param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Build,
  [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Trial='survey',
  [int]$Width=2560,[int]$Height=1440,[int]$Seed=711,
  [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$PrintSource,
- [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Replay,[switch]$Scaled,[switch]$Sync,[switch]$Dry,[switch]$OldMix,[switch]$Atomic,[switch]$LayerSky,[switch]$NoCounters)
+ [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Replay,[switch]$Scaled,[switch]$Sync,[switch]$Dry,[switch]$OldMix,[switch]$Atomic,[switch]$OldWater,[switch]$LayerSky,[switch]$NoCounters)
 $ErrorActionPreference='Stop'
 $root=Split-Path (Split-Path $PSScriptRoot)
 $bin=Join-Path $root "Builds/Test/Phase4/$Build"
@@ -15,9 +15,9 @@ if($Replay){
  $Trial=$spec.trial; $Seed=$spec.seed; $Width=$spec.width; $Height=$spec.height
  if(!$PSBoundParameters.ContainsKey("NoCounters") -and $spec.noCounters){$NoCounters=$true}
  if(!$PrintSource -and $spec.printSource){$PrintSource=$spec.printSource}
- $LayerSky=$spec.layerSky; $Scaled=$spec.scaled; $Sync=$spec.sync; $Dry=$spec.dry; $OldMix=$spec.oldMix; $Atomic=$spec.atomic
+ $OldWater=$spec.oldWater; $LayerSky=$spec.layerSky; $Scaled=$spec.scaled; $Sync=$spec.sync; $Dry=$spec.dry; $OldMix=$spec.oldMix; $Atomic=$spec.atomic
 }
-if($Trial -cnotin 'alder','passage','stride','contact','survey4','sabotage','repair','film','listen','depth','wild','sky','soak','body','ab','glass','park','survey','views','fault','video','brake','restart','field','cross','sound','upload','passes','backroads','loop','reverse'){throw 'Unknown scenario'}
+if($Trial -cnotin 'alder','listenbank','squall','ramble','passage','stride','contact','survey4','sabotage','repair','film','listen','depth','wild','sky','soak','body','ab','glass','park','survey','views','fault','video','brake','restart','field','cross','sound','upload','passes','backroads','loop','reverse'){throw 'Unknown scenario'}
 if($Trial -eq 'restart' -and !$PrintSource){throw 'Provide -PrintSource or replay a restart with a recorded source'}
 if($PrintSource -and $PrintSource -notmatch '^[A-Za-z0-9_-]+$'){throw 'Invalid print source'}
 New-Item -ItemType Directory $dir | Out-Null
@@ -27,13 +27,13 @@ if($PrintSource){
  if($Trial -ne 'restart'){throw 'Restart only'}
  Copy-Item -LiteralPath "$root/evidence/phase4/$PrintSource/prints" -Destination $prints -Recurse
 }
-@{seed=$Seed;layerSky=[bool]$LayerSky;noCounters=[bool]$NoCounters;printSource=$PrintSource;replay=$Replay;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;oldMix=[bool]$OldMix;atomic=[bool]$Atomic;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
+@{seed=$Seed;layerSky=[bool]$LayerSky;oldWater=[bool]$OldWater;noCounters=[bool]$NoCounters;printSource=$PrintSource;replay=$Replay;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;oldMix=[bool]$OldMix;atomic=[bool]$Atomic;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
 $sample=$null
 if(!$NoCounters -and $Trial -in 'alder','upload','cross','loop','reverse','passes','backroads'){
  $sample=Start-Job -FilePath "$PSScriptRoot/memory.ps1" -ArgumentList $dir,$exe
 }
 $watch=[Diagnostics.Stopwatch]::StartNew()
-& $exe -screen-width $Width -screen-height $Height -screen-fullscreen 0 -popupwindow -logFile "$dir/player.log" -nipOut $dir -nipAlbum $prints -nipSeed $Seed -nipTrial $Trial -skylight $(if($LayerSky){"layer"}else{"volume"}) -nipAtomic ([int][bool]$Atomic) -nipMix $(if($OldMix){"old"}else{"new"}) -nipDry ([int][bool]$Dry) -nipScale ([int][bool]$Scaled) -nipSync ([int][bool]$Sync) | Out-Null
+& $exe -screen-width $Width -screen-height $Height -screen-fullscreen 0 -popupwindow -logFile "$dir/player.log" -nipOut $dir -nipAlbum $prints -nipSeed $Seed -nipTrial $Trial -runoff $(if($OldWater){"old"}else{"new"}) -skylight $(if($LayerSky){"layer"}else{"volume"}) -nipAtomic ([int][bool]$Atomic) -nipMix $(if($OldMix){"old"}else{"new"}) -nipDry ([int][bool]$Dry) -nipScale ([int][bool]$Scaled) -nipSync ([int][bool]$Sync) | Out-Null
 $code=$LASTEXITCODE
 "Exit $code after $($watch.Elapsed.TotalSeconds) s" | Tee-Object "$dir/process.log"
 if($sample){

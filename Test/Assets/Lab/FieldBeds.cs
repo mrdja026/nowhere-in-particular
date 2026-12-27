@@ -91,7 +91,8 @@ public partial class Lab {
         float pan=DotRight(new Vector3(.8f,0,.6f));
         b.Set(MotorSound.FieldId.wind,(.038f+.062f*Clamp01(wind/12)+.025f*wood)*outside,
             pan*.33f,.93f+.09f*wood,airFilter);
-        b.Set(MotorSound.FieldId.forest,.151f*wood*outside*daylight*(1-.87f*storm)*(1-.77f*drive),
+        float chorus=SmoothStep(.13f,1,InverseLerp(.29f,.71f,PerlinNoise(Time.time*.105f,seed*.49f)));
+        b.Set(MotorSound.FieldId.forest,.12f*chorus*wood*outside*daylight*(1-.87f*storm)*(1-.98f*drive),
             -.51f*pan,1,airFilter);
         b.Set(MotorSound.FieldId.rain,.207f*outside*storm,pan*.21f,1,airFilter);
         b.Set(MotorSound.FieldId.glass,.107f*storm*(1-tunnel)*(truck?1:0),-.18f,1,.81f);
@@ -129,10 +130,10 @@ public partial class Lab {
         float rolling=listener.rolling*drive*a.distanceLevel*(1-.69f*house)*(1-.63f*listener.packed);
         float loose=Max(listener.loose,listener.ruts*.71f);
         b.Set(MotorSound.FieldId.idle,.175f*power*(1-running),block,Clamp(a.rev/815,.89f,1.65f),motorFilter);
-        b.Set(MotorSound.FieldId.load,(.089f+.188f*a.load)*power*running,block,pitch,motorFilter);
+        b.Set(MotorSound.FieldId.load,(.103f+.198f*a.load)*power*running,block,pitch,motorFilter);
         b.Set(MotorSound.FieldId.coast,(.082f+.072f*(1-a.load))*power*running,block,pitch,.68f*motorFilter);
         b.Set(MotorSound.FieldId.tyres,.211f*rolling*(1-.59f*loose),block*.54f,.66f+.58f*drive,motorFilter);
-        b.Set(MotorSound.FieldId.gravel,.273f*rolling*loose,block*.7f,.72f+.6f*drive,motorFilter);
+        b.Set(MotorSound.FieldId.gravel,.174f*rolling*loose,block*.7f,.72f+.6f*drive,motorFilter*.68f);
         b.early=inside?.22f:truck?.11f:.037f;
         b.late=tunnel>.5f?.42f:inside?.13f:.019f+.056f*wood+.044f*listener.deck;
     }
@@ -225,9 +226,9 @@ public partial class MotorSound {
                 if(i<(int)FieldId.door){
                     if(t.at>=n)t.at-=n;
                     if(t.gainL==0&&t.l<1e-10f&&t.r<1e-10f){t.at+=t.pitch;continue;}
-                    t.l+=.00052f*(t.gainL-t.l);t.r+=.00052f*(t.gainR-t.r);
+                    t.l+=.00017f*(t.gainL-t.l);t.r+=.00017f*(t.gainR-t.r);
                     t.speed=t.speed==0?t.pitch:t.speed+.00068f*(t.pitch-t.speed);
-                    t.cut+=.00065f*(t.filter-t.cut);
+                    t.cut+=.00021f*(t.filter-t.cut);
                 }else{
                     int pending=t.trigger;
                     if(t.seen!=pending){

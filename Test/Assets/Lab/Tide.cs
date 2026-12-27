@@ -15,6 +15,7 @@ public partial class Lab
 
     void TideMaterials(){
         tideClock=0;patchIndex=0;wakeIndex=0;footfall=0;WaterContacts=0;
+        PrepareRunoff();
         Array.Clear(wakes,0,wakes.Length);
         lastTread=Vector3.positiveInfinity;
         for(int k=0;k<shore.Length;k++)shore[k]=new TidePatch();
@@ -122,15 +123,19 @@ public partial class Lab
                 float fade=1-InverseLerp(115*115,190*190,dist);
                 if(fade<=0)continue;
                 if(e.foam){
+                    // Refraction shader follows the actual triangle intersections. Keep
+                    // only isolated wind-driven offshore breakers in this mode.
+                    if(clearWater&&(inland||Sin(e.phase*5)<.36f))continue;
                     float q=.57f+.43f*Sin(1.38f*t+e.phase);
                     float w=(.33f+q*.68f)*swell*fade;
-                    Ribbon(e.point+e.wetSide*(.64f*w),e.facing,e.length*(.74f+.25f*q),w,.12f*w,true);
+                    if(!clearWater)Ribbon(e.point+e.wetSide*(.64f*w),e.facing,e.length*(.74f+.25f*q),w,.12f*w,true);
                     float u=Repeat(.19f*t+.036f*e.phase,1);
                     float intensity=Sin(u*PI)*(.54f+.43f*Sin(e.phase*1.75f))*swell;
                     if(intensity>.15f)
                         Ribbon(e.point+e.wetSide*(.6f+5.7f*(1-u)*swell),e.facing,
                              e.length*fade*(.45f+intensity),.55f*intensity,.23f*intensity,true);
                 }else{
+                    if(clearWater&&inland)continue;
                     float g=.62f+.38f*Sin(t*1.38f+e.phase);
                     float amplitude=swell*fade*g;
                     Ribbon(e.point+e.wetSide*Sin(t*.61f+e.phase),e.facing,e.length*g,.24f*amplitude,.15f*amplitude,
@@ -184,6 +189,7 @@ public partial class Lab
         tideClock+=dt;
         var eye=cam.transform.position;
         bool lake=(eye-atlas.pool).sqrMagnitude<250*250;
+        DrawRunoff(lake);
         if(lake){
             float rate=.59f+precip*.29f+Min(.2f,flow);
             upperRiver.SetTextureOffset("_BaseColorMap",new Vector2(0,tideClock*.24f));
@@ -201,7 +207,11 @@ public partial class Lab
                     float spread=Sin(u*PI);
                     var p=atlas.pool+atlas.drain*(33-u*14+1.16f*Sin(i*.75f))+
                           side*(Sin(i*1.757f)*(9+6*u))+Vector3.up*.067f;
-                    Ribbon(p,facing,(.93f+2.71f*spread),(.14f+.57f*spread)*(1-u),.48f*(1-u)*(1-u),u<.53f);
+                    if(clearWater){
+                        p+=side*(.78f*Sin(i*.62f+u*4));
+                        Ribbon(p,Quaternion.Euler(0,45*Sin(i*1.6f),0)*facing,.24f+1.16f*spread,
+                            (.08f+.41f*spread)*(1-u),.23f*(1-u)*(1-u),u<.62f);
+                    }else Ribbon(p,facing,(.93f+2.71f*spread),(.14f+.57f*spread)*(1-u),.48f*(1-u)*(1-u),u<.53f);
                 }
             }
             var args=new UnityEngine.RenderParams(fernFoam){shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off};
@@ -228,7 +238,7 @@ public partial class Lab
         waterSheet.uv=Array.ConvertAll(waterSheet.vertices,p=>new Vector2(.026f*p.x+.008f*p.z+.64f*Sin(p.z*.026f),
              .064f*p.z-.019f*p.x+.86f*Cos(p.x*.019f+p.z*.008f)));
         waterSheet.RecalculateTangents();
-        WorldMesh(sector,"Tide",waterSheet,new[]{fernWater},false).GetComponent<Renderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+        WorldMesh(sector,"Tide",waterSheet,new[]{clearWater?runoff[0]:fernWater},false).GetComponent<Renderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
         var curtain=new Faces(3);
         var side=Vector3.Cross(Vector3.up,atlas.drain);
         Vector3 Channel(float u,float v,float h)=>atlas.pool+atlas.drain*v+side*u+Vector3.up*h;
@@ -246,7 +256,7 @@ public partial class Lab
                 var a=Rill(x,v);var b=Rill(x,w);
                 var c=Rill(x+.47f,w);var d=Rill(x+.47f,v);
                 curtain.Quad(a,b,c,d,2);
-                if(Sin(i*5.52f+j*.4f)+Cos(i+2.7f*v)>1.27f){
+                if(!clearWater&&Sin(i*5.52f+j*.4f)+Cos(i+2.7f*v)>1.27f){
                     var lift=Vector3.up*.085f;
                     curtain.Quad(a+lift,b+lift,Vector3.Lerp(b,c,.22f)+lift,Vector3.Lerp(a,d,.35f)+lift,1);
                 }
@@ -259,23 +269,28 @@ public partial class Lab
             float drift=Sin(x*.8f+.8f*u)*1.31f+Sin(2.63f*x+u*7)*.33f;
             float v=(18.65f+lip+drift)*u+1.7f*Sin(u*PI);
             float across=u*(.29f*x+.74f*Sin(x*.67f+u*3)+.13f*Sin(4.1f*x+u*19));
+            if(clearWater){
+                v+=u*(1.1f*Sin(x*1.87f)+.5f*Sin(x*4.2f));
+                across+=u*(1.6f*Sin(x*.53f)+.21f*Sin(x*3.1f+u*17));
+            }
             return p-atlas.drain*v+side*across-Vector3.up*(38.1f*u*u);
         }
         for(int i=-18;i<18;i++){
-            if(i==-11||i==6||i==7)continue;
+            if(!clearWater&&(i==-11||i==6||i==7))continue;
             float x=i*.47f;
             for(int j=0;j<33;j++){
                 float v=j/33f,w=(j+1)/33f;
                 var a=Drop(x,w,0);var b=Drop(x,v,0);
                 var c=Drop(x+.47f,v,0);var d=Drop(x+.47f,w,0);
-                curtain.Quad(a,b,c,d,0);
+                bool thin=clearWater&&(i==-11||i==-10||i==6||i==7||i==14||i==-16||i==-5);
+                curtain.Quad(a,b,c,d,thin?1:0);
                 float streak=.27f+.22f*Sin(i*1.7f+v*15);
                 if(Sin(i*4.1f+v*6)+Cos(i*.59f+v*4)>.16f)
                     curtain.Quad(Drop(x,w,.56f),Drop(x,v,.56f),Drop(x+streak,v,.56f),Drop(x+streak,w,.56f),1);
             }
         }
         // Broken, scalloped turbulence downstream of the plunge.
-        for(int i=0;i<330;i++){
+        for(int i=0;i<(clearWater?0:330);i++){
             float x=11*Sin(i*2.39996f);
             float z=31+Sin(x*.92f)+3*Cos(i*3.72f);
             var p=Channel(x,z,.065f+.59f*Pow(Abs(Cos(i*1.93f)),3));
@@ -290,7 +305,7 @@ public partial class Lab
             return new Vector2(.21f*Vector3.Dot(d,side)+.066f*Sin(.76f*p.y+.33f*f),.076f*p.y+.037f*f);
         });
         falls.RecalculateTangents();
-        WorldMesh(sector,"Veil",falls,new[]{fernFalls,tideWhite,upperRiver},false)
+        WorldMesh(sector,"Veil",falls,clearWater?new[]{runoff[2],runoff[3],runoff[1]}:new[]{fernFalls,tideWhite,upperRiver},false)
              .GetComponent<Renderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
         regionMeshes.AddRange(sector.owned);
         // Rotate the existing furnished lodge about its footprint. The local door faces west.

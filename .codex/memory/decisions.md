@@ -109,3 +109,6 @@
 - NIP-0107 Road pilot (implemented) Layer metric scans on a crowned pass
 - NIP-0108 Foot plant (implemented) Walk at 1.42 m/s with shuffled recorded sources
 - NIP-0109 Stereo (implemented) Tap two channels of the player DSP
+- NIP-0110 Forest (implemented) Add site-based branch forms and layered floor
+- NIP-0111 Light and water (implemented) Refine screen depth intersections and falling water
+- NIP-0112 Listening (implemented) Ease chase gravel and suppress settling taps

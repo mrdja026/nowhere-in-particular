@@ -103,7 +103,7 @@ public partial class Lab
         TickWildlife(mode=="walk"?player:pos,dt);
         envMs=1000f*(System.Diagnostics.Stopwatch.GetTimestamp()-started)/System.Diagnostics.Stopwatch.Frequency;
         regionAir=MoveTowards(regionAir,p.desert-p.snow*.8f-p.forest*.33f,dt*.3f);
-        if(p.distance<4.3f){
+        if(p.road>=0&&p.distance<=RoadHalfWidth(atlas.roads[p.road],p.station)+.05f){
             var r=atlas.roads[p.road];
             surface=r.surface=="track"?"dirt":r.SurfaceAt(p.station);
         }else surface=pos.y<.02f?"water":wet>.36f?"mud":"dirt";

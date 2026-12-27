@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_pilot",
+  "status": "phase_4_review",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "9a679f6 and 896fd4f. Spruce b034a9f1 (pre-import fingerprint, diagnostic) built and loaded 15 scans, 86 footsteps, 30 beds. pilot01 six-condition stills passed. stride01 reached lodge 69 plants, stereo sync walkfilm01. passage01 passed. Hard road edges and clone trees remain. Sound plugin jacket swish could not be saved after recovery, excluded.",
-  "next": "Collect serial player queue 16263 Spruce clips01 break01 (expected fault) snow01 views01. Check drivefilm01. Blind shuffle clips01 with tools/phase4/blind.py. Independent reviewers needed twice before rollout. Silva vegetation, skylight water, next cockpit body + performance QA. Finish regressions, circuits, benchmark, package, protection and handoff as GOAL_PHASE_4.md directs.",
-  "utc": "2026-12-27T11:18:12.448391+00:00",
-  "live_hooks": "Parent startup and first agent verified. 13 tests passed. See evidence/phase4/start and first.",
+  "progress": "7b7a478/c650ad4. Cedar replayed both wrong step and missing road correctly in repeat02 and passed repair02. Cloud passed pilot03, squall03, stride03 and water comparisons. 9/11 blind. Revisions for glare, arm clearance, shoulder, wipers, reflection, gravel and shuffles. Recovery1 verifies first pair.",
+  "next": "Glen -Tests building. Run pilot04, ramble04, tide04, stride04. Verify round 2 before generalizing. Coach held until build; QA preparing tests. Complete wildlife, regional rollout, final qualification + delivery as GOAL_PHASE_4.md.",
+  "utc": "2026-12-27T11:29:28.810484+00:00",
+  "live_hooks": "Startup, first cutbank and discovery confirmed, 13 tests. recovery1 verified matched Pre/Post turn 01a2b72b-557c-7e20-ace3-39cd237a0eaf, ten objects, warnings empty, actual recovery text and memory read.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,

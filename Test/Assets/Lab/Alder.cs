@@ -15,10 +15,25 @@ public partial class Lab {
         var wood=Paint("Oiled cedar",new Color(.46f,.312f,.209f),.29f);
         wood.SetTexture("_BaseColorMap",Grain('w'));
         var face=house.Find("Fern lodge");
+        var boards=Paint("Lodge boards",new Color(1.21f,1.09f,.94f),.23f);
+        boards.SetTexture("_BaseColorMap",Resources.Load<Texture2D>("AlderPlanks"));
+        boards.SetTextureScale("_BaseColorMap",Vector2.one/3);
+        var walls=face.GetComponent<MeshRenderer>();
+        var paintsHere=walls.sharedMaterials;
+        for(int i=0;i<paintsHere.Length;i++)
+            if(paintsHere[i].name.EndsWith("w"))paintsHere[i]=boards;
+        walls.sharedMaterials=paintsHere;
         var porch=face.Find("Porch");
         porch.GetComponent<Renderer>().sharedMaterial=wood;
+        var treadBoard=Paint("Weathered sill",new Color(1.23f,1.12f,.98f),.19f);
+        treadBoard.SetTexture("_BaseColorMap",boards.GetTexture("_BaseColorMap"));
+        treadBoard.SetTextureScale("_BaseColorMap",new Vector2(1.32f,.037f));
         for(int i=0;i<9;i++)
-            Box("Cedar threshold",face,new Vector3(0,-.033f,2.615f+.114f*i),new Vector3(3.99f,.07f,.111f),wood,true);
+            Box("Cedar threshold",face,new Vector3(0,-.033f,2.615f+.114f*i),new Vector3(3.99f,.07f,.111f),treadBoard,true);
+        Box("Door head",face,new Vector3(0,2.325f,2.445f),new Vector3(1.57f,.157f,.19f),wood);
+        Box("Sill",face,new Vector3(0,.022f,2.47f),new Vector3(1.45f,.042f,.18f),wood,true);
+        for(int k=-1;k<=1;k+=2)
+            Box("Jamb",face,new Vector3(k*.69f,1.14f,2.455f),new Vector3(.114f,2.29f,.109f),wood);
         lodgeHinge=Knob(face,new Vector3(-.66f,.018f,2.54f),"Lodge hinge");
         lodgeHinge.localRotation=Quaternion.Euler(0,hingeAngle,0);
         for(int i=0;i<8;i++)
@@ -71,6 +86,19 @@ public partial class Lab {
     }
     IEnumerator AlderTrial(string trial){
         var r=atlas.roads[4];float mid=.5f*r.length;
+        if(trial=="listenbank"){
+            Teleport(r.At(mid));yield return RestRegion();
+            FitWeather("day");motorSound.solo=2;
+            SetMode("free");cam.transform.position=atlas.pool-atlas.drain*28+Vector3.up*4;
+            var view=Quaternion.LookRotation(atlas.lip-Vector3.up*22-cam.transform.position);
+            cam.transform.rotation=view;
+            yield return Settle(120);
+            yield return RecordLive(17,t=>{
+                float spin=90*SmoothStep(0,1,InverseLerp(2,4,t))-180*SmoothStep(0,1,InverseLerp(6,9,t))+270*SmoothStep(0,1,InverseLerp(11,15,t));
+                cam.transform.rotation=Quaternion.Euler(0,spin,0)*view;
+            });
+            yield break;
+        }
         if(trial=="contact"){
             motorSound.solo=1;
             foreach(string id in MotorSound.GroundTypes){
@@ -124,6 +152,39 @@ public partial class Lab {
             File.WriteAllText(Path.Combine(output,"surface.txt"),"scatter "+RoadScatterCount);
             rate=1;yield break;
         }
+        if(trial=="ramble"){
+            Teleport(r.At(mid-138));handbrake=true;ignition=false;FitWeather("day");
+            yield return RestRegion();
+            Verify(TryStepOut(),"walk out on road");
+            float station=mid-138;
+            string[] stages={"day","low","rain","fog","snow","night"};
+            int prior=0,plants=motorSound.StepCount;
+            yield return RecordLive(72,t=>{
+                int index=Min(5,(int)t/12);
+                if(prior!=index){prior=index;FitWeather(stages[index]);}
+                station+=walkMps*Time.deltaTime;
+                var d=r.At(station+1)-r.Right(station)*2.47f-player;d.y=0;
+                WalkStep(Vector3.ClampMagnitude(d,walkMps*Time.deltaTime));
+                yaw=Quaternion.LookRotation(r.Forward(station)).eulerAngles.y;
+                pitch=9+60*SmoothStep(0,1,InverseLerp(2,4,Abs(t%12-6)));
+            });
+            Verify(motorSound.StepCount>plants+84&&motorSound.StepsHealthy(plants)&&
+                (player-r.At(mid-36)).magnitude<7,"walking in six climates");
+            yield break;
+        }
+        if(trial=="squall"){
+            Course("alder");cockpit=true;FitWeather("day");yield return RestRegion();
+            string[] stages={"day","low","rain","fog","snow","night"};
+            int prior=0;AutoTarget=12;handbrake=false;AutoDriving=true;
+            yield return RecordLive(72,t=>{
+                int index=Min(5,(int)t/12);
+                if(prior!=index){prior=index;FitWeather(stages[index]);}
+                cockpit=t%12<7;
+            });
+            AutoDriving=false;handbrake=true;
+            Verify(cursor2>170&&contacts>=3&&Rescues==0&&!crashed,"six weather stages");
+            yield break;
+        }
         if(trial=="passage"){
             Course("alder");cockpit=true;
             FitWeather("day");yield return RestRegion();
@@ -166,6 +227,7 @@ public partial class Lab {
         using var log=new StreamWriter(Path.Combine(output,"sync.csv"));
         log.WriteLine("frame,wallSec,tapSec,dspSec,x,y,z,yaw,pitch,speed,mode,cockpit,closed,contacts");
         File.WriteAllText(Path.Combine(output,"pose.json"),JsonUtility.ToJson(InspectDev(),true));
+        Vector3 previousEye=player;double previousAt=0;
         int i=0;double begin=Time.realtimeSinceStartupAsDouble,next=0;
         var eof=new WaitForEndOfFrame();
         while(true){
@@ -176,7 +238,9 @@ public partial class Lab {
             now=Time.realtimeSinceStartupAsDouble-begin;
             if(now>=next){
                 var pos=cam.transform.position;
-                log.WriteLine(FormattableString.Invariant($"{i},{now:F6},{motorSound.TapeTime:F6},{AudioSettings.dspTime:F6},{pos.x:F3},{pos.y:F3},{pos.z:F3},{yaw:F2},{pitch:F2},{speed:F3},{mode},{cockpit},{lodgeClosed},{motorSound.StepCount}"));
+                var groundSpeed=mode=="walk"?(player-previousEye).magnitude/Max(.00001f,(float)(now-previousAt)):speed;
+                previousEye=player;previousAt=now;
+                log.WriteLine(FormattableString.Invariant($"{i},{now:F6},{motorSound.TapeTime:F6},{AudioSettings.dspTime:F6},{pos.x:F3},{pos.y:F3},{pos.z:F3},{yaw:F2},{pitch:F2},{groundSpeed:F3},{mode},{cockpit},{lodgeClosed},{motorSound.StepCount}"));
                 DevVideoFrame(dest,i++);next=now+1.0/30;
             }
             yield return null;

@@ -1,0 +1,398 @@
+{
+  "access_date": "2026-12-27",
+  "terms": "https://polyhaven.com/license",
+  "license": "CC0 1.0",
+  "attribution": "optional, included in NOTICE.txt",
+  "sources": [
+    {
+      "path": "evidence/phase4/silva/source/pine_bark_diff_1k.jpg",
+      "sha256": "89ddfbff0388d30caff902ba600cdf75eb1e651ca71ece6594b5a9b27abb47ab",
+      "bytes": 837641,
+      "creator": "Dimitrios Savva",
+      "item_url": "https://polyhaven.com/a/pine_bark",
+      "width_metres": 2,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_diff_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/Bark.jpg",
+      "mean_rgb": [
+        102.532,
+        82.966,
+        64.255
+      ],
+      "color_space": "sRGB"
+    },
+    {
+      "path": "evidence/phase4/silva/source/pine_bark_nor_gl_1k.jpg",
+      "sha256": "666e5f175a010f12577687dd8029125bff99110e6a97958afb295b34266437db",
+      "bytes": 1178440,
+      "creator": "Dimitrios Savva",
+      "item_url": "https://polyhaven.com/a/pine_bark",
+      "width_metres": 2,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_nor_gl_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/BarkRelief.png",
+      "mean_rgb": [
+        125.728,
+        126.139,
+        241.95
+      ],
+      "color_space": "linear"
+    },
+    {
+      "path": "evidence/phase4/silva/source/pine_bark_rough_1k.jpg",
+      "sha256": "04f466447098d0b6d3d4abdc69ce5766d5da67eedfa076e4a3f22fe6996a60a8",
+      "bytes": 506697,
+      "creator": "Dimitrios Savva",
+      "item_url": "https://polyhaven.com/a/pine_bark",
+      "width_metres": 2,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/pine_bark/pine_bark_rough_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/BarkRelief.png",
+      "mean_rgb": [
+        180.161,
+        180.161,
+        180.161
+      ],
+      "color_space": "linear"
+    },
+    {
+      "path": "evidence/phase4/silva/source/rock_ground_diff_1k.jpg",
+      "sha256": "bec2573bc8aa9c714b690df753730e41f2077a1f0bbca83b13e055c86b4d5626",
+      "bytes": 817925,
+      "creator": "Rob Tuytel",
+      "item_url": "https://polyhaven.com/a/rock_ground",
+      "width_metres": 1.5,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_diff_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/Talus.jpg",
+      "mean_rgb": [
+        113.953,
+        105.633,
+        95.464
+      ],
+      "color_space": "sRGB"
+    },
+    {
+      "path": "evidence/phase4/silva/source/rock_ground_nor_gl_1k.jpg",
+      "sha256": "eea3e980653ff19938326fe6416c717f69c1493d16caec54ce2797460157efbf",
+      "bytes": 1430284,
+      "creator": "Rob Tuytel",
+      "item_url": "https://polyhaven.com/a/rock_ground",
+      "width_metres": 1.5,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_nor_gl_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/TalusRelief.png",
+      "mean_rgb": [
+        120.346,
+        124.01,
+        219.575
+      ],
+      "color_space": "linear"
+    },
+    {
+      "path": "evidence/phase4/silva/source/rock_ground_rough_1k.jpg",
+      "sha256": "2585e6eda380d10b081448fd98bc4e8c37b3e8947a26ec7d95d361920d36b2e7",
+      "bytes": 521080,
+      "creator": "Rob Tuytel",
+      "item_url": "https://polyhaven.com/a/rock_ground",
+      "width_metres": 1.5,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_ground/rock_ground_rough_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/TalusRelief.png",
+      "mean_rgb": [
+        210.4,
+        210.4,
+        210.4
+      ],
+      "color_space": "linear"
+    },
+    {
+      "path": "evidence/phase4/silva/source/forrest_ground_01_diff_1k.jpg",
+      "sha256": "3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800",
+      "bytes": 833711,
+      "creator": "Rob Tuytel",
+      "item_url": "https://polyhaven.com/a/forrest_ground_01",
+      "width_metres": 2,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_diff_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/LitterRelief.png",
+      "mean_rgb": [
+        144.783,
+        135.015,
+        93.208
+      ],
+      "color_space": "sRGB"
+    },
+    {
+      "path": "evidence/phase4/silva/source/forrest_ground_01_nor_gl_1k.jpg",
+      "sha256": "32528a7cdee962cc0b248ee4023a74d0df175737ea90e1eb425122351e0bdab4",
+      "bytes": 1428763,
+      "creator": "Rob Tuytel",
+      "item_url": "https://polyhaven.com/a/forrest_ground_01",
+      "width_metres": 2,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/LitterRelief.png",
+      "mean_rgb": [
+        137.944,
+        137.104,
+        229.194
+      ],
+      "color_space": "linear"
+    },
+    {
+      "path": "evidence/phase4/silva/source/forrest_ground_01_rough_1k.jpg",
+      "sha256": "30d8b56a03d7b12da16f58011b675662a40e58e1cdc768119a5f03968140058c",
+      "bytes": 257165,
+      "creator": "Rob Tuytel",
+      "item_url": "https://polyhaven.com/a/forrest_ground_01",
+      "width_metres": 2,
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forrest_ground_01/forrest_ground_01_rough_1k.jpg",
+      "runtime": "Test/Assets/Resources/Silva/LitterRelief.png",
+      "mean_rgb": [
+        238.807,
+        238.807,
+        238.807
+      ],
+      "color_space": "linear"
+    }
+  ],
+  "assets": [
+    {
+      "path": "Test/Assets/Resources/Silva/Bark.jpg",
+      "sha256": "89ddfbff0388d30caff902ba600cdf75eb1e651ca71ece6594b5a9b27abb47ab",
+      "bytes": 837641,
+      "size": [
+        1024,
+        1024
+      ],
+      "color_space": "sRGB"
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/BarkRelief.png",
+      "sha256": "dedd807ae3ed4f47a2e0a59c92b9671b8f0d46985b677b203cfe766f9c58c6d4",
+      "bytes": 2451574,
+      "size": [
+        1024,
+        1024
+      ],
+      "color_space": "linear"
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Bent.bytes",
+      "sha256": "bc892961e700c478f0be76a9fcb97910e7dc51ff596f09a7ad82307d529fbaba",
+      "bytes": 652,
+      "vertices": 16,
+      "triangles": 8,
+      "slots": 1,
+      "size_m": [
+        0.58,
+        0.53,
+        0.55
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Deadfall.bytes",
+      "sha256": "c4d231796b0b5adb54e7c1b3c2633d619d6eeffb16a3c9200d260ff3abe994ee",
+      "bytes": 6380,
+      "vertices": 140,
+      "triangles": 118,
+      "slots": 1,
+      "size_m": [
+        3.22,
+        0.51,
+        0.89
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Fern.bytes",
+      "sha256": "a47864919210cb16d08c769bae9047bed830a713366c67b57b315b7f8a05d75a",
+      "bytes": 3340,
+      "vertices": 78,
+      "triangles": 52,
+      "slots": 1,
+      "size_m": [
+        1.29,
+        0.64,
+        1.33
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Fronds.png",
+      "sha256": "6db5ca2ec06f6ea0097343b3b6736f6a74e5a6613bce18eb9d6bca4b38ee5182",
+      "bytes": 1562356,
+      "size": [
+        2048,
+        2048
+      ],
+      "color_space": "sRGB"
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Hemlock.bytes",
+      "sha256": "6db1624df4449dc7675a5e41b12312b86944577dfb9b4b9007be8caa376b97c8",
+      "bytes": 120300,
+      "vertices": 2844,
+      "triangles": 1830,
+      "slots": 2,
+      "size_m": [
+        8.47,
+        19.81,
+        8.4
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Joint.bytes",
+      "sha256": "4df34e22abd78199ebabf61c82f6e0828a0366b31c059ed999c08301c17c2bd0",
+      "bytes": 7212,
+      "vertices": 180,
+      "triangles": 90,
+      "slots": 1,
+      "size_m": [
+        1.69,
+        1.95,
+        1.47
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/LitterRelief.png",
+      "sha256": "ed83933673b99c0b114532c03d9c705620e8b341cb3ee26dbddb2969b4906fc9",
+      "bytes": 3292584,
+      "size": [
+        1024,
+        1024
+      ],
+      "color_space": "linear"
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Pine.bytes",
+      "sha256": "ca54d57a68cb537bdc1aa313b46b49b729790a9e5329a176e2f68c8057cae74a",
+      "bytes": 97068,
+      "vertices": 2288,
+      "triangles": 1490,
+      "slots": 2,
+      "size_m": [
+        8.61,
+        18.97,
+        8.47
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Ridge.bytes",
+      "sha256": "2d44feeefc73be8ea52416719acb347cdbb05a557d5c885cc689ff3ebf229443",
+      "bytes": 13868,
+      "vertices": 344,
+      "triangles": 178,
+      "slots": 2,
+      "size_m": [
+        6.8,
+        17.03,
+        7.17
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Shelf.bytes",
+      "sha256": "101d7a887c67a552f92e2f27fa843b2dcff1891699276acaaba7ff33fda44f91",
+      "bytes": 7212,
+      "vertices": 180,
+      "triangles": 90,
+      "slots": 1,
+      "size_m": [
+        1.78,
+        1.93,
+        1.18
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Snag.bytes",
+      "sha256": "050e63ec34ee2c2dbd5a5812ad0228f50db2fcd2c29e1f33ef16c19dc4444f60",
+      "bytes": 21740,
+      "vertices": 478,
+      "triangles": 402,
+      "slots": 1,
+      "size_m": [
+        2.08,
+        9.45,
+        1.91
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Spruce.bytes",
+      "sha256": "9ef1d4de561119a8f6d0aa8813760fbd509795c001282e2b6020d2d9ea18f6b2",
+      "bytes": 102796,
+      "vertices": 2426,
+      "triangles": 1572,
+      "slots": 2,
+      "size_m": [
+        6.66,
+        15.81,
+        6.94
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/Talus.jpg",
+      "sha256": "bec2573bc8aa9c714b690df753730e41f2077a1f0bbca83b13e055c86b4d5626",
+      "bytes": 817925,
+      "size": [
+        1024,
+        1024
+      ],
+      "color_space": "sRGB"
+    },
+    {
+      "path": "Test/Assets/Resources/Silva/TalusRelief.png",
+      "sha256": "b53665e87b2d63bc9d52f518c39fe3a43120fc4423753f11a46ef05247915c61",
+      "bytes": 2918696,
+      "size": [
+        1024,
+        1024
+      ],
+      "color_space": "linear"
+    }
+  ],
+  "controls": [
+    {
+      "path": "Test/Assets/Resources/GroveFir.bytes",
+      "sha256": "857884bed61ea8f1f091af935018301853022b4576bcfabfea3a7027fa407e1e",
+      "bytes": 44652,
+      "vertices": 1036,
+      "triangles": 718,
+      "slots": 2,
+      "size_m": [
+        6.99,
+        14.91,
+        6.4
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/GroveFirFar.bytes",
+      "sha256": "e8100531d93149e7aa2a59dc1ce1e5c5d21b0da75fdb21ac44daeae97947f65a",
+      "bytes": 10988,
+      "vertices": 252,
+      "triangles": 182,
+      "slots": 2,
+      "size_m": [
+        7.41,
+        14.57,
+        6.82
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/GroveTuft.bytes",
+      "sha256": "ce3669da6a921cca53b678f565fbe2a92e68a59bc382fcfd9037db84ff476fc3",
+      "bytes": 652,
+      "vertices": 16,
+      "triangles": 8,
+      "slots": 1,
+      "size_m": [
+        1.29,
+        0.52,
+        1.29
+      ]
+    },
+    {
+      "path": "Test/Assets/Resources/GroveBasalt.bytes",
+      "sha256": "55654854665401e2135da5be7d6ed58eed27f9724e321280e4e7aa804a57da5b",
+      "bytes": 10316,
+      "vertices": 162,
+      "triangles": 320,
+      "slots": 1,
+      "size_m": [
+        2.62,
+        1.69,
+        1.94
+      ]
+    }
+  ]
+}

@@ -143,7 +143,7 @@ public partial class Lab
         sun.transform.SetParent(rig.transform,false);
         atelierSun=sun.AddComponent<Light>();
         atelierSun.type=LightType.Directional;
-        sun.AddComponent<HDAdditionalLightData>();
+        var key=sun.AddComponent<HDAdditionalLightData>();
         RenderSettings.sun=atelierSun;
         var volume=rig.AddComponent<Volume>();
         volume.isGlobal=true;
@@ -167,6 +167,7 @@ public partial class Lab
         atelierGrade=profile.Add<ColorAdjustments>();
         atelierVignette=profile.Add<Vignette>();
         atelierVignette.smoothness.Override(.66f);
+        PrepareSkylight(profile,environment,key);
         previousStyle=-1;
     }
 
@@ -175,8 +176,9 @@ public partial class Lab
     public void ArtLook()
     {
         if(!atelierSun) PrepareLook();
+        EyeAdaptation();
         int style=(artB?1:0)+(shadows?2:0)+(cinematic?4:0);
-        float h=Mathf.Round(hour*30)/30f;
+        float h=lightAir?Mathf.Round(hour*120)/120f:Mathf.Round(hour*30)/30f;
         if(skyCover<0||rate==0){skyCover=cloud;storm=precip;}
         skyCover=Mathf.MoveTowards(skyCover,cloud,Time.deltaTime*.65f);
         storm=Mathf.MoveTowards(storm,precip,Time.deltaTime*.65f);
@@ -213,6 +215,7 @@ public partial class Lab
         atelierSky.middle.Override(Color.Lerp(new Color(.20f,.32f,.6f),horizon,day));
         atelierSky.gradientDiffusion.Override(artB?1.9f:2.16f);
         atelierFog.meanFreePath.Override(Mathf.Lerp(IsAtlas?465+regionAir*62:artB?170:215,IsAtlas&&weather=="fog"?44:72,IsAtlas&&weather=="fog"?Mathf.Clamp01(skyCover*1.1f):weatherMix));
+        Skylight(h,day,high,weatherMix);
         foreach(var f in finishes.Values)
         {
             if(!f.mat) continue;

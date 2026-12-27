@@ -90,8 +90,8 @@ public partial class Lab
         Bind(Species.Scree,"Shelf",stone);
         Bind(Species.Ochre,"Shelf",ochre);
         Bind(Species.Sedge,"Bent",Spray("bent grass",new Color(.73f,.86f,.76f)));
-        Bind(Species.Straw,"Bent",Spray("oat grass",new Color(1.23f,1.01f,.87f)));
-        Bind(Species.Fern,"Fern",Spray("sword fern",Color.white));
+        Bind(Species.Straw,"Bent",Spray("oat grass",new Color(.91f,.74f,.59f)));
+        Bind(Species.Fern,"Fern",Spray("sword fern",new Color(.82f,.79f,.79f)));
         Debug.Log("Silva loaded. "+silvaMeshes.Count+" meshes, "+forestFloor.name+" floor, "+foliage.name+" foliage.");
     }
 
@@ -116,7 +116,7 @@ public partial class Lab
             if(ground){
                 float x=t.m03-foot.x,z=t.m23-foot.z;
                 float d=x*x+z*z;
-                if(d<3&&Abs(t.m13-foot.y)<1.5f){
+                if(d<3&&Abs(t.m13-foot.y+(mode=="walk"?1.65f:0))<1.5f){
                     float press=Clamp01(1-d*(mode=="walk"?2.3f:.44f));
                     t.m01+=press*x*t.m11;t.m21+=press*z*t.m11;
                     t.m11*=1-press*.77f;

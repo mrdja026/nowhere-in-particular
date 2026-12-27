@@ -1,0 +1,8 @@
+Guillaume Monsergent, Old Wood Floor, CC0 1.0, 27 December 2026
+https://polyhaven.com/a/old_wood_floor
+https://polyhaven.com/license
+https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/old_wood_floor/old_wood_floor_diff_1k.jpg
+SHA-256 e6952149cd1bb02e485a183f526e9dbe8d90d2a22bfac564cc3874cfb8eddd03
+Unmodified albedo, 3 m, 1K sRGB with mipmaps. Optional credit.
+Original evidence/phase4/wood01/planks.jpg. Inspection evidence/phase4/wood01/check.png.
+Test/Assets/Resources/AlderPlanks.jpg supplies the lodge floor and worn wall timbers.

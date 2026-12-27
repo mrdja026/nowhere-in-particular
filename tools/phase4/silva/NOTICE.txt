@@ -1,0 +1,8 @@
+Nowhere in Particular | Test Phase 4 | Woodland material credits
+Poly Haven CC0 1.0. Downloaded asset channels only.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+Pine Bark by Dimitrios Savva — https://polyhaven.com/a/pine_bark
+Forest Ground 01 by Rob Tuytel — https://polyhaven.com/a/forrest_ground_01
+Rock Ground by Rob Tuytel — https://polyhaven.com/a/rock_ground
+Albedo, OpenGL normal and roughness channels adapted for HDRP.

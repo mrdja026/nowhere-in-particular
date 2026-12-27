@@ -45,7 +45,11 @@
     "foley": "/root/foley",
     "field": "/root/field",
     "silva": "/root/silva",
-    "skylight": "/root/skylight"
+    "skylight": "/root/skylight",
+    "coach": "/root/coach",
+    "lens": "/root/lens",
+    "ears": "/root/ears",
+    "qa4": "/root/qa"
   },
   "decisions": [
     {
@@ -3043,6 +3047,97 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T11:18:12.448391+00:00"
+    },
+    {
+      "id": "NIP-0110",
+      "topic": "Forest",
+      "decision": "Add site-based branch forms and layered floor",
+      "rationale": "Pilot repeated cones on thin ground",
+      "alternatives": [
+        "Uniform stand",
+        "Variable stand"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "silva",
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "silva",
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Silva.md"
+      ],
+      "reviewed_by": [
+        "lens"
+      ],
+      "utc": "2026-12-27T11:29:28.810484+00:00"
+    },
+    {
+      "id": "NIP-0111",
+      "topic": "Light and water",
+      "decision": "Refine screen depth intersections and falling water",
+      "rationale": "Reflection bands in tide03",
+      "alternatives": [
+        "Opaque face",
+        "Screen refraction"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "skylight",
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "skylight",
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Light.md"
+      ],
+      "reviewed_by": [
+        "lens"
+      ],
+      "utc": "2026-12-27T11:29:28.810484+00:00"
+    },
+    {
+      "id": "NIP-0112",
+      "topic": "Listening",
+      "decision": "Ease chase gravel and suppress settling taps",
+      "rationale": "Gravel masked the engine",
+      "alternatives": [
+        "Full bed",
+        "Reduced bed"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Listening.md"
+      ],
+      "reviewed_by": [
+        "ears"
+      ],
+      "utc": "2026-12-27T11:29:28.810484+00:00"
     }
   ]
 }

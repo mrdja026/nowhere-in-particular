@@ -187,16 +187,17 @@ public partial class Lab
                 float size, height, sink;
                 float angle=Roll()*360, roll=0;
                 Species type;
-                if(up<.51f&&p.distance>12&&p.distance<110&&patch>.39f){
+                if(up<.64f&&p.distance>12&&p.distance<125&&patch>.32f){
                     // Bedded rock on a scarp. Project the root into the hillside
                     // and orient the longest axis along the contour.
                     float dx=Ground(x-.58f,z,out _)-Ground(x+.58f,z,out _);
                     float dz=Ground(x,z-.58f,out _)-Ground(x,z+.58f,out _);
                     var outward=new Vector3(dx,1.16f,dz).normalized;
-                    float extent=1.38f+Roll()*2.26f;
-                    var seat=new Vector3(x,y,z)-outward*(extent*.29f);
+                    float extent=2.47f+Roll()*4.62f;
+                    var seat=new Vector3(x,y,z)-outward*(extent*.31f);
+                    seat.y=Mathf.Min(seat.y,Ground(seat.x,seat.z,out _)-extent*.37f);
                     var along=Quaternion.LookRotation(new Vector3(dx,0,dz)+Vector3.forward*.0001f);
-                    var dims=new Vector3(extent*1.48f,extent*(.63f+patch),extent*.89f);
+                    var dims=new Vector3(extent*1.76f,extent*(.85f+patch),extent*1.13f);
                     sow[(int)(dry?Species.Ochre:Species.Stone)].Add(Matrix4x4.TRS(seat,along,dims));
                     continue;
                 }

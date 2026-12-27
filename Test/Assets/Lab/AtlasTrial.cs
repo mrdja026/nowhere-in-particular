@@ -79,7 +79,7 @@ public partial class Lab
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
         if(trial=="alder")yield return RunCourse(trial);
-        else if(trial is "stride" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
+        else if(trial is "stride" or "listenbank" or "ramble" or "squall" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
         else if(trial is "depth" or "sky" or "wild" or "body" or "soak" or "glass" or "ab" or "listen" or "film")yield return DepthTrial(trial);
         else if(trial=="park"){
             var begin=body.position;
