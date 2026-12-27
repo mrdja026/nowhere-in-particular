@@ -50,6 +50,7 @@ public sealed class Atlas
         this.seed=seed;
         shift=(seed&65535)*.0317f+17;
         Strait.Layout(this,alternative);
+        SlopeSurvey();
         string[] title={"Silver","Whistler","Copper","Kelp","Sable","Windward","Drift","Lantern","Amber","Cairn"};
         string[] feature={" Lodge"," Observatory"," Well"," Light"};
         string[] note={"A timber lodge beside the twin cascades of Silver Inlet.",
@@ -121,6 +122,29 @@ public sealed class Atlas
         float u=Abs(x)-700,v=Abs(z)-700;
         return 560-Sqrt(u*u+v*v)+112*(Noise(x,z,.005f)-.5f)+38*(Noise(x,z,.021f)-.5f);
     }
+    // Precompute the lowest slope envelope on a 12 m lattice. An exact
+    // centreline search is still used at the road and for recovery.
+    const int Grid=241;
+    readonly float[] limits=new float[Grid*Grid];
+    void SlopeSurvey(){
+        Array.Fill(limits,230f);
+        foreach(var r in roads)for(int i=0;i<r.points.Length;i+=4){
+            var p=r.points[i];
+            int x=RoundToInt(p.x/12)+120,z=RoundToInt(p.z/12)+120;
+            for(int j=Max(0,z-13);j<=Min(Grid-1,z+13);j++)
+            for(int k=Max(0,x-13);k<=Min(Grid-1,x+13);k++){
+                float u=(k-120)*12-p.x,v=(j-120)*12-p.z;
+                float d=Sqrt(u*u+v*v);
+                limits[j*Grid+k]=Min(limits[j*Grid+k],p.y+d*(.62f+.006f*d));
+            }
+        }
+    }
+    float Ceiling(float x,float z){
+        float u=Clamp(x/12+120,0,239),v=Clamp(z/12+120,0,239);
+        int k=(int)u+(int)v*Grid;
+        u-=(int)u;v-=(int)v;
+        return Lerp(Lerp(limits[k],limits[k+1],u),Lerp(limits[k+Grid],limits[k+Grid+1],u),v);
+    }
     public float Height(float x,float z)=>Sample(x,z).height;
     public Site Sample(float x,float z)
     {
@@ -134,6 +158,8 @@ public sealed class Atlas
         h+=(4+high*20)*(g-.5f)+6*(f-.5f);
         if(i==2)h=Lerp(h,Floor(h/13)*13+13*Fade(.25f,.82f,Repeat(h/13,1)),.68f);
         h=Lerp(-10,h,Fade(-35,57,land+17*(g-.5f)));
+        float ceiling=Ceiling(x,z);
+        h=Min(h,ceiling+(.36f*f+.35f*n-.39f)*Max(0,ceiling-9)+g*3);
         // A wide, graded bench around the deck eases into exposed cut and fill slopes.
         if(p.distance<45){
             var road=roads[p.road];
@@ -143,12 +169,12 @@ public sealed class Atlas
             float shoulder=road.Tunnel(s)?10:8;
             float bench=p.gradeY-.17f-.026f*Max(0,p.distance-4);
             float grade=Lerp(bench,Min(bench,h-1),bridge);
-            float blend=Fade(shoulder,shoulder+24,p.distance);
+            float blend=Fade(shoulder,shoulder+29,p.distance);
             h=Lerp(grade,h,blend);
         }
         float r=Dist(marks[i].position,x,z);
         p.pad=r;
-        h=Lerp(h,marks[i].position.y,Fade(28,14,r));
+        h=Lerp(h,marks[i].position.y,Fade(42,14,r));
         if(i==0){
             float station=Dist(pump,x,z);
             h=Lerp(h,pump.y,Fade(22,11,station));
@@ -157,7 +183,7 @@ public sealed class Atlas
             float along=(x-pool.x)*drain.x+(z-pool.z)*drain.z;
             float across=Abs((x-pool.x)*drain.z-(z-pool.z)*drain.x);
             float ravine=Min(lake-24,Dist(lip,x,z)-6);
-            p.pad=Min(p.pad,ravine);
+            p.pad=Min(p.pad,Min(ravine,across+Max(0,Abs(along-30)-24)));
             float blend=Fade(56,39,lake+4*(f-.5f));
             h=Lerp(h,-4,blend);
             float ledge=Fade(26,45,along+5*(g-.5f))*Fade(98,64,along)*Fade(47,22,across);
