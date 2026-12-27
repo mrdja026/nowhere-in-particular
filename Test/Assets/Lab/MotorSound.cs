@@ -3,7 +3,7 @@ using System.IO;
 using UnityEngine;
 
 // The player and the audit sweep use the same mono combustion and surface mixer.
-public class MotorSound:MonoBehaviour {
+public partial class MotorSound:MonoBehaviour {
  public volatile float rev,air,load,rough,rain,tuner;
  public int hz;
  public float[] tap;
@@ -55,6 +55,7 @@ public class MotorSound:MonoBehaviour {
   if(hz==0)return;
   for(int i=0;i<data.Length;i+=channels){
    var x=voice.Next(hz,rev,air,load,rough,rain,tuner);
+   if(breeze>0)x=MixIsland(x);
    for(int k=0;k<channels;k++)data[i+k]=x;
    if(tap!=null&&cursor<tap.Length){tap[cursor]=x;System.Threading.Volatile.Write(ref cursor,cursor+1);}
   }

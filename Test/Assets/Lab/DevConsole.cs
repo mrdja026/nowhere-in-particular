@@ -92,6 +92,11 @@ public partial class Lab
         void Scalar(string name,string bounds,string example,Action<float> action)=>Add(name,"value:float/"+bounds,example,a=>action(DevNum(a[1])));
         const string xyz="x:float/-10000/10000 y:float/-1000/10000 z:float/-10000/10000";
         Add("inspect","","",a=>{});
+        if(IsIsland){
+            Add("site","name:start|coast|bridge|tunnel|station|fork|cabin|falls|lake|end","lake",a=>Teleport(IslandSite(a[1])));
+            Add("seat","distance:float/33/69 height:float/154/171 pitch:float/0/27 fov:float/48/88","52 164 11 65",a=>AdjustSeat(DevNum(a[1])*.01f,DevNum(a[2])*.01f,DevNum(a[3]),DevNum(a[4])));
+            Add("press","name:ignition|lights|wipers|radio|brake|gear|manual|lock|horn|door|passenger|bonnet|boot","lights",a=>RequestCab(a[1]));
+        }
         Add("seed","value:int","711",a=>ResetLab(int.Parse(a[1],invDev)));
         Add("regenerate","","",a=>ResetLab(seed));
         Add("teleport",xyz,"0 10 0",a=>Teleport(DevXYZ(a)));

@@ -18,7 +18,7 @@ public partial class Lab:MonoBehaviour
  public Camera cam;
  public Vector3 player;
  static readonly Dictionary<string,Material> paints=new();
- static readonly string[] scenes={"Launcher","Geography","Roads","Dynamics","Streaming","Weather","Cockpit","Lookout","Playground"};
+ static readonly string[] scenes={"Launcher","Geography","Roads","Dynamics","Streaming","Weather","Cockpit","Lookout","Playground","ForestIsland"};
  public static Material Paint(string name,Color color,float smooth=.28f,float metal=0){
   if(paints.TryGetValue(name,out var mat)&&mat)return mat;
   mat=new Material(Resources.Load<Material>("LabLit")){name=name,enableInstancing=true};
@@ -49,11 +49,13 @@ public partial class Lab:MonoBehaviour
   var eye=new GameObject("Field camera",typeof(Camera),typeof(AudioListener));
   eye.tag="MainCamera";cam=eye.GetComponent<Camera>();cam.nearClipPlane=.035f;cam.farClipPlane=1200;
   hd=eye.AddComponent<HDAdditionalCameraData>();hd.volumeLayerMask=1;hd.clearColorMode=HDAdditionalCameraData.ClearColorMode.Sky;
-  cinematic=scene==7||scene==0;streamB=scene!=4;
+  if(IsIsland)InitIsland();
+  cinematic=IsIsland||scene==7||scene==0;streamB=scene!=4;
   ResetLab(seed);
   ConfigureScene();
   ready=true;
   if(scene>0)DevInit();
+  if(IsIsland)BeginIsland();
   if(Arg("-nipLauncher")=="proof")StartCoroutine(LauncherProof());
  }
  void ConfigureScene(){
@@ -102,11 +104,13 @@ public partial class Lab:MonoBehaviour
   ignition=collision=true;tool="none";mode="drive";surface="asphalt";rare="none";
   hour=16;rate=1;snow=wet=mud=flow=rut=0;Weather("clear");ResetGrid();
   BuildWorld();
-  SpawnCar(new Vector3(RoadX(0),RoadY(0),0));SetMode("drive");
+  SpawnCar(IsIsland?IslandSite("start"):new Vector3(RoadX(0),RoadY(0),0));SetMode("drive");
+  if(IsIsland)ResetIsland();
  }
  void Update(){
   if(!ready)return;
   if(scene>0)DevTick();
+  if(IsIsland){IslandUpdate();return;}
   bool input=scene>0&&!DevBusy&&!DevPanel;
   if(Input.GetMouseButtonUp(1)||DevPanel){Cursor.lockState=CursorLockMode.None;Cursor.visible=true;}
   if(input){
@@ -140,11 +144,12 @@ public partial class Lab:MonoBehaviour
   Climate();UpdateBed();ArtLook();MixEngine();AnimateDash();
  }
  bool Variant()=>scene switch{1=>geoB,2=>roadB,3=>vehicleB,4=>streamB,5=>envB,6=>interactB,7=>artB,_=>false};
- void LateUpdate(){if(ready){Follow(scene>0&&!DevPanel&&!DevBusy);Atmosphere();}}
+ void LateUpdate(){if(ready){Follow(scene>0&&!DevPanel&&!DevBusy&&!seatPanel&&!guide);if(IsIsland)IslandLate();Atmosphere();}}
  void OnDestroy(){
   if(!ready)return;
   Cursor.lockState=CursorLockMode.None;Cursor.visible=true;
   if(scene>0)DevShutdown();
+  if(IsIsland)CloseIsland();
   if(scaled){scaled.Release();Destroy(scaled);}
   FreeGrid();ReleaseWorld();if(testBed)Destroy(testBed);
  }

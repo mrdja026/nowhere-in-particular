@@ -26,8 +26,8 @@ public partial class Lab
         var paving=new Faces(1);
         var marks=new Faces(3);
         float local=Mathf.Repeat(start,640);
-        if(local==80||local==160)Cataract(c,start);
-        if(local==0||local==320){
+        if(!IsIsland&&(local==80||local==160))Cataract(c,start);
+        if((!IsIsland&&local==0)||local==320){
             int z=start+(local==0?16:48);
             WorldLandmark(local==0?"cabin":"station",new Vector3(RoadX(z)+14,RoadY(z)-.09f,z),c.root);
         }
@@ -82,10 +82,12 @@ public partial class Lab
                     Box("Lamp",c.root,centre+rot*new Vector3(2.7f*side,5.14f,0),new Vector3(.23f,.17f,2.45f),yellowLine).transform.rotation=rot;
                 }
                 for(int flank=-1;flank<=1;flank+=2){
+                    if(IsIsland)continue;
                     var outcrop=Model("rock",c.root);
                     outcrop.transform.position=centre+rot*new Vector3(12*flank,1,0);
                     outcrop.transform.localScale=new Vector3(5,13+Mathf.Cos(z)*2,7);
                 }
+                if(IsIsland)continue;
                 var boulder=Model("rock",c.root);
                 boulder.transform.position=centre+Vector3.up*(9+1.18f*Mathf.Sin(j*.5f));
                 boulder.transform.localScale=new Vector3(9,5+2*Mathf.Sin(j*.5f),6);

@@ -33,7 +33,7 @@ public partial class Lab{
   body.angularDamping=1.7f;
   hull=car.gameObject.AddComponent<BoxCollider>();hull.center=new Vector3(0,1.01f,0);hull.size=new Vector3(1.8f,1.18f,4.22f);
   car.gameObject.AddComponent<Bumper>().lab=this;
-  Model("truck",car);
+  Model(IsIsland?"Kestrel":"truck",car);
   for(int i=0;i<4;i++){
    var socket=new GameObject("Spring "+i).transform;socket.SetParent(car,false);
    socket.localPosition=new Vector3(i%2==0?-.82f:.82f,.665f,i<2?1.34f:-1.34f);
@@ -54,9 +54,9 @@ public partial class Lab{
   }
   if(!vehicleB)axles[0].ConfigureVehicleSubsteps(6,5,2);
   body.centerOfMass=new Vector3(0,.69f,0);
-  BuildDash();
+  if(IsIsland)BuildVehicle();else BuildDash();
   foreach(var t in car.GetComponentsInChildren<Transform>())t.gameObject.layer=8;
-  foreach(var t in toggles)t.gameObject.layer=9;
+  if(!IsIsland)foreach(var t in toggles)t.gameObject.layer=9;
   Teleport(p);
  }
  static Transform Disc(string id,Transform parent,Vector3 p,float diameter,float length,Material m,Vector3 rot){
@@ -86,9 +86,9 @@ public partial class Lab{
  void FixedUpdate(){
   if(!ready||testing||body.isKinematic)return;
   long start=Stopwatch.GetTimestamp();
-  bool live=mode=="drive"&&!DevBusy&&!DevPanel&&scene>0;
+  bool live=!seatPanel&&!guide&&mode=="drive"&&!DevBusy&&!DevPanel&&scene>0;
   float drive=live?Input.GetAxisRaw("Vertical"):0,turn=live?Input.GetAxisRaw("Horizontal"):0;
-  bool brake=handbrake||(live&&Input.GetKey(KeyCode.Space))||mode!="drive";
+  bool brake=seatPanel||guide||handbrake||(live&&Input.GetKey(KeyCode.Space))||mode!="drive";
   if(AutoDriving){
    float look=5+Mathf.Abs(speed)*.52f,z=body.position.z+look;
    var point=new Vector3(RouteX(z),RoadY(z),z);

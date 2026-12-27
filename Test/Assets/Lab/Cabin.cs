@@ -69,11 +69,11 @@ public partial class Lab {
  }
  public void SetMode(string m){
   mode=m;yaw=pitch=0;
-  if(m=="walk"){player=car.TransformPoint(-1.53f,1.68f,0);yaw=car.eulerAngles.y;}
+  if(m=="walk"){player=car.TransformPoint(IsIsland?-1.85f:-1.53f,1.68f,IsIsland?-.78f:0);yaw=car.eulerAngles.y;}
   if(m!="free")cam.fieldOfView=60;
   else{yaw=cam.transform.eulerAngles.y;pitch=Mathf.DeltaAngle(0,cam.transform.eulerAngles.x);}
  }
- public void Photo(){DevCapture("photo");Note("Shutter   /   Writing field notes");}
+ public void Photo(){if(IsIsland){TakePlate();return;}DevCapture("photo");Note("Shutter   /   Writing field notes");}
  void Note(string s){message=s;messageUntil=Time.unscaledTime+2.5f;}
  public void Interact(string target){
   switch(target){
@@ -129,9 +129,9 @@ public partial class Lab {
    handheld.GetComponent<MeshRenderer>().shadowCastingMode=ShadowCastingMode.Off;
   }
   if(handheld){
-   handheld.gameObject.SetActive(photo&&!SuppressUI);
+   handheld.gameObject.SetActive(photo&&!SuppressUI&&!exposing);
    float size=Mathf.Tan(Mathf.Deg2Rad*cam.fieldOfView*.5f);
-   handheld.localPosition=new Vector3(.18f*size,-.25f*size,.31f);
+   handheld.localPosition=new Vector3(.18f*size,-.25f*size-(IsIsland?.22f*(1-raiseLens):0),.31f);
    handheld.localRotation=Quaternion.Euler(2,-9,-3);
    handheld.localScale=Vector3.one*size*2;
   }
@@ -159,13 +159,14 @@ public partial class Lab {
    if(input){
     var step=Quaternion.Euler(0,yaw,0)*new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical"))*Time.deltaTime*3.4f;
     var p=player+step;
-    if(!collision||!Physics.SphereCast(player-Vector3.up*.4f,.22f,step.normalized,out _,step.magnitude,trackMask)){
-     if(Physics.Raycast(p+Vector3.up*.16f,Vector3.down,out var hit,4,trackMask))p.y=hit.point.y+1.65f;
+    if(!collision||(IsIsland?WalkClear(step):!Physics.SphereCast(player-Vector3.up*.4f,.22f,step.normalized,out _,step.magnitude,trackMask))){
+     if(Physics.Raycast(p+Vector3.up*.16f,Vector3.down,out var hit,4,trackMask))p.y=hit.point.y+1.65f;else if(IsIsland)p=player;
      player=p;
     }
    }
    eye.SetPositionAndRotation(player,look);return;
   }
+  if(IsIsland&&cockpit){DriveView(input,photo);return;}
   player=car.TransformPoint(-.42f,1.64f,-.12f);
   if(cockpit||photo){
    float lean=input&&Input.GetKey(KeyCode.LeftShift)?-.26f:0;
@@ -178,6 +179,7 @@ public partial class Lab {
   eye.SetPositionAndRotation(center+offset*len,q);
  }
  void AimSwitch(string name){
+  if(IsIsland){AimIsland(name=="handbrake"?"brake":name);return;}
   var target=System.Array.Find(toggles,t=>t.name==name);
   if(!target)throw new System.ArgumentException("Unknown switch");
   SetMode("drive");cockpit=true;

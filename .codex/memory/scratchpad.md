@@ -1,9 +1,9 @@
-# Phase 1 / resumed
+# Phase 1 / integrated
 
-Phase 1 resumed by owner. Cockpit, hands and island assigned to cabin1, hands1 and forest1. Lead owns integration and verification.
+First standalone passed all 32 checks, including 10 reachable points at both seat limits and PNG plus metadata. Profiling stopped at frame cap before finishing the route.
 
-Next — Build the test-only player, interactive vehicle and photo loop. Inspect real specialist hook output.
+Next — Remove frame ceiling as primary stop, correct foliage, reach occlusion, mirrors, weather and audio. Test Play Mode.
 
-Hooks — All four parent trust entries present. Eleven synthetic tests passed. Live events pending, manual continuity active.
+Hooks — Four parent trust entries confirmed, 11 tests passed. SubagentStop files absent after first completions, so manual checkpoints continue.
 
 Read Reports/Phase1, Game_Decisions.json, docs/ROADMAP.md. Preserve df54212 driving, local commits only. Isolate in Test and Builds/Test/Phase1. No production approval, promotion, automatic restart or Phase 2.

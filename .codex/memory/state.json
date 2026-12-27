@@ -1,6 +1,6 @@
 {
   "phase": 1,
-  "status": "resumed",
+  "status": "integrated",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Phase 1 resumed by owner. Cockpit, hands and island assigned to cabin1, hands1 and forest1. Lead owns integration and verification.",
-  "next": "Build the test-only player, interactive vehicle and photo loop. Inspect real specialist hook output.",
-  "utc": "2026-12-27T05:52:00.546215+00:00",
-  "live_hooks": "All four parent trust entries present. Eleven synthetic tests passed. Live events pending, manual continuity active."
+  "progress": "First standalone passed all 32 checks, including 10 reachable points at both seat limits and PNG plus metadata. Profiling stopped at frame cap before finishing the route.",
+  "next": "Remove frame ceiling as primary stop, correct foliage, reach occlusion, mirrors, weather and audio. Test Play Mode.",
+  "utc": "2026-12-27T06:01:30.760129+00:00",
+  "live_hooks": "Four parent trust entries confirmed, 11 tests passed. SubagentStop files absent after first completions, so manual checkpoints continue."
 }

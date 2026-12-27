@@ -769,6 +769,91 @@
         "Reports/Phase1/Protocol.md"
       ],
       "utc": "2026-12-27T05:52:00.546215+00:00"
+    },
+    {
+      "id": "NIP-0032",
+      "topic": "Kestrel cab",
+      "decision": "Move cluster and stage hand release before reaching",
+      "rationale": "Better visibility and lower rim overlap than straight paths",
+      "alternatives": [
+        "Straight reach",
+        "curved approach"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "cabin1",
+        "hands1",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "cabin1",
+        "hands1",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Cabin1.md",
+        "Reports/Hands1.md",
+        "evidence/phase1/first"
+      ],
+      "utc": "2026-12-27T06:01:30.760129+00:00"
+    },
+    {
+      "id": "NIP-0033",
+      "topic": "Mechanical vehicle",
+      "decision": "Split Blender body panels and variable driver eye with pointer projection",
+      "rationale": "Ten control targets operated at both tested seat endpoints",
+      "alternatives": [
+        "Fixed eye",
+        "trigger rays only"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "tools/art/kestrel.py",
+        "evidence/phase1/first/checks.tsv"
+      ],
+      "utc": "2026-12-27T06:01:30.760129+00:00"
+    },
+    {
+      "id": "NIP-0034",
+      "topic": "Profile duration",
+      "decision": "Run to destination with time and high frame safeguards",
+      "rationale": "13000 frames ended at 354 m on the faster preset",
+      "alternatives": [
+        "Fixed short frame count",
+        "fixed distance"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase1/profile1/arrival.json"
+      ],
+      "utc": "2026-12-27T06:01:30.760129+00:00"
     }
   ]
 }

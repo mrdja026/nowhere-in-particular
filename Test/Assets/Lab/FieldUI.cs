@@ -13,7 +13,8 @@ public partial class Lab {
   GUI.depth=100;
   if(scaled&&Event.current.type==EventType.Repaint)GUI.DrawTexture(new Rect(0,0,Screen.width,Screen.height),scaled);
   GUI.depth=0;
-  if(SuppressUI)return;
+  if(SuppressUI||exposing)return;
+  if(IsIsland){IslandHUD();DevGUI();return;}
   var initial=GUI.matrix;float s=Mathf.Min(Screen.width/1440f,Screen.height/810f);
   GUI.matrix=Matrix4x4.Scale(Vector3.one*s);float w=Screen.width/s,h=Screen.height/s;
   if(scene==0){

@@ -21,8 +21,10 @@ public partial class Lab
         public float[,] heights=new float[21,profile.Length*2-1];
         // Interpolate the rendered triangles, including road drift within each strip.
         // This avoids both noisy off-grid terrain estimates and physics sync at spawn.
+        public float[] fernProfile;
         public float Ground(float x,float z,out float upright)
         {
+            var profile=fernProfile??Lab.profile;
             float v=Mathf.Clamp((z-origin)*.25f,0,20);
             int j=Mathf.Min((int)v,19);
             v-=j;
@@ -41,7 +43,7 @@ public partial class Lab
             return a+t*gx+v*gz;
         }
         public readonly List<Mesh> owned=new List<Mesh>();
-        public Matrix4x4[] trees, rocks;
+        public Matrix4x4[] trees, rocks, grass, horizon, bluffs;
         public void Release()
         {
             if(root){root.gameObject.SetActive(false);UnityEngine.Object.Destroy(root.gameObject);}
@@ -90,6 +92,7 @@ public partial class Lab
         stone.SetTexture("_BaseColorMap",Grain('r'));
         turf.SetTexture("_BaseColorMap",Grain('f'));
         moss.SetTexture("_BaseColorMap",Grain('f'));
+        if(IsIsland)PrepareIslandLand();
         if(!pineMesh)WorldModel("pine",out pineMesh,out pineMats);
         if(!rockMesh)WorldModel("rock",out rockMesh,out rockMats);
         Stream(car?car.position:Vector3.zero);
@@ -113,7 +116,10 @@ public partial class Lab
     public void Stream(Vector3 position)
     {
         int index=Mathf.FloorToInt(position.z/80);
-        if(index!=sectorIndex){
+        if(IsIsland){
+            if(sectorIndex==int.MinValue)for(int i=-3;i<=10;i++)ForceChunk(i,true);
+            sectorIndex=index;
+        }else if(index!=sectorIndex){
             sectorIndex=index;
             prune.Clear();
             foreach(var k in sectors.Keys)if(Mathf.Abs(k-index)>5)prune.Add(k);
@@ -125,6 +131,7 @@ public partial class Lab
                 var c=item.Value;
                 float distance=Mathf.Abs(position.z-(item.Key*80+40));
                 bool fine=distance<222*Mathf.Clamp(QualitySettings.lodBias,.6f,1.55f);
+                if(IsIsland){DrawFernSector(c,distance);continue;}
                 if(streamB){
                     DrawGrove(fine?pineMesh:farPine,pineMats,c.trees);
                     if(fine)DrawGrove(rockMesh,rockMats,c.rocks);
@@ -155,9 +162,16 @@ public partial class Lab
             var c=new Sector{root=new GameObject("Strip "+i).transform};
             c.root.SetParent(archipelago,false);
             sectors.Add(i,c);
-            Relief(c,i*80);
-            Civil(c,i*80);
-            if(vegetation)Forest(c,i);
+            if(IsIsland){
+                FernRelief(c,i*80);
+                if(i>=0&&i<8)Civil(c,i*80);
+                FernDetail(c,i);
+                if(vegetation)FernForest(c,i);
+            }else{
+                Relief(c,i*80);
+                Civil(c,i*80);
+                if(vegetation)Forest(c,i);
+            }
             if(generationFrame!=Time.frameCount){generationTime=0;generationFrame=Time.frameCount;}
             c.heights=null;
             c.rowCenters=null;

@@ -30,3 +30,6 @@
 - NIP-0029 Parent project observers installed. Personal trust and live validation pending.
 - NIP-0030 Phase 1 resume (accepted) Resume the forest slice and maintain local milestones
 - NIP-0031 Slice ownership (implemented) Partition cab, arms, landscape and driving adapters by file
+- NIP-0032 Kestrel cab (implemented) Move cluster and stage hand release before reaching
+- NIP-0033 Mechanical vehicle (implemented) Split Blender body panels and variable driver eye with pointer projection
+- NIP-0034 Profile duration (implemented) Run to destination with time and high frame safeguards

@@ -106,9 +106,9 @@ public partial class Lab
         }
     }
     Island island;
-    public float RoadX(float z)=>island.X(z);
-    public float RoadY(float z)=>island.Y(z);
-    public float TerrainY(float x,float z)=>island.Ground(x,z);
+    public float RoadX(float z)=>IsIsland?FernX(z):island.X(z);
+    public float RoadY(float z)=>IsIsland?FernY(z):island.Y(z);
+    public float TerrainY(float x,float z)=>IsIsland?FernGround(x,z):island.Ground(x,z);
     public bool RoadPresent(float z)
     {
         int i=Mathf.FloorToInt(z/80);
@@ -117,6 +117,7 @@ public partial class Lab
     }
     public Vector3 FindSite(string kind)
     {
+        if(IsIsland)return IslandSite(kind);
         float z=kind=="bridge"?116:kind=="tunnel"?276:kind=="station"?368:16;
         z+=640*Mathf.Round(((car?car.position.z:0)-z)/640);
         return new Vector3(RoadX(z),RoadY(z),z);
@@ -186,6 +187,3 @@ public partial class Lab
     }
     static float Branch(float z)=>28*Mathf.Pow(Mathf.Sin(Mathf.Clamp01((Mathf.Repeat(z,640)-400)/160)*Mathf.PI),2);
 }
-
-
-
