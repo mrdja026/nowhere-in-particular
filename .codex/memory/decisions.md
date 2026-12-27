@@ -153,3 +153,5 @@
 - NIP-0151 Controlled retest (implemented) Keep residual edge and listening findings visible in the handoff
 - NIP-0152 Endurance and timing (implemented) Retain the new test driver and both strict timing failures
 - NIP-0153 Phase 4.1 vehicle and presentation (proposed) Review the original fitted Kestrel, recorded diesel layers and persistent winter population before any future use
+- NIP-0154 Protection exception (implemented) Preserve the changed diagnostic log without replacing it
+- NIP-0155 Phase 4.1 Test handoff (implemented) Stop on the local Talus player without promoting it

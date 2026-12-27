@@ -83,3 +83,8 @@ The [same-run timing audit](../../evidence/phase41/stereo09/screening.md) covers
 | 4819 wet two laps, extraction | 33 | 21.951 | 1512.06 | 95.49 |
 
 **PASS for the earlier failed bend.** [Original failure](../../evidence/phase4/double07/checks.tsv) · [Original repeat failure](../../evidence/phase4/reDouble/checks.tsv) · [Current](../../evidence/phase41/double09/checks.tsv) · [Current replay](../../evidence/phase41/reDouble/checks.tsv). Whole-run maxima of 1.9132 and 1.850736 m are within the original 5 m tolerance. The [test driver](../../Test/Assets/Lab/AtlasTrial.cs) retains a 24 m/s target in good conditions and caps the target between 11.75 and 16 m/s on slippery approaches before further curvature limits. The wheel model and player controls stay unchanged. [Independent QA](QA.md) identifies the rain band and separates a major coastal stall from the steering failure. Neither replay passed strict timing.
+
+
+## Isolation and stopping point
+
+**PASS** for all previous builds, archives, evidence, saves and photographs. **FAIL** for an exact match across all files. One older diagnostic log changed. [Investigation and hashes](History.md) · [All differences](../../evidence/phase41/finish/discrepancy.json). **PASS** for hooks and local process reconciliation. Production acceptance and promotion were outside this task and remain **NOT RUN**.

@@ -4356,6 +4356,67 @@
         "audition"
       ],
       "utc": "2026-12-27T15:23:00.560363+00:00"
+    },
+    {
+      "id": "NIP-0154",
+      "topic": "Protection exception",
+      "decision": "Preserve the changed diagnostic log without replacing it",
+      "rationale": "The only earlier file with a changed hash was Watershed Player.log, which records the old executable and an orderly shutdown. No launcher identity was recorded.",
+      "alternatives": [
+        "Keep observed log and disclose",
+        "Overwriting it would lose the evidence"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "evidence/phase41/finish/discrepancy.json",
+        "Reports/Phase41/History.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T15:24:48.857084+00:00"
+    },
+    {
+      "id": "NIP-0155",
+      "topic": "Phase 4.1 Test handoff",
+      "decision": "Stop on the local Talus player without promoting it",
+      "rationale": "Both wet doubles passed. Timing and photorealism remain below target. Strict file identity failed for one log. Only the owner may authorize more work.",
+      "alternatives": [
+        "Leave Talus as a local Test",
+        "Future decisions remain with owner"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "PHASE_4_1.md",
+        "evidence/phase41/seal09/verified.json",
+        "evidence/phase41/finalLinks/links.json"
+      ],
+      "reviewed_by": [
+        "optics",
+        "audition",
+        "axleqa"
+      ],
+      "utc": "2026-12-27T15:24:48.857084+00:00"
     }
   ]
 }

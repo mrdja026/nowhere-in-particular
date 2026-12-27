@@ -74,4 +74,6 @@ Use **Talus** or **RidgeCopy**. The first Moraine archive is superseded. All cha
 
 [Before](evidence/phase41/start/protection.txt) · [After](evidence/phase41/finish/protection.txt) · [Recovery and agent receipts](evidence/phase41/delivery/manifest.json) · [Test profile](Reports/Phase41/Runner.md) · [Offline media verification](evidence/phase41/guide10/result.json) · [Local link check](evidence/phase41/finalLinks/)
 
+**Protection exception.** [48,396 of 48,397 earlier hashes matched](evidence/phase41/finish/discrepancy.json). Only the previous Watershed player’s diagnostic log changed. The launcher is unknown. The log was preserved. All earlier builds, evidence, saves and photographs matched.
+
 Stopped at Phase 4.1 Test. Production approval, promotion, publishing, push and subsequent work remain with the owner.

@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_1_delivery_check",
+  "status": "phase_4_1_handoff",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Talus 5f68252 e0584a4c, RidgeCopy, seal09 all 160 verified, 77/77 functional, 896 checks, 427 image checks, 50 Unity tests. Four winter seeds zero cacti. Wet two laps passed twice. Both timing and photorealism FAIL. 142 native and 55 scaled misses. Guide10 passed. All reviews complete.",
-  "next": "Only 45017 remaining. It is hashing all 48397 previous files into evidence/phase41/finish. Finalize Reports/Phase41/History.md, audit_links.py finalLinks, ledger, handoff and git. Stop at Phase 4.1. No promotion, production, push or Phase 5.",
-  "utc": "2026-12-27T15:23:00.560363+00:00",
-  "live_hooks": "Final discovery confirmed 4 trusted live hooks. 13 hook, 3 previous QA and 4 current reader tests passed. delivery verified 20 manifests including three new agent pairs and 34 receipts.",
+  "progress": "Talus 5f68252 e0584a4c, Fell-Rev2-x64.zip 467e8363, RidgeCopy exact 160 members. PHASE_4_1.md. 36 Edit + 14 Play, 77/77 standalone, 896 assertions, 427 image checks, 23 drives, 210.877 km. Wet 4819 two laps passed twice, peak 1.9132 and 1.850736. All 1332 ground probes match, no cacti. Photo target FAIL, shuffled surfaces 9/11, frame gate FAIL 142 native and 55 scaled misses, native stream 5.225 ms and +158.3 MiB. 48396/48397 earlier files matched. Only Phase4 Watershed Player.log changed at 13:23:49 UTC, launcher unknown, retained. No earlier build, save, photo or evidence changes. Guides, package, 1439 local links and independent reviews checked. No active player or job queues.",
+  "next": "Stop at Phase 4.1 Test. Wait for owner playtest and explicit direction. No production, promotion, publishing, push or Phase 5. Read PHASE_4_1.md first for this delivery. Do not restore or overwrite the older diagnostic log.",
+  "utc": "2026-12-27T15:24:48.857084+00:00",
+  "live_hooks": "Final discovery 4 trusted and enabled. 13 hook, 3 prior QA and 4 current reader tests passed. Parent startup 13:49:29 UTC. Session delivery manifest 20 checkpoints verified, five objects each, 34 receipts including the reviewer turns. No restart.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,
