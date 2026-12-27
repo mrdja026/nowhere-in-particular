@@ -1,0 +1,67 @@
+# Context continuity and decision provenance
+
+This kit replaces the AdventurersGuild-specific hook paths and transcript-heavy checkpoints with project-local, bounded context restoration. It is an observer, not an autonomous supervisor and not a source of approvals.
+
+## Installation
+
+From the extracted project root, run:
+
+    python -I -B tools/install_context_hooks.py
+    python -m unittest discover -s tests -v
+    python -I -B tools/nip_context_hook.py --status
+
+Use Python 3.10 or newer (on Windows, `py -3` works if `python` is unavailable). The installer uses the actual interpreter and project paths, quotes them for the platform, and adds the four events to local .codex/hooks.json. It preserves unrelated handlers and backs up a pre-existing configuration. A conflicting old hook or moved project requires manual inspection; don't overwrite other hooks. Review the actual commands in Codex /hooks and trust only after inspection. Start/resume the local project session if necessary. Do not circumvent trust. If the harness cannot run local hooks, report it and maintain the four memory files manually. Re-run installation after moving the project, resolving stale paths explicitly.
+
+## What runs
+
+| Event | Effect |
+| --- | --- |
+| PreCompact (auto/manual) | Snapshot the most recently saved curated files, before compaction. |
+| PostCompact (auto/manual) | Snapshot them again, count observed events and surface a continuity warning at three or more. |
+| SessionStart (startup/resume/clear/compact/fork) | Return a bounded recovery pointer using hookSpecificOutput.additionalContext. Never inject the complete ledger or previous transcript. |
+| SubagentStop | Save a small final report excerpt and actual agent/session identifiers as unverified data. |
+| Stop | Intentionally not registered: no forced continuation or restart. |
+
+Automatic compaction cannot be relied on to run an assistant task before it happens. Keep memory current during normal execution. A checkpoint does not recover a decision that was never written. PostCompact does not expose the lost context. The three-compaction count is an observed-event count, not a token budget or proof of loss; repeated delivery can inflate it. Do not reset or fork a running goal on that basis.
+
+## Data layout and responsibilities
+
+    Game_Decisions.json                new runtime decision register
+    docs/DECISIONS.md                  baseline owner questionnaire
+    .codex/memory/scratchpad.md        short running summary, evidence, blockers, next action
+    .codex/memory/tasks.md             task status
+    .codex/memory/decisions.md         ADR index and relevant decision IDs
+    .codex/memory/state.json           machine-readable phase/prototype state
+    .codex/checkpoints/objects/        exact curated file bytes, SHA-256 addressed
+    .codex/checkpoints/sessions/       per-session immutable manifests and agent observations
+
+Snapshots of unchanged files are deduplicated. Snapshot publication is atomic per file, not a transaction across all five files; update curated memory at safe milestones. Manifests preserve warning fields if a file is invalid/missing. Reports are bounded observations, not validated claims, and can repeat. Logs are local and git-ignored; inspect before sharing. No raw session transcript, model reasoning or tool output is copied. The hook filters common credential patterns in excerpts, not all secrets. Do not put credentials, private conversation or sensitive data in curated files; exact snapshots retain whatever is written there. No automated pruning: review disk use and archive/delete old local checkpoints intentionally.
+
+Only the lead writes the shared register/memory. Specialists report proposed change, rationale, alternatives, evidence path, uncertainty, and their role/actual agent ID. Lead validates and attributes. Write changes after meaningful decisions, milestone completions, before lengthy operations when practical, and before manual compaction. Make scratchpad a concise current-state view, not a transcript. Keep ADR evidence and artifacts in project paths.
+
+## Runtime ledger example
+
+Add contributors keyed by stable aliases, including actual agent ID when reported. IDs NIP-0001 etc never reused. Link paths to evidence; use actual owner instruction references for owner approvals. Example (illustrative; not an actual approval):
+
+```json
+{
+  "id": "NIP-0001",
+  "topic": "Terrain prototype benchmark",
+  "decision": "Compare two candidates with the same held-out seeds",
+  "scope": "reversible_prototype",
+  "status": "accepted",
+  "proposed_by": ["lead"],
+  "decided_by": ["lead"],
+  "implemented_by": [],
+  "resolve_with": "lead",
+  "evidence": ["docs/PROTOTYPES.md"]
+}
+```
+
+Scopes: reversible_prototype, owner, production, promotion. Statuses: open, proposed, accepted, implemented, superseded. Production, promotion and owner-scoped decisions require real owner acceptance and evidence; the schema checks attribution, not authenticity. Do not use lead approval for production or use implemented to imply owner endorsement. Keep production ADRs Proposed during Phase 0. Do not relabel unverified subagent text as fact. Supersede earlier decisions explicitly rather than rewriting history. The existing D001–D091 questionnaire remains separate, including historical corrections.
+
+## Live validation and recovery
+
+The included tests simulate JSON events, check snapshots, concurrent publishing, source isolation, bounded recovery, installer merge and decision gates. They are not a live Codex or Windows test. During actual Phase 0, record whether hooks are trusted, whether actual events create manifests, and whether SessionStart context appears after real compaction if it naturally occurs. Do not intentionally exhaust context or stall the goal solely to exercise this. If no compaction happens, mark live compaction NOT RUN. Use --status for a count and inspect manifests if needed. Recover historical exact bytes from the recorded SHA-256 object **by manual comparison**, never automatically roll back live files. Any restoration must preserve newer evidence and decisions.
+
+Official contract: https://learn.chatgpt.com/docs/hooks (verify against installed Codex version).

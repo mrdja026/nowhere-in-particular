@@ -1,0 +1,17 @@
+#pragma kernel Step
+StructuredBuffer<float4> prev;
+RWStructuredBuffer<float4> dest;
+float snowfall,rain,melt,evap,dt,roll;
+int wheel,variant;
+[numthreads(8,8,1)]
+void Step(uint3 tid:SV_DispatchThreadID) {
+ int x=tid.x,y=tid.y,i=x+32*y;
+ float4 p=prev[i];
+ float thaw=min(p.x,melt*dt);
+ float upstream=prev[(i+992)%1024].y;
+ float avg=(upstream+prev[(i+32)%1024].y+prev[(x+1)%32+y*32].y+prev[(x+31)%32+y*32].y)*.25;
+ float q=(variant==0?upstream:avg)-p.y;
+ float footprint=(y==wheel && abs(x-16)==3)?roll:0;
+ float depth=variant==0?p.z+footprint*dt:max(p.z,footprint);
+ dest[i]=float4(p.x+snowfall*dt-thaw,max(0,p.y+rain*dt+thaw+q*min(.75,dt*2)-evap*dt),saturate(depth-dt*.002),abs(q));
+}

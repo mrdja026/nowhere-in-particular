@@ -1,0 +1,12 @@
+{
+  "name": "NIP",
+  "references": [
+    "Unity.RenderPipelines.Core.Runtime",
+    "Unity.RenderPipelines.HighDefinition.Runtime",
+    "UnityEngine.UI"
+  ],
+  "defineConstraints": [
+    
+  ]
+}
+

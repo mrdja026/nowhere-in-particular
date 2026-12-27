@@ -1,0 +1,5 @@
+# Art direction
+Full-scale world with handcrafted diorama styling: slightly exaggerated trees, rocks and buildings; rich cinematic colours and distinct biome identities; physically based materials. Not toy-sized geometry. Optional tilt-shift in photography only, not mandatory gameplay blur. Vintage Land Cruiser-inspired fictional vehicle with analogue dashboard, tactile switches and credible proportions. First island: mountainous pine forest, waterfalls, lakes and coastal cliffs. Prioritise composition, silhouettes, depth, atmospheric perspective, lighting and consistent material response. No abrupt LOD or shader pop-in. Reference scene must establish day/night/weather looks and close/mid/far detail. Independent reviews plus reference comparison; owner approves visual direction. Free appropriately licensed external assets only, record source URL, author, licence, attribution, modifications and asset path. Do not use unverified ripped assets or copyrighted music.
+
+
+Follow docs/REFERENCE_AND_ASSET_POLICY.md. Independent reviewers assess reference scene during execution; owner approval is deferred to final handoff.

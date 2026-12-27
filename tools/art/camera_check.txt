@@ -1,0 +1,1 @@
+camera groups 7 triangles 7240 degenerate 0 bounds [(-0.076, 0.076), (-0.045, 0.051), (-0.033, 0.071)] signed volume sum 0.00099969

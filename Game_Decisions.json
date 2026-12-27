@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "path": "docs/DECISIONS.md",
+    "description": "Owner questionnaire history D001\u00e2\u20ac\u201cD091. Later selections and unattended execution addendum supersede earlier conflicts. Keep the baseline separate; this ledger records subsequent project decisions, not duplicates."
+  },
+  "contributors": {
+    "owner": "Project owner; only actual owner messages are owner approvals",
+    "lead": "Lead /root session 01a2b5de-693e-7cc0-9fe3-9bba462149c9",
+    "tools": "/root/tools developer tools",
+    "art": "/root/art Blender and lighting",
+    "world": "/root/world geography, roads, streaming",
+    "qa": "/root/qa independent Unity test author",
+    "visual": "/root/visual independent art reviewer",
+    "audio_review": "/root/audio_review independent listening and PCM analysis"
+  },
+  "decisions": [
+    {
+      "id": "NIP-0001",
+      "topic": "Continuity",
+      "decision": "Install project observers, manual lead checkpoints",
+      "rationale": "No live trust observed, eight synthetic tests passed",
+      "alternatives": [
+        "Live events when trusted"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/hooks.txt",
+        ".codex/hooks.json"
+      ],
+      "utc": "2026-12-27T05:02:54.828158+00:00"
+    },
+    {
+      "id": "NIP-0002",
+      "topic": "Isolation",
+      "decision": "Local Windows HDRP lab and builds in Test only",
+      "rationale": "Installed licensed editor and bundled pipeline, no existing project",
+      "alternatives": [
+        "6000.3.10f1",
+        "6000.3.20f1"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Protocol.md",
+        "Test/Packages/manifest.json"
+      ],
+      "utc": "2026-12-27T05:02:54.828158+00:00"
+    },
+    {
+      "id": "NIP-0003",
+      "topic": "Ownership",
+      "decision": "Parallelize independent lab modules, sole editor integrator",
+      "rationale": "Avoid scene and package races",
+      "alternatives": [
+        "serial build",
+        "shared scene editing"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Protocol.md"
+      ],
+      "utc": "2026-12-27T05:02:54.828158+00:00"
+    },
+    {
+      "id": "NIP-0004",
+      "topic": "Developer tools",
+      "decision": "Shared typed runner with JSON command and replay files",
+      "rationale": "Runtime and editor share the same code, no supported Unity MCP in tool inventory",
+      "alternatives": "Editor-only GUI or in-player commands",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "tools",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "tools",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Tools.md",
+        "evidence/phase0/render/fault-replay.repro.json"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0005",
+      "topic": "Landscape",
+      "decision": "Stream metric strips around repeatable road and measure factorial pairs",
+      "rationale": "Separate graph cost, terrain shaping and vegetation delivery",
+      "alternatives": "Drainage vs carved catchment, cost vs spline, merged vs instanced",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "world",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "world",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/World.md",
+        "evidence/phase0/render/world.csv"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0006",
+      "topic": "Visual study",
+      "decision": "Build unbranded modular original models in Blender and test two HDRP grades",
+      "rationale": "Shared scale, palette and functional cabin clearance",
+      "alternatives": "Free stock candidates in R05\u201308 and bespoke geometry",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "art",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "art",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Art.md",
+        "tools/art/check.txt"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0007",
+      "topic": "Driving",
+      "decision": "Keep both physics solvers behind one input stream",
+      "rationale": "Match suspension runs and surface overrides",
+      "alternatives": "WheelCollider vs spring rays",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/render/dynamics.csv"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0008",
+      "topic": "Weather",
+      "decision": "Separate local simulation from presentation",
+      "rationale": "Quantify explicit readback and transport differences",
+      "alternatives": "CPU and GPU, advection vs diffusion, stamping vs compression",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/render/weather.csv"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0009",
+      "topic": "Interaction",
+      "decision": "Test ray and angular selection with identical rays",
+      "rationale": "Head position can occlude controls. Baseline ray test failed all trials",
+      "alternatives": "Collider selection vs finite cone",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/render/interactions.csv"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0010",
+      "topic": "Capture rejection",
+      "decision": "Use real player display surface for all performance and capture evidence",
+      "rationale": "Hidden player suppressed camera callbacks. Invalid measurements rejected",
+      "alternatives": "Hidden test vs rendered interactive test",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/trial/bridge.repro.json",
+        "evidence/phase0/render/bridge.repro.json"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0011",
+      "topic": "Audio",
+      "decision": "Original parameterised motor and road DSP with offline audit",
+      "rationale": "No music, continuous response to simulated engine",
+      "alternatives": "Stock engine idle recordings vs dynamic synthesis",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/render/motor.wav"
+      ],
+      "utc": "2026-12-27T05:13:10.261856+00:00"
+    },
+    {
+      "id": "NIP-0012",
+      "topic": "QA",
+      "decision": "Separate Unity tests and cross-check CSV plus renderer reports",
+      "rationale": "Observed hidden surface rejection and untested edges require checks beyond the driver",
+      "alternatives": "Driver-only vs layered tests",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "qa",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "qa",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/QA.md",
+        "evidence/phase0/release-check/EditMode.xml",
+        "evidence/phase0/release-check/PlayMode.xml"
+      ],
+      "utc": "2026-12-27T05:27:01.856857+00:00"
+    },
+    {
+      "id": "NIP-0013",
+      "topic": "Terrain correction",
+      "decision": "Restrict bridge cuts, align anchors to triangles and add a coarse distant tree tier",
+      "rationale": "First matrix showed deck intrusions and reviewers found floating details",
+      "alternatives": "Unrestricted blend or clamp, all full detail or distance tiers",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "world",
+        "visual",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "world",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/World.md",
+        "evidence/phase0/render/world.csv",
+        "evidence/phase0/review2/world.csv"
+      ],
+      "utc": "2026-12-27T05:27:01.856857+00:00"
+    },
+    {
+      "id": "NIP-0014",
+      "topic": "Lighting iteration",
+      "decision": "Raise night exposure and revise cockpit sightline and fixed paired composition",
+      "rationale": "Poor visibility, cropped instruments, inverted frames in first video",
+      "alternatives": "Original grade and view vs reviewer-directed revision",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "visual",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/VisualReview.md",
+        "evidence/phase0/final"
+      ],
+      "utc": "2026-12-27T05:27:01.856857+00:00"
+    },
+    {
+      "id": "NIP-0015",
+      "topic": "Audio iteration",
+      "decision": "Smooth engine transitions and separate rain and radio transients",
+      "rationale": "Review identified masking on gravel",
+      "alternatives": "Noise-only vs smoothed impulse layers",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "audio_review",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/AudioReview.md",
+        "evidence/phase0/final/live-mix.wav"
+      ],
+      "utc": "2026-12-27T05:27:01.856857+00:00"
+    },
+    {
+      "id": "NIP-0016",
+      "topic": "Cockpit correction",
+      "decision": "Use a switch-only physics layer, add viewfinder geometry and exercise aimed input",
+      "rationale": "Vehicle collider occluded the baseline, shortcuts alone could miss the problem",
+      "alternatives": "Shared mask vs target-only mask and explicit selection",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead",
+        "art"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead",
+        "art"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/review2/interactions.csv",
+        "Reports/Art.md",
+        "evidence/phase0/menu/held-camera.png"
+      ],
+      "utc": "2026-12-27T05:27:01.856857+00:00"
+    },
+    {
+      "id": "NIP-0017",
+      "topic": "Delivery build",
+      "decision": "Prefer instancing for interactive scenes, instrument tyre bed, extend braking window, replay routes",
+      "rationale": "Instancing shortened generation spikes, short stopping test truncated four cases, need actual terrain contacts",
+      "alternatives": "Merge or instance, decals alone or recooked local patch, 160 vs 400 braking steps",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/final/dynamics.csv",
+        "evidence/phase0/routes/gpu-mud.repro.json",
+        "evidence/phase0/release-check/build.log"
+      ],
+      "utc": "2026-12-27T05:27:01.856857+00:00"
+    },
+    {
+      "id": "NIP-0018",
+      "topic": "ADR-001",
+      "decision": "Graph-carved macro geography",
+      "rationale": "More holdout cells reach outlets at higher generation cost",
+      "alternatives": "Noise and drainage audit vs carved graph",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "world",
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0019",
+      "topic": "ADR-002",
+      "decision": "Terrain-cost road alignment",
+      "rationale": "Lower measured cut/fill proxy, curvature still requires work",
+      "alternatives": "Layered graph vs periodic spline",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "world",
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0020",
+      "topic": "ADR-003",
+      "decision": "Tune WheelCollider first",
+      "rationale": "Strong surface distinction with comparable costs, custom stopping differs",
+      "alternatives": "WheelCollider vs ray springs",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0021",
+      "topic": "ADR-004",
+      "decision": "Prefer instancing and native rendering",
+      "rationale": "Improved generation peaks and 1% lows",
+      "alternatives": "Sector merges vs instances, native vs bilinear upscale",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "world",
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0022",
+      "topic": "ADR-005",
+      "decision": "CPU traction state with separate visual layers",
+      "rationale": "Matched GPU results require synchronization at this scale",
+      "alternatives": "CPU or GPU, advection or diffusion, compression or stamps",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0023",
+      "topic": "ADR-006",
+      "decision": "Explicit cockpit targets plus visibility checks",
+      "rationale": "All switches acquired with explicit or ray methods. Screen capture readback can exceed budget",
+      "alternatives": "Rays vs explicit targets, ScreenCapture vs ReadPixels",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0024",
+      "topic": "ADR-007",
+      "decision": "Warm ACES treatment for owner review",
+      "rationale": "Improved night readability and stronger separation after independent iteration",
+      "alternatives": "Warm ACES vs cool Neutral",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "art",
+        "visual",
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0025",
+      "topic": "ADR-008",
+      "decision": "Retain the command boundary and modularize simulation",
+      "rationale": "Replay worked across standalone invocations. Review identified remaining audio risks",
+      "alternatives": "Shared command API vs GUI only, stock loops vs adaptive effects",
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "tools",
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/ADRs.md",
+        "Reports/Measurements.md"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0026",
+      "topic": "Windows hook race",
+      "decision": "Retry transient extended-path resolution before enforcing the same containment check",
+      "rationale": "Concurrency reproduced a variable Windows path prefix even outside the sandbox. No trust settings changed",
+      "alternatives": "Retain original observer with intermittent dropped events or re-resolve before rejection",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "tools/nip_context_hook.py",
+        "tests/test_context_hooks.py",
+        "evidence/phase0/hook-path.txt",
+        "evidence/phase0/hook-stress.txt"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    },
+    {
+      "id": "NIP-0027",
+      "topic": "Isolated handoff",
+      "decision": "Verify extracted archive and replay on desktop",
+      "rationale": "Independent process matched the injected failure and restored its road probe",
+      "alternatives": "Unpacked-only validation or archive roundtrip",
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase0/packaged/fault-replay.repro.json",
+        "evidence/phase0/delivery/archive.txt"
+      ],
+      "utc": "2026-12-27T05:31:41.271617+00:00"
+    }
+  ]
+}

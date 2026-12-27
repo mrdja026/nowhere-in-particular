@@ -1,0 +1,1055 @@
+{
+  "cases": [
+    {
+      "name": "fault",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 90,
+      "frames": 120,
+      "speed": 20,
+      "expected": "missing-road",
+      "setup": [
+        "weather rain",
+        "road 83"
+      ],
+      "steps": [],
+      "checks": [],
+      "cleanup": [
+        "weather clear"
+      ],
+      "inject": 60,
+      "minDistance": 2
+    },
+    {
+      "name": "bridge",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 90,
+      "frames": 390,
+      "speed": 20,
+      "expected": "ok",
+      "setup": [
+        "road 59",
+        "weather clear"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "upright"
+      ],
+      "cleanup": [],
+      "minDistance": 78
+    },
+    {
+      "name": "tunnel",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 90,
+      "frames": 390,
+      "speed": 20,
+      "expected": "ok",
+      "setup": [
+        "road 222",
+        "weather clear",
+        "interact lights"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "upright"
+      ],
+      "cleanup": [],
+      "minDistance": 78
+    },
+    {
+      "name": "cockpit",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "road 9",
+        "cockpit on",
+        "interact lights",
+        "interact radio",
+        "interact wipers",
+        "manual on",
+        "diff on"
+      ],
+      "steps": [],
+      "checks": [
+        "cockpit",
+        "manual"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "photo",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "find cabin",
+        "mode walk",
+        "tool camera",
+        "zoom 55",
+        "focus 30",
+        "exposure 0.35"
+      ],
+      "steps": [
+        {
+          "at": 15,
+          "command": "photo"
+        }
+      ],
+      "checks": [
+        "walk",
+        "photo"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "recovery",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "road 20",
+        "roll"
+      ],
+      "steps": [
+        {
+          "at": 10,
+          "command": "recover"
+        }
+      ],
+      "checks": [
+        "upright",
+        "road"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "repair",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "damage 45",
+        "fuel 20",
+        "tool wrench"
+      ],
+      "steps": [
+        {
+          "at": 3,
+          "command": "interact wrench"
+        },
+        {
+          "at": 8,
+          "command": "tool can"
+        },
+        {
+          "at": 12,
+          "command": "interact can"
+        }
+      ],
+      "checks": [
+        "repaired",
+        "refuelled"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "revisit",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 100,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "find cabin"
+      ],
+      "steps": [
+        {
+          "at": 8,
+          "command": "road 1310"
+        },
+        {
+          "at": 23,
+          "command": "road 2"
+        },
+        {
+          "at": 40,
+          "command": "find cabin"
+        },
+        {
+          "at": 52,
+          "command": "inside"
+        }
+      ],
+      "checks": [
+        "walk",
+        "revisit",
+        "inside"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "snowfall",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "weather snow",
+        "rate 10"
+      ],
+      "steps": [],
+      "checks": [
+        "snow"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "thaw",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "weather clear",
+        "snow 0.6",
+        "temp 25",
+        "rate 10"
+      ],
+      "steps": [],
+      "checks": [
+        "melted"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "rain",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "weather rain",
+        "rate 10"
+      ],
+      "steps": [],
+      "checks": [
+        "wet"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "dry",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 48,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "weather clear",
+        "wet 0.8",
+        "temp 26",
+        "rate 10"
+      ],
+      "steps": [],
+      "checks": [
+        "drier"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "traction-mud",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 188,
+      "speed": 12,
+      "expected": "ok",
+      "setup": [
+        "surface mud",
+        "road 17"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "deformed"
+      ],
+      "cleanup": [],
+      "minDistance": 1
+    },
+    {
+      "name": "traction-snow",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 188,
+      "speed": 12,
+      "expected": "ok",
+      "setup": [
+        "surface snow",
+        "road 17"
+      ],
+      "steps": [],
+      "checks": [
+        "road"
+      ],
+      "cleanup": [],
+      "minDistance": 1
+    },
+    {
+      "name": "traction-water",
+      "group": "smoke",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 188,
+      "speed": 12,
+      "expected": "ok",
+      "setup": [
+        "surface water",
+        "road 17"
+      ],
+      "steps": [],
+      "checks": [
+        "road"
+      ],
+      "cleanup": [],
+      "minDistance": 1
+    },
+    {
+      "name": "extended",
+      "group": "road",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 90,
+      "frames": 2200,
+      "speed": 32,
+      "expected": "ok",
+      "setup": [
+        "road 10"
+      ],
+      "steps": [],
+      "checks": [
+        "upright",
+        "road"
+      ],
+      "cleanup": [],
+      "minDistance": 730
+    },
+    {
+      "name": "corridor",
+      "group": "road",
+      "seed": 711,
+      "variants": "BBAAAAA",
+      "hz": 60,
+      "warmup": 90,
+      "frames": 1120,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "road 10"
+      ],
+      "steps": [],
+      "checks": [
+        "upright",
+        "road"
+      ],
+      "cleanup": [],
+      "minDistance": 305
+    },
+    {
+      "name": "crossing",
+      "group": "video",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 24,
+      "warmup": 36,
+      "frames": 240,
+      "speed": 32,
+      "expected": "ok",
+      "setup": [
+        "road 31"
+      ],
+      "steps": [
+        {
+          "at": 85,
+          "command": "weather rain"
+        },
+        {
+          "at": 156,
+          "command": "interact lights"
+        },
+        {
+          "at": 183,
+          "command": "weather clear"
+        }
+      ],
+      "checks": [
+        "road"
+      ],
+      "cleanup": [],
+      "video": true
+    },
+    {
+      "name": "day-A",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 16",
+        "view 3.7 2.05 -7.9 5 -4 59"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "night-A",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 23",
+        "interact lights",
+        "view 3.7 2.05 -7.9 5 -4 59"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "weather-A",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 16",
+        "weather snow",
+        "snow 0.65",
+        "view 3.7 2.05 -7.9 5 -4 59"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "cabin-A",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 17",
+        "view 1 2 8 5 59 50"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "inlet-A",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 15",
+        "view -43 27 74 24 38 55"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "day-B",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAB",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 16",
+        "view 3.7 2.05 -7.9 5 -4 59"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "night-B",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAB",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 23",
+        "interact lights",
+        "view 3.7 2.05 -7.9 5 -4 59"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "weather-B",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAB",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 16",
+        "weather snow",
+        "snow 0.65",
+        "view 3.7 2.05 -7.9 5 -4 59"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "cabin-B",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAB",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 17",
+        "view 1 2 8 5 59 50"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "inlet-B",
+      "group": "looks",
+      "seed": 711,
+      "variants": "AAAAAAB",
+      "hz": 60,
+      "warmup": 36,
+      "frames": 24,
+      "speed": 0,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "rate 0",
+        "time 15",
+        "view -43 27 74 24 38 55"
+      ],
+      "steps": [],
+      "checks": [
+        "camera"
+      ],
+      "cleanup": []
+    },
+    {
+      "name": "performance-native-A",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset performance native",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "name": "performance-native-B",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset performance native",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "name": "performance-upscaled-A",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset performance upscaled",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "name": "performance-upscaled-B",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset performance upscaled",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "name": "cinematic-native-A",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "name": "cinematic-native-B",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic native",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "name": "cinematic-upscaled-A",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAAAAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic upscaled",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "name": "cinematic-upscaled-B",
+      "group": "bench",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 120,
+      "frames": 1800,
+      "speed": 24,
+      "expected": "ok",
+      "setup": [
+        "preset cinematic upscaled",
+        "weather clear",
+        "road 36"
+      ],
+      "steps": [],
+      "checks": [
+        "road",
+        "1440p"
+      ],
+      "cleanup": [],
+      "minDistance": 420
+    },
+    {
+      "group": "road",
+      "name": "branch",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 48,
+      "frames": 1360,
+      "speed": 12,
+      "minDistance": 180,
+      "expected": "ok",
+      "setup": [
+        "branch on",
+        "road 383"
+      ],
+      "steps": [],
+      "checks": [
+        "upright",
+        "road",
+        "rejoined"
+      ],
+      "cleanup": []
+    },
+    {
+      "group": "road",
+      "name": "spring",
+      "seed": 711,
+      "variants": "AABBAAA",
+      "hz": 60,
+      "warmup": 48,
+      "frames": 820,
+      "speed": 17,
+      "minDistance": 160,
+      "expected": "ok",
+      "setup": [
+        "road 64"
+      ],
+      "steps": [],
+      "checks": [
+        "upright",
+        "road"
+      ],
+      "cleanup": []
+    },
+    {
+      "group": "road",
+      "name": "gpu-mud",
+      "seed": 711,
+      "variants": "AAABBAA",
+      "hz": 60,
+      "warmup": 48,
+      "frames": 196,
+      "speed": 11,
+      "minDistance": 4,
+      "expected": "ok",
+      "setup": [
+        "surface mud",
+        "road 17"
+      ],
+      "steps": [],
+      "checks": [
+        "upright",
+        "road",
+        "deformed"
+      ],
+      "cleanup": []
+    },
+    {
+      "group": "road",
+      "name": "manual-lock",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 48,
+      "frames": 480,
+      "speed": 15,
+      "minDistance": 40,
+      "expected": "ok",
+      "setup": [
+        "manual on",
+        "diff on",
+        "road 58"
+      ],
+      "steps": [],
+      "checks": [
+        "upright",
+        "road",
+        "manual"
+      ],
+      "cleanup": []
+    },
+    {
+      "group": "road",
+      "name": "stress",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 48,
+      "frames": 4200,
+      "speed": 32,
+      "minDistance": 1700,
+      "expected": "ok",
+      "setup": [
+        "road 10"
+      ],
+      "steps": [],
+      "checks": [
+        "upright",
+        "road"
+      ],
+      "cleanup": []
+    },
+    {
+      "group": "smoke",
+      "name": "aim-A",
+      "seed": 711,
+      "variants": "AAABAAA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 90,
+      "speed": 0,
+      "minDistance": 0,
+      "expected": "ok",
+      "setup": [
+        "road 9",
+        "cockpit on"
+      ],
+      "steps": [
+        {
+          "at": 0,
+          "command": "aim ignition"
+        },
+        {
+          "at": 15,
+          "command": "aim lights"
+        },
+        {
+          "at": 30,
+          "command": "aim wipers"
+        },
+        {
+          "at": 45,
+          "command": "aim radio"
+        },
+        {
+          "at": 60,
+          "command": "aim handbrake"
+        }
+      ],
+      "checks": [
+        "instrument"
+      ],
+      "cleanup": []
+    },
+    {
+      "group": "smoke",
+      "name": "aim-B",
+      "seed": 711,
+      "variants": "AAABABA",
+      "hz": 60,
+      "warmup": 24,
+      "frames": 90,
+      "speed": 0,
+      "minDistance": 0,
+      "expected": "ok",
+      "setup": [
+        "road 9",
+        "cockpit on"
+      ],
+      "steps": [
+        {
+          "at": 0,
+          "command": "aim ignition"
+        },
+        {
+          "at": 15,
+          "command": "aim lights"
+        },
+        {
+          "at": 30,
+          "command": "aim wipers"
+        },
+        {
+          "at": 45,
+          "command": "aim radio"
+        },
+        {
+          "at": 60,
+          "command": "aim handbrake"
+        }
+      ],
+      "checks": [
+        "instrument"
+      ],
+      "cleanup": []
+    }
+  ]
+}

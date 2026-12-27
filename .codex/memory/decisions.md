@@ -1,0 +1,28 @@
+# D001–D091 remain in docs/DECISIONS.md. Production pending.
+- NIP-0001 Continuity (implemented) Install project observers, manual lead checkpoints
+- NIP-0002 Isolation (implemented) Local Windows HDRP lab and builds in Test only
+- NIP-0003 Ownership (implemented) Parallelize independent lab modules, sole editor integrator
+- NIP-0004 Developer tools (implemented) Shared typed runner with JSON command and replay files
+- NIP-0005 Landscape (implemented) Stream metric strips around repeatable road and measure factorial pairs
+- NIP-0006 Visual study (implemented) Build unbranded modular original models in Blender and test two HDRP grades
+- NIP-0007 Driving (implemented) Keep both physics solvers behind one input stream
+- NIP-0008 Weather (implemented) Separate local simulation from presentation
+- NIP-0009 Interaction (implemented) Test ray and angular selection with identical rays
+- NIP-0010 Capture rejection (implemented) Use real player display surface for all performance and capture evidence
+- NIP-0011 Audio (implemented) Original parameterised motor and road DSP with offline audit
+- NIP-0012 QA (implemented) Separate Unity tests and cross-check CSV plus renderer reports
+- NIP-0013 Terrain correction (implemented) Restrict bridge cuts, align anchors to triangles and add a coarse distant tree tier
+- NIP-0014 Lighting iteration (implemented) Raise night exposure and revise cockpit sightline and fixed paired composition
+- NIP-0015 Audio iteration (implemented) Smooth engine transitions and separate rain and radio transients
+- NIP-0016 Cockpit correction (implemented) Use a switch-only physics layer, add viewfinder geometry and exercise aimed input
+- NIP-0017 Delivery build (implemented) Prefer instancing for interactive scenes, instrument tyre bed, extend braking window, replay routes
+- NIP-0018 ADR-001 (proposed) Graph-carved macro geography
+- NIP-0019 ADR-002 (proposed) Terrain-cost road alignment
+- NIP-0020 ADR-003 (proposed) Tune WheelCollider first
+- NIP-0021 ADR-004 (proposed) Prefer instancing and native rendering
+- NIP-0022 ADR-005 (proposed) CPU traction state with separate visual layers
+- NIP-0023 ADR-006 (proposed) Explicit cockpit targets plus visibility checks
+- NIP-0024 ADR-007 (proposed) Warm ACES treatment for owner review
+- NIP-0025 ADR-008 (proposed) Retain the command boundary and modularize simulation
+- NIP-0026 Windows hook race (implemented) Retry transient extended-path resolution before enforcing the same containment check
+- NIP-0027 Isolated handoff (implemented) Verify extracted archive and replay on desktop

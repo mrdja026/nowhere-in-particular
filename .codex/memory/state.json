@@ -1,0 +1,19 @@
+{
+  "phase": 0,
+  "status": "phase_0_handoff",
+  "production_approved": false,
+  "promotion_approved": false,
+  "prototypes": {
+    "P01": "verified_test_only",
+    "P02": "verified_test_only",
+    "P03": "verified_test_only",
+    "P04": "verified_test_only",
+    "P05": "verified_test_only",
+    "P06": "verified_test_only",
+    "P07": "verified_test_only"
+  },
+  "progress": "Phase 0 test-only complete. Read PHASE_0.md, Reports/Verification.md, Reports/ADRs.md. Source digest 60699551. Lead integrated work from world, tools, art and independent QA. 16 Unity tests passed and 44 standalone results passed. 45 delivery images and extracted ZIP replay verified. Eight proposals await owner review. Live hooks unobserved and Unity MCP unavailable. Manual persistence maintained.",
+  "next": "Owner review only. Do not start Phase 1, accept production ADRs or promote builds without owner approval.",
+  "utc": "2026-12-27T05:35:08.461445+00:00",
+  "live_hooks": "unconfirmed, manual persistence"
+}

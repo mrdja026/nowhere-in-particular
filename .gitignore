@@ -1,0 +1,12 @@
+# Local recovery history and interpreter cache; do not commit session records.
+.codex/checkpoints/
+.codex/hooks.json
+.codex/hooks.before-nip.json
+__pycache__/
+/Builds
+
+/evidence/
+*.log
+*.blend1
+/tools/art/first/
+

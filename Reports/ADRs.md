@@ -1,0 +1,35 @@
+# Architecture proposals · owner review
+
+All records have status **Proposed**. The owner decision and date are pending for every row. The [measurement tables](Measurements.md) provide revision, hardware, settings, sample counts, limitations, traces and paired case records. The [ledger](../Game_Decisions.json) separates the actual prototype decisions from these production proposals. No subsystem has production approval.
+
+### ADR-001 · P01 · NIP-0018 · D045, D051, D080
+
+Compare noise and basin shaping (A) with the same field plus a carved drainage graph (B). At fixed A routing across the ten held-out islands, B increased mean strict-outlet cells from 8,041 to 8,678 and median generation time from 29.21 to 34.45 ms. Local minima persisted with both. **Propose B for macro geography**, scheduled before play and cached by generator version and seed. Require explicit lake outlets and water budgets before reuse. Keep the height sampler interchangeable so a cheaper noise-only solution remains viable. Never run a whole 161² survey inside an 8.33 ms frame. [Raw grid audit](../evidence/phase0/delivery/world.csv)
+
+### ADR-002 · P02 · NIP-0019 · D007, D028, D046
+
+A layered minimum-cost path and B periodic spline corridor use the same vertical profile. With B geography, A reduced held-out mean excavation proxy from 3.17 to 2.53 m at about 0.1845 vs 0.0024 ms setup. B had a smaller maximum lateral second difference. **Propose A for primary alignment, with explicit curvature constraints before fitting an engineered spline.** Keep B as a fallback and fast regression fixture. Export metre-based station, height, tangent and clearance. Replace repeated windows with typed junction and bridge data. Topology here is a trunk with a rejoining spur. [Method](World.md) · [Spur run](../evidence/phase0/delivery/branch.repro.json)
+
+### ADR-003 · P03 · NIP-0020 · D012, D024, D036, D069
+
+WheelCollider A and spring ray B share mass, control schedule and contact coefficients. At nearly equal asphalt speeds around 16.8 m/s, A took 24.65 m to slow below 0.5 m/s and B took 14.11 m. Median simulation costs were 29.7 and 28.1 µs. B had greater suspension movement and reached much higher speeds on poor surfaces. Different entry speeds confound braking comparisons outside asphalt. **Propose A as the tuning baseline and keep B as the articulation experiment.** Both remain reversible through the input, contact and telemetry interface. Validate friction curves and braking at matched entry speeds, hill starts and differential behaviour against real data. The current lock changes torque distribution. It does not constrain axle speed. Owner feel judgment is essential. [Dynamics](../evidence/phase0/delivery/dynamics.csv) · [Spring traversal](../evidence/phase0/delivery/spring.repro.json)
+
+### ADR-004 · P04 · NIP-0021 · D032, D066, D079, D087
+
+A merges per-material geometry. B submits instances with identical density, fixed chunks and a shared far tier. Native performance A/B gave 567/568 FPS with 1% lows of 163/266. B reduced peak generation from 10.25 to 4.23 ms and allocation peak from 159 to 146 MiB. A delivered the highest average upscaled performance rate but also missed the frame budget. **Propose B, native first**, preserving A for batching experiments. Split pure chunk production from renderer ownership, use a bounded upload queue, origin-safe indices, pooled colliders and gradual LOD transitions. The lab constructs synchronously and can still expose a hard tier change. The 120 FPS result applies only to this test load and machine. [Paired traces](Measurements.md) · [Traversal](../evidence/phase0/delivery/crossing.mp4)
+
+### ADR-005 · P05 · NIP-0022 · D029, D037, D044, D078
+
+CPU and compute paths each ran both transport and deformation pairs. Advective transfer plus progressive compression cost 41.0/41.7 µs median. Diffusion plus stamping cost 53.2/40.6 µs. Matching device results differ by at most 0.0001 in the exported fields. The stamp pair produced a deeper peak depression, and diffusion dried the residual pool sooner. The fixed grid is periodic. One comparison cannot isolate all cross-effects between flow and stamping. **Propose CPU authority for contacts with progressive compaction, with independent GPU cosmetic layers under evaluation.** Keep snow, water, depression and flow behind a world-space sampler. Do not require synchronous GPU readback for gameplay. Upgrade to terrain-gradient flux and conservation with sources, drains and patch boundaries before increasing radius. [Four traces](../evidence/phase0/delivery/weather.csv) · [Collider trial](../evidence/phase0/delivery/gpu-mud.repro.json)
+
+### ADR-006 · P06 · NIP-0023 · D019, D023, D040, D054, D061
+
+A isolated trigger rays and B explicit direction scoring each hit 5,000/5,000 centred jitter probes after correction. Mean selection took 0.813/0.550 µs. Both completed five live switch actions. **Propose explicit small targets with a separate visibility check** for predictable focus and to prevent through-panel interaction. Retain physics targets for complex machinery. ScreenCapture and ReadPixels matched 100 RGB probes in each of eight pairs at median read costs of 10.52 and 7.82 ms. Retain ScreenCapture for diagnostic simplicity. For the slice, test asynchronous GPU readback, encoding off the frame path and atomic album writes. Keep lens, pose, exposure and journey metadata independent of capture transport. [Selection](../evidence/phase0/delivery/interactions.csv) · [Capture](../evidence/phase0/delivery/capture.csv)
+
+### ADR-007 · P07 · NIP-0024 · D065, D072, D074–077, D090
+
+Warm enamel and ACES (A) versus matte cool palette and Neutral (B) were reviewed at identical poses. A gave better truck and cabin separation. B retained a softer atmospheric wash. Initial exposure buried the night image. After lighting iteration and reframing, night A's 90th-percentile limited-range luma rose from 19 to 57. **Propose A as a starting grade** with B retained for comparison. Keep per-material family controls separate from global exposure. Test canopy shadows, continuous transitions, real glass, animated falling water and plant variety before accepting the style. [Independent scores and retests](VisualReview.md) · [Assets](Art.md)
+
+### ADR-008 · Integration · NIP-0025 · D055, D071, D085
+
+Keep runtime command definitions as the common entry for inspectors and automated scenarios. The runner recorded a controlled gap, reproduced it in the extracted ZIP and restored road state. GUI-only tests would have missed the masked switch rays. Split the prototype's partial Lab class into composable services, each with an explicit lifecycle. Preserve JSON schemas, seed version, idempotent cleanup and command diagnostics. Separate evidence from gameplay saves. The DSP proof supports parameterised layers. No matched licensed multi-load recording set was integrated or benchmarked. Compare recordings against synthesis before deciding production audio. [Replay](../evidence/phase0/packaged/fault-replay.repro.json) · [Audio assessment](AudioReview.md)
