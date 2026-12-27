@@ -3431,6 +3431,170 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T11:48:42.939731+00:00"
+    },
+    {
+      "id": "NIP-0123",
+      "topic": "ADR-401",
+      "decision": "Use shared deck support with visual displacement",
+      "rationale": "Road clearance and limited gain from resistance",
+      "alternatives": [
+        "Simple strip",
+        "Shaped section with fixed support",
+        "Wheel resistance"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead4",
+        "cutbank"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase4/Experiments.md",
+        "Reports/Phase4/Decisions.md"
+      ],
+      "reviewed_by": [
+        "lens"
+      ],
+      "utc": "2026-12-27T12:02:25.904673+00:00"
+    },
+    {
+      "id": "NIP-0124",
+      "topic": "ADR-402",
+      "decision": "Preserve staggered habitat detail, scheduled wildlife and catchments",
+      "rationale": "Canopy, filling and habitat comparison",
+      "alternatives": [
+        "Near only and all-frame updates",
+        "Layered silhouettes and scheduled agents"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead4",
+        "silva",
+        "hart"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "evidence/phase4/climates/table.md",
+        "Reports/Phase4/Decisions.md"
+      ],
+      "reviewed_by": [
+        "lens"
+      ],
+      "utc": "2026-12-27T12:02:25.904673+00:00"
+    },
+    {
+      "id": "NIP-0125",
+      "topic": "ADR-403",
+      "decision": "Retain separate cloud and water controls pending reflection fixes",
+      "rationale": "Visibility and cost vary",
+      "alternatives": [
+        "Opaque and layer",
+        "Screen-space and volume"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead4",
+        "skylight"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase4/Light.md",
+        "Reports/Phase4/Decisions.md"
+      ],
+      "reviewed_by": [
+        "lens"
+      ],
+      "utc": "2026-12-27T12:02:25.904673+00:00"
+    },
+    {
+      "id": "NIP-0126",
+      "topic": "ADR-404",
+      "decision": "Preserve reach timings and use the planted sole for sound and marks",
+      "rationale": "Contact clearance and audible changes",
+      "alternatives": [
+        "Analytic high swing",
+        "Sampled pitch and low swing"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead4",
+        "coach"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase4/Coach.md",
+        "Reports/Phase4/Decisions.md"
+      ],
+      "reviewed_by": [
+        "lens",
+        "ears"
+      ],
+      "utc": "2026-12-27T12:02:25.904673+00:00"
+    },
+    {
+      "id": "NIP-0127",
+      "topic": "ADR-405",
+      "decision": "Separate recorded step and field playback with procedural comparison",
+      "rationale": "Contact recognition and perspective",
+      "alternatives": [
+        "Procedural",
+        "Recordings with DSP"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead4",
+        "field",
+        "foley"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase4/Listening.md",
+        "Reports/Phase4/Decisions.md"
+      ],
+      "reviewed_by": [
+        "ears"
+      ],
+      "utc": "2026-12-27T12:02:25.904673+00:00"
+    },
+    {
+      "id": "NIP-0128",
+      "topic": "ADR-406",
+      "decision": "Keep a primary cohort with independent analysis of repeats",
+      "rationale": "Retain spikes and investigate overhead",
+      "alternatives": [
+        "Single aggregate",
+        "All intervals plus counter A/B"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead4",
+        "qa4"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase4/QA.md",
+        "Reports/Phase4/Decisions.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T12:02:25.904673+00:00"
     }
   ]
 }

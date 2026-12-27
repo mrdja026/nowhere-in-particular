@@ -24,11 +24,11 @@ All scanned JPEG and PNG texture imports use mipmaps, trilinear filtering and 8Ã
 
 The [Poly Haven terms](https://polyhaven.com/license) apply to downloaded asset channels. The local records retain supplier links, author checks, hashes and image files. They do not preserve an HTML licence snapshot for each Poly Haven item. This offline pass made no fresh provider requests. The [Nox listing](../../evidence/phase4/foley/nox04/license.txt), [archive inventory](../../evidence/phase4/foley/nox04/archive.json) and archive root README cover the pack, including the bonus rain-on-leaves file. Lisework's [published metadata](../../evidence/phase4/foley/road01/source.json) and the checked FSD50K metadata ZIP identify CC0 for recording 402801 individually. Sardin's [terms](../../evidence/phase4/field/nature01/license.html) and all eight preserved item pages explicitly identify CC0. No rights claim is made for the full FSD dataset or for website content.
 
-**NOT RUN in the Basin snapshot** for final notice delivery. The offline check verified all six credit inputs and the legacy credit in the recipe. The shipping check must use the actual build and ZIP evidence names. From the nested root, supply a fresh licences number and omit the .zip extension.
+**PASS for Watershed delivery.** The [final register and inclusion audit](../../evidence/phase4/licences03/audit.json) verified the same 138 source files and 162 imports on the shipped build. [NOTICES.txt](../../Builds/Test/Phase4/Watershed/NOTICES.txt) matches the [ZIP inventory](../../evidence/phase4/Alder-Test-x64/archive.json) and [fresh copy](../../Builds/Test/Phase4/AlderCopy/NOTICES.txt). All six credit sections and prior credits are included. To repeat the [check](../../tools/phase4/audit_assets.py) from the nested root use a fresh evidence name.
 
-    python -I -B tools/phase4/audit_assets.py licences03 BUILD --archive ARCHIVE
+    python -I -B tools/phase4/audit_assets.py licencesExample Watershed --archive Alder-Test-x64
 
-The [checker](../../tools/phase4/audit_assets.py) then verifies each notice section and identical NOTICES.txt bytes in the build, ZIP, package manifest and fresh extraction. Use the handoff's shipping evidence for that result.
+The owner also allowed the Sound plugin to synthesize optional effects with free stock as reference. A clothing swish was generated but transfer to the workspace failed twice. There is no saved effect, imported file, recording credit or claim of audible use. No protected music or game samples were sought.
 
 ## Study only and original work
 

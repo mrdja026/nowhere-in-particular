@@ -122,3 +122,9 @@
 - NIP-0120 Alder ascent (implemented) Add eased vertical crests preserving the lake bench and fork stations
 - NIP-0121 Player package (implemented) Qualify Watershed and new AlderCopy
 - NIP-0122 Attribution (implemented) Supply all voluntary credits and verify imported sources and packed assets
+- NIP-0123 ADR-401 (proposed) Use shared deck support with visual displacement
+- NIP-0124 ADR-402 (proposed) Preserve staggered habitat detail, scheduled wildlife and catchments
+- NIP-0125 ADR-403 (proposed) Retain separate cloud and water controls pending reflection fixes
+- NIP-0126 ADR-404 (proposed) Preserve reach timings and use the planted sole for sound and marks
+- NIP-0127 ADR-405 (proposed) Separate recorded step and field playback with procedural comparison
+- NIP-0128 ADR-406 (proposed) Keep a primary cohort with independent analysis of repeats

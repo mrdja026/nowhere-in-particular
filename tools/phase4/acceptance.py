@@ -21,6 +21,9 @@ for run,r in rows.items():
         prev=load(BASE/flag/'scenario.json')
         if spec.get('replay'):
             for key in ('seed','height','width','trial','atomic','oldMix','sync','scaled','dry','noCounters','pilotOnly','layerSky','oldWater','settle'):
+                if key=='noCounters' and run in ('diagScaled','diagNative'):
+                    require(spec[key] and not prev[key] and flag==('scaled4819' if run=='diagScaled' else 'native4819'),f'{run} must only remove external counters')
+                    continue
                 require(spec[key]==prev[key], f'{run} changed {key}')
         else:
             require(flag in r['restoredFrom'], f'{run} wrong print source')
