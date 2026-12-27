@@ -149,3 +149,5 @@
 - NIP-0147 Winter regression (implemented) Keep RGBA and wait through a full region load
 - NIP-0148 Moraine Test (implemented) Qualify c765d49 with the same archive and new unseen seeds
 - NIP-0149 Requalification (implemented) Retire Moraine after films and verify separate crests and wet shoulder
+- NIP-0150 Talus Test (implemented) Use two distinct crests, damp fines, local support and Phase 4.1 replay hint
+- NIP-0151 Controlled retest (implemented) Keep residual edge and listening findings visible in the handoff

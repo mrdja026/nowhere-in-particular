@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_1_corrective_trial",
+  "status": "phase_4_1_talus_endurance",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,9 +12,9 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Moraine c765d49 superseded by missing non-foam crests (pool08, 80 foam and zero glints at frame 239). Early 15 safety runs passed. 140 stock files matched. First lodge walk first mud matched, harsh boundary. Water, wet lip, grit and console replay fix Shingle e0584a4c. No earlier builds changed.",
-  "next": "76807 Moraine retiring via temporary ride.ps1 guard after synth08 and 6392 encode. 12255 waits for synth08 then tests Shingle surf bank bankB shore. All three old postprocessing waits stopped by exact command and collected. Remove temporary guard after 76807. Build clean Talus -Tests, new Fell-Rev2-x64 and RidgeCopy. Shift matrix to load('full9') and new references. No primary measurements started. Continue through standalone, extraction, protection, final reviews, hook audit and PHASE_4_1.md. No push.",
-  "utc": "2026-12-27T14:00:58.424848+00:00",
+  "progress": "Talus clean 5f6825247c848842d72834d8aafc31bf05fce013 e0584a4c6ed0d133a2615a6d816d72be45a0387c77be51cf8dd898b328b791ba. 36 Edit and 14 Play passed. Fell-Rev2-x64.zip 467e8363f7830b61353d48d4464b714541e60c36be203fa03d5ee50a36500bef, RidgeCopy all 160 verified. licences09 140 stock sources confirmed. Shingle surf restored 27-33 secondary crests every sampled frame. Supersedes Moraine pool08 (zero). Previous sessions collected. All first 38 Talus runs thru trip09 passed, first 8 films encoded. Verified crest fix 27-33 incl 240 enabled frames. Reviewer noted hard ford edge, mud highlights, 9/11 shuffle. Holdouts not yet evaluated.",
+  "next": "9579 load('test9') now through fresh qualification 77 launches in tools/phase41/series.json via qualify.ps1, then plainSource and plainCopy, faults.ps1 09 and delivery.py seal09. 85977 collected. Eight films and gain09 ready, 62751 load('anscript9') waits double09/process.log then load('score9') and films returnA9 returnB9 then after reDouble load('analyse9'). Avoid heavy work native711 to double09. New names load('full9'). Followup optics audition axleqa re Talus and RidgeCopy. Remaining docs, Fell.html 10 pairs 52 plates 17 clips, cues already updated, run check_fell.py after movies. screening.py stereo09. protect.py finish, live hooks, ledger, PHASE_4_1.md, link audit and final local commit, stop. No promotion or push.",
+  "utc": "2026-12-27T14:28:15.138479+00:00",
   "live_hooks": "4 trusted and enabled. 13 tests and 3 QA. At 13:49:29 PostCompact #7, recovery2 14 verified manifests and 26 receipts. Reconciled stale task entries.",
   "promotion_scope": {
     "channel": "Latest",

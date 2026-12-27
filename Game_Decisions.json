@@ -4236,6 +4236,67 @@
         "audition"
       ],
       "utc": "2026-12-27T14:00:58.424848+00:00"
+    },
+    {
+      "id": "NIP-0150",
+      "topic": "Talus Test",
+      "decision": "Use two distinct crests, damp fines, local support and Phase 4.1 replay hint",
+      "rationale": "Shingle restored glass ripples under the intact water criterion and retained all 666 sampled shoulder supports. Same fingerprint as clean Talus.",
+      "alternatives": [
+        "Keep old player",
+        "Rebuild and restart full evaluation"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "evidence/phase41/surf/tide.csv",
+        "evidence/phase41/repairEdge.jpg",
+        "evidence/phase41/Fell-Rev2-x64/archive.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T14:08:58.150504+00:00"
+    },
+    {
+      "id": "NIP-0151",
+      "topic": "Controlled retest",
+      "decision": "Keep residual edge and listening findings visible in the handoff",
+      "rationale": "Deck restoration, glass crest count, winter returns and first 38 runs pass. Human acceptance and performance unresolved.",
+      "alternatives": [
+        "Generalize from functionality",
+        "Report separately"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Reports/Phase41/Verification.md",
+        "Reports/Phase41/Listening.md",
+        "Reports/Phase41/Visual.md"
+      ],
+      "reviewed_by": [
+        "optics",
+        "audition"
+      ],
+      "utc": "2026-12-27T14:28:15.138479+00:00"
     }
   ]
 }
