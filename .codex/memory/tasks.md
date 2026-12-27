@@ -9,7 +9,4 @@
 - P07 verified_test_only
 
 ## Phase 1
-
-- Baseline committed locally at df54212. Game work paused.
-- Parent hooks installed. 11 synthetic tests passed.
-- Review the four parent hook commands in Desktop. Verify live events separately. Keep the Phase 1 goal paused until the owner resumes it.
+- resumed / Phase 1 resumed by owner. Cockpit, hands and island assigned to cabin1, hands1 and forest1. Lead owns integration and verification. Next — Build the test-only player, interactive vehicle and photo loop. Inspect real specialist hook output.

@@ -12,7 +12,10 @@
     "world": "/root/world geography, roads, streaming",
     "qa": "/root/qa independent Unity test author",
     "visual": "/root/visual independent art reviewer",
-    "audio_review": "/root/audio_review independent listening and PCM analysis"
+    "audio_review": "/root/audio_review independent listening and PCM analysis",
+    "cabin1": "/root/cabin1",
+    "hands1": "/root/hands1",
+    "forest1": "/root/forest1"
   },
   "decisions": [
     {
@@ -717,6 +720,55 @@
         "docs/CONTEXT_HOOKS.md"
       ],
       "utc": "2026-12-27T05:50:22.689313+00:00"
+    },
+    {
+      "id": "NIP-0030",
+      "topic": "Phase 1 resume",
+      "decision": "Resume the forest slice and maintain local milestones",
+      "rationale": "The owner explicitly approved hooks and requested resumption",
+      "alternatives": [
+        "Remain paused"
+      ],
+      "scope": "owner",
+      "status": "accepted",
+      "proposed_by": [
+        "owner"
+      ],
+      "decided_by": [
+        "owner"
+      ],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Owner message approving hooks and resuming Phase 1"
+      ],
+      "utc": "2026-12-27T05:52:00.546215+00:00"
+    },
+    {
+      "id": "NIP-0031",
+      "topic": "Slice ownership",
+      "decision": "Partition cab, arms, landscape and driving adapters by file",
+      "rationale": "Avoid editor and shared scene conflicts",
+      "alternatives": [
+        "Serial development",
+        "shared scene writes"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Phase1/Protocol.md"
+      ],
+      "utc": "2026-12-27T05:52:00.546215+00:00"
     }
   ]
 }

@@ -1,0 +1,7 @@
+# Silver Inlet • Phase 1 test protocol
+
+The owner resumed Phase 1 after approving hooks. Scope follows docs/ROADMAP.md and docs/GAME_DESIGN.md. The previous forest plan is a design proposal. Ship a playable single mountainous island, drive, weather, walking and photography. Preserve the driving solver, prioritise detailed scenery, a usable dashboard, gloved hands and adjustable driver sightlines. No Phase 2, production decision or promotion.
+
+The lead owns the wheel physics adapter, vehicle body, seat, action timing, audio, camera, UI, build, tests, review and ledger. /root/cabin1 owns IslandCab and Cab resources. /root/hands1 owns IslandHands and Glove resources. /root/forest1 owns World and IslandLand code and Grove resources. Only the lead runs Unity. Work under Test, Builds/Test/Phase1 and evidence/phase1. Builds/Test/Nowhere.exe stays available as the Phase 0 baseline. The build contains one new scene with its own product identifier. The existing editor launcher list stays intact.
+
+Capture the same seed in the editor and standalone. Exercise both seat limits, each projected target and the time of physical contact. Compare native and reduced internal resolution on the same route, preserve raw frame data and separate capture overhead. No frame generation. Use real player captures for external review and keep failed evidence when iterating. Trust is owner controlled. The hook status command counts saved observations, not startup pointers.

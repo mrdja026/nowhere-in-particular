@@ -28,3 +28,5 @@
 - NIP-0027 Isolated handoff (implemented) Verify extracted archive and replay on desktop
 - NIP-0028 Phase 1 scope authorized, goal then paused by owner.
 - NIP-0029 Parent project observers installed. Personal trust and live validation pending.
+- NIP-0030 Phase 1 resume (accepted) Resume the forest slice and maintain local milestones
+- NIP-0031 Slice ownership (implemented) Partition cab, arms, landscape and driving adapters by file

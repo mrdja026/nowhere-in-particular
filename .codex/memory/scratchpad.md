@@ -1,7 +1,9 @@
-# Phase 1 paused by owner
+# Phase 1 / resumed
 
-Phase 0 preserved at df54212. Phase 1 authorized then paused by owner. Specialists stopped before gameplay changes. Parent hooks installed, 11 synthetic tests passed including all four commands via PowerShell. No live checkpoint verified.
+Phase 1 resumed by owner. Cockpit, hands and island assigned to cabin1, hands1 and forest1. Lead owns integration and verification.
 
-Review the four parent hook commands in Desktop. Verify live events separately. Keep the Phase 1 goal paused until the owner resumes it.
+Next — Build the test-only player, interactive vehicle and photo loop. Inspect real specialist hook output.
 
-Read NIP-0028 and NIP-0029, Reports/ForestPlan.md, PHASE_0.md and docs/CONTEXT_HOOKS.md. Keep driving intact. Prioritize visuals, cockpit, hands, controls and adjustable POV. Local milestone commits only. No production approval, promotion, Phase 2 or automatic restart.
+Hooks — All four parent trust entries present. Eleven synthetic tests passed. Live events pending, manual continuity active.
+
+Read Reports/Phase1, Game_Decisions.json, docs/ROADMAP.md. Preserve df54212 driving, local commits only. Isolate in Test and Builds/Test/Phase1. No production approval, promotion, automatic restart or Phase 2.
