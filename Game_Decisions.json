@@ -18,7 +18,10 @@
     "forest1": "/root/forest1",
     "look1": "/root/look1",
     "qa1": "/root/qa1",
-    "audio1": "/root/audio1"
+    "audio1": "/root/audio1",
+    "hook_baseline": "/root/hook_baseline 01a2b627-22cf-74e2-8133-c1f9ae327077",
+    "hook_live": "/root/hook_live 01a2b628-08f4-7e20-a25b-dd5ff293bb88",
+    "hook_clean": "/root/hook_clean 01a2b629-a242-70a1-803c-7da8684013ff"
   },
   "decisions": [
     {
@@ -1118,6 +1121,44 @@
         "PHASE_1.md"
       ],
       "utc": "2026-12-27T06:17:37.410462+00:00"
+    },
+    {
+      "id": "NIP-0045",
+      "topic": "Desktop hook delivery",
+      "decision": "Compare directory identity and distinguish fresh trust checks from optional per-thread startup receipts.",
+      "rationale": "The original handler rejected extended Windows paths. A fresh runtime delivered all four events while the active conversation recorded none.",
+      "alternatives": [
+        "Keep string comparison",
+        "Reinstall trusted commands",
+        "Create a new project"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/HookRepair.md",
+        "tools/nip_context_hook.py",
+        "tests/test_context_hooks.py",
+        "tools/phase1/verify_hooks.py"
+      ],
+      "utc": "2026-12-27T06:29:55.448858+00:00",
+      "reviewed_by": [
+        "hook_baseline",
+        "hook_live"
+      ],
+      "delivery_checks": [
+        "hook_live",
+        "hook_clean"
+      ]
     }
   ]
 }

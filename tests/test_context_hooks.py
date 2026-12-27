@@ -18,7 +18,7 @@ class Hooks(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory(prefix="nip hooks ")
         self.root = Path(self.tmp.name) / "project with spaces"
         self.root.mkdir()
-        for name in ("tools/nip_context_hook.py", "tools/install_context_hooks.py",
+        for name in ("tools/nip_context_hook.py", "tools/install_context_hooks.py", "tools/phase1/verify_hooks.py",
                      ".codex/memory", "Game_Decisions.json"):
             source = PACKAGE / name
             (self.root / name).parent.mkdir(parents=True, exist_ok=True)
@@ -87,6 +87,11 @@ class Hooks(unittest.TestCase):
             row, = status["sessions"]
             self.assertEqual(row["current"], tid == "session-1")
             self.assertEqual(row["starts"], 1)
+            check = subprocess.run(
+                [sys.executable, "-I", "-B", str(self.root / "tools/phase1/verify_hooks.py"), "--startup-check"],
+                env={**os.environ, "CODEX_THREAD_ID": tid}, capture_output=True)
+            self.assertEqual(check.returncode, 0 if tid == "session-1" else 1)
+            self.assertEqual(json.loads(check.stdout)["latest_start"], fields if tid == "session-1" else None)
         (self.session / "starts").rename(self.session / "old")
         (self.session / "starts").touch()
         result = self.call("SessionStart", source="startup")

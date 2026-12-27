@@ -24,7 +24,21 @@ The first command merges four definitions into the parent's local `.codex/hooks.
 
 Only events whose working directory resolves to the exact parent are accepted by that registration. It ignores sibling projects and events in the repository itself. The original registration still handles repository sessions. Both use the same curated files and checkpoint store under this Git checkout. There is no second ledger. Nothing is registered globally.
 
-A session start returns a recovery pointer without writing a checkpoint. The status command counts saved compaction and subagent records only. An empty session list alone cannot confirm whether a startup hook ran. The parent tests exercise all four commands using temporary data and never count as live evidence.
+A session start returns a recovery pointer without writing a checkpoint. The parent tests use temporary data and never count as live evidence. On Windows, both normal paths and extended drive paths must identify the same directory on disk. The parent and repository registrations still have distinct scopes.
+
+### Check this Desktop conversation
+
+Run these from the nested repository in the intended conversation.
+
+    python -I -B tools/phase1/verify_hooks.py
+    python -I -B tools/nip_context_hook.py --status
+    python -I -B tools/phase1/verify_hooks.py --startup-check
+
+The first command checks fresh discovery and trust with the bundled runtime when available. It cannot inspect the live thread's loaded configuration. The second shows which session folder matches the current `CODEX_THREAD_ID`. The last reads only that folder and exits 1 if no startup receipt was recorded. Compare the UTC timestamp and source against the actual restart or resume. Old receipts, synthetic events and another session's successful tests cannot establish current delivery.
+
+For optional diagnostics, create the empty local file `.codex/checkpoints/observe-starts` before resuming. Remove the flag to disable future receipts. Each accepted SessionStart then records only UTC time, source, registration and extended-path use under the hashed session folder in `starts/`. No conversation content is included. A receipt records that the handler ran. Check for the recovery pointer separately. A receipt write failure still returns the pointer.
+
+If a thread predates installation and has no live events despite trusted discovery, fully quit Desktop and reopen the same project and conversation. Send a verification request. Check for a new receipt and a matching real agent completion. Keep manual persistence until confirmed. Do not alter trust or start the next phase as part of recovery.
 
 ## What runs
 

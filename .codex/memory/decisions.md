@@ -43,3 +43,4 @@
 - NIP-0042 ADR-104 Photo lifetime (proposed) Write prints and metadata outside the disposable journey
 - NIP-0043 ADR-105 Quality (proposed) Default to cinematic native for this test hardware
 - NIP-0044 Isolated field handoff (implemented) Verify the archive and keep distribution local
+- NIP-0045 Desktop hook delivery (implemented) Compare directory identity and distinguish fresh trust checks from optional per-thread startup receipts.
