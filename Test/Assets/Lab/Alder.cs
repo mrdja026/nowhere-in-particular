@@ -103,7 +103,7 @@ public partial class Lab {
             Verify(TryStepOut(),"grade exit");ignition=false;
             Vector3 dir=r.Forward(baseS);dir.y=0;dir.Normalize();
             float heading=Quaternion.LookRotation(dir).eulerAngles.y;
-            int first=motorSound.StepCount;
+            int slopeStart=motorSound.StepCount;
             float lo=player.y,hi=lo;
             pitch=77;
             yield return RecordLive(22,t=>{
@@ -112,7 +112,7 @@ public partial class Lab {
                 if(mps!=0)WalkStep(dir*mps*Time.deltaTime);
                 hi=Max(hi,player.y);lo=Min(lo,player.y);
             });
-            Verify(hi-lo>.1f&&motorSound.StepCount>first+14&&motorSound.StepsHealthy(first),"grade, reverse and pivot "+(hi-lo)+" m elevation change");
+            Verify(hi-lo>.1f&&motorSound.StepCount>slopeStart+14&&motorSound.StepsHealthy(slopeStart),"grade, reverse and pivot "+(hi-lo)+" m elevation change");
             yield break;
         }
         if(trial=="wear"){
