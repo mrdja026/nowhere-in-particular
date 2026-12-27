@@ -18,7 +18,7 @@ Use PowerShell at the [nested Git root](../../). Unity 6000.3.20f1, HDRP 17.3.0 
 | `inside`, `mode walk`, `mode drive`, `camera -4 13 -707 10 0 60`, `capture` | Inspect the interior, step out, return to driving or take a developer still from a world-space viewpoint |
 | `preset cinematic native`, `preset performance upscaled`, `run cross` | Choose display settings or start a scripted drive. Benchmark scripts impose cinematic quality and their specified scale. |
 
-Passing developer arguments starts a diagnostic run independent of ordinary play. The script passes a new output directory and print directory. In interactive play F8 and the developer photo commands target FieldNotes or the current diagnostic output. The ordinary camera saves under **%USERPROFILE%\AppData\LocalLow\NIPLab\NowherePhaseTwoTest\Soundings\Prints**. F1 runs create a Diagnostics folder. The current journey is disposable. Keep personal prints outside the evidence tree.
+Passing developer arguments starts a diagnostic run independent of ordinary play. The script passes a new output directory and print directory. Use the optional `-NoCounters` switch for a diagnostic repeat without the background WDDM sampling job. Frame, GPU timing and tile logs remain enabled. In interactive play F8 and the developer photo commands target FieldNotes or the current diagnostic output. The ordinary camera saves under **%USERPROFILE%\AppData\LocalLow\NIPLab\NowherePhaseTwoTest\Soundings\Prints**. F1 runs create a Diagnostics folder. The current journey is disposable. Keep personal prints outside the evidence tree.
 
 ## Reproduce a journey
 

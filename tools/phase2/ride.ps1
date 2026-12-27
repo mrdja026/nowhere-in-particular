@@ -3,7 +3,7 @@ param([Parameter(Mandatory)][ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Build,
  [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Trial='survey',
  [int]$Width=2560,[int]$Height=1440,[int]$Seed=711,
  [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$PrintSource,
- [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Replay,[switch]$Scaled,[switch]$Sync,[switch]$Dry)
+ [ValidatePattern('^[A-Za-z0-9_-]+$')][string]$Replay,[switch]$Scaled,[switch]$Sync,[switch]$Dry,[switch]$NoCounters)
 $ErrorActionPreference='Stop'
 $root=Split-Path (Split-Path $PSScriptRoot)
 $bin=Join-Path $root "Builds/Test/Phase2/$Build"
@@ -13,6 +13,7 @@ if(Test-Path $dir){throw 'Use a new run name'}
 if($Replay){
  $spec=Get-Content "$root/evidence/phase2/$Replay/scenario.json" -Raw | ConvertFrom-Json
  $Trial=$spec.trial; $Seed=$spec.seed; $Width=$spec.width; $Height=$spec.height
+ if(!$PSBoundParameters.ContainsKey("NoCounters") -and $spec.noCounters){$NoCounters=$true}
  if(!$PrintSource -and $spec.printSource){$PrintSource=$spec.printSource}
  $Scaled=$spec.scaled; $Sync=$spec.sync; $Dry=$spec.dry
 }
@@ -26,9 +27,9 @@ if($PrintSource){
  if($Trial -ne 'restart'){throw 'Restart only'}
  Copy-Item -LiteralPath "$root/evidence/phase2/$PrintSource/prints" -Destination $prints -Recurse
 }
-@{seed=$Seed;printSource=$PrintSource;replay=$Replay;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
+@{seed=$Seed;noCounters=[bool]$NoCounters;printSource=$PrintSource;replay=$Replay;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
 $sample=$null
-if($Trial -in 'upload','cross','loop','reverse','passes','backroads'){
+if(!$NoCounters -and $Trial -in 'upload','cross','loop','reverse','passes','backroads'){
  $sample=Start-Job -FilePath "$PSScriptRoot/memory.ps1" -ArgumentList $dir,$exe
 }
 $watch=[Diagnostics.Stopwatch]::StartNew()
