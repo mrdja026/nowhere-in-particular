@@ -81,7 +81,7 @@ public partial class Lab {
    var l=beams[i]=t.gameObject.AddComponent<Light>();l.type=LightType.Spot;t.gameObject.AddComponent<HDAdditionalLightData>();
    l.range=66;l.spotAngle=56;l.color=new Color(1,.84f,.58f);l.intensity=260000;l.enabled=false;
   }
-  BuildIslandCab();BuildIslandHands();BuildGlass();
+  BuildIslandCab();BuildIslandHands();BuildGlass();if(IsAtlas)return;
   var graphite=Paint("Powdercoat",new Color(.147f,.159f,.168f),.27f,.42f);
   var nickel=Paint("Hub alloy",new Color(.716f,.661f,.528f),.68f,.71f);
   var rust=Paint("Oxide cap",new Color(.674f,.287f,.079f),.32f,.48f);

@@ -49,7 +49,8 @@
     "coach": "/root/coach",
     "lens": "/root/lens",
     "ears": "/root/ears",
-    "qa4": "/root/qa"
+    "qa4": "/root/qa",
+    "hart": "/root/hart"
   },
   "decisions": [
     {
@@ -3138,6 +3139,151 @@
         "ears"
       ],
       "utc": "2026-12-27T11:29:28.810484+00:00"
+    },
+    {
+      "id": "NIP-0113",
+      "topic": "Rollout",
+      "decision": "Carry aggregate and verge materials to ordinary roads, keep a pilot-only switch",
+      "rationale": "Independent timed walk and drive reviews",
+      "alternatives": [
+        "Pilot",
+        "Regional"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4",
+        "cutbank"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4",
+        "cutbank"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/VisualReview.md",
+        "evidence/phase4/ramblefilm04/sync.json"
+      ],
+      "reviewed_by": [
+        "lens"
+      ],
+      "utc": "2026-12-27T11:36:37.874107+00:00"
+    },
+    {
+      "id": "NIP-0114",
+      "topic": "Deck correction",
+      "decision": "Keep existing 75 mm test and reduce loose crossfall to 2.9 percent",
+      "rationale": "Glen failed left wheel envelope",
+      "alternatives": [
+        "Accept higher drop",
+        "Reduce roll"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/Glen/PlayMode.xml",
+        "Test/Assets/Lab/RoadFinish.cs"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:36:37.874107+00:00"
+    },
+    {
+      "id": "NIP-0115",
+      "topic": "Vehicle",
+      "decision": "Use revised fittings and tool grips",
+      "rationale": "Reach and silhouette observations",
+      "alternatives": [
+        "Scenic shells",
+        "Attached running gear"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "coach",
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "coach",
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Coach.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:36:37.874107+00:00"
+    },
+    {
+      "id": "NIP-0116",
+      "topic": "Fauna",
+      "decision": "Use articulated toes and ground checks",
+      "rationale": "Align with forest floor",
+      "alternatives": [
+        "Original forms",
+        "Extended rig"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "hart"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "hart"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Fauna.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:36:37.874107+00:00"
+    },
+    {
+      "id": "NIP-0117",
+      "topic": "QA",
+      "decision": "Add regressions and trace present waits, allocator and tap",
+      "rationale": "Separate real timing from capture",
+      "alternatives": [
+        "Historical logs",
+        "Extended telemetry"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "qa4",
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "qa4",
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/QA.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:36:37.874107+00:00"
     }
   ]
 }

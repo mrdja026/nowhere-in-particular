@@ -14,11 +14,15 @@ public partial class Lab
     readonly List<string> devLogs=new List<string>();
     ProfilerRecorder devAlloc;
     int devRendered=-1,devHead,devCaptured,devCapturing,devRejected;
-    double devCPU,devGPU,devRenderCPU;
+    double devCPU,devGPU,devRenderCPU,devMain,devPresent;
+    ulong devFrameStart;
     void DevTiming()
     {
         FrameTimingManager.CaptureFrameTimings();
         bool valid=FrameTimingManager.GetLatestTimings(1,timingDev)>0;
+        devMain=valid?timingDev[0].cpuMainThreadFrameTime:-1;
+        devPresent=valid?timingDev[0].cpuMainThreadPresentWaitTime:-1;
+        devFrameStart=valid?timingDev[0].frameStartTimestamp:0;
         devCPU=valid && timingDev[0].cpuFrameTime>0 ? timingDev[0].cpuFrameTime : -1;
         devGPU=valid && timingDev[0].gpuFrameTime>0 ? timingDev[0].gpuFrameTime : -1;
         devRenderCPU=valid && timingDev[0].cpuRenderThreadFrameTime>0?timingDev[0].cpuRenderThreadFrameTime:-1;

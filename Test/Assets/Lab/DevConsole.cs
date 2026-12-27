@@ -178,7 +178,7 @@ public partial class Lab
         Add("inside","","",a=>{ SetMode("walk");player=IsAtlas?atlas.marks[0].position+Vector3.up*1.65f:FindSite("cabin")+new Vector3(14,1.65f,0); });
         Add("photo","","",a=>{if(IsAtlas)DevCapture("photo");else Photo();});
         Add("capture","","",a=>DevCapture());
-        if(IsAtlas)Add("run","suite:alder|listenbank|squall|ramble|stride|contact|passage|survey4|repair|film|listen|body|depth|wild|sky|glass|ab|soak|cross|loop|reverse|passes|backroads|views|field|brake|fault|park|survey|upload","cross",a=>StartRegionTest(a[1]));
+        if(IsAtlas)Add("run","suite:alder|wear|listenbank|squall|ramble|stride|contact|passage|survey4|repair|film|listen|body|depth|wild|sky|glass|ab|soak|cross|loop|repeat|reverse|passes|backroads|views|field|brake|fault|park|survey|upload","cross",a=>StartRegionTest(a[1]));
         else Add("run","suite:smoke|road|bench|looks|video|suite|experiments","smoke",a=>DevStart(a[1],null,false));
         File.WriteAllText(Path.Combine(output,"catalogue.json"),JsonUtility.ToJson(catalogue,true));
     }

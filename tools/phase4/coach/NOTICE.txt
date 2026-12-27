@@ -1,0 +1,13 @@
+Vehicle and clothing materials
+
+Brown Leather and Denim Fabric by Rob Tuytel, via Poly Haven.
+https://polyhaven.com/a/brown_leather
+https://polyhaven.com/a/denim_fabric
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+https://polyhaven.com/license
+
+The Test player uses adapted greyscale reflectance and tangent-space
+normal maps. The denim is sampled between seams and made tileable.
+The vehicle, tools and clothing geometry are original to this project.

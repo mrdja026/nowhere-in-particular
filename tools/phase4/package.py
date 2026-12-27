@@ -21,7 +21,7 @@ copy = BIN / args.extraction
 for f in (out, proof, source, copy):
     if f.is_symlink() or f.resolve().parent != f.parent.resolve():
         raise RuntimeError(f"Unexpected path {f}")
-for f in (out, proof, copy, source / "START.txt"):
+for f in (out, proof, copy, source / "NOTICES.txt", source / "START.txt"):
     if f.exists():
         raise FileExistsError(f)
 inventory = payload(source)
@@ -29,6 +29,15 @@ proof.mkdir()
 with (source / "START.txt").open("xb") as f:
     f.write(Path(__file__).with_name("START.txt").read_bytes())
 inventory["START.txt"] = sha(source / "START.txt")
+notes = ["Nowhere in Particular / Phase 4 Test / Third-party content",
+         "CC0 1.0 dedication https://creativecommons.org/publicdomain/zero/1.0/",
+         "Rocky Terrain by Amal Kumar, Poly Haven, CC0 1.0 https://polyhaven.com/a/rocky_terrain"]
+here=Path(__file__).parent
+for p in [here/"Timber.txt", *(here/k/"NOTICE.txt" for k in ("cutbank","silva","coach","foley","field"))]:
+    notes.append(p.read_text(encoding="utf-8-sig").strip())
+with (source / "NOTICES.txt").open("x", encoding="utf8") as f:
+    f.write("\n\n".join(notes)+"\n")
+inventory["NOTICES.txt"]=sha(source/"NOTICES.txt")
 with ZipFile(out, "x", compression=ZIP_DEFLATED, compresslevel=5) as z:
     for name in sorted(inventory):
         z.write(source / name, name)

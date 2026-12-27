@@ -102,7 +102,7 @@ public partial class Lab {
         atelierSun.intensity=Lerp(305,Lerp(2570,4740,high),day)*Lerp(1,.136f,cover);
         keyData.shadowDimmer=Lerp(1,.48f,cover);
         keyData.angularDiameter=Lerp(.63f,3.6f,cover);
-        atelierExposure.fixedExposure.Override(9.31f-artExposure-(1-day)*2.33f-cover*.98f-.61f*(1-high)*day);
+        atelierExposure.fixedExposure.Override(9.31f-artExposure-(1-day)*2.89f-cover*1.27f-.61f*(1-high)*day);
         atelierGrade.contrast.Override(2);
         atelierGrade.saturation.Override(-7);
         atelierVignette.intensity.Override(.115f);

@@ -23,7 +23,7 @@ public partial class Lab
     Texture2D iceMap;
     Material iceFinish;
     Renderer icePane;
-    float prevCrank, iceClock, beadTime, shedClock, shedPower, coatAge;
+    float heater, prevCrank, iceClock, beadTime, shedClock, shedPower, coatAge;
     bool iceDirty;
 
     public void SetCoat(float mud, float snow, float frost)
@@ -38,6 +38,7 @@ public partial class Lab
         System.Array.Fill(paneSnow, CoatSnow);
         System.Array.Fill(paneFrost, CoatFrost);
         GlassCover = Clamp01(CoatSnow*.52f + CoatFrost*.37f + rain*.28f);
+        heater=0;
         prevCrank = bladeSweep;
         coatAge = age;
         iceClock = beadTime = shedClock = shedPower = 0;
@@ -151,14 +152,17 @@ public partial class Lab
         if (bladeSweep<prevCrank) lo = 0;
         bool moving = prevCrank!=bladeSweep;
         prevCrank = bladeSweep;
+        // Real elapsed crank time, even when a study fixes the weather clock.
+        heater=MoveTowards(heater,ignition&&wipers?1:0,Time.deltaTime*(wipers?.69f:.087f));
         float freeze = cold*(.007f+.021f*flakes);
         float melt = .061f*warm + .18f*rain + (ignition ? .011f : 0);
         float glassSnow = 0, glassRain = 0, glassIce = 0, mean = 0;
         int stride=GlassFine ? 1 : Sectors;
         for (int i=0; i<=Sectors; i+=stride)
         {
-            float thaw = Min(paneSnow[i],dt*melt);
-            float deice = Min(paneFrost[i],dt*melt*.51f);
+            float heat=Time.deltaTime*heater;
+            float thaw = Min(paneSnow[i],dt*melt+heat*.39f);
+            float deice = Min(paneFrost[i],dt*melt*.51f+heat*.22f);
             float f = Clamp01(paneFrost[i]-deice+dt*freeze);
             float s = Clamp01(paneSnow[i]-thaw+dt*(flakes*(.064f+.024f*rush)-.045f*rush));
             float r = Clamp01(paneRain[i]+thaw+deice+dt*(rain*(.59f+.34f*rush)-dry*2.7f-cold*.18f));

@@ -84,12 +84,39 @@ public partial class Lab
         }
         if(up<.923f||p.y<.48f||s.distance<6.5f||s.pad<13||s.distance<18&&s.road>=0&&atlas.roads[s.road].Tunnel(s.station))return false;
         if(!staged&&(kind==0?s.forest<.39f||s.moisture<.32f:s.alpine+s.snow<.47f))return false;
-        return !Physics.CheckSphere(p+Vector3.up*.67f,.49f,trackMask,QueryTriggerInteraction.Ignore);
+        return !WildObstacle(t,p,kind)&&!Physics.CheckSphere(p+Vector3.up*.67f,.49f,trackMask,QueryTriggerInteraction.Ignore);
+    }
+    // The streamed stands extend far beyond the 23 m collider band. Query
+    // their immutable placement transforms directly, including fallen logs.
+    bool WildObstacle(Tile tile,Vector3 p,int kind){
+        var delta=p-atlas.pool;
+        float along=Vector3.Dot(delta,atlas.drain);
+        if(along>-57&&along<0&&Abs(delta.x*atlas.drain.z-delta.z*atlas.drain.x)<8)return true;
+        if(tile.growth==null)return false;
+        float margin=kind==0?.36f:.19f;
+        for(int i=0;i<=(int)Species.Ochre;i++){
+            var stand=tile.growth[i];
+            if(stand==null||i==(int)Species.Agave)continue;
+            bool log=i==(int)Species.Deadfall,rock=i==(int)Species.Stone||i==(int)Species.Ochre;
+            for(int k=0;k<stand.Length;k++){
+                ref readonly var m=ref stand[k];
+                float dx=p.x-m.m03,dz=p.z-m.m23;
+                if(Abs(dx)>8||Abs(dz)>8)continue;
+                float size2=m.m00*m.m00+m.m20*m.m20;
+                if(log){
+                    float u=Clamp((dx*m.m00+dz*m.m20)/Max(.01f,size2),-1.6f,1.6f);
+                    dx-=u*m.m00;dz-=u*m.m20;
+                }
+                float radius=margin+(log?.14f:(rock?.65f:.24f)*Sqrt(size2));
+                if(dx*dx+dz*dz<radius*radius)return true;
+            }
+        }
+        return false;
     }
     Animal PlaceAnimal(int kind,Vector3 p,int key,uint state,float angle){
         foreach(var a in fauna)if(!a.live&&kind==a.kind){
             a.state=state;a.at=a.home=p;a.key=key;a.live=true;
-            a.run=a.pace=a.eat=a.turn=a.elapsed=a.watch=a.flinch=0;
+            a.run=a.pace=a.eat=a.turn=a.elapsed=a.watch=a.flinch=a.detour=0;
             a.yaw=a.bearing=angle;a.stride=a.Roll()*6.28f;a.age=a.Roll()*8;
             a.sound=2+a.Roll()*10;a.wait=1+a.Roll()*5;a.grazing=kind!=2&&a.Roll()<.7f;
             a.scale=.93f+a.Roll()*.14f;
@@ -170,7 +197,9 @@ public partial class Lab
         bool cautious=distance<startle+4&&!fleeing;
         float goal=gull?(fleeing?10:5.6f+wind*.08f):fleeing?(roe?8.4f:7.9f):
                    a.grazing||cautious?0:roe?.64f:.93f;
+        a.detour=Max(0,a.detour-dt);
         a.turn=DeltaAngle(a.yaw,a.bearing);
+        if(!gull&&a.detour>0&&Abs(a.turn)>32)goal=0;
         a.yaw=MoveTowardsAngle(a.yaw,a.bearing,dt*(gull?38:fleeing?410:79));
         a.pace=MoveTowards(a.pace,goal,dt*(fleeing?16:7));
         if(gull){
@@ -193,13 +222,20 @@ public partial class Lab
             }
             if(!blocked){
                 var s=atlas.Nearest(q.x,q.z,false);
-                blocked=s.distance<6||Physics.CheckSphere(q+Vector3.up*.62f,.43f,trackMask,QueryTriggerInteraction.Ignore);
+                blocked=s.distance<6||WildObstacle(tile,q,a.kind)||
+                    Physics.CheckSphere(q+Vector3.up*.62f,.43f,trackMask,QueryTriggerInteraction.Ignore);
             }
             if(blocked){
-                a.bearing=a.yaw+119;a.wait=.9f;a.pace=0;a.yaw+=Min(19,dt*480);
+                // Prefer the open side. Hold the heading while turning rather
+                // than restarting the avoidance turn on every blocked tick.
+                var right=Vector3.Cross(Vector3.up,a.Forward);
+                var probe=a.at+right*1.12f+a.Forward*.28f;
+                bool clear=nearTiles.TryGetValue(TileKey(probe),out var next)&&
+                    !WildObstacle(next,probe,a.kind)&&atlas.Nearest(probe.x,probe.z,false).distance>6;
+                a.bearing=a.yaw+(clear?87:-107);a.wait=a.detour=fleeing?.43f:1.54f;a.pace=0;
             }else a.at=q;
         }
-        a.stride+=dt*(gull?16:roe?Min(17,a.pace*7.2f):Min(23,a.pace*11));
+        a.stride+=dt*(gull?16:roe?Min(17,a.pace*8.1f/a.scale):Min(23,a.pace*14/a.scale));
         a.Pose(this,dt);
     }
 

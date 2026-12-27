@@ -77,7 +77,8 @@ Shader "Skylight/Runoff" {
            float g=.45*a.r+.33*b.b+.22*b.r;
            float split=sin(route.x*1.64+.42*h)+.72*sin(route.x*4.02-.19*h+1.5*a.g);
            float opacity=smoothstep(.21,.74,g+.1*a.g+.14*split);
-           float foam=lerp(.26,1.08,smoothstep(.21,.82,g+.064*split));
+           opacity*=.71+.26*sin(route.x*1.12-h*.16+.7)+.12*a.b;
+           float foam=lerp(.16,.96,smoothstep(.21,.82,g+.064*split));
            if(_Channel>2.5){opacity*=smoothstep(.35,.73,b.g);foam*=1.34;}
            return float4(lerp(lighting*float3(.79,.92,.98)*foam,haze,fog),opacity);
        }
@@ -109,7 +110,7 @@ Shader "Skylight/Runoff" {
        float eddy=stream?.31:breakers;
        float foam=smoothstep(.51,.87,(a.g+b.r+c.b)*.33+.26*eddy)*saturate(eddy);
        colour=lerp(colour,lighting*.83,foam);
-       return float4(lerp(colour,haze,fog),smoothstep(0,.056,depth));
+       return float4(lerp(colour,haze,fog),smoothstep(0,.39,depth*max(view.y,.26)));
    }
    ENDHLSL
   }

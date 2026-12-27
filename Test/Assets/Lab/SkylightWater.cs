@@ -86,6 +86,26 @@ public partial class Lab {
                 if(rubble.y<2)Block(rubble,h,h*1.45f);
             }
         }
+        // Stack short overlapping slabs into the contour. Use actual triangle
+        // height at each slab, excluding the walking bank and the plunge.
+        for(int i=0;i<56;i++){
+            float a=(i+.3f*Pick()-28)*.067f;
+            if(Abs(a)<.26f)continue;
+            var dir=atlas.drain*Cos(a)+side*Sin(a);
+            float r=39+Pick()*3, top=-2;
+            float pitch=3+Pick()*4;
+            for(int j=0;j<12;j++){
+                float size=pitch*(.72f+Pick()*.46f);
+                while(r<68&&Ground(atlas.pool+dir*r)<top+.55f*size)r+=.8f;
+                if(r>=68)break;
+                var seat=atlas.pool+dir*(r+.25f*size);
+                if(Ground(seat)<top)break;
+                seat.y=top-.24f*size;
+                Block(seat,size,1.05f*size);
+                top+=size*(.39f+.31f*Pick());
+                if(top>40)break;
+            }
+        }
         foreach(float x in new[]{-7.3f,-4.8f,3.3f,6.8f}){
             var p=atlas.lip+side*x;
             p.y=Ground(p)-.7f;

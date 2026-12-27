@@ -187,22 +187,22 @@ public partial class Lab
                 float size, height, sink;
                 float angle=Roll()*360, roll=0;
                 Species type;
-                if(up<.64f&&p.distance>12&&p.distance<125&&patch>.32f){
+                if(up>.38f&&up<.68f&&p.distance>18&&p.distance<125&&patch>.42f){
                     // Bedded rock on a scarp. Project the root into the hillside
                     // and orient the longest axis along the contour.
                     float dx=Ground(x-.58f,z,out _)-Ground(x+.58f,z,out _);
                     float dz=Ground(x,z-.58f,out _)-Ground(x,z+.58f,out _);
                     var outward=new Vector3(dx,1.16f,dz).normalized;
-                    float extent=2.47f+Roll()*4.62f;
-                    var seat=new Vector3(x,y,z)-outward*(extent*.31f);
+                    float extent=1.05f+Roll()*2.04f;
+                    var seat=new Vector3(x,y,z)-outward*(extent*.39f);
                     seat.y=Mathf.Min(seat.y,Ground(seat.x,seat.z,out _)-extent*.37f);
                     var along=Quaternion.LookRotation(new Vector3(dx,0,dz)+Vector3.forward*.0001f);
-                    var dims=new Vector3(extent*1.76f,extent*(.85f+patch),extent*1.13f);
+                    var dims=new Vector3(extent*1.69f,extent*(.28f+.57f*patch),extent*1.05f);
                     sow[(int)(dry?Species.Ochre:Species.Stone)].Add(Matrix4x4.TRS(seat,along,dims));
                     continue;
                 }
                 if (outcrop) {
-                    if (up<.29f || Roll()>.81f || (p.pad<65 && p.snow>.25f)) continue;
+                    if (up<.62f || Roll()>.81f || (p.pad<65 && p.snow>.25f)) continue;
                     type=dry ? Species.Ochre : Species.Stone;
                     float limit=Mathf.Min((p.distance-4)*.51f,y<2.2f?3.9f:dry?3.2f:2.4f);
                     size=.38f+(limit-.38f)*Roll()*Roll();

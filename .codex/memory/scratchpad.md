@@ -1,6 +1,6 @@
-# Phase 4 / phase_4_review
-Owner explicitly invoked GOAL_PHASE_4.md for autonomous test only. 7b7a478/c650ad4. Cedar replayed both wrong step and missing road correctly in repeat02 and passed repair02. Cloud passed pilot03, squall03, stride03 and water comparisons. 9/11 blind. Revisions for glare, arm clearance, shoulder, wipers, reflection, gravel and shuffles. Recovery1 verifies first pair.
+# Phase 4 / phase_4_regional
+Owner explicitly invoked GOAL_PHASE_4.md for autonomous test only. 5ae91e6. Limited rollout supported after six-climate walking ramble04 and driving squall03. Glen 22 Edit passed, 10/11 Play, R4 section 543.52 beyond 75 mm. Glen standalone pilot, walk, drive, body, field all passed. Adjusted profile, windscreen, blocks and threshold. Basin 9e7cc0f7 in verification.
 
-Next — Glen -Tests building. Run pilot04, ramble04, tide04, stride04. Verify round 2 before generalizing. Coach held until build; QA preparing tests. Complete wildlife, regional rollout, final qualification + delivery as GOAL_PHASE_4.md.
+Next — Collect Basin Unity 3827 and serial player queue views05 through prior05 (load basin). Check deck, weather, wildlife, tools, wear and survey. Verify alternatives, altitude, listening and ordinary roads. Full cohort/ZIP/replay/holdouts/profiles and PHASE_4.md pending. No push or work after Phase 4.
 
 Startup, first cutbank and discovery confirmed, 13 tests. recovery1 verified matched Pre/Post turn 01a2b72b-557c-7e20-ace3-39cd237a0eaf, ten objects, warnings empty, actual recovery text and memory read. Check manifests after natural compaction. Never restart on count. Read GOAL_PHASE_4.md and Reports/Phase4. Keep earlier deliveries intact, unique evidence/phase4 runs, Builds/Test/Phase4 only. Lead handles builds, integration, local commits, ledger. No push, production, promotion or Phase 5.

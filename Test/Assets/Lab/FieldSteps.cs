@@ -139,8 +139,8 @@ public partial class MotorSound {
         if(from>=contactsLog.Count)return false;
         for(int i=from;i<contactsLog.Count;i++){
             var e=contactsLog[i];
-            if(e.onset<0||!e.take.name.StartsWith(e.ground+"_")||
-               i>from&&contactsLog[i-1].take==e.take)return false;
+            if(e.onset<0||e.status!=null||e.onset-e.at>hz*.042||!e.take.name.StartsWith(e.ground+"_")||
+               i>from&&(contactsLog[i-1].take==e.take||contactsLog[i-1].frame==e.frame))return false;
         }
         return true;
     }

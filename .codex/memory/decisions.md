@@ -112,3 +112,8 @@
 - NIP-0110 Forest (implemented) Add site-based branch forms and layered floor
 - NIP-0111 Light and water (implemented) Refine screen depth intersections and falling water
 - NIP-0112 Listening (implemented) Ease chase gravel and suppress settling taps
+- NIP-0113 Rollout (implemented) Carry aggregate and verge materials to ordinary roads, keep a pilot-only switch
+- NIP-0114 Deck correction (implemented) Keep existing 75 mm test and reduce loose crossfall to 2.9 percent
+- NIP-0115 Vehicle (implemented) Use revised fittings and tool grips
+- NIP-0116 Fauna (implemented) Use articulated toes and ground checks
+- NIP-0117 QA (implemented) Add regressions and trace present waits, allocator and tap

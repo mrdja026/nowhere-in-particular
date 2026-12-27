@@ -92,7 +92,7 @@ public partial class Lab{
   bool live=!seatPanel&&!guide&&mode=="drive"&&!DevBusy&&!DevPanel&&scene>0;
   float drive=live?Input.GetAxisRaw("Vertical"):0,turn=live?Input.GetAxisRaw("Horizontal"):0;
   bool brake=seatPanel||guide||handbrake||(live&&Input.GetKey(KeyCode.Space))||mode!="drive";
-  if(IsAtlas&&pedalOverride!=0){drive=pedalOverride;turn=0;brake=false;}
+  if(IsAtlas&&pedalOverride!=0){drive=pedalOverride;turn=wearTurn;brake=false;}
   else if(IsAtlas&&AutoDriving)Pilot(ref drive,ref turn,ref brake);
   else if(AutoDriving){
    float look=5+Mathf.Abs(speed)*.52f,z=body.position.z+look;
@@ -118,6 +118,10 @@ public partial class Lab{
   steer=Mathf.MoveTowards(steer,turn*Mathf.Lerp(31,10,v/30),2.1f);
   spin+=speed*2.8f;
   contacts=0;travel=0;
+  if(IsAtlas&&testSettlement&&contactsOnSoil>0){
+   float resistance=Mathf.Min(184,contactsOnSoil*47)*Mathf.Clamp01(v/.6f);
+   body.AddForce(-f*Mathf.Sign(speed)*resistance);
+  }
   body.AddForce(-body.linearVelocity*(26+v*(surface=="water"?16:1.2f)));
   for(int i=0;i<4;i++){
    var w=axles[i];float angle=i<2?steer:0;

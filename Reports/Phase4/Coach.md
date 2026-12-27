@@ -1,0 +1,34 @@
+# Kestrel and Surveyor | Glen review and follow-up
+
+27 December 2026 • Test only • coach specialist, implementation review. The lead owns Unity execution and independent acceptance.
+
+## Comparison
+
+[Earlier chase](../../evidence/phase4/pilot02/day-chase.png) and [Glen chase](../../evidence/phase4/pilot04/day-chase.png) show the same parked sight line with different environment revisions. The previous spare read as a plain disc. Glen shows a dished cream wheel, layered shoulder, staggered tread, hub and lugs. It also shows new gate seams, hinge pins, latch, exhaust and the rear side seals. The cabin still looks open to the air at the back. The roof cargo and plain plate remain conspicuously blocky. [Earlier cockpit](../../evidence/phase4/pilot02/day-cab.png) and [Glen cockpit](../../evidence/phase4/pilot04/day-cab.png) show grain on the formerly flat gauntlet, rim and fascia. Too much of the same grain appears on Glen's spokes and enamel. Different sky and terrain mean these are visual comparisons only.
+
+The silhouette uses the existing full-size orange enamel and ivory truck. Charcoal rubber, dull warm alloy and hide keep the instruments readable. The petrol-blue work jacket and ochre gauntlets stay muted under the roof. Glen's appearance remains below the requested photographic standard. **FAIL** for photographic quality. **PASS** for visible Glen wheel and cockpit replacement. **NOT RUN** here for independent review and timing.
+
+## Follow-up after Glen
+
+Removed the strong hide colour map from paint and metal, retained shallow normal variation, fitted the helm grip to the curved rim, added header lining, visors, instrument glass and lip, windscreen fasteners, pedal set, demister vents, framed side doors, window seals, dipping tab, wing mirror edging, map sleeves and thin rear glazing. The existing mirror feeds and switches retain their own transforms and timing. The replacement hinged rear panel remains CPU-readable for the snow and mud projection. Wet and dirty tyre tint follows the coat state. Four dampers and the two axle housings follow wheel travel independently of wheel spin. The leaf stacks move as rigid groups. Heavy articulation can leave the shackle contact imperfect. Glazing uses low-opacity HDRP Lit, without refraction.
+
+[Earlier stance](../../evidence/phase4/snow02/boots.png) and [lateral travel](../../evidence/phase4/stride02/motion/00052.jpg) motivated less arm throw across the boots. Arm drive now follows signed forward speed, hips shift onto the supporting foot and sole pitch uses terrain samples 232 mm apart at landing. Nominal centre lift at midswing on level ground drops from 122 to 35 mm, with added pitch and grade clearance. The same final boot pose still calls BootContact for sound and marks. Earlier lead edits to settling cadence are preserved. The right hand carries an original combination spanner or reserve can, or reaches to the existing handheld camera while visible. Repair and filling still use the existing immediate actions. No new tool-use animation at the engine. **NOT RUN** here for follow-up gameplay, stairs, camera extremes, tool clearance, door passage, reverse turns, audio sync or stress.
+
+## Reproduction and cost
+
+[Blender source](../../tools/phase4/coach/iron.py) exports the original model in millimetres to Test/Assets/Resources/Coach/Hardware.bytes. Run Blender 5.3.1 in background factory mode with the Python script. [Stock packer](../../tools/phase4/coach/stock.py) uses the same invocation. [Offline verifier](../../tools/phase4/coach/check.py) runs in Python with NumPy. [First check](../../evidence/phase4/coach/check01.txt) stopped at a degenerate can seam normal. A 5 mm bevel on the 12 mm seam replaced the 6 mm bevel. [Retest and all source and runtime SHA-256 hashes](../../evidence/phase4/coach/check02.txt) **PASS** for finite records, normal length, 410 mm rolling radius and analytic wheel contact. The same 5,156 glove vertices reached 3.43 mm inside the plain torus before fitting and 0.33 mm after, with 41 then zero vertices deeper than 1 mm. This excludes spokes and interpolation during reaches.
+
+The new tyre costs 21,584 triangles with nine material slots, shared across five placements. It replaces 20 separate tread blocks plus disc assemblies per road wheel. Legacy children remain inactive to keep the field particle mesh reference intact. Actual frame cost requires the player run. There is one extra pair of ground rays at each foot landing and no new physics bodies.
+
+## Asset register
+
+Both incorporated assets are by Rob Tuytel, Poly Haven, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The [provider's licence](https://polyhaven.com/license) permits commercial reuse and adaptation without attribution. [Optional notice](../../tools/phase4/coach/NOTICE.txt). Original JPGs and SHA-256 hashes are in [src01](../../evidence/phase4/coach/src01) and [check02](../../evidence/phase4/coach/check02.txt). Direct source prefix is https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/ followed by the listed directory and file. Accessed 27 December 2026.
+
+| Source directory and files | Adaptation and Test use |
+|---|---|
+| [brown_leather](https://polyhaven.com/a/brown_leather) • brown_leather_albedo_1k.jpg and brown_leather_nor_gl_1k.jpg | 400 mm sheet. Luminance remapped for material dye, tangent normals retained. Hide.png and HideBump.png on gloves, wheel, boots and interior. |
+| [denim_fabric](https://polyhaven.com/a/denim_fabric) • denim_fabric_diff_1k.jpg and denim_fabric_nor_gl_1k.jpg | 100 mm sheet. Sampled continuous 43.75 mm panel between seams, blended overlap, greyscale dye. Twill.png and TwillBump.png for sleeves, jacket and trousers. |
+
+Runtime folder is [Coach](../../Test/Assets/Resources/Coach). Albedo uses sRGB and OpenGL normals use linear normal-map import, with repeat, trilinear filtering, anisotropy 8 and generated mips. The new Lit variants derive from the project's LabLit. No new packages. Glen visibly uses the material changes. Final build inclusion remains for lead verification.
+
+Study only, accessed on the same day. Neither photo enters Test assets. [Axle and tread](https://commons.wikimedia.org/wiki/File:FJ40_Fahrwerk.JPG) by M***e*Pl**, public domain, and [museum cab](https://commons.wikimedia.org/wiki/File:MMWA_1971_Toyota_Landcruiser_FJ40_SWB-Dashboard.jpg) by ZidaneHartono, CC BY-SA 4.0, inspected in [ref01](../../evidence/phase4/coach/ref01). Additional study listings cover [shoulder lugs](https://news.bfgoodrichtires.com/bfgoodrich-tires-toughest-all-terrain-tire-ever-hits-the-market/), [swing clearance](https://pmc.ncbi.nlm.nih.gov/articles/PMC8200481/), [fuel cans](https://commons.wikimedia.org/wiki/File:Jerrycan.JPG) and [combination spanners](https://commons.wikimedia.org/wiki/Category:Combination_wrenches). No model, logos, drawings or third-party scripts from these references enter the player.

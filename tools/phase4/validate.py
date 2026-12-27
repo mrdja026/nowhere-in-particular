@@ -23,7 +23,7 @@ LOG_ERROR = re.compile(
     r"couldn't be created|the referenced script .*missing|stack overflow|out of memory)|"
     r"^\s*(?:\[error\]|error\b|failed to\b|assert\b|unhandled exception|segmentation fault)"
 )
-VIEWS = {"wheel", "chart", "chart-night", "controls", "gear", "finder"}
+VIEWS = {"wheel", "chart", "chart-night", "controls", "gear", "finder", "overlook"}
 VIEWS.update(f"{t}{n}" for t in ("rise", "road") for n in range(8))
 VIEWS.update(f"mark{n}" for n in range(4, 8))
 FIELD = {"panels", "boot", "night", "nightgps", "interior", "reach-scale", "reach-beam", "reach-brake"}
@@ -88,8 +88,8 @@ def payload(folder):
 
 def previous(report):
     baseline = load(BASE / "start/protected.json")
-    expected = {f"Builds/{phase}{part}" for phase in ("Latest/", "Test/", "Test/Phase1/", "Test/Phase2/Breakwater/") for part in (EXE, DLL)}
-    expected.update(["Builds/Test/Nowhere-Phase0-Windows-x64.zip", "Builds/Test/Phase1/Silver-Inlet-Windows-x64.zip",
+    expected = {f"Builds/{phase}{part}" for phase in ("Latest/", "Test/", "Test/Phase1/", "Test/Phase2/Breakwater/","Test/Phase3/Headland/") for part in (EXE, DLL)}
+    expected.update(["Builds/Test/Phase3/Rime-Test-x64.zip", "Builds/Test/Nowhere-Phase0-Windows-x64.zip", "Builds/Test/Phase1/Silver-Inlet-Windows-x64.zip",
                      "Builds/Test/Phase2/Soundings-Windows-x64.zip", "Builds/Latest/Soundings-Windows-x64.zip"])
     prior = report["protected"] = {}
     for item in sorted(expected):
@@ -212,7 +212,7 @@ def drive(folder, info, fingerprint, spec, start, checks):
 def run(folder, record, fingerprint, hashes, selected):
     spec = load(folder / "scenario.json")
     trial = spec["trial"]
-    require(trial in "alder stride passage contact survey4 repair park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
+    require(trial in "alder ramble squall listenbank wear repeat stride passage contact survey4 repair park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
             "unknown trial")
     record.update(trial=trial, seed=spec["seed"], player=spec["build"], startUTC=spec["startUTC"])
     require(spec["build"] in selected, "scenario names a different player")
@@ -276,6 +276,7 @@ def run(folder, record, fingerprint, hashes, selected):
                 any(c.startswith("rest on verge ") for c in passed), "parked departure checks")
     elif trial in ("depth", "body"):
         expected = set("boots stride prints return ruts".split())
+        if trial=='body':expected.update(('camera','can','wrench'))
         require({"both feet visible", "surface dries and impressions weather away",
                  "unloaded water and boot state retained"} <= passed, "missing trail evidence")
         require(any(c.startswith("deformed bank republished ") for c in passed), "missing vertex displacement")
@@ -305,20 +306,23 @@ def run(folder, record, fingerprint, hashes, selected):
     elif trial == "survey4":
         expected={w+'-'+v for w in ('day','low','rain','fog','snow','night') for v in ('cab','chase','eye','ground')}
         require("scanned material set" in passed, "missing maps")
-    elif trial in ("passage","stride","contact","repair"):
+    elif trial=='wear':
+        expected=set("untouched first repeat wet snow thaw dried".split())
+        require(len(list(csv.DictReader((folder/'wear.csv').open())))==580,"missing soil trace")
+    elif trial in ("passage","stride","contact","repair","listenbank","ramble","squall"):
         if trial=='repair':
             expected={'probe'}
             require("supporting road visible" in passed,"deck invisible")
-        if trial!='passage':
+        if trial not in ('passage','listenbank','squall'):
             contacts=list(csv.DictReader((folder/'contacts.csv').open()))
             require(contacts and all(r["status"]=="ok" for r in contacts),"bad contact log")
             if trial=='contact':
                 require(len(contacts)==66 and len(set(r['surface'] for r in contacts))==11,"contact library")
             if trial=='stride':
                 require({'timber','mud','gravel'}<={r['surface'] for r in contacts},"cross-surface walk")
-        if trial in ('passage','stride'):
+        if trial in ('passage','stride','listenbank','ramble','squall'):
             sync=list(csv.DictReader((folder/'sync.csv').open()))
-            require(len(sync)==len(list((folder/'motion').glob("*.jpg")))>530,"real-time frame series")
+            require(len(sync)==len(list((folder/'motion').glob("*.jpg")))>18*{'stride':42,'ramble':72,'squall':72,'listenbank':17,'passage':32}[trial],"real-time frame series")
     elif trial != "restart":
         expected = {"arrival"}
         check(record, "drive", lambda: drive(folder, record, fingerprint, spec, start, passed))
@@ -411,6 +415,7 @@ def main():
     if report["distinctExtraction"]:
         if not any(r.get("player") == args.build for r in report["runs"].values()):
             report["errors"].append("no execution of source build")
+        if "NOTICES.txt" not in hashes:report["errors"].append("missing notices")
         if "START.txt" not in hashes:
             report["errors"].append("missing START.txt")
         if not any(r.get("player") == args.extracted for r in report["runs"].values()):

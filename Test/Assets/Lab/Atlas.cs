@@ -210,13 +210,19 @@ public sealed class Atlas
             float across=Abs((x-pool.x)*drain.z-(z-pool.z)*drain.x);
             float ravine=Min(lake-24,Dist(lip,x,z)-6);
             p.pad=Min(p.pad,Min(ravine,across+Max(0,Abs(along-30)-24)));
-            float blend=Fade(56,39,lake+4*(f-.5f));
+            float blend=Fade(67,37,lake+7*(f-.5f)+3*(g-.5f));
             h=Lerp(h,-4,blend);
             float ledge=Fade(26,45,along+5*(g-.5f))*Fade(98,64,along)*Fade(47,22,across);
             h=Lerp(h,38+6*g,ledge);
             // Shingle beach on the road bank, opposite the waterfall.
             float shore=Fade(-12,-29,along)*Fade(42,24,across)*Fade(32,40,lake)*Fade(59,49,lake)*Fade(5,11,p.distance);
             h=Lerp(h,(lake-44)*.135f-.15f+.18f*(g-.5f),shore);
+            // Keep a shoulder above the road bank before the shingle descends.
+            if(p.road==4&&along<0&&across<22){
+                float terrace=Fade(21,11,across)*Fade(16.5f,10,p.distance);
+                h=Lerp(h,p.gradeY-.19f-.026f*Max(0,p.distance-4),terrace);
+                p.pad=Min(p.pad,across+Max(0,p.distance-12));
+            }
             if(along>18 && along<90 && across<25){
                 float v=Clamp01((along-51)/27);
                 float signed=(x-pool.x)*drain.z-(z-pool.z)*drain.x;

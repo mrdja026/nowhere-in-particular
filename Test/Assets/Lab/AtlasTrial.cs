@@ -63,6 +63,7 @@ public partial class Lab
                     Leg(k,0,352);Leg(k+4,0,atlas.roads[k+4].length);Leg(k,r.length-352,r.length);
                 }else Leg(k,0,r.length);
             }
+            if(trial=="repeat")path.AddRange(path.ToArray());
             Leg(0,0,60);
         }
         if(trial=="reverse"||trial=="backroads")path.Reverse();
@@ -79,7 +80,7 @@ public partial class Lab
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
         if(trial=="alder")yield return RunCourse(trial);
-        else if(trial is "stride" or "listenbank" or "ramble" or "squall" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
+        else if(trial is "stride" or "wear" or "listenbank" or "ramble" or "squall" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
         else if(trial is "depth" or "sky" or "wild" or "body" or "soak" or "glass" or "ab" or "listen" or "film")yield return DepthTrial(trial);
         else if(trial=="park"){
             var begin=body.position;
@@ -111,7 +112,7 @@ public partial class Lab
             }
             Verify(Array.IndexOf(discovered,true)<0,"locations hidden in new journey");
         }else if(trial=="field")yield return FieldChecks();
-        else if(trial is "loop" or "reverse" or "passes" or "backroads" or "upload" or "cross" or "sound")yield return RunCourse(trial);
+        else if(trial is "loop" or "repeat" or "reverse" or "passes" or "backroads" or "upload" or "cross" or "sound")yield return RunCourse(trial);
         else throw new ArgumentException("Unknown trial "+trial);
         transitions?.Flush();
         Verify(!devLogs.Exists(x=>x.StartsWith("Error")||x.StartsWith("Exception")),"no player errors");
@@ -144,6 +145,12 @@ public partial class Lab
             }
         }
         Teleport(RegionSite("lake"));yield return Settle(120);
+        var shelf=atlas.roads[4].At(atlas.roads[4].length*.5f)+atlas.drain*9;
+        SetMode("walk");player=shelf+Vector3.up*1.45f;
+        var basin=Quaternion.LookRotation(atlas.lip-Vector3.up*19-player).eulerAngles;
+        yaw=basin.y;pitch=DeltaAngle(0,basin.x);
+        Verify(Physics.Raycast(player,Vector3.down,out var tread,1.83f,1)&&tread.normal.y>.96f,"overlook support");
+        yield return Plate("overlook");
         SetMode("walk");player=RegionSite("lake")+atlas.drain*15+Vector3.up*3.2f;
         var q=Quaternion.LookRotation(atlas.lip-Vector3.up*19-player).eulerAngles;
         yaw=q.y;pitch=DeltaAngle(0,q.x);tool="camera";zoom=42;focus=82;
@@ -159,13 +166,13 @@ public partial class Lab
         yield return Settle(160);
         if(fast)Time.timeScale=3;
         // Repeatable physics stress at 3 simulation ticks per rendered frame.
-        if(trial is "passes" or "backroads" or "loop" or "reverse")Time.captureDeltaTime=Time.fixedDeltaTime;
+        if(trial is "passes" or "backroads" or "loop" or "repeat" or "reverse")Time.captureDeltaTime=Time.fixedDeltaTime;
         float began=Time.realtimeSinceStartup;
         float stretch=0,prev=began,peak=0;
         AutoTarget=trial=="sound"?22:24;handbrake=false;AutoDriving=true;
         File.WriteAllText(Path.Combine(output,"initial.json"),JsonUtility.ToJson(InspectDev(),true));
         using var log=new StreamWriter(Path.Combine(output,"frames.csv"));
-        log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour,simTime,environmentMs,wildlifeMs,coatMs,marks,snow,wet,mud,flow,rut,animals,waterMs,audioMs,audioPeakMs");
+        log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour,simTime,environmentMs,wildlifeMs,coatMs,marks,snow,wet,mud,flow,rut,animals,waterMs,audioMs,audioPeakMs,presentMs,mainMs,frameStart,allocatedBytes,tapSec");
         double rss=0;
         int n=0,last=0;
         while(cursor2<path.Count-6&&Time.realtimeSinceStartup-began<480){
@@ -173,7 +180,7 @@ public partial class Lab
             var p=car.position;var hit=localSite;
             var r=hit.road<0?null:atlas.roads[hit.road];
             var alloc=devAlloc.Valid&&devAlloc.Count>0?devAlloc.LastValue:-1;
-            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3},{Time.time:F3},{envMs:F4},{WildlifeMs:F4},{CoatMs:F4},{TrailCount},{snow:F3},{wet:F3},{mud:F3},{flow:F3},{rut:F3},{WildlifeCount},{WaterDetailMs:F4},{motorSound.audioMs:F4},{motorSound.peakAudioMs:F4}"));
+            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3},{Time.time:F3},{envMs:F4},{WildlifeMs:F4},{CoatMs:F4},{TrailCount},{snow:F3},{wet:F3},{mud:F3},{flow:F3},{rut:F3},{WildlifeCount},{WaterDetailMs:F4},{motorSound.audioMs:F4},{motorSound.peakAudioMs:F4},{devPresent:F4},{devMain:F4},{devFrameStart},{GC.GetAllocatedBytesForCurrentThread()},{motorSound.TapeTime:F6}"));
             if(cursor2>last+3){prev=Time.realtimeSinceStartup;last=cursor2;}
             if(contacts==0)stretch+=Time.deltaTime;else stretch=0;
             peak=Max(peak,deviation);

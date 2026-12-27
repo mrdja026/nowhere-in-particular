@@ -72,7 +72,22 @@ public partial class Lab
     }
 
     static GlovePart hide, forearm, upperArm;
-    static Vector3[] gearGrip;
+    static Vector3[] gearGrip, wheelGrip;
+
+    // The fingertips close around a torus, not a straight bar. Gently
+    // compress the padded facing into the rim and fade out at 22 mm.
+    static Vector3[] FitRim(Vector3[] grip)
+    {
+        var fitted=new Vector3[grip.Length];
+        for(int i=0;i<grip.Length;i++){
+            Vector3 p=grip[i]+Vector3.right*.177f;
+            Vector3 nearest=new Vector3(p.x,p.y,0).normalized*.177f;
+            Vector3 away=p-nearest;
+            float weight=Mathf.InverseLerp(.022f,.0135f,away.magnitude);
+            fitted[i]=grip[i]+away.normalized*(.0031f*Mathf.SmoothStep(0,1,weight));
+        }
+        return fitted;
+    }
 
     // Fit the authored grip to a 37 mm shift ball. Fade the widening out
     // before the cuff so the wrist still joins the original sleeve.
@@ -100,6 +115,7 @@ public partial class Lab
             side=sign;
             geometry=UnityEngine.Object.Instantiate(hide.source);
             geometry.MarkDynamic();
+            geometry.vertices=wheelGrip;
             if(sign<0) lifetime.left=geometry; else lifetime.right=geometry;
             xyz=new Vector3[geometry.vertexCount];
             normals=new Vector3[geometry.vertexCount];
@@ -120,7 +136,8 @@ public partial class Lab
             int i=pose>1?1:0;
             int key=i>0&&lever!=0 ? 0 : i+1;
             float blend=pose-i;
-            var a=hide.positions[i]; var b=i>0&&lever==1?gearGrip:hide.positions[key];
+            var a=i==0?wheelGrip:hide.positions[i];
+            var b=i>0&&lever==1?gearGrip:hide.positions[key];
             var c=hide.normals[i]; var d=hide.normals[key];
             for(int j=0;j<xyz.Length;j++)
             {
@@ -199,17 +216,18 @@ public partial class Lab
             {
                 ColorUtility.TryParseHtmlString("#"+rgb,out var color);
                 var m=Paint("Driver / "+label,color,smooth,metal);
-                if (metal==0) m.SetTexture("_BaseColorMap",Grain('f'));
+                if (metal==0) CoachStock(m,label=="Twill" || label=="Ribs" || label=="Waxed thread",35,.88f);
                 return m;
             }
             Material[] palette={
-                MaterialFor("Buckskin","D18A53",.37f),MaterialFor("Oiled welting","773F26",.44f),
+                MaterialFor("Buckskin","DF9861",.37f),MaterialFor("Oiled welting","8D5433",.44f),
                 MaterialFor("Waxed thread","F5CB83",.25f),MaterialFor("Snap","D9A362",.45f,.72f),
-                MaterialFor("Twill","406467",.18f),MaterialFor("Ribs","293D3F",.15f)
+                MaterialFor("Twill","4E7172",.24f),MaterialFor("Ribs","334547",.15f)
             };
             using var file=new BinaryReader(new MemoryStream(Resources.Load<TextAsset>("Glove").bytes));
             hide=new GlovePart(file,"Cedar gloves",palette);
             gearGrip=FitBall(hide.positions[0]);
+            wheelGrip=FitRim(hide.positions[0]);
             forearm=new GlovePart(file,"Jacket sleeve",palette);
             upperArm=new GlovePart(file,"Jacket shoulder",palette);
         }

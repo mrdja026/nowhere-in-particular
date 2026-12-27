@@ -43,6 +43,7 @@ public partial class Lab
     }
 
     void StartRoadFinish(){
+        pilotOnly=Arg("-pilotOnly")=="1";
         gravelPatches.Clear();RoadScatterCount=0;lastRoadRain=lastRoadSnow=-1;
         if(packedLane){RoadMapsReady=true;return;}
         var template=Resources.Load<Material>(ScanPath+"Alluvium");
@@ -133,25 +134,25 @@ public partial class Lab
             loose=(Unsealed(s-2)+2*Unsealed(s)+Unsealed(s+2))*.25f;
             gravel=(Grit(s-8)+2*Grit(s)+Grit(s+8))*.25f;
             float turn=Vector3.Dot(r.Forward(s+12)-r.Forward(s-12),r.Right(s));
-            roll=-Clamp(turn*.052f,-.009f,.009f)*free;
-            fall=(.018f+.018f*loose)*free;
-            crown=free*.022f;
+            roll=-Clamp(turn*.052f,-.006f,.006f)*free;
+            fall=(.018f+.011f*loose)*free;
+            crown=free*.032f;
             flange=tunnel*(spur?Ramp(11,25,d):Ramp(238,254,d)*Ramp(15,31,Abs(d-Strait.Fork)));
         }
         public float Edge(float sign)=>sign<0?-width-bay:width;
         public Vector3 Point(float x)=>at.At(x,crown-Abs(x)*fall+x*roll);
         public Vector3 Bank(float sign){
             float u=at.s;
-            float wing=1.05f+.39f*Sin(u*.49f+sign)+.27f*Sin(u*.161f+sign*2);
+            float wing= .68f+1.88f*PerlinNoise(89+sign*63,u*.39f)+.38f*Sin(u*.74f+sign);
             float edge=Edge(sign);
-            return Vector3.Lerp(Point(edge),at.At(edge+wing*sign,-.355f),flange);
+            return Vector3.Lerp(Point(edge),at.At(edge+wing*sign,-.29f+.115f*(PerlinNoise(15+sign,u*.213f)-.5f)),flange);
         }
         public Color32 Mixture(float x,float salt){
             float s=at.s;
             float grit=PerlinNoise(.18f*x+144,.058f*s);
             float noise=PerlinNoise(.62f*x+66,.31f*s);
             float broken=PerlinNoise(91+salt, .11f*s);
-            float verge=InverseLerp(width-(spur?1.35f:1f),width,Abs(x)+.76f*(noise-.5f));
+            float verge=InverseLerp(width-(spur?1.35f:1f),width,Abs(x)+1.45f*(noise-.5f));
             float wear=InverseLerp(.51f,.12f,Abs(Abs(x+.26f*(grit-.5f))-.91f))*InverseLerp(.41f,.74f,broken);
             float dark=.08f+.58f*(grit-.46f)+.29f*(noise-.5f)-.16f*wear;
             float pass=gravel*(.71f+.83f*(grit-.5f)+.45f*(noise-.5f)+.19f*wear);
@@ -160,7 +161,7 @@ public partial class Lab
             float exposed=Max(loose,verge*flange);
             float a=Lerp(-.58f,1.1f,exposed);
             float b=Lerp(-.56f,pass+.21f*verge,exposed);
-            float c=Lerp(-.58f,dark+verge*(.52f+.48f*broken),exposed);
+            float c=Lerp(-.58f,dark+verge*(.26f+.63f*broken),exposed);
             return new Color(.25f+.5f*a,.25f+.5f*b,.25f+.5f*c,1);
         }
     }

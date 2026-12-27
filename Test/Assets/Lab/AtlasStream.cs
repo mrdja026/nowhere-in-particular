@@ -84,9 +84,9 @@ public partial class Lab
             var cliff=Color.Lerp(new Color(.388f,.172f,.115f),new Color(.788f,.427f,.244f),band);
             var mix=(grass* (s.forest+s.coast)+Color.Lerp(grass,rock,.64f)*s.alpine+new Color(.83f,.903f,.965f)*s.snow+dune*s.desert);
             mix=Color.Lerp(mix,Color.Lerp(rock,cliff,s.desert),stone);
-            float shoulder=SmoothStep(0,1,InverseLerp(6.7f+3.6f*a,4.7f,s.distance+.94f*(pocket-.5f)));
+            float shoulder=SmoothStep(0,1,InverseLerp(5.8f+4.5f*a,3.8f,s.distance+2.03f*(pocket-.5f)));
             float shore=InverseLerp(3,-.25f,p.y+a);
-            mix=Color.Lerp(mix,Color.Lerp(new Color(.365f,.295f,.235f),new Color(.54f,.484f,.416f),InverseLerp(6.8f,3.6f,s.distance+1.53f*(pocket-.5f)))*(.79f+pocket*.4f),Max(shore,shoulder)*(1-s.snow));
+            mix=Color.Lerp(mix,Color.Lerp(new Color(.365f,.295f,.235f),new Color(.45f,.382f,.324f),InverseLerp(6.8f,3.6f,s.distance+1.53f*(pocket-.5f)))*(.79f+pocket*.4f),Max(shore,shoulder)*(1-s.snow));
             mix*=.86f+.27f*a;mix.a=1;
             return mix;
         }

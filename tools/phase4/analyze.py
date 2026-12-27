@@ -227,7 +227,7 @@ def audit(folder, record, c, issues):
         issues.append("Settings changed during the run")
     scaled = initial["scaling"] == "upscaled"
     record.update(seed=spec["seed"], trial=spec["trial"], startUTC=spec["startUTC"],
-                  timeScale=1 if spec["trial"] in {"cross", "sound"} else 3,
+                  timeScale=1 if spec["trial"] in {"cross", "sound", "alder"} else 3,
                   streamingMode="synchronous" if spec["sync"] else "worker", dryMix=spec.get("dry"),
                   replay=spec.get("replay") or None, oldMix=spec.get("oldMix",False),
                   tilePublication="single" if spec["sync"] or spec.get("atomic",True) else "staged",

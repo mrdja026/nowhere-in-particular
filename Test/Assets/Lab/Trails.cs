@@ -169,7 +169,21 @@ public partial class Lab {
         var args=new RenderParams((k&1)==1?snowPrint:mudPrint){shadowCastingMode=ShadowCastingMode.Off};
         Graphics.RenderMeshInstanced(args,k>=2?sole:tread,0,stampBatch[k],stampN[k]);stampN[k]=0;
     }
+    int contactsOnSoil;
     void TickTrails(){
+        if(testSettlement){
+            contactsOnSoil=0;
+            foreach(var w in axles)if(w.GetGroundHit(out var contact)){
+                var at=contact.point;
+                if(!trail.TryGetValue(TileKey(at),out var memory))continue;
+                for(int j=memory.count-1;j>=0;j--){
+                    var q=memory.records[(memory.first+j)%memory.records.Length];
+                    if(q.kind<2&&q.depth>.12f&&erosion-q.born>1&&(at-q.at).sqrMagnitude<.12f){
+                        contactsOnSoil++;break;
+                    }
+                }
+            }
+        }
         if(erosion-lastWash>1){
             lastWash=erosion;washed.Clear();
             foreach(var pair in trail){

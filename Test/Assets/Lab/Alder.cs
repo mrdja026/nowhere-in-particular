@@ -5,8 +5,9 @@ using UnityEngine;
 using static UnityEngine.Mathf;
 
 public partial class Lab {
-    // Pilot is deliberately limited to the connected inlet road until field review.
-    bool AlderRoad(int road)=>road==4;
+    // After two pilot reviews, retain the limited mapping as a comparison.
+    bool pilotOnly;
+    bool AlderRoad(int road)=>!pilotOnly||road==4;
     bool lodgeClosed;
     Transform lodgeHinge;
     float hingeAngle;
@@ -68,8 +69,11 @@ public partial class Lab {
         });
         add("alder","point:start|bend|lodge|dirt|lookout","lodge",a=>{
             var r=atlas.roads[4];
-            float s=a[1] switch{"start"=>60,"bend"=>700,"dirt"=>r.length*.5f+240,"lookout"=>2490,_=>r.length*.5f-4};
-            SetMode("drive");Teleport(r.At(s));handbrake=true;cockpit=true;AutoDriving=false;
+            float s=a[1] switch{"start"=>60,"bend"=>700,"dirt"=>r.length*.5f+240,"lookout"=>r.length*.5f-8,_=>r.length*.5f-4};
+            SetMode("drive");
+            var pos=r.At(s);
+            if(a[1]=="lookout")pos+=atlas.drain*4.97f-Vector3.up*.19f;
+            Teleport(pos);handbrake=true;cockpit=true;AutoDriving=false;
         });
         add("pilot","mps:float/0/22","12",a=>{
             AutoTarget=DevNum(a[1]);AutoDriving=AutoTarget>0;handbrake=!AutoDriving;
@@ -84,8 +88,50 @@ public partial class Lab {
         hour=name=="night"?23:name=="low"?17.6f:13;
         skyAuto=false;rare="none";wind=2;rate=0;
     }
+    bool testSettlement;
+    float wearTurn;
     IEnumerator AlderTrial(string trial){
         var r=atlas.roads[4];float mid=.5f*r.length;
+        if(trial=="wear"){
+            // Test-only alternative to a fixed bearing course. Limit drag on
+            // previously compacted soil. Keep the wheel solver unchanged.
+            float s=mid+260;
+            Teleport(r.At(s));body.rotation=Quaternion.LookRotation(r.Forward(s));
+            yield return RestRegion();
+            FitWeather("rain");Weather("clear");SetCoat(0,0,0);
+            DevCommand("soil 0 .92 .81");hour=13;wipers=false;cockpit=false;
+            var site=r.At(s+3);var eye=site+r.Right(s)*2.72f+Vector3.up*1.83f-r.Forward(s)*3;
+            IEnumerator Look(string id){
+                SetMode("free");cam.transform.position=eye;cam.transform.LookAt(site);yield return Plate(id);SetMode("drive");
+            }
+            yield return Look("untouched");
+            testSettlement=Arg("-settle")=="1";
+            using var writer=new StreamWriter(Path.Combine(output,"wear.csv"));
+            writer.WriteLine("pass,t,x,y,z,speed,traction,wheels,pressed,marks");
+            Time.captureDeltaTime=Time.fixedDeltaTime;
+            try{
+                for(int i=0;i<4;i++){
+                    pedalOverride=i%2==0?1:-1;wearTurn=i<2?.11f:-.24f;handbrake=false;
+                    for(int j=0;j<145;j++){
+                        if(j==73){handbrake=true;pedalOverride=0;}
+                        yield return null;
+                        var p=car.position;
+                        writer.WriteLine(FormattableString.Invariant($"{i},{j*.02f:F3},{p.x:F4},{p.y:F4},{p.z:F4},{speed:F3},{traction:F3},{contacts},{contactsOnSoil},{TrailCount}"));
+                    }
+                    if(i==0)yield return Look("first");
+                }
+                yield return Look("repeat");
+            }finally{
+                handbrake=true;pedalOverride=0;wearTurn=0;testSettlement=false;
+                Time.captureDeltaTime=0;
+            }
+            Verify(wheelStamps>20&&contacts>=3&&!crashed&&Rescues==0,"turning over soil "+wheelStamps);
+            rate=1;Weather("rain");StepWeather(35);yield return Look("wet");
+            Weather("snow");temp=-9;StepWeather(74);yield return Look("snow");
+            Weather("clear");temp=21;StepWeather(25);yield return Look("thaw");
+            StepWeather(650);yield return Look("dried");
+            yield break;
+        }
         if(trial=="listenbank"){
             Teleport(r.At(mid));yield return RestRegion();
             FitWeather("day");motorSound.solo=2;

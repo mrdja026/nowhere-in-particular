@@ -21,6 +21,13 @@ public partial class Lab {
             Verify(TryStepOut(),"exit to snow");
             pitch=86;hour=13;skyCover=-1;
             yield return Plate("boots");
+            if(name=="body"){
+                pitch=57;
+                foreach(string item in new[]{"can","wrench","camera"}){
+                    tool=item;yield return Settle(25);yield return Plate(item);
+                }
+                tool="none";pitch=86;yield return Settle(24);
+            }
             Verify(WalkerVisible&&Vector3.Distance(LeftBoot,RightBoot)>.1f,"both feet visible");
             var origin=player;
             yaw-=59; // Walk out across the shoulder onto soft ground.

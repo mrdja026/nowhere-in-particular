@@ -29,6 +29,7 @@ public partial class Lab
 
     static Material CoachFinish(string tag)
     {
+        if(tag[6]=='g')return Resources.Load<Material>("Coach/CoachGlass");
         string name = "Coach / " + tag;
         if (paints.TryGetValue(name, out var cached) && cached) return cached;
         var kind = tag[6];
@@ -37,8 +38,14 @@ public partial class Lab
             kind switch { 'm'=> .82f, 's'=> .57f, 'p'=> .50f, 't'=> .24f, 'l'=> .38f, _=> .31f },
             kind switch { 'm'=> .76f, 's'=> .56f, _=>0 });
         result.SetFloat("_AlbedoAffectEmissive", 1);
-        result.SetColor("_EmissiveColor", Color.white * 12);
-        if (kind == 'l' || kind == 't') result.SetTexture("_BaseColorMap", Grain('f'));
+        result.SetColor("_EmissiveColor", Color.white * (kind=='u' ? 0 : 12));
+        if(kind=='u')result.SetTexture("_BaseColorMap",Grain('r'));
+        if(kind=='l' || kind=='t')CoachStock(result,false,125,kind=='l' ? .96f : .46f);
+        if(kind=='p' || kind=='s'){
+            CoachStock(result,false,125,.12f);
+            result.SetTexture("_BaseColorMap",Texture2D.whiteTexture);
+        }
+        if(kind=='f')CoachStock(result,true,400,.66f);
         if (kind == 'n') lacqueredPointers = result;
         if (kind == 'a')
         {
@@ -73,7 +80,8 @@ public partial class Lab
             var indices = new int[count][];
             for (int s = 0; s < count; s++)
             {
-                slots[s] = CoachFinish(new string(reader.ReadChars(7)));
+                var tag = new string(reader.ReadChars(7));
+                slots[s] = id=="Gate" && tag[6]=='p' ? FinishFor(tag) : CoachFinish(tag);
                 int n = reader.ReadInt32();
                 var part = indices[s] = new int[n];
                 for (int i = 0; i < n; ++i)
@@ -93,7 +101,8 @@ public partial class Lab
             for (int s = 0; s < count; s++) mesh.SetTriangles(indices[s], s, false);
             mesh.RecalculateBounds();
             mesh.RecalculateTangents();
-            mesh.UploadMeshData(true);
+            // VehicleWeatherPanels samples the replacement rear gate at spawn.
+            mesh.UploadMeshData(id!="Gate");
             destination.Add(new CoachPart { mesh = mesh, id = id, slots = slots, origin = origin });
         }
     }
@@ -151,7 +160,10 @@ public partial class Lab
             Disc("Blue telltale",stalk,new Vector3(-.206f,0,-.016f),.013f,.002f,beamJewel,Vector3.right*90);
         }
         Handle("horn", Vector3.back * .005f);
-        if (IsAtlas) BuildChart();
+        if (IsAtlas) {
+            BuildChart();
+            MountRunningGear();
+        }
         TickIslandCab();
     }
 
@@ -160,6 +172,7 @@ public partial class Lab
 
     void TickIslandCab()
     {
+        if(IsAtlas)TickRunningGear();
         float dt = Time.deltaTime;
         float action = 1 - Mathf.Exp(-24 * dt);
         helm.localRotation = Quaternion.Euler(18, 0, -steer * 2.25f);

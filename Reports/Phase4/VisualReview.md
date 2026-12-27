@@ -57,3 +57,20 @@ I inspected all 48 seed 711 road 4 stills. Each sheet compares [Cedar](../../evi
 ### Follow-up on Glen stills
 
 Glen `8fad933b` became available during review. [Pilot04](../../evidence/phase4/lens02/glen.jpg) shows cockpit, chase and ground in daylight, low sun, rain, fog, snow and night. **PASS for improved visibility over Cloud** in the sampled rain and fog. Chase median rose from 20 to 34 in rain and 4 to 8 at night. The night chase verge remains dark. [Tide04](../../evidence/phase4/lens02/glen-tide.jpg) restores colour to the source and removes the strong terraces in the pool. Retain these corrections in Test. **FAIL for full realism** as the fall still forms parallel strips, the shore forms a sharp line and oversized cliff blocks persist above the cabin. Moving Glen verification remains NOT RUN here.
+
+### Glen walking recapture · ramble04
+
+**PASS for walking coverage in all six conditions. Limited Test rollout can proceed.** Retain the road aggregate, vegetation and improved rain and fog visibility. **FAIL for full realism** due to the sharp shoulder, patchy snow boundaries and low night legibility. This adds moving evidence to the stills above. It does not verify subsequent cliff changes.
+
+I sampled the [continuous 72 s walk](../../evidence/phase4/ramblefilm04/play.mp4) on seed 711 road 4. [Telemetry](../../evidence/phase4/ramble04/sync.csv) shows a median near 1.42 m/s and 23 new contacts in each 12 s stage. [Day through rain](../../evidence/phase4/lens04/ramble1.jpg) and [fog through night](../../evidence/phase4/lens04/fog-snow-night.jpg) each show three stages, one per row, with two forward views between two downward views.
+
+| Condition | Film times in seconds | Finding |
+|---|---|---|
+| Day | 1.5, 4.5, 7.5, 10.5 | Clear road without permanent tracks, varied treeline. A sharp light shoulder and folded yellow tufts remain conspicuous near the boots. |
+| Low sun | 13.5, 16.5, 19.5, 22.5 | Ridge and sky remain distinct. Road and trunk detail recede heavily in shade. The edge reads as a line even in shadow. |
+| Rain | 25.5, 28.5, 31.5, 34.5 | The wet ground stays readable. Individual white streaks appear too thick and bright. |
+| Fog | 37.5, 40.5, 43.5, 46.5 | Best separation of close litter, next tree groups and hazy distance. Verge specular flecks still draw the eye. |
+| Snow | 49.5, 52.5, 55.5, 58.5 | The corridor remains visible through vegetation spacing. Hard-edged exposed dirt looks cut out of the snow. |
+| Night | 61.5, 64.5, 67.5, 70.5 | Sky and road are faintly legible. Boots, sleeves and ground nearly disappear in shade. |
+
+[Closer gait samples](../../evidence/phase4/lens04/boots.jpg) at output frames 15, 22, 30 and 38 within each stage show advancing feet and opposing arm swing. [Transition samples](../../evidence/phase4/lens04/change.jpg) show abrupt preset switches as scripted in [Alder](../../Test/Assets/Lab/Alder.cs). The first diagnostic export duplicated its first half in ramble2.jpg. The linked second sheet was decoded separately from 36 s. No finding here certifies natural climate progression, contact sync, complete route distance or final packaging.
