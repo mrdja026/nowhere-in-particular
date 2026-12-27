@@ -2835,6 +2835,36 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T10:49:55.031050+00:00"
+    },
+    {
+      "id": "NIP-0103",
+      "topic": "Roadmap and Phase 4 direction",
+      "decision": "Plan Photorealism & Immersion as Phase 4. Move Complete Journey to Phase 5 and Polish to Phase 6. Prioritize convincing roads, natural environments, recorded walking audio and agent-sourced free assets. Prepare a fresh-chat goal only.",
+      "rationale": "Owner judged the current road, walking sounds and environmental fidelity inadequate and requested the revised roadmap and prompt for a separate chat. Execution and promotion remain separate.",
+      "alternatives": [
+        "Keep Complete Journey next",
+        "Establish photorealism and immersion before new journey features"
+      ],
+      "scope": "owner",
+      "status": "accepted",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "owner"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "owner",
+      "evidence": [
+        "docs/ROADMAP.md",
+        "docs/PHASE_4_REFERENCES.md",
+        "GOAL_PHASE_4.md",
+        "START_PHASE_4.txt"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:02:16.904732+00:00"
     }
   ]
 }

@@ -102,3 +102,4 @@
 - NIP-0100 Sky and sound (proposed) Propose a directional sky and the load-sensitive procedural mixer
 - NIP-0101 Benchmark gate (implemented) Keep separate native and scaled failures and repeat 4819 without memory sampler
 - NIP-0102 Headland Test handoff (implemented) Deliver the verified Headland build and fresh FieldCopy for local playtest, with frame-time and memory findings open
+- NIP-0103 Roadmap (owner accepted) Phase 4 Photorealism & Immersion, Phase 5 Complete Journey, Phase 6 Polish. Prepared goal only. No launch or promotion.

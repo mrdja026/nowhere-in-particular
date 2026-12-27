@@ -1,2 +1,10 @@
-# Paste into Codex and execute
+# Starting from a clean chat
+
+Open a **new chat** in the existing No Where In Particular project. Use the original local checkout so the ignored players and evidence are available. The repository is its child Nowhere_in_Particular_Unattended_With_Hooks. A fork of the previous chat is unnecessary.
+
+For Phase 4, paste the single line from [START_PHASE_4.txt](START_PHASE_4.txt) when ready. That explicitly invokes [the complete goal](GOAL_PHASE_4.md). The [roadmap](docs/ROADMAP.md), [source leads](docs/PHASE_4_REFERENCES.md), [Phase 3 handoff](PHASE_3.md) and curated memory are on disk. No previous chat transcript is required. Until invocation, Phase 3 remains stopped in Test and Phase 2 remains Latest.
+
+## Historical Phase 0 launch text
+
+The following command documents the original project setup. It applies only to Phase 0.
 /goal Execute GOAL_PHASE_0.md in full according to AGENTS.md and all project documentation. Read docs/AUTONOMOUS_EXECUTION.md, docs/DEV_TOOLS.md and docs/REFERENCE_AND_ASSET_POLICY.md before starting. Inspect actual Unity, Blender, MCP, skills and hooks; read docs/CONTEXT_HOOKS.md, install the provided hooks additively if not configured and trust permits, run synthetic tests, maintain the runtime ledger and compact curated memory throughout; plan and immediately execute without waiting for my approval. I do not want to be involved in intermediate decisions; I want to see the end result. Delegate parallel specialists, implement and benchmark alternatives, integrate seven prototypes and mandatory shared developer tooling, independently review visuals and run reproducible regression scenarios. Research unfamiliar objects and sounds using free stock references and appropriately licensed assets before creating original models in Blender or original audio. Document provenance. Resolve reversible decisions autonomously, investigate blockers within bounds and continue other work. Do not ask routine questions. Never bypass required permissions or fabricate evidence. Preserve stable/latest and isolate test builds. Deliver playable prototype launcher, test build, evidence, proposed ADRs, acceptance matrix and forest-island implementation plan. Stop at final owner handoff; do not begin production or promote builds.
