@@ -92,6 +92,29 @@ public partial class Lab {
     float wearTurn;
     IEnumerator AlderTrial(string trial){
         var r=atlas.roads[4];float mid=.5f*r.length;
+        if(trial=="footing"){
+            // Sample the steepest sustained dry, non-junction grade on the pass.
+            float best=0,baseS=200;
+            for(float d=210;d<mid-100;d+=8){
+                float slope=Abs(r.At(d+12).y-r.At(d).y);
+                if(slope>best){best=slope;baseS=d;}
+            }
+            FitWeather("day");Teleport(r.At(baseS));yield return RestRegion();
+            Verify(TryStepOut(),"grade exit");ignition=false;
+            Vector3 dir=r.Forward(baseS);dir.y=0;dir.Normalize();
+            float heading=Quaternion.LookRotation(dir).eulerAngles.y;
+            int first=motorSound.StepCount;
+            float lo=player.y,hi=lo;
+            pitch=77;
+            yield return RecordLive(22,t=>{
+                yaw=heading+92*SmoothStep(0,1,InverseLerp(16,18,t))-92*SmoothStep(0,1,InverseLerp(18,20,t));
+                float mps=t<9?walkMps*SmoothStep(0,1,t*.45f):t<11?0:t<16?-1.22f:0;
+                if(mps!=0)WalkStep(dir*mps*Time.deltaTime);
+                hi=Max(hi,player.y);lo=Min(lo,player.y);
+            });
+            Verify(hi-lo>.1f&&motorSound.StepCount>first+14&&motorSound.StepsHealthy(first),"grade, reverse and pivot "+(hi-lo)+" m elevation change");
+            yield break;
+        }
         if(trial=="wear"){
             // Test-only alternative to a fixed bearing course. Limit drag on
             // previously compacted soil. Keep the wheel solver unchanged.
@@ -109,13 +132,14 @@ public partial class Lab {
             using var writer=new StreamWriter(Path.Combine(output,"wear.csv"));
             writer.WriteLine("pass,t,x,y,z,speed,traction,wheels,pressed,marks");
             Time.captureDeltaTime=Time.fixedDeltaTime;
+            int loaded=0;
             try{
                 for(int i=0;i<4;i++){
                     pedalOverride=i%2==0?1:-1;wearTurn=i<2?.11f:-.24f;handbrake=false;
                     for(int j=0;j<145;j++){
                         if(j==73){handbrake=true;pedalOverride=0;}
                         yield return null;
-                        var p=car.position;
+                        var p=car.position;loaded+=contactsOnSoil;
                         writer.WriteLine(FormattableString.Invariant($"{i},{j*.02f:F3},{p.x:F4},{p.y:F4},{p.z:F4},{speed:F3},{traction:F3},{contacts},{contactsOnSoil},{TrailCount}"));
                     }
                     if(i==0)yield return Look("first");
@@ -125,6 +149,7 @@ public partial class Lab {
                 handbrake=true;pedalOverride=0;wearTurn=0;testSettlement=false;
                 Time.captureDeltaTime=0;
             }
+            if(Arg("-settle")=="1")Verify(loaded>0,"loaded contact intervals "+loaded);
             Verify(wheelStamps>20&&contacts>=3&&!crashed&&Rescues==0,"turning over soil "+wheelStamps);
             rate=1;Weather("rain");StepWeather(35);yield return Look("wet");
             Weather("snow");temp=-9;StepWeather(74);yield return Look("snow");
@@ -240,6 +265,7 @@ public partial class Lab {
             Verify(cursor2>110&&contacts>=3&&Rescues==0&&!crashed,"asphalt to gravel under power");
             yield break;
         }
+        if(trial=="nostalgia")motorSound.solo=3;
         // Face down the road, step out on the driver's side and cross behind the car.
         SetMode("drive");Teleport(r.At(mid+3));handbrake=true;ignition=false;
         FitWeather("rain");Weather("clear");hour=15;wipers=false;
@@ -264,7 +290,8 @@ public partial class Lab {
             pitch=Lerp(68,8,SmoothStep(0,1,InverseLerp(10,14,t)));
         });
         Verify(inside&&shut&&reopen,"entered lodge and operated door");
-        Verify(motorSound.StepsHealthy(first),"matching recorded foot plants");
+        if(trial=="nostalgia")Verify(motorSound.StepCount==first,"synth comparison isolated");
+        else Verify(motorSound.StepsHealthy(first),"matching recorded foot plants");
         Verify(Vector3.Distance(player,car.position)<3.7f,"returned to vehicle");
         if(Vector3.Distance(player,car.position)<3.7f)ReturnToCab();
     }

@@ -212,7 +212,7 @@ def drive(folder, info, fingerprint, spec, start, checks):
 def run(folder, record, fingerprint, hashes, selected):
     spec = load(folder / "scenario.json")
     trial = spec["trial"]
-    require(trial in "alder ramble squall listenbank wear repeat stride passage contact survey4 repair park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
+    require(trial in "alder nostalgia footing ramble squall listenbank wear repeat stride passage contact survey4 repair park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
             "unknown trial")
     record.update(trial=trial, seed=spec["seed"], player=spec["build"], startUTC=spec["startUTC"])
     require(spec["build"] in selected, "scenario names a different player")
@@ -309,20 +309,20 @@ def run(folder, record, fingerprint, hashes, selected):
     elif trial=='wear':
         expected=set("untouched first repeat wet snow thaw dried".split())
         require(len(list(csv.DictReader((folder/'wear.csv').open())))==580,"missing soil trace")
-    elif trial in ("passage","stride","contact","repair","listenbank","ramble","squall"):
+    elif trial in ("passage","stride","contact","repair","listenbank","ramble","squall","footing","nostalgia"):
         if trial=='repair':
             expected={'probe'}
             require("supporting road visible" in passed,"deck invisible")
-        if trial not in ('passage','listenbank','squall'):
+        if trial not in ('passage','listenbank','squall','nostalgia'):
             contacts=list(csv.DictReader((folder/'contacts.csv').open()))
             require(contacts and all(r["status"]=="ok" for r in contacts),"bad contact log")
             if trial=='contact':
                 require(len(contacts)==66 and len(set(r['surface'] for r in contacts))==11,"contact library")
             if trial=='stride':
                 require({'timber','mud','gravel'}<={r['surface'] for r in contacts},"cross-surface walk")
-        if trial in ('passage','stride','listenbank','ramble','squall'):
+        if trial in ('passage','stride','listenbank','ramble','squall','footing','nostalgia'):
             sync=list(csv.DictReader((folder/'sync.csv').open()))
-            require(len(sync)==len(list((folder/'motion').glob("*.jpg")))>18*{'stride':42,'ramble':72,'squall':72,'listenbank':17,'passage':32}[trial],"real-time frame series")
+            require(len(sync)==len(list((folder/'motion').glob("*.jpg")))>18*{'stride':42,'nostalgia':42,'footing':22,'ramble':72,'squall':72,'listenbank':17,'passage':32}[trial],"real-time frame series")
     elif trial != "restart":
         expected = {"arrival"}
         check(record, "drive", lambda: drive(folder, record, fingerprint, spec, start, passed))

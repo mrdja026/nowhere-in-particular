@@ -110,7 +110,10 @@ Shader "Skylight/Runoff" {
        float eddy=stream?.31:breakers;
        float foam=smoothstep(.51,.87,(a.g+b.r+c.b)*.33+.26*eddy)*saturate(eddy);
        colour=lerp(colour,lighting*.83,foam);
-       return float4(lerp(colour,haze,fog),smoothstep(0,.39,depth*max(view.y,.26)));
+       float shallows=saturate(depth*max(view.y,.26)*1.8);
+       float margin=smoothstep(0,.24,shallows+.08*(a.g-.5));
+       float3 shaded=lerp(ground*float3(.85,.86,.82),colour,smoothstep(.015,.95,shallows));
+       return float4(lerp(shaded,haze,fog),margin);
    }
    ENDHLSL
   }

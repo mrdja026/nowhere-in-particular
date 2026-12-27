@@ -17,7 +17,7 @@ if($Replay){
  if(!$PrintSource -and $spec.printSource){$PrintSource=$spec.printSource}
  $PilotOnly=[bool]$spec.pilotOnly; $Settle=[bool]$spec.settle; $OldWater=$spec.oldWater; $LayerSky=$spec.layerSky; $Scaled=$spec.scaled; $Sync=$spec.sync; $Dry=$spec.dry; $OldMix=$spec.oldMix; $Atomic=$spec.atomic
 }
-if($Trial -cnotin 'alder','wear','listenbank','squall','ramble','passage','stride','contact','survey4','sabotage','repair','film','listen','depth','wild','sky','soak','body','ab','glass','park','survey','views','fault','video','brake','restart','field','cross','sound','upload','passes','backroads','loop','repeat','reverse'){throw 'Unknown scenario'}
+if($Trial -cnotin 'alder','nostalgia','footing','wear','listenbank','squall','ramble','passage','stride','contact','survey4','sabotage','repair','film','listen','depth','wild','sky','soak','body','ab','glass','park','survey','views','fault','video','brake','restart','field','cross','sound','upload','passes','backroads','loop','repeat','reverse'){throw 'Unknown scenario'}
 if($Trial -eq 'restart' -and !$PrintSource){throw 'Provide -PrintSource or replay a restart with a recorded source'}
 if($PrintSource -and $PrintSource -notmatch '^[A-Za-z0-9_-]+$'){throw 'Invalid print source'}
 New-Item -ItemType Directory $dir | Out-Null

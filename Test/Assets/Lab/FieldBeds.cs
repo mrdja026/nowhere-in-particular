@@ -6,7 +6,7 @@ using static UnityEngine.Mathf;
 // owns playheads, filters and reflections. All audio buffers are allocated once.
 public partial class Lab {
     int gullIndex, openPanels;
-    float lastBump;
+    float lastBump,seatFilter,directLevel;
     static readonly string[] bedPanels={"door","passenger","bonnet","boot"};
 
     void PrepareBeds(MotorSound audio){
@@ -79,7 +79,10 @@ public partial class Lab {
         bool inside=Abs(depth)<2.55f&&Abs(side)<3.55f&&rel.y>0&&rel.y<3.18f;
         bool truck=mode=="drive"&&cockpit;
         float closed=truck?((openPanels&3)==0?1:.27f):0;
-        float house=inside?(lodgeClosed?1:.60f):0;
+        float house=inside?Lerp(1,.60f,InverseLerp(0,98,-hingeAngle)):0;
+        seatFilter=MoveTowards(seatFilter,closed,Time.deltaTime*3.4f);
+        directLevel=MoveTowards(directLevel,a.distanceLevel,Time.deltaTime*2.5f);
+        closed=seatFilter;
         float shelter=Max(closed,house);
         float tunnel=listener.bore;
         float outside=(1-.79f*shelter)*(1-.93f*tunnel);
@@ -92,7 +95,7 @@ public partial class Lab {
         b.Set(MotorSound.FieldId.wind,(.038f+.062f*Clamp01(wind/12)+.025f*wood)*outside,
             pan*.33f,.93f+.09f*wood,airFilter);
         float chorus=SmoothStep(.13f,1,InverseLerp(.29f,.71f,PerlinNoise(Time.time*.105f,seed*.49f)));
-        b.Set(MotorSound.FieldId.forest,.12f*chorus*wood*outside*daylight*(1-.87f*storm)*(1-.98f*drive),
+        b.Set(MotorSound.FieldId.forest,.080f*chorus*wood*outside*daylight*(1-.71f*Clamp01(skyCover))*(1-.87f*storm)*(1-.98f*drive),
             -.51f*pan,1,airFilter);
         b.Set(MotorSound.FieldId.rain,.207f*outside*storm,pan*.21f,1,airFilter);
         b.Set(MotorSound.FieldId.glass,.107f*storm*(1-tunnel)*(truck?1:0),-.18f,1,.81f);
@@ -122,12 +125,12 @@ public partial class Lab {
 
         // Idle, exhaust under load, and engine-front clatter on lift. Original
         // combustion DSP supplies the pitch range outside the two recorded bands.
-        float power=InverseLerp(0,775,a.rev)*a.distanceLevel*(1-.57f*house);
+        float power=InverseLerp(0,775,a.rev)*directLevel*(1-.57f*house);
         float running=InverseLerp(905,1730,a.rev);
         float pitch=Clamp(a.rev/2000,.65f,1.95f);
         float motorFilter=Lerp(.69f,.095f,shelter);
         float block=FieldPan(car.position+car.forward*1.35f+car.up)*.76f;
-        float rolling=listener.rolling*drive*a.distanceLevel*(1-.69f*house)*(1-.63f*listener.packed);
+        float rolling=listener.rolling*drive*directLevel*(1-.69f*house)*(1-.63f*listener.packed);
         float loose=Max(listener.loose,listener.ruts*.71f);
         b.Set(MotorSound.FieldId.idle,.175f*power*(1-running),block,Clamp(a.rev/815,.89f,1.65f),motorFilter);
         b.Set(MotorSound.FieldId.load,(.103f+.198f*a.load)*power*running,block,pitch,motorFilter);
@@ -176,7 +179,7 @@ public partial class MotorSound {
             internal volatile int trigger,delay;
             internal int seen;
             internal double at;
-            internal float l,r,speed,cut,state;
+            internal float l,r,speed,cut,state,other;
         }
         internal FieldBank(int sampleRate){
             hz=Max(1,sampleRate);
@@ -243,7 +246,15 @@ public partial class MotorSound {
                 y+=(t.pcm[k+1<n?k+1:0]-y)*(float)(t.at-k);
                 t.at+=t.speed;
                 t.state+=t.cut*(y-t.state);
-                mixL+=t.l*t.state;mixR+=t.r*t.state;
+                // Distinct stretches of one recording for the other tyre and
+                // diffuse canopy. The motor stays centred under the bonnet.
+                if(i==(int)FieldId.tyres||i==(int)FieldId.gravel||i==(int)FieldId.wind||i==(int)FieldId.rain){
+                    int j=k+n*7/19;if(j>=n)j-=n;
+                    float next=t.pcm[j]+(t.pcm[j+1<n?j+1:0]-t.pcm[j])*(float)(t.at-t.speed-k);
+                    t.other+=t.cut*(next-t.other);
+                    mixL+=t.l*(.963f*t.state+.269f*t.other);
+                    mixR+=t.r*(.963f*t.other+.269f*t.state);
+                }else {mixL+=t.l*t.state;mixR+=t.r*t.state;}
             }
             closeSend+=.00031f*(early-closeSend);
             farSend+=.00031f*(late-farSend);

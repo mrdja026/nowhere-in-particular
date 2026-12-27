@@ -8,7 +8,7 @@ public partial class Lab {
     // record. Circular storage per occupied patch bounds stationary churn.
     struct Press {
         public Vector3 at; public Quaternion angle;
-        public float born,depth,length,settle;
+        public float born,depth,length,settle,motionTime;
         public int kind;
     }
     sealed class Impressions {
@@ -152,7 +152,7 @@ public partial class Lab {
         s.drift=Min(1,s.drift+depth*(foot?.018f:.042f));
         float drop=atlas.Nearest(p.x,p.z).distance>4.65f&&Abs(TreadFloor(p)-p.y)<.09f?
             (foot?.016f:.049f)*Max(s.soil,s.powder):0;
-        patch.Append(new Press{at=p,settle=drop,angle=q,born=erosion,depth=depth,length=length,kind=(foot?2:0)+(s.powder>.15f?1:0)});
+        patch.Append(new Press{at=p,motionTime=Time.time,settle=drop,angle=q,born=erosion,depth=depth,length=length,kind=(foot?2:0)+(s.powder>.15f?1:0)});
     }
     void BootContact(Vector3 p,Quaternion q,bool left){
         if(!IsAtlas||mode!="walk")return;
@@ -178,7 +178,7 @@ public partial class Lab {
                 if(!trail.TryGetValue(TileKey(at),out var memory))continue;
                 for(int j=memory.count-1;j>=0;j--){
                     var q=memory.records[(memory.first+j)%memory.records.Length];
-                    if(q.kind<2&&q.depth>.12f&&erosion-q.born>1&&(at-q.at).sqrMagnitude<.12f){
+                    if(q.kind<2&&q.depth>.12f&&Time.time-q.motionTime>1&&(at-q.at).sqrMagnitude<.12f){
                         contactsOnSoil++;break;
                     }
                 }
@@ -215,12 +215,24 @@ public partial class Lab {
                 ref var t=ref q.records[(q.first+j)%q.records.Length];
                 if((eye-t.at).sqrMagnitude>47*47)continue;
                 int k=t.kind;
+                float powder=basins.state[Catchments.Index(t.at)].powder;
+                if((k&1)==0&&powder>.37f)continue;
                 float fade=Clamp01((900-erosion+t.born)/240);
                 float grit=k>=2?1:.73f+.19f*Sin(t.at.x*3+t.at.z*7)+.12f*Cos(t.at.x*9);
+                if((k&1)==0)fade*=1-InverseLerp(.06f,.37f,powder);
                 var size=new Vector3((k>=2?.132f:.271f)*fade*(.68f+.32f*grit),(k>=2?.028f:.019f)*grit*t.depth*fade,t.length);
                 float drop=t.settle>0&&tile!=null?tile.Indent(t.at):0;
                 stampBatch[k][stampN[k]++]=Matrix4x4.TRS(t.at+Vector3.up*(.008f-drop),t.angle,size);
                 if(stampN[k]==511)FlushPrints(k);
+                // Break small wedges out of the soft outside lip. Keep them
+                // with the impression so an eviction preserves the scatter.
+                if(k==0&&t.depth>.13f&&grit>.63f&&fade>.12f){
+                    int side=(j&1)==0?-1:1;
+                    var ridge=t.at+t.angle*new Vector3(side*(size.x*.47f+.026f*grit),.005f-drop,t.length*.17f);
+                    stampBatch[k][stampN[k]++]=Matrix4x4.TRS(ridge,t.angle*Quaternion.Euler(0,side*57*grit,0),
+                        new Vector3(.083f,.042f,.121f)*grit*fade);
+                    if(stampN[k]==511)FlushPrints(k);
+                }
             }
         }
         for(int i=0;i<4;i++)FlushPrints(i);

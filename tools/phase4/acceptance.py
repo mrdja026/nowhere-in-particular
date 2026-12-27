@@ -10,7 +10,7 @@ out=BASE/name
 out.mkdir()
 lines=['# Standalone evidence index','',
        f"Player version {report['fingerprint'][:8]}. {len(rows)} independent launches, {sum(r['assertions'] for r in rows.values())} passed assertions, {sum(len(r['captures']) for r in rows.values())} PNG checks including reopened copies.",
-       '','Each row links to the exact launch parameters, in-player assertions, player log, recorded PCM and output directory. Duration includes startup and shutdown. PCM covers at most the first 64 seconds. Passing here means that the functional and evidence checks passed. See the [timing gates](../../../Reports/Phase4/Performance.md) separately.','',
+       '','Each row links to the exact launch parameters, in-player assertions, player log, recorded PCM and output directory. Duration includes startup and shutdown. PCM covers the initial 130 s at most, 300 s for Alder. Passing here means that the functional and evidence checks passed. See the [timing gates](../../../Reports/Phase4/Performance.md) separately.','',
        '| Run | Test | Build | Seed | Display | Process s | Checks | PNG | PCM s | Replay or source |',
        '|---|---|---|---:|---:|---:|---:|---:|---:|---|']
 for run,r in rows.items():
@@ -20,7 +20,7 @@ for run,r in rows.items():
         require(flag in rows or flag in ['video07','deck07'],flag)
         prev=load(BASE/flag/'scenario.json')
         if spec.get('replay'):
-            for key in ('seed','height','width','trial','atomic','oldMix','sync','scaled','dry','noCounters'):
+            for key in ('seed','height','width','trial','atomic','oldMix','sync','scaled','dry','noCounters','pilotOnly','layerSky','oldWater','settle'):
                 require(spec[key]==prev[key], f'{run} changed {key}')
         else:
             require(flag in r['restoredFrom'], f'{run} wrong print source')
@@ -30,7 +30,7 @@ lines+=['','## Weather and ground during uninterrupted circuits','',
         '| Run | Frames | Clear | Rain | Snow | Fog | Night | Max snow | Max wet | Max mud | Peak marks | Peak wildlife | Trace |',
         '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|']
 for run,r in rows.items():
-    if r['trial'] not in ('loop','reverse','passes','backroads'):continue
+    if r['trial'] not in ('loop','reverse','passes','backroads','repeat'):continue
     with (BASE/run/'frames.csv').open(encoding='utf-8-sig') as fh: frames=list(csv.DictReader(fh))
     def column(key):return [float(f[key]) for f in frames]
     counts=[sum(f['weather']==w for f in frames) for w in ('clear','rain','snow','fog')]

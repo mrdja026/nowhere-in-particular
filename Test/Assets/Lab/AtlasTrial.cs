@@ -12,7 +12,7 @@ public partial class Lab
     int cursor2;
     float deviation;
     void Pilot(ref float drive,ref float turn,ref bool brake){
-        if(path.Count<2){drive=turn=0;brake=true;return;}
+        if(path.Count<2||cursor2>=path.Count-2){drive=turn=0;brake=true;return;}
         var p=body.position;
         while(cursor2<path.Count-1&&(p-path[cursor2+1]).sqrMagnitude<(p-path[cursor2]).sqrMagnitude)cursor2++;
         float v=Max(speed,0),d=Clamp(5+v*.45f,5,17);
@@ -80,7 +80,7 @@ public partial class Lab
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
         if(trial=="alder")yield return RunCourse(trial);
-        else if(trial is "stride" or "wear" or "listenbank" or "ramble" or "squall" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
+        else if(trial is "nostalgia" or "stride" or "footing" or "wear" or "listenbank" or "ramble" or "squall" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
         else if(trial is "depth" or "sky" or "wild" or "body" or "soak" or "glass" or "ab" or "listen" or "film")yield return DepthTrial(trial);
         else if(trial=="park"){
             var begin=body.position;

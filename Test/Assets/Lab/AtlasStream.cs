@@ -138,8 +138,15 @@ public partial class Lab
                 var c=Color.LerpUnclamped(Color.LerpUnclamped(shades[k],shades[k+1],u),Color.LerpUnclamped(shades[k+w],shades[k+w+1],u),v);
                 if(fine){
                     float px=x*Span+i*.5f,pz=z*Span+j*.5f;
-                    float h=t.Ground(px,pz,out _);
+                    float h=t.Ground(px,pz,out float up);
                     float rough=PerlinNoise(.417f*px+.23f*h,.38f*pz)+.46f*PerlinNoise(1.59f*px,1.753f*pz+.8f*h);
+                    if(up<.74f){
+                        // A steep face spans several vertical metres per texel.
+                        // Sample fractured bedding in height as well as plan.
+                        float seam=Repeat(h*.265f+px*.036f-pz*.021f+.47f*rough,1);
+                        float cleavage=SmoothStep(.46f,1,InverseLerp(.018f,.34f,seam));
+                        c*=Lerp(cleavage*(.90f+.36f*PerlinNoise(px*.38f+h*.26f,pz*.19f)),1,InverseLerp(.18f,.74f,up));
+                    }
                     c*=.77f+.32f*rough;
                 }
                 c.a=1;t.pigment[i+res*j]=c;
