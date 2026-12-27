@@ -1,6 +1,6 @@
 {
   "phase": 1,
-  "status": "integrated",
+  "status": "verified_player",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "First standalone passed all 32 checks, including 10 reachable points at both seat limits and PNG plus metadata. Profiling stopped at frame cap before finishing the route.",
-  "next": "Remove frame ceiling as primary stop, correct foliage, reach occlusion, mirrors, weather and audio. Test Play Mode.",
-  "utc": "2026-12-27T06:01:30.760129+00:00",
-  "live_hooks": "Four parent trust entries confirmed, 11 tests passed. SubagentStop files absent after first completions, so manual checkpoints continue."
+  "progress": "Unity passed 12 Edit Mode and 7 Play Mode tests. Standalone passed 41 checks on seed 711 including all 12 targets at both seat limits. Corrected foliage, arm occlusion, tunnel and falls. No promotion.",
+  "next": "Finish paired profile, photo restart and extracted archive verification.",
+  "utc": "2026-12-27T06:10:54.377006+00:00",
+  "live_hooks": "Codex hooks/list returned enabled and trusted for all four parent hooks. 11 synthetic tests and read-only pointer check passed. Automatic event delivery unobserved. Keep manual persistence."
 }

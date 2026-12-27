@@ -15,7 +15,10 @@
     "audio_review": "/root/audio_review independent listening and PCM analysis",
     "cabin1": "/root/cabin1",
     "hands1": "/root/hands1",
-    "forest1": "/root/forest1"
+    "forest1": "/root/forest1",
+    "look1": "/root/look1",
+    "qa1": "/root/qa1",
+    "audio1": "/root/audio1"
   },
   "decisions": [
     {
@@ -854,6 +857,120 @@
         "evidence/phase1/profile1/arrival.json"
       ],
       "utc": "2026-12-27T06:01:30.760129+00:00"
+    },
+    {
+      "id": "NIP-0035",
+      "topic": "Inspection pose",
+      "decision": "Drop right grip along rim in console view and provide explicit clickable targets",
+      "rationale": "Independent review found sleeve blocked switches",
+      "alternatives": [
+        "Move switches out of reach",
+        "change driving grip permanently"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead",
+        "look1"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Phase1/VisualReview.md",
+        "evidence/phase1/journey/controls.png"
+      ],
+      "utc": "2026-12-27T06:10:54.377006+00:00"
+    },
+    {
+      "id": "NIP-0036",
+      "topic": "Island residency",
+      "decision": "Keep 14 finite terrain strips with static tree detail and distance culled grass",
+      "rationale": "Measure fixed resident memory and avoid mid-drive collider rebuilds",
+      "alternatives": [
+        "Phase 0 moving cache",
+        "resident collision and vegetation"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "forest1",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "forest1",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Land1.md",
+        "evidence/phase1/profile2"
+      ],
+      "utc": "2026-12-27T06:10:54.377006+00:00"
+    },
+    {
+      "id": "NIP-0037",
+      "topic": "Cabin audio",
+      "decision": "Procedural interior filter, transient priority and quieter friction sweeps",
+      "rationale": "Independent review identified piercing wipers and steady cruising note",
+      "alternatives": [
+        "Unfiltered Phase 0 source",
+        "licensed recordings"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead",
+        "audio1"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "Reports/Phase1/AudioReview.md",
+        "evidence/phase1/second/live-mix.wav"
+      ],
+      "utc": "2026-12-27T06:10:54.377006+00:00"
+    },
+    {
+      "id": "NIP-0038",
+      "topic": "Play Mode timing",
+      "decision": "Sample camera and car in the same late frame",
+      "rationale": "UnityTest read the new suspension pose against the last frame camera, off by 6.7 mm",
+      "alternatives": [
+        "Raise tolerance",
+        "sample both after follow"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "qa1",
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "qa1",
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase1/refine1/PlayMode.xml",
+        "evidence/phase1/candidate/PlayMode.xml"
+      ],
+      "utc": "2026-12-27T06:10:54.377006+00:00"
     }
   ]
 }

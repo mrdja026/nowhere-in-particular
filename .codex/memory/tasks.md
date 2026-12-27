@@ -11,3 +11,4 @@
 ## Phase 1
 - resumed / Phase 1 resumed by owner. Cockpit, hands and island assigned to cabin1, hands1 and forest1. Lead owns integration and verification. Next — Build the test-only player, interactive vehicle and photo loop. Inspect real specialist hook output.
 - integrated / First standalone passed all 32 checks, including 10 reachable points at both seat limits and PNG plus metadata. Profiling stopped at frame cap before finishing the route. Next — Remove frame ceiling as primary stop, correct foliage, reach occlusion, mirrors, weather and audio. Test Play Mode.
+- verified_player / Unity passed 12 Edit Mode and 7 Play Mode tests. Standalone passed 41 checks on seed 711 including all 12 targets at both seat limits. Corrected foliage, arm occlusion, tunnel and falls. No promotion. Next — Finish paired profile, photo restart and extracted archive verification.

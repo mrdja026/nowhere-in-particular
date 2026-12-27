@@ -16,6 +16,7 @@ try {
    & $editor -batchmode -projectPath "$root/Test" -runTests -testPlatform $test -testResults "$folder/$test.xml" -logFile "$folder/$test.log" | Out-Host
    "$test exit code $LASTEXITCODE"
    Get-Content "$folder/$test.xml" -TotalCount 2
+   if($LASTEXITCODE -ne 0){throw "$test failed"}
   }
  }
 } finally {python tools/sanitize_logs.py $Run phase1; Pop-Location}

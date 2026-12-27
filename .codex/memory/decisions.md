@@ -33,3 +33,7 @@
 - NIP-0032 Kestrel cab (implemented) Move cluster and stage hand release before reaching
 - NIP-0033 Mechanical vehicle (implemented) Split Blender body panels and variable driver eye with pointer projection
 - NIP-0034 Profile duration (implemented) Run to destination with time and high frame safeguards
+- NIP-0035 Inspection pose (implemented) Drop right grip along rim in console view and provide explicit clickable targets
+- NIP-0036 Island residency (implemented) Keep 14 finite terrain strips with static tree detail and distance culled grass
+- NIP-0037 Cabin audio (implemented) Procedural interior filter, transient priority and quieter friction sweeps
+- NIP-0038 Play Mode timing (implemented) Sample camera and car in the same late frame

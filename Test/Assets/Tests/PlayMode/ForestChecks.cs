@@ -10,6 +10,20 @@ using UnityEngine.TestTools;
 
 namespace PhaseOne.QA
 {
+    // UnityTest resumes before LateUpdate. Sample both poses together after camera follow,
+    // even while suspension is settling during the first fixed steps.
+    [DefaultExecutionOrder(500)]
+    public class EyeProbe : MonoBehaviour
+    {
+        public Lab lab;
+        public Vector3 eye;
+        void LateUpdate()
+        {
+            if (lab && lab.car && lab.cam)
+                eye = lab.car.InverseTransformPoint(lab.cam.transform.position);
+        }
+    }
+
     public class ForestChecks
     {
         Lab lab;
@@ -44,6 +58,8 @@ namespace PhaseOne.QA
             var required = new[] { "ignition", "lights", "wipers", "radio", "brake", "lock",
                                     "manual", "gear", "horn", "door" };
             CollectionAssert.IsSubsetOf(required, lab.ControlIds.ToArray());
+            var probe = lab.gameObject.AddComponent<EyeProbe>();
+            probe.lab = lab;
             var before = lab.SeatEye;
             Assert.IsFalse(lab.DevCommand("seat 70 160 11 65").ok);
             Assert.AreEqual(before, lab.SeatEye);
@@ -56,7 +72,7 @@ namespace PhaseOne.QA
                     lab.SetMode("drive");
                     Run(near ? "seat 33 154 0 48" : "seat 69 171 27 88");
                     yield return null;
-                    var eye = lab.car.InverseTransformPoint(lab.cam.transform.position);
+                    var eye = probe.eye;
                     Assert.That(eye.z, Is.EqualTo(near ? -.33f : -.69f).Within(.005f));
                     Assert.That(eye.y, Is.EqualTo(near ? 1.54f : 1.71f).Within(.005f));
                     Assert.That(lab.cam.fieldOfView, Is.EqualTo(near ? 48f : 88f).Within(.01f));
