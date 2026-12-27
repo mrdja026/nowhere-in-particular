@@ -1,0 +1,34 @@
+# How to read the test
+
+Scope is [the Phase 3 goal](../../GOAL_PHASE_3.md) under [the owner's design choices](../../docs/DECISIONS.md). The [Phase 2 standard](../../GOAL_PHASE_2.md) supplies the regression method. Runtime decisions here are provisional. No production approval or promotion is implied.
+
+## Baseline and environment
+
+* Initial Git HEAD 938979603542f4c036e672475430471b3da3728e, clean. The [Phase 2 handoff](../../PHASE_2.md) names the approved build, [promotion record](../../evidence/phase2/latest-continuity/promotion.json) and [performance baseline](../Phase2/Performance.md). Before implementation, a read-only source calculation recovered ff21779d00e5ef326ac148c2a90f55b8f55b8467bbb5927a8b99d42985a684e3. The Phase 3 goal was the first local commit, b0af977.
+* The [initial inventory](../../evidence/phase3/start/protected.json) covers every pre-existing build file. The guard hashes the extracted Latest files and reads each ZIP member, checks the signed-off digest, compares both Soundings archives and rejects an inventory mismatch. See [protect.py](../../tools/phase3/protect.py). No Stable directory was present at the start. The guard does not read personal photo libraries.
+* Windows x64, Unity 6000.3.20f1, HDRP 17.3.0. The Unity workflow used the installed using-unity and unity-cli skills, including `SKILL.md`, `references/unity-cli/unity-cli.md` and `references/unity-cli/references/build-run-test.md`. The Unity MCP interface was unavailable. Unity CLI 1.4.0 ran the batch editor, compilation, BuildPipeline and test runner. Blender batch scripts generated the new resources. No external game service is needed.
+* [Build endpoint](../../Test/Assets/Editor/AtlasBuild.cs) restores Editor settings and rejects an existing build directory. Single integration scene [Archipelago](../../Test/Assets/Scenes/Archipelago.unity), scene ID 10 in the Lab, generator rime.3. Test product NowherePhaseThreeTest, identifier org.niplab.phasethree.test. Developer runs supply isolated output and print paths. No profile migration.
+* [Revision](../../tools/revision.py) hashes sorted Test/Assets paths and bytes, excluding the self-referential Revision.txt and transient InitTestScene files, plus packages-lock.json. [Build log](../../evidence/phase3/Firth/build.log), [source commit](../../evidence/phase3/Firth/head.txt), [fingerprint](../../evidence/phase3/Firth/fingerprint.txt) and [shipping payload](../../evidence/phase3/Rime-Windows-x64/archive.json) serve different purposes. Nowhere.exe is a generic Unity stub. Use the fingerprint, NIP.dll, data.unity3d and ZIP digest to identify content.
+* All operations are local. The repository intentionally ignores generated player folders, Unity caches, evidence and automatic snapshots. Keep the evidence next to Reports when transferring the workspace. The portable ZIP alone is sufficient to play.
+
+## Gates and their limits
+
+| Test | Pass criterion |
+|---|---|
+| Test suites | Actual Edit and Play Mode results both passed, zero failed or skipped. Windows logs show clean exit and complete assertions. |
+| Player | Fresh journey ID and full tank. Starts safely parked, moves under power, exits and re-enters. All 15 cockpit contacts at each of three seats. Retain walking, discovery, weather, ground and photo checks. |
+| Civil | Both candidates measured on the same 16 seeds. Report grade, radius, seam, joint, remote conflicts and replay errors. Check the selected network physically in both directions and check local precision below 1 mm in the translation experiment. |
+| Travel | Ordinary wheel physics throughout measured routes. All gates in order, no unexpected recovery, crash or support loss. Any cut, initial pose setup or diagnostic teleport is outside uninterrupted travel. Inspect actual maximum step and contact minima. |
+| Ground and vehicle | Cold accumulation, visible footprints, measured indentation, unload and return, thaw, liquid and mud, traction, tyre marks, pickup, drying, erasure, cold shedding, wet rinse, both blade models. Check actual water impulses and depth response. |
+| Wildlife and sky | All species appear and flee, observed grazing and real approaches on foot and by car. Compare distance scheduling with every-frame simulation. Exercise every forced effect, actual forecast selection and an exported event photo. |
+| Soak | Run both hydrology variants through 43,200 half-second steps each. End states bounded, complete ordered samples, inspect memory and extrema. These are six simulated hours per method. No claim of a six-hour real-time play session. |
+| Native and scaled | Standalone 2560 × 1440, cinematic, no frame generation. 711, 1823, 4819 each, alternating order. Mean ≥120 FPS **and zero intervals above 8.33 ms** in each mode. Main-thread streaming strictly below 4 ms. Investigate sustained growth above 100 MiB. Report accelerated trials separately. |
+| Evidence | [Validator](../../tools/phase3/validate.py) checks x64, binaries, comparison hashes, logs and shutdown, time bounds, metadata, complete assertions, PNG dimensions, luma variation, duplicate pixels, photograph origins, PCM, frame sequence and extraction identity. [Film verifier](../../tools/phase3/film.py) checks each source image and encoded frame count and rate. Read the individual logs where an automatic check has narrower scope. |
+| Failure | A missing active bridge section must be detected. Restore in a finally block, verify collision and drive across. Replay the experiment in a fresh extracted player. |
+| Judgment | Independent reference-based visual and audio passes, targeted changes and fresh reviews, then owner playtesting. A valid image, numerical difference or successful assertion alone cannot establish believable motion or sound. |
+
+PASS indicates the stated check succeeded. FAIL records a missed criterion. BLOCKED needs a named unavailable prerequisite. NOT RUN marks excluded or unperformed checks. A functional pass does not clear a frame-time miss.
+
+### Reproduction
+
+Use the [field manual](Runner.md) from the nested Git root and choose fresh names. The profile includes a 120-frame initial settle and 160 post-position frames. Travel timing starts after that. Fleet-wide process timings include startup. The primary crossing follows the corresponding crossing from Phase 2, from 365 m before the end of road 0 to 278 m before the end of road 1. Road length and scenery changed. The elapsed route is longer. Compare rates and distributions as well as counts. The four long endurance traces use three 20 ms simulation ticks per rendered frame and record wall time independently. [Metrics](Metrics.md) defines counter limitations and commands. View [the registration source](../../Test/Assets/Lab/DevConsole.cs) and [the player catalogue](../../evidence/phase3/survey07/catalogue.json) together.

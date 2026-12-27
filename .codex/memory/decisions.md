@@ -92,3 +92,4 @@
 - NIP-0090 Terrain deformation (implemented) Bind visible off-road compression to the footprint record and keep support fixed
 - NIP-0091 Independent playback (implemented) Prefer revised motor and water. Ease swell under load and break up deer bark.
 - NIP-0092 Door clearance (implemented) Prefer exit beyond moving front door and block approach to swinging panel
+- NIP-0093 Qualification candidate (implemented) Use Firth 28cb9451 as the isolated Windows candidate

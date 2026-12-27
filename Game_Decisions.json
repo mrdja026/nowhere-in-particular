@@ -2548,6 +2548,37 @@
         "sight3"
       ],
       "utc": "2026-12-27T10:05:10.840575+00:00"
+    },
+    {
+      "id": "NIP-0093",
+      "topic": "Qualification candidate",
+      "decision": "Use Firth 28cb9451 as the isolated Windows candidate",
+      "rationale": "Editor suites passed. Cleared the observed door failure and restored published displacement on the soft bank.",
+      "alternatives": [
+        "earlier Flurry",
+        "Firth"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/Firth",
+        "evidence/phase3/sample-validation/validation.json",
+        "Reports/Phase3/VisualReview.md"
+      ],
+      "reviewed_by": [
+        "sight3"
+      ],
+      "utc": "2026-12-27T10:08:48.138467+00:00"
     }
   ]
 }
