@@ -3372,6 +3372,65 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T11:44:43.882492+00:00"
+    },
+    {
+      "id": "NIP-0121",
+      "topic": "Player package",
+      "decision": "Qualify Watershed and new AlderCopy",
+      "rationale": "Grade correction confirmed plus all editor cases and imported resources",
+      "alternatives": [
+        "Summit",
+        "Watershed"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/qaWatershed/cases.json",
+        "evidence/phase4/grade07/checks.tsv",
+        "evidence/phase4/Alder-Test-x64/archive.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:48:42.939731+00:00"
+    },
+    {
+      "id": "NIP-0122",
+      "topic": "Attribution",
+      "decision": "Supply all voluntary credits and verify imported sources and packed assets",
+      "rationale": "Licence continuity",
+      "alternatives": [
+        "Source-only credits",
+        "Packed notices"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4",
+        "foley"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4",
+        "foley"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Provenance.md",
+        "evidence/phase4/licences03/audit.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:48:42.939731+00:00"
     }
   ]
 }

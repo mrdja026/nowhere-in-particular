@@ -120,3 +120,5 @@
 - NIP-0118 Body and stereo (implemented) Use actual ankle plants with independent tyre and ambient offsets
 - NIP-0119 Ground response (implemented) Keep the experimental resistance only in isolated wear tests
 - NIP-0120 Alder ascent (implemented) Add eased vertical crests preserving the lake bench and fork stations
+- NIP-0121 Player package (implemented) Qualify Watershed and new AlderCopy
+- NIP-0122 Attribution (implemented) Supply all voluntary credits and verify imported sources and packed assets
