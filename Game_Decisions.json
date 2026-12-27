@@ -1509,6 +1509,92 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T06:59:28.570714+00:00"
+    },
+    {
+      "id": "NIP-0057",
+      "topic": "Landforms",
+      "decision": "Layer licensed detail over slope pigments and blend asymmetric cover over the tunnel",
+      "rationale": "Road approach and survey show greater relief. The initial cap had stripes.",
+      "alternatives": [
+        "Initial colour-only ground",
+        "CC0 normal and roughness detail"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Reports/Phase2/Provenance.md",
+        "Reports/Phase2/VisualReview.md",
+        "evidence/phase2/look04/"
+      ],
+      "reviewed_by": [
+        "sight"
+      ],
+      "utc": "2026-12-27T07:08:51.618390+00:00"
+    },
+    {
+      "id": "NIP-0058",
+      "topic": "Physical revisit",
+      "decision": "Keep lamp state on a switch inside the furnished lodge",
+      "rationale": "Give the player a tangible change after leaving the island. Move the switch clear of the wall.",
+      "alternatives": [
+        "Door only",
+        "Power toggle"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/field04/lamp.png"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:08:51.618390+00:00"
+    },
+    {
+      "id": "NIP-0059",
+      "topic": "Low traction test",
+      "decision": "Use grip-limited pace on the automated pass trials",
+      "rationale": "Both directions exceeded five metres in mud above 19 m/s after ice was corrected",
+      "alternatives": [
+        "Snow-specific speed",
+        "Estimate braking by wheel grip"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/passes04/",
+        "evidence/phase2/back04/"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:08:51.618390+00:00"
     }
   ]
 }

@@ -53,7 +53,7 @@ public sealed class Atlas
         SlopeSurvey();
         string[] title={"Silver","Whistler","Copper","Kelp","Sable","Windward","Drift","Lantern","Amber","Cairn"};
         string[] feature={" Lodge"," Observatory"," Well"," Light"};
-        string[] note={"A timber lodge beside the twin cascades of Silver Inlet.",
+        string[] note={"A timber lodge beside the falls of Silver Inlet.",
             "A survey platform above the snow gullies of Rime Sound.",
             "A wind pump draws water from the sandstone basin.",
             "A striped tower watches the reefs off Cape Dory."};

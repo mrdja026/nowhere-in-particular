@@ -8,6 +8,7 @@ public class Bumper:MonoBehaviour {
  public Lab lab;
  void OnCollisionEnter(Collision c){
   if(c.contactCount>0&&Mathf.Abs(c.GetContact(0).normal.y)<.65f&&c.relativeVelocity.magnitude>2){
+   if(lab.IsAtlas)Debug.Log("Impact "+c.collider.name+" at "+c.GetContact(0).point+" normal "+c.GetContact(0).normal);
    lab.crashed=true;lab.damage=Mathf.Min(100,lab.damage+c.relativeVelocity.magnitude);
   }
  }

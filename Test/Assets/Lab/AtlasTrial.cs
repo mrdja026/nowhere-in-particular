@@ -28,15 +28,19 @@ public partial class Lab
         // Preview the next bends before committing to a junction. Leave braking
         // room on ice even for a sharp change just beyond the immediate target.
         bool winter=surface=="snow";
+        float grip=Grip(surface,snow,wet,mud);
+        if(grip<.55f)goal=Min(goal,Lerp(6.8f,12,InverseLerp(.16f,.55f,grip)));
+        if(localSite.road>=4)goal=Min(goal,13.5f);
         for(int k=0;k<=30;k+=5){
             int j=cursor2+k;
             if(j+5>=path.Count)break;
             var a=path[j]-path[Max(0,j-5)];var b=path[j+5]-path[j];
             float bend=Vector3.Angle(a,b);
-            float safe=Clamp(Sqrt((winter?1.18f:4.9f)*573/Max(1,bend)),winter?5.2f:7.5f,winter?12:25);
-            goal=Min(goal,Sqrt(safe*safe+Max(0,k*2-4)*(winter?2.9f:6.8f)));
+            float safe=Clamp(Sqrt((4.85f*grip)*573/Max(1,bend)),winter?4.25f:7.5f,winter?6.8f:25);
+            goal=Min(goal,Sqrt(safe*safe+Max(0,k*2-4)*(winter?1.7f:6.8f*grip)));
         }
-        drive=Clamp01((goal-speed)*.51f);brake=speed>goal+.85f;
+        if(!winter&&localSite.road==5)goal=Min(goal,9);
+        drive=Clamp01((goal-speed)*.51f);brake=speed>goal+(winter?.35f:.85f);
     }
     void Course(string trial){
         path.Clear();cursor2=0;
@@ -128,9 +132,11 @@ public partial class Lab
     IEnumerator RunCourse(string trial){
         bool fast=trial!="cross"&&trial!="sound";
         upscale=Arg("-nipScale")=="1";cinematic=true;ApplyLook();
-        Course(trial);handbrake=true;cockpit=true;
+        ExportGraph();Course(trial);handbrake=true;cockpit=true;
         yield return Settle(160);
         if(fast)Time.timeScale=3;
+        // Repeatable physics stress at 3 simulation ticks per rendered frame.
+        if(trial=="passes"||trial=="backroads")Time.captureDeltaTime=Time.fixedDeltaTime;
         float began=Time.realtimeSinceStartup;
         float stretch=0,prev=began,peak=0;
         AutoTarget=trial=="sound"?22:24;handbrake=false;AutoDriving=true;
@@ -159,7 +165,7 @@ public partial class Lab
             }
             n++;yield return null;
         }
-        Time.timeScale=1;
+        Time.captureDeltaTime=0;Time.timeScale=1;
         log.Flush();AutoDriving=false;handbrake=true;
         Verify(cursor2>=path.Count-6&&!crashed&&Rescues==0,"arrived without rescue or crash "+cursor2+"/"+path.Count+" peak deviation "+peak);
         File.WriteAllText(Path.Combine(output,"arrival.json"),JsonUtility.ToJson(InspectDev(),true));

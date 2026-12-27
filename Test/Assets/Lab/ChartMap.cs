@@ -116,7 +116,11 @@ sealed class ChartMap
         east=new Vector2(north.y,-north.x);
         center=scale==0?Vector2.zero:new Vector2(car.x,car.z);
         metres=scale==0?(heading?22:16):scale==1?6:2;
-        if(scale==0&&!heading)System.Array.Copy(region,image,image.Length);
+        if(place>=0){
+            if(scale==0)metres=heading?31:23;
+            center-=north*(33*metres);
+        }
+        if(place<0&&scale==0&&!heading)System.Array.Copy(region,image,image.Length);
         else Background(atlas);
         for(int i=0;i<seen.Length;i++){
             if(!seen[i])continue;
@@ -171,7 +175,10 @@ sealed class ChartMap
                 if(x+4*size*(end-i)>Width-4){x=left;y-=size*8;continue;}
             }
             int g=alphabet.IndexOf(char.ToUpperInvariant(text[i]));
-            if(g>=0)for(int j=0;j<15;j++)
+            if(g==13&&size>=2){
+                Block(x,y,size-1,size*5,c);Block(x+size*2+1,y,size-1,size*5,c);
+                for(int k=0;k<5*size;k++)Block(x+1+k*2/5,y+size*5-1-k,size-1,1,c);
+            }else if(g>=0)for(int j=0;j<15;j++)
                 if((glyph[g]&(1<<(14-j)))!=0)Block(x+size*(j%3),y+size*(4-j/3),size,size,c);
             x+=4*size;
         }

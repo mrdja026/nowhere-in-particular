@@ -42,7 +42,7 @@ public partial class Lab
         FrameCar(new Vector3(4,2.7f,-5),44);yield return Plate("boot");
         foreach(var leaf in leaves.Values)leaf.open=false;
         SetMode("drive");ignition=true;manual=false;lights=wipers=true;
-        gloveOpen=false;highBeams=false;
+        gloveOpen=false;highBeams=false;radio=false;
         Weather("rain");hour=21;
         yield return new WaitForSeconds(2);yield return Plate("night");
         ChartFocus=true;yield return new WaitForSeconds(.7f);yield return Plate("nightgps");ChartFocus=false;
@@ -62,6 +62,7 @@ public partial class Lab
             if(k==0){
                 player=m.position+Vector3.up*1.65f;
                 yaw+=90;yield return Plate("interior");
+                player+=m.forward;
                 var switchView=Quaternion.LookRotation(lodgeLantern.position-player).eulerAngles;
                 yaw=switchView.y;pitch=Mathf.DeltaAngle(0,switchView.x);
                 yield return Settle(10);

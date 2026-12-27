@@ -193,6 +193,7 @@ public partial class Lab
     }
     void CloseRegion(){
         ChartClose();
+        if(capRock)Destroy(capRock);
         foreach(var t in nearTiles.Values)t.Dispose();
         foreach(var t in horizonTiles.Values)t.Dispose();
         foreach(var mesh in regionMeshes)Destroy(mesh);

@@ -56,3 +56,6 @@
 - NIP-0054 QA (implemented) Exercise real colliders in Play Mode and validate after process exit
 - NIP-0055 Sound (implemented) Blend surface, speed and weather with joint impulses and a damped tunnel
 - NIP-0056 Driving automation (implemented) Reduce test driver speed before snowy bends and forks
+- NIP-0057 Landforms (implemented) Layer licensed detail over slope pigments and blend asymmetric cover over the tunnel
+- NIP-0058 Physical revisit (implemented) Keep lamp state on a switch inside the furnished lodge
+- NIP-0059 Low traction test (implemented) Use grip-limited pace on the automated pass trials

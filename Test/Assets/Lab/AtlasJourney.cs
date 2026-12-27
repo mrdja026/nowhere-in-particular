@@ -13,7 +13,7 @@ public partial class Lab
     int startupIsland;
     void BuildRegion(){
         atlas=new Atlas(seed,roadB);
-        startupIsland=(int)(((uint)seed+1)%4);
+        startupIsland=(int)(((uint)seed+4)%5);
         archipelago.name="Soundings • "+seed;
         graphInfo=Atlas.Version+" / 4 islands • 4 straits • 4 passes";
         PrepareBotany();
@@ -33,6 +33,10 @@ public partial class Lab
         drying=0;
     }
     public Vector3 Shoulder(int islandId){
+        if(islandId==4){
+            var shoulder=atlas.roads[5];
+            return shoulder.At(405)-shoulder.Right(405)*5.32f-Vector3.up*.17f;
+        }
         if(islandId==0){
             var trunk=atlas.roads[0];
             return trunk.At(290)-trunk.Right(290)*5.1f;
@@ -152,14 +156,13 @@ public partial class Lab
         for(int i=-17;i<17;i++){
             float x=i*.5f;
             for(int j=0;j<26;j++){
-                if((i==-9||i==6||i==8)&&j>5&&j<21)continue;
                 float v=j/25f,w=(j+1)/25f;
                 curtain.Quad(At(x,w,0),At(x,v,0),At(x+.5f,v,0),At(x+.5f,w,0),0);
-                if(i%3!=0)curtain.Quad(At(x,w,-.082f),At(x,v,-.082f),At(x+.18f,v,-.082f),At(x+.18f,w,-.082f),1);
+                if(Sin(i*4.1f+v*6)+.53f>0)curtain.Quad(At(x,w,-.082f),At(x,v,-.082f),At(x+.18f,v,-.082f),At(x+.18f,w,-.082f),1);
             }
         }
         for(int i=0;i<280;i++){
-            var p=atlas.pool+atlas.drain*(30+5*Sin(i*7.31f))+side*(12*Sin(i*3.77f))+Vector3.up*(.08f+.08f*Sin(i*.75f));
+            var p=atlas.pool+atlas.drain*(30+2*Sin(i*7.31f)+4*Pow(Sin(i*3.77f),2))+side*(12*Sin(i*3.77f))+Vector3.up*(.08f+.08f*Sin(i*.75f));
             curtain.Quad(p,p+atlas.drain*.54f,p+atlas.drain*.54f+side*1.2f,p+side*1.2f,1);
         }
         var falls=curtain.Mesh();

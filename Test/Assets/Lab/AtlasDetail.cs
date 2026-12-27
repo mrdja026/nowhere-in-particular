@@ -44,9 +44,9 @@ public partial class Lab
     void FinishLodge(Transform house){
         shelter=house.GetComponentInChildren<Light>();
         lampShade=paints["Mantle"];
-        var socket=atlas.marks[0].position+new Vector3(-2.49f,1.45f,.94f);
+        var socket=atlas.marks[0].position+new Vector3(-2.30f,1.45f,.94f);
         Box("Ceramic socket",house,socket,new Vector3(.076f,.21f,.125f),iron,true);
-        lodgeLantern=Box("Lamp switch",house,socket+Vector3.left*.05f,new Vector3(.055f,.112f,.059f),yellowLine).transform;
+        lodgeLantern=Box("Lamp switch",house,socket+Vector3.right*.05f,new Vector3(.055f,.112f,.059f),yellowLine).transform;
         SetLantern(true);
     }
 
@@ -54,28 +54,32 @@ public partial class Lab
         crags.Clear();
         var side=Vector3.Cross(Vector3.up,atlas.drain);
         // Offset individual blocks across the lip and waterline.
-        for(int i=0;i<155;i++){
-            float angle=i*2.39996f;
-            float u=Sin(angle)*42,v=Cos(angle)*42;
-            if(v< -14||Abs(u)<10)continue;
+        var rng=new System.Random(seed^873721);
+        float R()=> (float)rng.NextDouble();
+        for(int i=0;i<95;i++){
+            float a=R()*PI*2,dist=37+R()*9;
+            float u=Sin(a)*dist,v=Cos(a)*dist;
+            if(v>31||v< -14||Abs(u)<13)continue;
             var p=atlas.pool+side*u+atlas.drain*v;
-            float size=1.1f+2.8f*Abs(Sin(i*7.33f));
-            p.y=atlas.Height(p.x,p.z)-size*.35f;
-            crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(13*Sin(i),i*117,14*Cos(i)),new Vector3(size*1.4f,size,size)));
+            float size=.47f+2.9f*R();
+            p.y=atlas.Height(p.x,p.z)-size*.42f;
+            crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(16*R(),360*R(),19*R()),new Vector3(size*1.4f,size,size)));
         }
         for(int j=-1;j<=1;j+=2)
-        for(int i=0;i<36;i++){
-            float across=10+Abs(Sin(i*16.57f))*12;
-            float f=32+19*Repeat(i*.313f,1);
+        for(int i=0;i<25;i++){
+            float across=12+R()*18;
+            float f=26+18*R();
             var p=atlas.pool+side*(across*j)+atlas.drain*f;
-            float size=1.8f+2.65f*Abs(Sin(i*8.13f));
-            p.y=atlas.Height(p.x,p.z)-size*.3f;
-            crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(6,37*i,j*16),new Vector3(size,size*1.18f,size)));
+            float size=1.4f+3.8f*R();
+            p.y=atlas.Height(p.x,p.z)-size*.56f;
+            p+=atlas.drain*size*.46f;
+            crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(-12+R()*24,R()*360,-18+R()*36),new Vector3(size*1.6f,size,size*1.3f)));
         }
         waterfallRock=crags.ToArray();
     }
     // A continuous cap joins the horseshoe lining to the cut slopes. Edge vertices
     // overlap the banks below grade, without putting a heightfield across the bore.
+    Material capRock;
     void TunnelRock(Atlas.Road r){
         var cut=new Faces(2);
         Vector3 Crest(float s,int col){
@@ -84,9 +88,9 @@ public partial class Lab
             Vector3 p=r.At(s)+r.Right(s)*u;
             float cover=Clamp01((d-1)/11);
             float scale=PerlinNoise(p.x*.15f,p.z*.13f);
-            float ridge=7.15f+cover*(8+9*scale+4*Sin(s*.12f))-.037f*u*u;
+            float ridge=7.07f+cover*(12+7*scale+2*Sin(s*.12f)-.046f*(u-6)*(u-6))-.018f*u*u;
             float ground=atlas.Height(p.x,p.z);
-            float skirt=SmoothStep(0,1,InverseLerp(5,23,Abs(u)));
+            float skirt=SmoothStep(0,1,InverseLerp(6,24,Abs(u)));
             p.y=Lerp(p.y+Max(5,ridge),ground-2,skirt);
             if(Abs(u)>10)p.y=Max(p.y,ground-1.6f);
             return p;
@@ -104,10 +108,24 @@ public partial class Lab
             }
         }
         var m=cut.Mesh();
-        var uv=System.Array.ConvertAll(m.vertices,v=>new Vector2(v.x+.27f*v.y,v.z+.35f*v.y));
+        var normals=m.normals;var points=m.vertices;
+        var shared=new System.Collections.Generic.Dictionary<Vector3,Vector3>();
+        for(int k=0;k<points.Length;k++){
+            shared.TryGetValue(points[k],out var n);shared[points[k]]=n+normals[k];
+        }
+        for(int k=0;k<points.Length;k++)normals[k]=shared[points[k]].normalized;
+        m.normals=normals;
+        var uv=System.Array.ConvertAll(points,v=>new Vector2(v.x+.27f*v.y,v.z+.35f*v.y)*.08333f);
         m.uv=uv;m.RecalculateTangents();
         var sector=new Sector{root=archipelago};
-        WorldMesh(sector,"Pass rock",m,new[]{stone,ice},true);
+        var slate=capRock=new Material(Resources.Load<Material>("BankLayer"));
+        slate.EnableKeyword("_DETAIL_MAP");
+        slate.SetTexture("_DetailMap",CliffDetail());
+        slate.SetFloat("_DetailAlbedoScale",.9f);
+        slate.SetFloat("_DetailNormalScale",.96f);
+        slate.SetFloat("_Smoothness",.2f);
+        slate.SetColor("_BaseColor",new Color(.35f,.33f,.29f));
+        WorldMesh(sector,"Pass rock",m,new[]{slate,slate},true);
         KeepMesh(m);
     }
 }
