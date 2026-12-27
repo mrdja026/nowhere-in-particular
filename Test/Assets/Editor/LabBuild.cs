@@ -38,7 +38,8 @@ public static class LabBuild
  {
   Prepare();
   var path=Path.GetFullPath("../Builds/Test/Nowhere.exe");
-  Directory.CreateDirectory(Path.GetDirectoryName(path));
+  if(File.Exists(path))throw new IOException("Preserve delivered test player. Choose a fresh build destination.");
+   Directory.CreateDirectory(Path.GetDirectoryName(path));
   var r=BuildPipeline.BuildPlayer(EditorBuildSettings.scenes,path,BuildTarget.StandaloneWindows64,BuildOptions.CompressWithLz4);
   Debug.Log($"TEST BUILD {r.summary.result} errors={r.summary.totalErrors} duration={r.summary.totalTime}");
   if(r.summary.result!=BuildResult.Succeeded)throw new Exception("Build failed");

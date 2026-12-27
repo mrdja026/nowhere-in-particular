@@ -22,6 +22,7 @@ public static class IslandBuild {
    PlayerSettings.productName="NowherePhaseOneTest";
    PlayerSettings.SetApplicationIdentifier(target,"org.niplab.phaseone.test");
    var path=Path.GetFullPath("../Builds/Test/Phase1/Nowhere.exe");
+   if(File.Exists(path))throw new IOException("Preserve delivered test player. Choose a fresh build destination.");
    Directory.CreateDirectory(Path.GetDirectoryName(path));
    var r=BuildPipeline.BuildPlayer(new[]{Scene},path,BuildTarget.StandaloneWindows64,BuildOptions.CompressWithLz4);
    Debug.Log($"ISLAND BUILD {r.summary.result} errors={r.summary.totalErrors} duration={r.summary.totalTime}");

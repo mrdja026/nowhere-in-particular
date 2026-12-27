@@ -7,6 +7,7 @@ try {
  $folder=Join-Path $root "evidence/phase0/$Run"
  if(Test-Path $folder){throw 'Choose an unused build log directory'}
  New-Item -ItemType Directory $folder | Out-Null
+ if(Test-Path "Builds/Test/Nowhere.exe"){throw "Delivered player protected"}
  python tools/revision.py
  if($LASTEXITCODE){throw 'Source identification failed'}
  unity run Test --timeout 1800 -- -executeMethod LabBuild.Build -logFile "$folder/build.log"

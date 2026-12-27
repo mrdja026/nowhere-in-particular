@@ -1,9 +1,9 @@
 """Remove ephemeral Unity CLI launch credentials from lab diagnostics only."""
 from pathlib import Path
 import re,sys
-root=Path(__file__).resolve().parents[1]/'evidence'/('phase1' if 'phase1' in sys.argv else 'phase0')
+root=Path(__file__).resolve().parents[1]/'evidence'/('phase2' if 'phase2' in sys.argv else 'phase1' if 'phase1' in sys.argv else 'phase0')
 for p in root.rglob("*.log"):
- if p.name not in ('build.log','prime.log','import.log','build1.log','build2.log'):continue
+ if root.name!='phase2' and p.name not in ('build.log','prime.log','import.log','build1.log','build2.log'):continue
  if len(sys.argv)>1 and p.parent.name!=sys.argv[1]:continue
  src=p.read_bytes()
  dest=re.sub(rb'(?im)^(-(?:accessToken|refreshToken|hubSessionId|serial|password|username|authToken)\s*?\r?\n)[^\r\n]+',rb'\1[redacted]',src)
