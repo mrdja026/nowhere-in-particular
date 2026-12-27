@@ -24,9 +24,11 @@ public partial class Lab {
             Verify(WalkerVisible&&Vector3.Distance(LeftBoot,RightBoot)>.1f,"both feet visible");
             var origin=player;
             var direction=Quaternion.Euler(0,yaw,0)*Vector3.forward;
-            for(int i=0;i<178;i++){
-                WalkStep(direction*.034f);
-                if(i==72)yield return Plate("stride");
+            bool seen=false;
+            float deadline=Time.time+4;
+            while((player-origin).magnitude<6&&Time.time<deadline){
+                WalkStep(direction*(3.4f*Time.deltaTime));
+                if(!seen&&(player-origin).magnitude>2.25f){seen=true;yield return Plate("stride");}
                 yield return null;
             }
             Verify((player-origin).magnitude>3&&bootStamps>=4,"walk leaves prints "+bootStamps);
@@ -61,10 +63,13 @@ public partial class Lab {
             Run("weather snow");Run("temp -7");
             foreach(string model in new[]{"coarse","fine"}){
                 Run("glass "+model);wipers=false;
+                yield return new WaitUntil(()=>!bladeMotor);
+                yield return new WaitForSeconds(1.55f);
+                Time.captureDeltaTime=1/120f;
                 Run("coat 0.78 0.85 0.65");yield return Plate(model+"-ice");
                 float opaque=GlassCover;
                 wipers=true;yield return new WaitForSeconds(1.6f);
-                yield return Plate(model+"-clear");
+                yield return Plate(model+"-clear");Time.captureDeltaTime=0;
                 Verify(GlassCover<opaque-.08f,"blade clears "+model+" "+opaque+" to "+GlassCover);
             }
             FrameCar(new Vector3(-4,3.3f,5),46);yield return Plate("snowcoat");
@@ -125,6 +130,7 @@ public partial class Lab {
                 StepWeather(0);yield return Plate(method?"routed":"local");
             }
             Run("weather clear");Run("temp 19");Run("advance 200");
+            hour=15;
             var r=atlas.roads[0];FrameCar(new Vector3(0,16,-38),64);cam.transform.LookAt(r.At(850)+Vector3.up*25);
             foreach(bool enabled in new[]{false,true}){
                 canopyEnabled=enabled;yield return Settle(45);
@@ -133,6 +139,8 @@ public partial class Lab {
                 File.AppendAllText(Path.Combine(output,"canopy.csv"),FormattableString.Invariant($"{enabled},240,{(Time.realtimeSinceStartup-t)*1000/240:F4}\n"));
                 yield return Plate(enabled?"layered":"near");
             }
-        }else throw new ArgumentException(name);
+            if(name=="ab")yield return TideStudy();
+        }else if(name=="listen"||name=="film")yield return Reel(name=="film");
+        else throw new ArgumentException(name);
     }
 }

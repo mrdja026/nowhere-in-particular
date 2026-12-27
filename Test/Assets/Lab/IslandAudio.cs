@@ -303,7 +303,7 @@ public partial class MotorSound {
    Filter(ref glass,n,10100*dt);
    Filter(ref roof,glass,1510*dt);
    float patter=(glass-roof)*(.014f+.04f*raindrop)+roof*(.095f+.27f*raindrop);
-   return rain*patter*(1-.97f*tunnel)*(1-.15f*inside);
+   return rain*patter*(legacy?1:.61f)*(1-.97f*tunnel)*(1-.15f*inside);
   }
   float Tunnel(float direct){
    float a=Filter(ref wallA,early[writeA],7400*dt);

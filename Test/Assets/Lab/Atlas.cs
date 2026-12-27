@@ -60,6 +60,7 @@ public sealed class Atlas
         for(int i=0;i<4;i++){
             var r=roads[4+i];float s=r.length*.5f;
             var right=r.Right(s);
+            if(i==3)right=-right;
             marks[i]=new Mark{id=Version+"/"+seed+"/M"+i,name=title[(int)(((uint)seed+3u*(uint)i)%10)]+feature[i],
                 description=note[i],position=r.At(s)+right*(i==0?17:24)-Vector3.up*.19f,forward=-right};
         }
@@ -120,7 +121,17 @@ public sealed class Atlas
     float Noise(float x,float z,float scale)=>PerlinNoise(x*scale+shift,z*scale+273.15f);
     public float Land(float x,float z){
         float u=Abs(x)-1400,v=Abs(z)-1400;
-        return 1260-Sqrt(u*u+v*v)+182*(Noise(x,z,.0025f)-.5f)+38*(Noise(x,z,.021f)-.5f);
+        float land=1260-Sqrt(u*u+v*v)+182*(Noise(x,z,.0025f)-.5f)+38*(Noise(x,z,.021f)-.5f);
+        if(x>0&&z<0){
+            var light=marks[3];
+            var delta=new Vector3(x,0,z)-light.position;
+            float along=Vector3.Dot(delta,light.forward);
+            float across=Abs(delta.x*light.forward.z-delta.z*light.forward.x);
+            // A rocky neck projects into two bays on the seaward side of the pass.
+            float neck=29*Fade(62,13,across)+14*(Noise(x,z,.035f)-.5f);
+            land=Min(land,along+neck+16+.0016f*across*across);
+        }
+        return land;
     }
     // Precompute the lowest slope envelope on a 12 m lattice. An exact
     // centreline search is still used at the road and for recovery.
@@ -194,6 +205,7 @@ public sealed class Atlas
         float exposed=land+40*(n-.5f);
         p.moisture=Clamp01((i==2?.09f:i==0?.82f:.46f)+.4f*(n-.5f)+.24f*Fade(125,0,land));
         p.coast=i==3?.67f+.33f*Fade(120,0,land):Fade(178,42,exposed);
+        if(i==0)p.coast*=1-Fade(247,284,Min(p.station,roads[0].length-p.station))*Fade(130,55,p.distance);
         float rest=1-p.coast;
         float elevation=h+15*(f-.5f)+9*(n-.5f);
         p.desert=i==2?rest*Fade(.54f,.24f,p.moisture):0;rest-=p.desert;

@@ -170,7 +170,13 @@ public partial class Lab
                     size=.38f+(limit-.38f)*Roll()*Roll();
                     height=size*(.59f+.77f*Roll());
                     roll=Roll()*34-17;
-                    sink=(.56f+.36f*(1-up))*height;
+                    sink=(.64f+.52f*(1-up))*height;
+                    // Reject unsupported ledges rather than placing a lone block
+                    // across the air below the convex edge of a cutting.
+                    float bearing=size*.56f;
+                    if(x-x0<bearing||x0+Span-x<bearing||z-z0<bearing||z0+Span-z<bearing)continue;
+                    if(Mathf.Min(Mathf.Min(Ground(x-bearing,z,out _),Ground(x+bearing,z,out _)),
+                        Mathf.Min(Ground(x,z-bearing,out _),Ground(x,z+bearing,out _)))<y-sink*.76f)continue;
                 } else {
                     if (patch<.285f || up<.63f) continue;
                     float chance = dry ? .153f : salt ? .176f : frost ? .128f :

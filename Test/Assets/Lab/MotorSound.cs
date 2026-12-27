@@ -9,6 +9,7 @@ public partial class MotorSound:MonoBehaviour {
  public volatile Soundings acoustics;
  public float[] tap;
  int cursor;
+ public float TapeTime=>hz>0?(float)System.Threading.Volatile.Read(ref cursor)/hz:0;
  public void SaveTap(string folder){
   int n=System.Threading.Volatile.Read(ref cursor);
   if(n<1)return;

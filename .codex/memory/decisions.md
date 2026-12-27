@@ -82,3 +82,7 @@
 - NIP-0080 Wearing a body (implemented) Use planted boots and contact events on a fitted Blender rig
 - NIP-0081 Wildlife staging (implemented) Pool roe, hares and gulls with distance-aware updates
 - NIP-0082 Vehicle glazing (implemented) Follow blade sectors with progressive panel materials
+- NIP-0083 Catchments (implemented) Update surface storage and incoming runoff across all terrain tiles
+- NIP-0084 Rare events (implemented) Use sky directions and environmental windows with rare override
+- NIP-0085 Water (implemented) Follow shoreline triangles and react to wading and driving
+- NIP-0086 Response to review (implemented) Improve deck powder, stalk clearance, rain, footsteps and wildlife sound

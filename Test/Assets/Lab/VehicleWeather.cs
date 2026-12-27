@@ -170,13 +170,13 @@ public partial class Lab
             paneSnow[i]=s; paneRain[i]=r; paneFrost[i]=f;
             opacity[i] = Clamp01(.52f*s+.37f*f);
             glassSnow=Max(glassSnow,s); glassRain=Max(glassRain,r); glassIce=Max(glassIce,f);
-            // Two annular paneSectors cover approximately 41% of the screen.
+            // Two annular sectors cover approximately 41% of the screen.
             mean += Clamp01(opacity[i]+r*.28f)*(i==Sectors ? .59f : .41f*stride/Sectors);
         }
         if (!GlassFine)
         {
             // Broadcast to both render paths. This also allows a seamless
-            // transition back to fine paneSectors without reviving stale deposits.
+            // transition back to fine sectors without reviving stale deposits.
             System.Array.Fill(paneSnow,paneSnow[0],0,Sectors);
             System.Array.Fill(paneRain,paneRain[0],0,Sectors);
             System.Array.Fill(paneFrost,paneFrost[0],0,Sectors);
@@ -216,7 +216,7 @@ public partial class Lab
             float q = (i%31)/30f;
             float y = Repeat(i*.31572f-beadTime*q*q*q*q*.035f,.54f);
             float wetness = paneRain[BladeSector(x,y)];
-            float size = wetness*(.002f+(i%11)*.00082f);
+            float size = wetness*(.0018f+(i%11)*.00052f);
             if (size<.0014f) continue;
             sheet[count++] = matrix*Matrix4x4.TRS(new Vector3(x,1.34f+y,.685f),Quaternion.identity,
                 new Vector3(size,size*(1+q*q*1.62f),size*.4f));

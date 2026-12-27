@@ -35,8 +35,11 @@
     "listen": "/root/listen 01a2b648-3b38-7281-8600-6d9d33c0650b",
     "lead3": "Lead /root 01a2b6d6-fb9d-75a2-bfa4-9b8729883b92",
     "stock3": "/root/stock 01a2b6d7-f166-7f23-b4ca-c6e103093fd5 walking and references",
-    "fauna3": "/root/fauna wildlife",
-    "coat3": "/root/weatherref weather references and vehicle"
+    "fauna3": "/root/fauna 01a2b6d8-1338-7c30-bb5b-8c3927e9af0d wildlife and water",
+    "coat3": "/root/weatherref 01a2b6d8-020d-7113-8bef-837e630554f0 stock reference vehicle and audio",
+    "sight3": "/root/sight3 visual review",
+    "listen3": "/root/listen3 audio review",
+    "metrics3": "/root/metrics3 telemetry analysis"
   },
   "decisions": [
     {
@@ -2247,6 +2250,126 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T09:44:13.451670+00:00"
+    },
+    {
+      "id": "NIP-0083",
+      "topic": "Catchments",
+      "decision": "Update surface storage and incoming runoff across all terrain tiles",
+      "rationale": "Eliminate eviction reset. First init race fixed by creating basins before SpawnCar. Fixed powder visibility and thermal pressure decay from snow02.",
+      "alternatives": [
+        "Local drainage",
+        "Routed flux"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Test/Assets/Lab/Catchments.cs",
+        "evidence/phase3/snow04/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:54:50.519724+00:00"
+    },
+    {
+      "id": "NIP-0084",
+      "topic": "Rare events",
+      "decision": "Use sky directions and environmental windows with rare override",
+      "rationale": "Keep events visible for photography without markers.",
+      "alternatives": [
+        "Instanced test geometry",
+        "Analytic angular shader"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/sky04"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:54:50.519724+00:00"
+    },
+    {
+      "id": "NIP-0085",
+      "topic": "Water",
+      "decision": "Follow shoreline triangles and react to wading and driving",
+      "rationale": "Initial version lacked moving crests. The first shallow strip search failed on steep ground.",
+      "alternatives": [
+        "Low detail",
+        "Crest batches"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "fauna3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "fauna3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Reports/Phase3/Water.md",
+        "evidence/phase3/tide04/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:54:50.519724+00:00"
+    },
+    {
+      "id": "NIP-0086",
+      "topic": "Response to review",
+      "decision": "Improve deck powder, stalk clearance, rain, footsteps and wildlife sound",
+      "rationale": "First independent checks found high-speed footsteps and bare snow. Playback uses real time for walking.",
+      "alternatives": [
+        "Untimed input",
+        "Frame time scaled stride"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "stock3",
+        "coat3",
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "stock3",
+        "coat3",
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Reports/Phase3/VisualReview.md",
+        "Reports/Phase3/AudioReview.md",
+        "Reports/Phase3/Cockpit.md",
+        "Reports/Phase3/Sound.md"
+      ],
+      "reviewed_by": [
+        "sight3",
+        "listen3"
+      ],
+      "utc": "2026-12-27T09:54:50.519724+00:00"
     }
   ]
 }

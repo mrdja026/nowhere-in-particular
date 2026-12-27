@@ -177,6 +177,6 @@ public partial class MotorSound {
         float t=stepClock;stepClock+=1f/hz;
         float heel=Exp(-32*t),toe=t<.078f?0:Exp(-29*(t-.078f));
         float grit=stepTone==1?.42f:stepTone==2?.14f:.22f;
-        return (.077f*Sin(490*t-242*t*t)+airy*grit+.34f*airLow)*(heel+.66f*toe)*Min(1,240*t);
+        return (.044f*Sin(490*t-242*t*t)+airy*grit*.45f+.17f*airLow)*(heel+.34f*toe)*Min(1,240*t);
     }
 }

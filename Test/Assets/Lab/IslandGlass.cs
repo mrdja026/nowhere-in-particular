@@ -78,7 +78,7 @@ public partial class Lab {
   light.gameObject.AddComponent<HDAdditionalLightData>();courtesy.color=new Color(1,.68f,.43f);
   courtesy.range=1.1f;courtesy.shadows=LightShadows.None;
   wetDrop=Paint("Rain on glass",new Color(.33f,.47f,.55f),.99f,.46f);
-  if(IsAtlas)BuildCoat();
+  if(IsAtlas){wetDrop.SetColor("_EmissiveColor",new Color(63,91,108));BuildCoat();}
   if(!unitDrop){
    var sphere=GameObject.CreatePrimitive(PrimitiveType.Sphere);unitDrop=sphere.GetComponent<MeshFilter>().sharedMesh;
    sphere.SetActive(false);Destroy(sphere);

@@ -18,9 +18,10 @@ public partial class Lab
     readonly List<Mesh> regionMeshes=new();
     public int Loads {get;private set;}
     public int Evictions {get;private set;}
-    public int Pending=>missing.Count+cooking.Count;
+    public int Pending=>missing.Count+cooking.Count+(staged==null?0:1);
     public int Rescues {get;private set;}
-    bool synchronous;
+    bool synchronous,atomicTiles;
+    Tile staged;
     int focusKey;
     StreamWriter transitions;
     Material groundPrototype;
@@ -144,7 +145,7 @@ public partial class Lab
             t.elapsed=(float)timer.Elapsed.TotalMilliseconds;
             return t;
         }
-        public void Publish(Lab lab,bool detailed){
+        public void Prepare(Lab lab,bool detailed){
             root=new GameObject((detailed?"Bank ":"Headland ")+key).transform;
             root.SetParent(lab.archipelago,false);
             mesh=new Mesh{name=root.name,vertices=points,uv=tex,normals=normals,triangles=detailed?nearTris:farTris};
@@ -158,10 +159,18 @@ public partial class Lab
             root.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=root.gameObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterial=mat;
+            if(detailed)root.gameObject.SetActive(false);
+            else renderer.shadowCastingMode=ShadowCastingMode.Off;
+            pigment=null;normals=null;tex=null;
+        }
+        public double prepMs;
+        public void Publish(Lab lab,bool detailed){
+            if(!root)Prepare(lab,detailed);
             if(detailed){
                 root.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
                 lab.Grow(this);
-            }else renderer.shadowCastingMode=ShadowCastingMode.Off;
+                root.gameObject.SetActive(true);
+            }
             mesh.UploadMeshData(true);
             pigment=null;normals=null;tex=null;
             if(!detailed)points=null;
@@ -180,7 +189,7 @@ public partial class Lab
         groundPrototype.SetFloat("_DetailNormalScale",.77f);
         groundPrototype.SetFloat("_DetailSmoothnessScale",.24f);
         groundPrototype.SetFloat("_Smoothness",.22f);
-        synchronous=Arg("-nipSync")=="1";
+        synchronous=Arg("-nipSync")=="1";atomicTiles=Arg("-nipAtomic")=="1";
         focusKey=int.MinValue;
         Loads=Evictions=Rescues=0;
         if(Arg("-nipTrial")!=null){
@@ -196,6 +205,7 @@ public partial class Lab
         foreach(var t in far){t.Publish(this,false);horizonTiles.Add(t.key,t);}
     }
     void CloseRegion(){
+        staged?.Dispose();staged=null;
         snowDecks.Clear();
         ChartClose();
         if(capRock)Destroy(capRock);
@@ -220,12 +230,13 @@ public partial class Lab
         if(horizonTiles.TryGetValue(t.key,out var baseTile))baseTile.root.gameObject.SetActive(false);
         nearTiles.Add(t.key,t);Loads++;chunks=nearTiles.Count;
         double latency=1000.0*(Watch.GetTimestamp()-t.requested)/Watch.Frequency;
-        transitions?.WriteLine(FormattableString.Invariant($"{Time.frameCount},{Time.realtimeSinceStartup:F3},{seed},load,{t.key},{timer.Elapsed.TotalMilliseconds:F4},{t.elapsed:F4},{latency:F4},{chunks},{cooking.Count},{missing.Count}"));
+        transitions?.WriteLine(FormattableString.Invariant($"{Time.frameCount},{Time.realtimeSinceStartup:F3},{seed},load,{t.key},{timer.Elapsed.TotalMilliseconds+t.prepMs:F4},{t.elapsed:F4},{latency:F4},{chunks},{cooking.Count},{missing.Count}"));
     }
     void FocusTiles(Vector3 pos,bool force=false){
         int key=TileKey(pos);
         if(key==focusKey&&!force)return;
         focusKey=key;
+        if(staged!=null){if(Range2(key,staged.key)<=Radius)Publish(staged);else staged.Dispose();staged=null;}
         expired.Clear();missing.Clear();
         int anchor=car?TileKey(car.position):key;
         foreach(var k in nearTiles.Keys)
@@ -264,10 +275,21 @@ public partial class Lab
         long start=Watch.GetTimestamp();
         FocusTiles(pos);
         int done=int.MinValue;
-        foreach(var kv in cooking){
+        if(staged!=null){
+            Publish(staged);staged=null;
+        }else foreach(var kv in cooking){
             if(!kv.Value.IsCompleted)continue;
             done=kv.Key;
-            if(Range2(focusKey,done)<=Radius)Publish(kv.Value.GetAwaiter().GetResult());
+            if(Range2(focusKey,done)<=Radius&&!nearTiles.ContainsKey(done)){
+                var tile=kv.Value.GetAwaiter().GetResult();
+                if(atomicTiles||Range2(focusKey,done)<=1)Publish(tile);
+                else{
+                    var timer=Watch.StartNew();
+                    tile.Prepare(this,true);
+                    tile.prepMs=timer.Elapsed.TotalMilliseconds;
+                    staged=tile;
+                }
+            }
             break;
         }
         if(done!=int.MinValue)cooking.Remove(done);

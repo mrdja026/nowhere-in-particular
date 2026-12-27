@@ -15,7 +15,7 @@ for n in (args.run,args.output):
 source=BASE/args.run
 out=BASE/args.output
 spec=load(source/'scenario.json')
-if spec['trial']!='video' or 'FAIL' in (source/'checks.tsv').read_text():
+if spec['trial'] not in ('video','film') or 'FAIL' in (source/'checks.tsv').read_text():
     raise ValueError('Need successful video run')
 start=datetime.fromisoformat(spec['startUTC']).timestamp()
 end=(source/'process.log').stat().st_mtime
@@ -28,7 +28,7 @@ for n,f in enumerate(frames):
         if im.size!=(960,540) or ImageStat.Stat(im.convert('L')).stddev[0]<1:raise ValueError(f)
     digests.append(sha(f))
 out.mkdir()
-mp4=out/'Crossing.mp4'
+mp4=out/('Rime.mp4' if spec['trial']=='film' else 'Crossing.mp4')
 subprocess.run(['ffmpeg','-v','error','-n','-framerate','30','-i',str(source/'motion/%05d.jpg'),
                 *(['-vf','vflip'] if args.flip else []),'-c:v','libx264','-pix_fmt','yuv420p','-threads','4',
                 '-crf','17','-an','-movflags','+faststart',str(mp4)],check=True)

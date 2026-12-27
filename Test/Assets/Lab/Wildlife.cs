@@ -252,14 +252,14 @@ public partial class MotorSound
         double sample;
         if(kind==3){
             if(t>.46)t-=.46;
-            double f=1260+470*Math.Sin(9*t)-920*t+58*Math.Sin(72*t);
+            double f=1020+365*Math.Sin(9*t)-750*t+61*Math.Sin(84*t)+128*cryHiss;
             cryPhase+=6.2831853*f/hz;
-            sample=.081*Math.Sin(Math.PI*Math.Min(1,t/.33))*
-                (Math.Sin(cryPhase)+.42*Math.Sin(2*cryPhase)+.47*cryHiss);
+            sample=.068*Math.Sin(Math.PI*Math.Min(1,t/.33))*
+                (Math.Sin(cryPhase)+.42*Math.Sin(2*cryPhase)+.85*cryHiss);
         }else if(kind==1){
-            cryPhase+=6.2831853*(315+132*Math.Sin(t*15)+71*cryHiss)/hz;
-            sample=.14*(1-Math.Exp(-t*162))*Math.Exp(-t*16)*
-                (Math.Sin(cryPhase)+.48*Math.Sin(2*cryPhase)+2.4*cryHiss);
+            cryPhase+=6.2831853*(242+57*Math.Sin(t*31)+247*cryHiss)/hz;
+            sample=.121*(1-Math.Exp(-t*162))*Math.Exp(-t*11)*
+                (Math.Sin(cryPhase)+.37*Math.Sin(2*cryPhase)+3.6*cryHiss);
         }else sample=.21*cryHiss*Math.Exp(-41*(t%.095));
         return Math.Clamp(x+(float)sample*cryGain,-.95f,.95f);
     }

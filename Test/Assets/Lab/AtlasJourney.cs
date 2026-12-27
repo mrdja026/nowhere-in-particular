@@ -38,6 +38,11 @@ public partial class Lab
     public Vector3 Shoulder(int islandId){
         if(islandId==4){
             var shoulder=atlas.roads[5];
+            for(float k=670;k<shoulder.length*.5f;k+=18){
+                var spot=shoulder.At(k)-shoulder.Right(k)*5.32f-Vector3.up*.17f;
+                var patch=atlas.Sample(spot.x,spot.z);
+                if(patch.biome=="mountain"&&patch.distance>5.1f&&Abs(patch.height-spot.y)<.18f)return spot;
+            }
             return shoulder.At(810)-shoulder.Right(810)*5.32f-Vector3.up*.17f;
         }
         if(islandId==0){
