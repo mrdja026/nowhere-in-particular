@@ -1900,6 +1900,61 @@
         "listen"
       ],
       "utc": "2026-12-27T07:26:18.914202+00:00"
+    },
+    {
+      "id": "NIP-0071",
+      "topic": "Portable release verification",
+      "decision": "Package Breakwater under a fresh Phase 2 test folder only",
+      "rationale": "158 SHA-256 matches and CRC check, no overwrites",
+      "alternatives": [
+        "Separate test extraction",
+        "Direct player"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/Soundings-Windows-x64/archive.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:33:52.868444+00:00"
+    },
+    {
+      "id": "NIP-0072",
+      "topic": "Traversal proof",
+      "decision": "Measure gate positions and direct vehicle displacements on top of player checks",
+      "rationale": "Robust to nearest IDs switching at intersections. Station 30 on the initial strait is crossed in both directions.",
+      "alternatives": [
+        "Nearest road identifiers",
+        "Ordered 3D gates"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/itineraries/gates.json",
+        "evidence/phase2/gate-study/gates.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:33:52.868444+00:00"
     }
   ]
 }

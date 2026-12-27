@@ -1,6 +1,6 @@
 {
   "phase": 2,
-  "status": "phase_2_qualification",
+  "status": "phase_2_measurement",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "12678f7 Breakwater ff21779d built, 19 Edit and 10 Play passed. No further runtime edits planned. 157 payload files Beacon verified in beacon-check, 6 protected hashes matched, worker A/B complete. Reports/Phase2/Runner, Decisions and FieldGuide in progress.",
-  "next": "PowerShell 46261 is running Breakwater survey07 walk07 trip07 return07 inland07 ridge07 serially. 44136 waits for ridge07/process.log then runs six 1440p cross profiles, reversal07 deck07 film07 and five verge trials. Use load('all7'). Then package via python -B tools/phase2/package.py Breakwater Soundings-Windows-x64 Portable, run extracted replay of deck07 and restarts using walk07 and trip07 prints. Validate, analyze, digest, geography, encode film, finish docs and handoff. No push.",
-  "utc": "2026-12-27T07:26:18.914202+00:00",
-  "live_hooks": "Parent startup, real agent delivery and first auto PreCompact/PostCompact observed. Both manifests, five sizes and SHA-256, live files and no warnings verified at recovery. See evidence/phase2/recovery-063535/compaction-2.json."
+  "progress": "Breakwater ff21779d, build from 12678f7, metadata 4573a52. Both Unity modes passed. 80 walk07, 17 survey07. Four no-teleport drives passed 17 gates each, 30.96 km and 157818 frames with four contacts. 4.32 ms streaming maximum (miss), 17.27 ms one frame on inland07 without tile activity. ZIP and fresh Portable compared 158 files, 416fbe51. Field guide tested.",
+  "next": "Session 44136 runs six 1440p cross profiles then reversal07 deck07 film07 verge711/712/1823/4819/715. Session 19256 waits for verge715 then Portable replay07 reopen07 returnprint07 portable07. Repass07 replays inland07 when portable07 completes. Check and collect. Use load('all7')+' '+load('exnames')+' repass07' with validate.py. Endurance and itineraries ready. Analyze six profiles via load('pnames'), digest performance and gate checks. Finish film encode, acceptance, performance, history, PHASE_2.md and hook checks. No push.",
+  "utc": "2026-12-27T07:33:52.868444+00:00",
+  "live_hooks": "Startup, receipt and real outputs verified in recovery-063535. First natural parent pair at 07:01/07:03. Two specialist pairs observed and all hashes checked, see thread-mid/manifest.json. No trust changes or restarts."
 }
