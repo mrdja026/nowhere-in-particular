@@ -94,3 +94,4 @@
 - NIP-0092 Door clearance (implemented) Prefer exit beyond moving front door and block approach to swinging panel
 - NIP-0093 Qualification candidate (implemented) Use Firth 28cb9451 as the isolated Windows candidate
 - NIP-0094 Bridge regression (implemented) Require actual road support and a second gap over open water
+- NIP-0095 Correction replay (implemented) Use Headland for final acceptance

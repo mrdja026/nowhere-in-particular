@@ -263,7 +263,9 @@ def run(folder, record, fingerprint, hashes, selected):
             require(any(t.startswith(label) for t in passed), "missing " + label)
     elif trial in ("fault", "video"):
         expected = {"fault", "restored", "clear"}
-        require({"isolated deck interruption detected", "deck restored", "corrected crossing under power"} <= passed,
+        require({"isolated deck interruption detected", "deck restored", "corrected crossing under power",
+                 "open water interruption has no support", "open water support restored"} <= passed and
+                any(c.startswith("support beneath disabled road ") for c in passed),
                 "missing fault/recovery check")
         sequence = [load(folder / f"{label}.json") for label in ("fault", "restored", "clear")]
         require([m["fault"] for m in sequence] == [True, False, False], "invalid fault flag sequence")

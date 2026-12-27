@@ -1,6 +1,6 @@
 # Rime • field manual
 
-[Play](../../Builds/Test/Phase3/Firth/Nowhere.exe) · [Portable package](../../Builds/Test/Phase3/Rime-Windows-x64.zip) · [Captured catalogue](../../evidence/phase3/survey07/catalogue.json) · [Trial harness](../../tools/phase3/ride.ps1)
+[Play](../../Builds/Test/Phase3/Headland/Nowhere.exe) · [Portable package](../../Builds/Test/Phase3/Rime-Test-x64.zip) · [Captured catalogue](../../evidence/phase3/survey08/catalogue.json) · [Trial harness](../../tools/phase3/ride.ps1)
 
 ## Starting a journey
 
@@ -69,11 +69,11 @@ Use each row from a fresh parked journey. Issue commands left to right. Develope
 At the nested Git root, use a fresh name for every run. These commands create evidence under evidence/phase3 and never use a personal album.
 
 ```powershell
-./tools/phase3/ride.ps1 Firth ownerLap loop -Width 1920 -Height 1080
-./tools/phase3/ride.ps1 Portable ownerAgain -Replay ownerLap
-./tools/phase3/ride.ps1 Portable ownerPrint restart -PrintSource ownerLap -Seed 1823
-./tools/phase3/ride.ps1 Firth ownerSnow depth -Width 1920 -Height 1080
-./tools/phase3/ride.ps1 Firth ownerCross cross -Seed 711 -Scaled
+./tools/phase3/ride.ps1 Headland ownerLap loop -Width 1920 -Height 1080
+./tools/phase3/ride.ps1 FieldCopy ownerAgain -Replay ownerLap
+./tools/phase3/ride.ps1 FieldCopy ownerPrint restart -PrintSource ownerLap -Seed 1823
+./tools/phase3/ride.ps1 Headland ownerSnow depth -Width 1920 -Height 1080
+./tools/phase3/ride.ps1 Headland ownerCross cross -Seed 711 -Scaled
 ```
 
 [ride.ps1](../../tools/phase3/ride.ps1) accepts park, field, views, survey, brake, fault, video, restart, depth or body, glass, wild, sky, ab, soak, film, listen, upload, sound, cross, loop, reverse, passes and backroads. Use `-Atomic` for one-frame tile publication, `-Sync` for main-thread generation, `-OldMix` for the comparison mixer and `-NoCounters` to isolate overhead from the Windows sampling job. A replay copies scenario parameters into a fresh process with a fresh journey ID. It repeats the route and assertions. Frame scheduling and pixels may vary.

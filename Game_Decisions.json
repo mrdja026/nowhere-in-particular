@@ -2608,6 +2608,36 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T10:14:03.609614+00:00"
+    },
+    {
+      "id": "NIP-0095",
+      "topic": "Correction replay",
+      "decision": "Use Headland for final acceptance",
+      "rationale": "Only harness AtlasProof and Revision changed from Firth. Same seed and route showed 17 cm bank gap. The independent open-water interruption had no support.",
+      "alternatives": [
+        "Firth",
+        "Headland"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/deck08/checks.tsv",
+        "evidence/phase3/video08/checks.tsv",
+        "evidence/phase3/Headland",
+        "evidence/phase3/Rime-Test-x64/archive.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:16:41.498023+00:00"
     }
   ]
 }
