@@ -67,6 +67,7 @@ public partial class Lab
 
     public void ReleaseWorld()
     {
+        if(IsAtlas)CloseRegion();
         foreach(var c in sectors.Values)c.Release();
         sectors.Clear();
         if(farPine)Destroy(farPine);
@@ -100,6 +101,7 @@ public partial class Lab
         if(IsIsland)PrepareIslandLand();
         if(!pineMesh)WorldModel("pine",out pineMesh,out pineMats);
         if(!rockMesh)WorldModel("rock",out rockMesh,out rockMats);
+        if(IsAtlas){BuildRegion();return;}
         Stream(car?car.position:Vector3.zero);
     }
     void WorldModel(string id,out Mesh mesh,out Material[] mats)
@@ -120,6 +122,7 @@ public partial class Lab
     }
     public void Stream(Vector3 position)
     {
+        if(IsAtlas){StreamRegion(position);return;}
         int index=Mathf.FloorToInt(position.z/80);
         if(IsIsland){
             if(sectorIndex==int.MinValue)for(int i=-3;i<=10;i++)ForceChunk(i,true);
@@ -158,6 +161,7 @@ public partial class Lab
     }
     public void ForceChunk(int i,bool load)
     {
+        if(IsAtlas){ForceRegionTile(i,load);return;}
         if(sectors.TryGetValue(i,out var old)){
             if(load)return;
             old.Release();sectors.Remove(i);

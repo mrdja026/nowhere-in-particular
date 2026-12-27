@@ -10,10 +10,11 @@ public partial class Lab {
  float raiseLens,forecast,hintUntil;
  bool exposing,writing,hud=true;
  string journey;
- public string Album=>Arg("-nipAlbum")??Path.Combine(Application.persistentDataPath,"Silver Inlet","Prints");
+ public string Album=>Arg("-nipAlbum")??Path.Combine(Application.persistentDataPath,IsAtlas?"Soundings":"Silver Inlet","Prints");
  void InitIsland(){
   if(!int.TryParse(Arg("-nipSeed"),out seed))seed=Application.isEditor||Arg("-nipRun")!=null?711:UnityEngine.Random.Range(1,99999);
   cam.nearClipPlane=.022f;
+  if(IsAtlas)cam.farClipPlane=1900;
  }
  void ResetIsland(){
   journey=Guid.NewGuid().ToString("N");
@@ -24,7 +25,7 @@ public partial class Lab {
  void BeginIsland(){
   if(Arg("-nipTrial")!=null){
    DevBusy=SuppressUI=true;
-   StartCoroutine(DevGuard(IslandTrial(Arg("-nipTrial")),true));
+   StartCoroutine(DevGuard(IsAtlas?RegionTrial(Arg("-nipTrial")):IslandTrial(Arg("-nipTrial")),true));
   }
  }
  void CloseIsland(){FreeGlass();if(albumPreview)Destroy(albumPreview);}
@@ -40,7 +41,8 @@ public partial class Lab {
    Weather(weather=="clear"?"rain":weather=="rain"&&seed%2==0?"fog":"clear");forecast=75+Mathf.Repeat(seed,61);
   }
   var p=car.position;
-  if(!DevBusy||AutoDriving){
+  if(IsAtlas)RegionTick(p);
+  else if(!DevBusy||AutoDriving){
    var d=p.x-RoadX(p.z);
    surface=snow>.24f?"snow":Mathf.Abs(d)<3.5f?"asphalt":Mathf.Abs(d-Branch(p.z))<3?"gravel":wet>.36f?"mud":"dirt";
    if(p.y< -1.2f||p.z< -70||p.z>712||Mathf.Abs(p.x)>300){
@@ -53,10 +55,12 @@ public partial class Lab {
  }
  void IslandLate(){
   TickDriver();
+  if(IsAtlas)ChartTick();
   raiseLens=Mathf.MoveTowards(raiseLens,tool=="camera"?1:0,Time.deltaTime*4);
   if(tool=="camera"&&lens!=null)lens.active=true;
  }
  void IslandInput(){
+  if(IsAtlas)ChartInput();
   bool Key(KeyCode k)=>Input.GetKeyDown(k);
   if(Input.GetMouseButtonDown(1)){Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
   if(Key(KeyCode.C)&&mode=="drive"){study=!study;cockpit=true;tool="none";if(!study)yaw=pitch=0;}

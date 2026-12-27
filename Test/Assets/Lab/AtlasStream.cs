@@ -1,0 +1,289 @@
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.IO;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Watch=System.Diagnostics.Stopwatch;
+using static UnityEngine.Mathf;
+
+public partial class Lab
+{
+    const int Span=96, Radius=4, Fine=64, Far=32;
+    const int MaxJobs=4;
+    readonly Dictionary<int,Tile> nearTiles=new();
+    readonly Dictionary<int,Tile> horizonTiles=new();
+    readonly Dictionary<int,Task<Tile>> cooking=new();
+    readonly List<int> missing=new(),expired=new();
+    readonly List<Mesh> regionMeshes=new();
+    public int Loads {get;private set;}
+    public int Evictions {get;private set;}
+    public int Pending=>missing.Count+cooking.Count;
+    public int Rescues {get;private set;}
+    bool synchronous;
+    int focusKey;
+    StreamWriter transitions;
+    Material groundPrototype;
+    static int Key2(int x,int z)=>x+z*100;
+    public static int TileKey(Vector3 p)=>Key2(FloorToInt(p.x/Span),FloorToInt(p.z/Span));
+    static int Row2(int k)=>RoundToInt(k*.01f);
+    static int Col2(int k)=>k-100*Row2(k);
+    static int Range2(int a,int b)=>Max(Abs(Col2(a)-Col2(b)),Abs(Row2(a)-Row2(b)));
+    void KeepMesh(Mesh mesh)=>regionMeshes.Add(mesh);
+
+    // All CPU samples use identical absolute coordinates and a fixed diagonal.
+    // Midpoints on a shared edge always lie on the coarser triangle edge.
+    partial class Tile
+    {
+        public Transform root;
+        public int x,z,key;
+        public Vector3 center;
+        public float elapsed;
+        public long requested;
+        public Mesh mesh;
+        public Material mat;
+        Texture2D image;
+        Vector3[] points;
+        Vector2[] tex;
+        Vector3[] normals;
+        Color32[] pigment;
+        int size,res;
+        static readonly int[] farTris=Indices(Far),nearTris=Indices(Fine);
+        static int[] Indices(int n){
+            int[] a=new int[n*n*6];
+            for(int j=0,k=0;j<n;j++)for(int i=0;i<n;i++){
+                int v=j*(n+1)+i;
+                a[k++]=v;a[k++]=v+n+1;a[k++]=v+n+2;
+                a[k++]=v;a[k++]=v+n+2;a[k++]=v+1;
+            }
+            return a;
+        }
+        public float Ground(float px,float pz,out float up){
+            float u=Clamp((px-x*Span)*(size/(float)Span),0,size),v=Clamp((pz-z*Span)*(size/(float)Span),0,size);
+            int i=Min(size-1,(int)u),j=Min(size-1,(int)v);
+            u-=i;v-=j;
+            int a=j*(size+1)+i;
+            float h=points[a].y,k=points[a+size+2].y;
+            float cross=u>v?points[a+1].y:points[a+size+1].y;
+            float scale=size/(float)Span;
+            up=1/Sqrt(1+scale*scale*((cross-h)*(cross-h)+(k-cross)*(k-cross)));
+            return h*(1-Max(u,v))+k*Min(u,v)+cross*Abs(u-v);
+        }
+        static Color GroundTint(Atlas.Site s,Vector3 p,float up){
+            float a=PerlinNoise(p.x*.062f,p.z*.052f);
+            float stone=Clamp01((.88f-up)*3.6f);
+            var grass=Color.Lerp(new Color(.14f,.235f,.16f),new Color(.59f,.57f,.265f),a);
+            var rock=Color.Lerp(new Color(.225f,.249f,.294f),new Color(.55f,.51f,.46f),a);
+            var dune=Color.Lerp(new Color(.62f,.31f,.185f),new Color(.937f,.718f,.443f),a);
+            float band=.5f+.5f*Sin(p.y*.83f+.026f*p.x+2*a);
+            var cliff=Color.Lerp(new Color(.388f,.172f,.115f),new Color(.788f,.427f,.244f),band);
+            var mix=(grass* (s.forest+s.coast)+Color.Lerp(grass,rock,.64f)*s.alpine+new Color(.83f,.903f,.965f)*s.snow+dune*s.desert);
+            mix=Color.Lerp(mix,Color.Lerp(rock,cliff,s.desert),stone);
+            float shoulder=InverseLerp(8,4,s.distance+1.8f*a);
+            float shore=InverseLerp(3,-.25f,p.y+a);
+            mix=Color.Lerp(mix,new Color(.59f,.505f,.356f),Max(shore,shoulder*.62f)*(1-s.snow));
+            mix*=.86f+.27f*a;mix.a=1;
+            return mix;
+        }
+        public static Tile Make(Atlas map,int key,bool fine,long start=0)
+        {
+            var timer=Watch.StartNew();
+            int x=Col2(key),z=Row2(key),n=fine?Fine:Far,w=n+1;
+            int steps=fine?3:1;
+            int res=n*steps+1;
+            var t=new Tile{x=x,z=z,key=key,size=n,res=res,requested=start,center=new Vector3((x+.5f)*Span,0,(z+.5f)*Span)};
+            var pos=t.points=new Vector3[w*w];
+            var uv=t.tex=new Vector2[w*w];
+            var norm=t.normals=new Vector3[w*w];
+            var sites=new Atlas.Site[w*w];
+            float delta=Span/(float)n;
+            for(int j=0;j<w;j++)for(int i=0;i<w;i++){
+                int k=i+w*j;
+                float px=x*Span+i*delta,pz=z*Span+j*delta;
+                var sample=sites[k]=map.Sample(px,pz);
+                pos[k]=new Vector3(px,sample.height,pz);
+                uv[k]=new Vector2((i*steps+.5f)/res,(j*steps+.5f)/res);
+            }
+            if(fine)for(int i=1;i<n;i+=2){
+                void Split(int k,int offset)=>pos[k].y=(pos[k-offset].y+pos[k+offset].y)*.5f;
+                Split(i,1);Split(i+n*w,1);Split(i*w,w);Split(i*w+n,w);
+            }
+            var shades=new Color[pos.Length];
+            for(int j=0;j<w;j++)for(int i=0;i<w;i++){
+                int k=i+w*j;
+                var p=pos[k];
+                float dx,dz;
+                if(i==0||i==n||j==0||j==n){
+                    dx=map.Height(p.x-1.5f,p.z)-map.Height(p.x+1.5f,p.z);
+                    dz=map.Height(p.x,p.z-1.5f)-map.Height(p.x,p.z+1.5f);
+                    norm[k]=new Vector3(dx,3,dz).normalized;
+                }else{
+                    dx=pos[k-1].y-pos[k+1].y;dz=pos[k-w].y-pos[k+w].y;
+                    norm[k]=new Vector3(dx,2*delta,dz).normalized;
+                }
+                shades[k]=GroundTint(sites[k],p,norm[k].y);
+            }
+            t.pigment=new Color32[res*res];
+            for(int j=0;j<res;j++)for(int i=0;i<res;i++){
+                int a=Min(i/steps,n-1),b=Min(j/steps,n-1),k=a+b*w;
+                float u=i/(float)steps-a,v=j/(float)steps-b;
+                var c=Color.LerpUnclamped(Color.LerpUnclamped(shades[k],shades[k+1],u),Color.LerpUnclamped(shades[k+w],shades[k+w+1],u),v);
+                if(fine){
+                    float px=x*Span+i*.5f,pz=z*Span+j*.5f;
+                    float h=t.Ground(px,pz,out _);
+                    float rough=PerlinNoise(.417f*px+.23f*h,.38f*pz)+.46f*PerlinNoise(1.59f*px,1.753f*pz+.8f*h);
+                    c*=.77f+.32f*rough;
+                }
+                c.a=1;t.pigment[i+res*j]=c;
+            }
+            if(fine)t.Scatter(map);
+            t.elapsed=(float)timer.Elapsed.TotalMilliseconds;
+            return t;
+        }
+        public void Publish(Lab lab,bool detailed){
+            root=new GameObject((detailed?"Bank ":"Headland ")+key).transform;
+            root.SetParent(lab.archipelago,false);
+            mesh=new Mesh{name=root.name,vertices=points,uv=tex,normals=normals,triangles=detailed?nearTris:farTris};
+            mesh.RecalculateBounds();mesh.RecalculateTangents();
+            image=new Texture2D(res,res,TextureFormat.RGBA32,true,false){wrapMode=TextureWrapMode.Clamp,anisoLevel=4};
+            image.SetPixels32(pigment);image.Apply(true,true);
+            mat=new Material(lab.groundPrototype);
+            mat.SetTexture("_BaseColorMap",image);
+            root.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var renderer=root.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial=mat;
+            if(detailed){
+                root.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
+                lab.Grow(this);
+            }else renderer.shadowCastingMode=ShadowCastingMode.Off;
+            mesh.UploadMeshData(true);
+            pigment=null;normals=null;tex=null;
+            if(!detailed)points=null;
+        }
+        public void Dispose(){
+            if(root){root.gameObject.SetActive(false);Destroy(root.gameObject);}
+            Destroy(mesh);Destroy(image);Destroy(mat);
+        }
+    }
+
+    void StartTiles(){
+        groundPrototype=Paint("Outcrops",Color.white,.18f);
+        synchronous=Arg("-nipSync")=="1";
+        focusKey=int.MinValue;
+        Loads=Evictions=Rescues=0;
+        if(Arg("-nipTrial")!=null){
+            transitions=new StreamWriter(Path.Combine(output,"tiles.csv"),true);
+            transitions.WriteLine("frame,time,seed,event,key,ms,worker,latency,live,jobs,pending");
+        }
+        var keys=new List<int>();
+        for(int z=-14;z<14;z++)for(int x=-14;x<14;x++){
+            if(atlas.Land((x+.5f)*Span,(z+.5f)*Span)>-230)keys.Add(Key2(x,z));
+        }
+        var far=new Tile[keys.Count];
+        Parallel.For(0,keys.Count,new ParallelOptions{MaxDegreeOfParallelism=8},k=>far[k]=Tile.Make(atlas,keys[k],false));
+        foreach(var t in far){t.Publish(this,false);horizonTiles.Add(t.key,t);}
+    }
+    void CloseRegion(){
+        ChartClose();
+        foreach(var t in nearTiles.Values)t.Dispose();
+        foreach(var t in horizonTiles.Values)t.Dispose();
+        foreach(var mesh in regionMeshes)Destroy(mesh);
+        transitions?.Dispose();transitions=null;
+        regionMeshes.Clear();nearTiles.Clear();horizonTiles.Clear();missing.Clear();cooking.Clear();
+    }
+    void Evict(int key){
+        if(!nearTiles.TryGetValue(key,out var t))return;
+        nearTiles.Remove(key);
+        t.Dispose();Evictions++;
+        if(horizonTiles.TryGetValue(key,out var baseTile))baseTile.root.gameObject.SetActive(true);
+        transitions?.WriteLine(FormattableString.Invariant($"{Time.frameCount},{Time.realtimeSinceStartup:F3},{seed},evict,{key},0,0,0,{nearTiles.Count},{cooking.Count},{missing.Count}"));
+    }
+    void Publish(Tile t){
+        if(nearTiles.ContainsKey(t.key))return;
+        var timer=Watch.StartNew();
+        t.Publish(this,true);
+        if(horizonTiles.TryGetValue(t.key,out var baseTile))baseTile.root.gameObject.SetActive(false);
+        nearTiles.Add(t.key,t);Loads++;chunks=nearTiles.Count;
+        double latency=1000.0*(Watch.GetTimestamp()-t.requested)/Watch.Frequency;
+        transitions?.WriteLine(FormattableString.Invariant($"{Time.frameCount},{Time.realtimeSinceStartup:F3},{seed},load,{t.key},{timer.Elapsed.TotalMilliseconds:F4},{t.elapsed:F4},{latency:F4},{chunks},{cooking.Count},{missing.Count}"));
+    }
+    void FocusTiles(Vector3 pos,bool force=false){
+        int key=TileKey(pos);
+        if(key==focusKey&&!force)return;
+        focusKey=key;
+        expired.Clear();missing.Clear();
+        int anchor=car?TileKey(car.position):key;
+        foreach(var k in nearTiles.Keys)
+            if(Range2(key,k)>Radius&&(mode=="drive"||Range2(anchor,k)>1))expired.Add(k);
+        foreach(var k in expired)Evict(k);
+        int x=Col2(key),z=Row2(key);
+        for(int i=x-Radius;i<=x+Radius;i++)for(int j=z-Radius;j<=z+Radius;j++){
+            int k=Key2(i,j);
+            if(!nearTiles.ContainsKey(k)&&!cooking.ContainsKey(k)&&horizonTiles.ContainsKey(k))missing.Add(k);
+        }
+        var ahead=pos+(body?Vector3.ClampMagnitude(body.linearVelocity*3,80):Vector3.zero);
+        float Cost(int k){
+            var d=horizonTiles[k].center-ahead;
+            return d.x*d.x+d.z*d.z;
+        }
+        missing.Sort((a,b)=>Cost(b).CompareTo(Cost(a)));
+    }
+    void PrimeTiles(Vector3 pos){
+        FocusTiles(pos,true);
+        var keys=new List<int>();
+        foreach(int k in missing)if(Range2(focusKey,k)<=1)keys.Add(k);
+        var data=new Tile[keys.Count];
+        var map=atlas;
+        Parallel.For(0,keys.Count,j=>data[j]=Tile.Make(map,keys[j],true,Watch.GetTimestamp()));
+        foreach(var t in data){Publish(t);missing.Remove(t.key);}
+        foreach(var pair in cooking)
+            if(Range2(focusKey,pair.Key)<=1)Publish(pair.Value.GetAwaiter().GetResult());
+    }
+    void ForceRegionTile(int k,bool load){
+        if(!horizonTiles.ContainsKey(k)||Range2(focusKey,k)>Radius||Range2(focusKey,k)<=1)throw new ArgumentException("Select an outer tile inside the current window");
+        Evict(k);
+        if(load)Publish(Tile.Make(atlas,k,true,Watch.GetTimestamp()));
+        FocusTiles(car.position,true);
+    }
+    void StreamRegion(Vector3 pos){
+        long start=Watch.GetTimestamp();
+        FocusTiles(pos);
+        int done=int.MinValue;
+        foreach(var kv in cooking){
+            if(!kv.Value.IsCompleted)continue;
+            done=kv.Key;
+            if(Range2(focusKey,done)<=Radius)Publish(kv.Value.GetAwaiter().GetResult());
+            break;
+        }
+        if(done!=int.MinValue)cooking.Remove(done);
+        while(cooking.Count<MaxJobs&&missing.Count>0){
+            int k=missing[missing.Count-1];missing.RemoveAt(missing.Count-1);
+            var map=atlas;
+            long tick=Watch.GetTimestamp();
+            if(synchronous){Publish(Tile.Make(map,k,true,tick));break;}
+            cooking.Add(k,Task.Run(()=>Tile.Make(map,k,true,tick)));
+        }
+        chunks=nearTiles.Count;
+        generationFrame=Time.frameCount;
+        generationTime=(float)((Watch.GetTimestamp()-start)*1000.0/Watch.Frequency);
+        if(lastDraw==Time.frameCount)return;
+        lastDraw=Time.frameCount;
+        foreach(var t in nearTiles.Values){
+            var delta=pos-t.center;
+            if(vegetation)DrawBotany(t,Sqrt(delta.x*delta.x+delta.z*delta.z));
+        }
+        if(Abs(snow-frost)>.01f||Abs(wet-damp)>.01f){
+            frost=snow;damp=wet;
+            asphalt.SetColor("_BaseColor",Color.Lerp(asphaltColor*(1-.26f*wet),new Color(.78f,.82f,.865f),snow));
+            asphalt.SetFloat("_Smoothness",Lerp(.17f,.73f,wet));
+        }
+    }
+    void RegionOverlay(){
+        int n=0;
+        foreach(var t in nearTiles.Values){
+            var p=t.center;p.y=t.Ground(p.x,p.z,out _)+.4f;
+            drops[n++]=Matrix4x4.TRS(p,Quaternion.identity,new Vector3(.45f,3,.45f));
+        }
+        if(n>0)Graphics.RenderMeshInstanced(new RenderParams(Paint("Resident",Color.cyan)),bead,0,drops,n);
+    }
+}

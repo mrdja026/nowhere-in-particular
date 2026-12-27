@@ -202,13 +202,17 @@ public partial class Lab
         atelierVignette.intensity.Override(artB?.17f:.24f);
         Color horizon=Color.Lerp(new Color(1.2f,.45f,.20f),new Color(.82f,.96f,1.14f),high);
         Color zenith=artB?new Color(.045f,.21f,.3f):new Color(.057f,.25f,.57f);
+        if(IsAtlas){
+            horizon=Color.Lerp(horizon,new Color(1.24f,.843f,.569f),Mathf.Max(0,regionAir)*.49f);
+            zenith=Color.Lerp(zenith,new Color(.063f,.14f,.29f),Mathf.Max(0,-regionAir)*.67f);
+        }
         horizon=Color.Lerp(horizon,new Color(.49f,.56f,.66f),weatherMix);
         zenith=Color.Lerp(zenith,new Color(.16f,.21f,.27f),weatherMix);
         atelierSky.exposure.Override(Mathf.Lerp(7.55f,artB?10.25f:10.3f,day));
         atelierSky.top.Override(Color.Lerp(new Color(.013f,.034f,.13f),zenith,day));
         atelierSky.middle.Override(Color.Lerp(new Color(.20f,.32f,.6f),horizon,day));
         atelierSky.gradientDiffusion.Override(artB?1.9f:2.16f);
-        atelierFog.meanFreePath.Override(Mathf.Lerp(artB?170:215,63,weatherMix));
+        atelierFog.meanFreePath.Override(Mathf.Lerp(IsAtlas?343+regionAir*44:artB?170:215,63,weatherMix));
         foreach(var f in finishes.Values)
         {
             if(!f.mat) continue;

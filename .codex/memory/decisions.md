@@ -49,3 +49,7 @@
 - NIP-0047 Live discovery (implemented) Retain existing observers and checkpoints
 - NIP-0048 Product isolation (implemented) Build under a fresh run folder, block previous delivery targets
 - NIP-0049 Regional contract (implemented) Use four connected islands with 3D road stations and named geographic features
+- NIP-0050 Road alignment (implemented) Use cubic arcs and protected collision strips
+- NIP-0051 Botany (implemented) Seed jittered cells by tile and scatter on workers
+- NIP-0052 Map and grips (implemented) Fit a central receiver on the dashboard and share physical contact points
+- NIP-0053 Streaming (implemented) Retain low density distant terrain and all decks with a bounded near detail queue

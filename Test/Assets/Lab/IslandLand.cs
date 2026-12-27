@@ -20,6 +20,7 @@ public partial class Lab
     }
     public Vector3 IslandSite(string name)
     {
+        if(IsAtlas)return RegionSite(name);
         if(name=="lip")return new Vector3(93,32,548);
         float z=name switch {
             "coast"=>64,"bridge"=>116,"tunnel"=>276,"station"=>368,"fork"=>390,

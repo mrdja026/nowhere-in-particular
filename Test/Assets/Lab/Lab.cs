@@ -18,7 +18,7 @@ public partial class Lab:MonoBehaviour
  public Camera cam;
  public Vector3 player;
  static readonly Dictionary<string,Material> paints=new();
- static readonly string[] scenes={"Launcher","Geography","Roads","Dynamics","Streaming","Weather","Cockpit","Lookout","Playground","ForestIsland"};
+ static readonly string[] scenes={"Launcher","Geography","Roads","Dynamics","Streaming","Weather","Cockpit","Lookout","Playground","ForestIsland","Archipelago"};
  public static Material Paint(string name,Color color,float smooth=.28f,float metal=0){
   if(paints.TryGetValue(name,out var mat)&&mat)return mat;
   mat=new Material(Resources.Load<Material>("LabLit")){name=name,enableInstancing=true};
@@ -106,6 +106,7 @@ public partial class Lab:MonoBehaviour
   BuildWorld();
   SpawnCar(IsIsland?IslandSite("start"):new Vector3(RoadX(0),RoadY(0),0));SetMode("drive");
   if(IsIsland)ResetIsland();
+  if(IsAtlas)ResetRegion();
  }
  void Update(){
   if(!ready)return;

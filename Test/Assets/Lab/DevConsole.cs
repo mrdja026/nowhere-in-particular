@@ -11,6 +11,8 @@ public partial class Lab
     public float AutoTarget;
     [Serializable] public class DevState
     {
+        public string generator,region,gps;
+        public int road,queue; public float station;
         public int frame, seed, scene, gear, contacts, chunks, width, height;
         public string journey,build, scenario, weather, surface, preset, scaling, mode, tool, biome, graph, rare, candidates;
         public Vector3 car, player, camera, angles;
@@ -38,7 +40,7 @@ public partial class Lab
     public DevState InspectDev()
     {
         Vector3 p=car ? car.position : Vector3.zero;
-        return new DevState {
+        var state=new DevState {
             journey=Path.GetFileName(output),grooveMetres=maxGroove,focusMetres=focus,exposureEV=artExposure,frame=Time.frameCount, scene=scene, seed=seed, gear=gear, chunks=chunks, contacts=contacts,
             width=Screen.width,height=Screen.height,build=buildId,scenario=devCase,weather=weather,
             surface=surface,preset=cinematic ? "cinematic":"performance",scaling=upscale ? "upscaled":"native",
@@ -52,6 +54,8 @@ public partial class Lab
             terrainY=TerrainY(p.x,p.z),roadY=RoadY(p.z), cpuMs=devCPU,gpuMs=devGPU,frameMs=Time.unscaledDeltaTime*1000,
             chunkMs=chunkMs,memoryMiB=UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong()/1048576.0
         };
+        if(IsAtlas)InspectRegion(state);
+        return state;
     }
 
     public DevResult DevCommand(string line)
@@ -81,7 +85,7 @@ public partial class Lab
     }
     static float DevNum(string s)=>float.Parse(s,NumberStyles.Float,invDev);
     static Vector3 DevXYZ(string[] a)=>new Vector3(DevNum(a[1]),DevNum(a[2]),DevNum(a[3]));
-    Vector3 DevOnRoad(float z)=>new Vector3(RoadX(z),RoadY(z),z);
+    Vector3 DevOnRoad(float z)=>IsAtlas?atlas.roads[0].At(z):new Vector3(RoadX(z),RoadY(z),z);
     void DevRegister()
     {
         void Add(string name,string type,string eg,Action<string[]> f) {
@@ -91,11 +95,12 @@ public partial class Lab
         void Toggle(string name,Action<bool> action) => Add(name,"enabled:on|off","on",a=>action(a[1]=="on"));
         void Scalar(string name,string bounds,string example,Action<float> action)=>Add(name,"value:float/"+bounds,example,a=>action(DevNum(a[1])));
         const string xyz="x:float/-10000/10000 y:float/-1000/10000 z:float/-10000/10000";
+        if(IsAtlas)RegisterRegion(Add);
         Add("inspect","","",a=>{});
         if(IsIsland){
             Add("site","name:start|coast|bridge|tunnel|station|fork|cabin|falls|lake|end","lake",a=>Teleport(IslandSite(a[1])));
             Add("seat","distance:float/33/69 height:float/154/171 pitch:float/0/27 fov:float/48/88","52 164 11 65",a=>AdjustSeat(DevNum(a[1])*.01f,DevNum(a[2])*.01f,DevNum(a[3]),DevNum(a[4])));
-            Add("press","name:ignition|lights|wipers|radio|brake|gear|manual|lock|horn|beam|locker|door|passenger|bonnet|boot","lights",a=>RequestCab(a[1]));
+            Add("press",(IsAtlas?"name:scale|north|places|":"name:")+"ignition|lights|wipers|radio|brake|gear|manual|lock|horn|beam|locker|door|passenger|bonnet|boot","lights",a=>RequestCab(a[1]));
         }
         Add("seed","value:int","711",a=>ResetLab(int.Parse(a[1],invDev)));
         Add("regenerate","","",a=>ResetLab(seed));
@@ -114,7 +119,7 @@ public partial class Lab
         Add("surface","kind:asphalt|gravel|dirt|snow|mud|water","mud",a=>surface=a[1]);
         Add("weather","kind:clear|rain|snow|fog","rain",a=>Weather(a[1]));
         Scalar("time","0/24","17",v=>{hour=v;ApplyLook();});
-        Scalar("temp","-60/60","-6",v=>temp=v);
+        Scalar("temp","-60/60","-6",v=>{temp=v;manualTemp=true;});
         Scalar("wind","0/100","5",v=>wind=v);
         Scalar("cloud","0/1","0.6",v=>cloud=v);
         Scalar("precip","0/1","0.8",v=>precip=v);
@@ -133,7 +138,7 @@ public partial class Lab
         Scalar("clip","50/2500","900",v=>cam.farClipPlane=v);
         Scalar("lod","0.2/4","1",v=>QualitySettings.lodBias=v);
         Toggle("overlays",v=>overlays=v);
-        Toggle("vegetation",v=>{vegetation=v;BuildWorld();});
+        Toggle("vegetation",v=>{vegetation=v;if(!IsAtlas)BuildWorld();});
         Add("candidate","system:geo|road|vehicle|stream|env|interact|art value:a|b","stream b",a=>{
             bool v=a[2]=="b";
             switch(a[1]) {
@@ -154,7 +159,7 @@ public partial class Lab
         Add("view",xyz+" pitch:float yaw:float fov:float/10/120","-4 2.3 -6 6 20 52",a=>{
             SetMode("free");cam.transform.SetPositionAndRotation(DevOnRoad(0)+DevXYZ(a),Quaternion.Euler(DevNum(a[4]),DevNum(a[5]),0));cam.fieldOfView=DevNum(a[6]);
         });
-        Add("inside","","",a=>{ SetMode("walk");player=FindSite("cabin")+new Vector3(14,1.65f,0); });
+        Add("inside","","",a=>{ SetMode("walk");player=IsAtlas?atlas.marks[0].position+Vector3.up*1.65f:FindSite("cabin")+new Vector3(14,1.65f,0); });
         Add("photo","","",a=>Photo());
         Add("capture","","",a=>DevCapture());
         Add("run","suite:smoke|road|bench|looks|video|suite|experiments","smoke",a=>DevStart(a[1],null,false));
@@ -200,12 +205,14 @@ public partial class Lab
         if(GUILayout.Button("×"))DevPanel=false;
         GUILayout.EndHorizontal();
         GUILayout.Label($"Seed {seed}   •   {s.candidates}   •   {s.car:F1}   •   {speed:F1} m/s   •   {chunks} chunks");
-        if(devPage==2) GUILayout.Label($"{graphInfo}\nRoad {s.roadY:F2} m   Terrain {s.terrainY:F2} m   Chunk {Mathf.FloorToInt(s.car.z/80)}   {chunkMs:F2} ms");
+        if(devPage==2&&IsAtlas)GUILayout.Label($"{s.region} / {s.biome}   R{s.road} @ {s.station:F0} m   Pending {s.queue}   {s.gps}");
+        if(devPage==2) GUILayout.Label($"{graphInfo}\nRoad {s.roadY:F2} m   Terrain {s.terrainY:F2} m   Chunk {(IsAtlas?TileKey(s.car):Mathf.FloorToInt(s.car.z/80))}   {chunkMs:F2} ms");
         if(devPage==3) GUILayout.Label($"{contacts} contacts   {travel:F3} m travel   {torque:F0} Nm   {traction:F2} grip   {surface}\nGear {gear}   {rpm:F0} RPM   Fuel {fuel:F1}   Damage {damage:F1}   Manual {manual}   Lock {diff}");
         if(devPage==4) GUILayout.Label($"{hour:F2} h   {weather}   {temp:F1} °C   Wind {wind:F1}   Cloud {cloud:F1}   Precip {precip:F1}   x{rate}\nSnow {snow:F3}   Wet {wet:F3}   Mud {mud:F3}   Flow {flow:F3}   Rut {rut:F3}");
         if(devPage==5) GUILayout.Label($"{s.width} × {s.height}   {s.preset}   {s.scaling}   Shadows {shadows}   Vegetation {vegetation}\nCamera {s.camera:F1}   FOV {s.fov:F0}   Culling {cam.farClipPlane:F0} m   LOD ×{QualitySettings.lodBias:F1}");
         if(devPage==7&&IsIsland){
-            GUILayout.Label("Silver Inlet / Choose a reproducible road position");
+            GUILayout.Label(IsAtlas?"Soundings / Select a crossing or enter route ID and distance":"Silver Inlet / Choose a reproducible road position");
+            if(IsAtlas){GUILayout.BeginHorizontal();for(int i=0;i<4;i++)if(GUILayout.Button(atlas.names[i]))DevCommand("island "+i);GUILayout.EndHorizontal();}
             GUILayout.BeginHorizontal();
             foreach(string name in new[]{"start","bridge","tunnel","station","fork","cabin","lake","end"})
                 if(GUILayout.Button(name))DevCommand("site "+name);

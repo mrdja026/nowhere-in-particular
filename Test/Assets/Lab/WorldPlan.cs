@@ -108,7 +108,7 @@ public partial class Lab
     Island island;
     public float RoadX(float z)=>IsIsland?FernX(z):island.X(z);
     public float RoadY(float z)=>IsIsland?FernY(z):island.Y(z);
-    public float TerrainY(float x,float z)=>IsIsland?FernGround(x,z):island.Ground(x,z);
+    public float TerrainY(float x,float z)=>IsAtlas?atlas.Height(x,z):IsIsland?FernGround(x,z):island.Ground(x,z);
     public bool RoadPresent(float z)
     {
         int i=Mathf.FloorToInt(z/80);

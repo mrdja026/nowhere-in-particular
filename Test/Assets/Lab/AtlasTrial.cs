@@ -1,0 +1,154 @@
+using System;
+using System.IO;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Profiling;
+using static UnityEngine.Mathf;
+
+public partial class Lab
+{
+    readonly List<Vector3> path=new();
+    int cursor2;
+    float deviation;
+    void Pilot(ref float drive,ref float turn,ref bool brake){
+        if(path.Count<2){drive=turn=0;brake=true;return;}
+        var p=body.position;
+        while(cursor2<path.Count-1&&(p-path[cursor2+1]).sqrMagnitude<(p-path[cursor2]).sqrMagnitude)cursor2++;
+        float v=Max(speed,0),d=Clamp(5+v*.45f,5,17);
+        Vector3 Sight(float distance)=>path[Min(path.Count-1,cursor2+RoundToInt(distance*.5f))]-p;
+        var near=Sight(d);
+        var facing=body.rotation*Vector3.forward;
+        float angle=Vector3.SignedAngle(facing,near,Vector3.up);
+        float curvature=Abs(Vector3.SignedAngle(near,Sight(d*2.6f),Vector3.up));
+        var way=path[Min(cursor2+1,path.Count-1)]-path[Max(0,cursor2-1)];
+        deviation=Vector3.Cross(way.normalized,p-path[cursor2]).magnitude;
+        turn=Clamp(Atan2(5.36f*Sin(angle*Deg2Rad),near.magnitude)*Rad2Deg/Lerp(31,10,v/30)*1.28f,-1,1);
+        float goal=Min(AutoTarget,Clamp(24-curvature*.61f,9,25));
+        if(surface=="snow")goal=Min(goal,14);
+        drive=Clamp01((goal-speed)*.51f);brake=speed>goal+1.4f;
+    }
+    void Course(string trial){
+        path.Clear();cursor2=0;
+        void Leg(int id,float start,float end){
+            var r=atlas.roads[id];
+            for(float s=start;s<end;s+=2)path.Add(r.At(s));
+        }
+        bool passes=trial=="passes"||trial=="backroads";
+        if(trial=="cross"||trial=="sound"){
+            Leg(0,atlas.roads[0].length-365,atlas.roads[0].length);
+            Leg(1,0,atlas.roads[1].length-278);
+        }else{
+            for(int k=0;k<4;k++){
+                var r=atlas.roads[k];
+                if(passes){
+                    Leg(k,0,352);Leg(k+4,0,atlas.roads[k+4].length);Leg(k,r.length-352,r.length);
+                }else Leg(k,0,r.length);
+            }
+            Leg(0,0,60);
+        }
+        if(trial=="reverse"||trial=="backroads")path.Reverse();
+        Teleport(path[0]);
+        body.rotation=Quaternion.LookRotation(path[2]-path[0]);
+        car.rotation=body.rotation;
+        Physics.SyncTransforms();
+    }
+    IEnumerator RegionTrial(string trial){
+        devCase=trial;
+        Verify(IsAtlas&&fuel==100&&ignition,"journey starts ready with full tank");
+        File.WriteAllText(Path.Combine(output,"startup.json"),JsonUtility.ToJson(InspectDev(),true));
+        handbrake=true;
+        yield return Settle(120);
+        Verify(contacts>=3&&chunks>0,"shoulder contact");
+        if(trial=="survey"){
+            ExportGraph();
+            yield return Scenic();
+            Strait.Survey(output);
+        }else if(trial=="restart"){
+            LastPrint();
+            Verify(albumPreview&&File.Exists(platePath),"print restored on restart");
+            if(platePath!=null){
+                var photo=JsonUtility.FromJson<DevState>(File.ReadAllText(Path.ChangeExtension(platePath,"json")));
+                Verify(photo.journey!=journey&&photo.width==albumPreview.width&&photo.height==albumPreview.height&&photo.generator==Atlas.Version,"metadata across restart");
+            }
+            Verify(Array.IndexOf(discovered,true)<0,"locations hidden in new journey");
+        }else yield return RunCourse(trial);
+        Verify(!devLogs.Exists(x=>x.StartsWith("Error")||x.StartsWith("Exception")),"no player errors");
+    }
+    IEnumerator Scenic(){
+        yield return Plate("wheel");
+        ChartFocus=true;
+        yield return new WaitForSeconds(.75f);yield return Plate("chart");
+        hour=23;lights=true;yield return new WaitForSeconds(.42f);yield return Plate("chart-night");
+        ChartFocus=false;yaw=pitch=0;hour=15;
+        study=true;yield return new WaitForSeconds(.75f);yield return Plate("controls");
+        RequestCab("gear");yield return new WaitForSeconds(.34f);yield return Plate("gear");
+        yield return new WaitUntil(()=>!Operating);study=false;
+        foreach(int id in new[]{0,1,2,3,4,5,6,7}){
+            var r=atlas.roads[id];
+            float s=id==0?r.length-245:id==1?r.tunnelStart-29:r.length*.5f-58;
+            SetMode("drive");cockpit=false;
+            Teleport(r.At(s));yield return Settle(106);
+            Verify(contacts>=3,"road "+id+" contact");
+            yield return Plate("road"+id);
+            FrameCar(new Vector3(-4,19,-28),57);
+            var eye=cam.transform.position;eye.y=Max(eye.y,atlas.Height(eye.x,eye.z)+8);cam.transform.position=eye;
+            cam.transform.LookAt(r.At(s+32)+Vector3.up*4);
+            yield return Plate("rise"+id);
+            if(id>=4){
+                var m=atlas.marks[id-4];
+                cam.transform.position=m.position+m.forward*(id==7?34:23)+Vector3.up*(id==7?9:4);
+                cam.transform.LookAt(m.position+Vector3.up*(id==7?9:4));
+                yield return Plate("mark"+id);
+            }
+        }
+        Teleport(RegionSite("lake"));yield return Settle(120);
+        SetMode("walk");player=RegionSite("lake")+atlas.drain*6+Vector3.up*1.5f;
+        var q=Quaternion.LookRotation(atlas.lip-Vector3.up*19-player).eulerAngles;
+        yaw=q.y;pitch=DeltaAngle(0,q.x);tool="camera";zoom=42;focus=82;
+        yield return new WaitForSeconds(.5f);yield return Plate("finder");
+        TakePlate();yield return new WaitUntil(()=>!PhotoPending);
+        Verify(platePath!=null,"export from shore");
+    }
+
+    IEnumerator RunCourse(string trial){
+        bool fast=trial!="cross"&&trial!="sound";
+        upscale=Arg("-nipScale")=="1";cinematic=true;ApplyLook();
+        Course(trial);handbrake=true;cockpit=true;
+        yield return Settle(160);
+        if(fast)Time.timeScale=3;
+        float began=Time.realtimeSinceStartup;
+        float stretch=0,prev=began,peak=0;
+        AutoTarget=trial=="sound"?22:24;handbrake=false;AutoDriving=true;
+        File.WriteAllText(Path.Combine(output,"initial.json"),JsonUtility.ToJson(InspectDev(),true));
+        using var log=new StreamWriter(Path.Combine(output,"frames.csv"));
+        log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour");
+        double rss=0;
+        int n=0,last=0;
+        while(cursor2<path.Count-6&&Time.realtimeSinceStartup-began<480){
+            if(n%120==0)rss=WorkingSetBytes()/1048576.0;
+            var p=car.position;var hit=localSite;
+            var r=hit.road<0?null:atlas.roads[hit.road];
+            var alloc=devAlloc.Valid&&devAlloc.Count>0?devAlloc.LastValue:-1;
+            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3}"));
+            if(cursor2>last+3){prev=Time.realtimeSinceStartup;last=cursor2;}
+            if(contacts==0)stretch+=Time.deltaTime;else stretch=0;
+            peak=Max(peak,deviation);
+            if(fast){
+                float progress=(float)cursor2/path.Count;
+                hour=Repeat(14+progress*21,24);lights=true;
+                string w=progress<.23f?"clear":progress<.34f?"snow":progress<.47f?"fog":progress<.69f?"rain":"clear";
+                if(weather!=w)Weather(w);wipers=weather!="clear";
+            }
+            if(stretch>.5f||Time.realtimeSinceStartup-prev>6||Rescues>0||crashed||deviation>5){
+                yield return Plate("failure");break;
+            }
+            n++;yield return null;
+        }
+        Time.timeScale=1;
+        log.Flush();AutoDriving=false;handbrake=true;
+        Verify(cursor2>=path.Count-6&&!crashed&&Rescues==0,"arrived without rescue or crash "+cursor2+"/"+path.Count+" peak deviation "+peak);
+        File.WriteAllText(Path.Combine(output,"arrival.json"),JsonUtility.ToJson(InspectDev(),true));
+        yield return Plate("arrival");
+    }
+}

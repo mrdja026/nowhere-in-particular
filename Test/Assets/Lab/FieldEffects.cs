@@ -12,7 +12,7 @@ public partial class Lab {
   skyClock+=Time.deltaTime*Mathf.Min(3,rate);
   Vector3 center=cam.transform.position;
   float local=Mathf.Repeat(center.z,640);
-  if(storm>.01f&&(local<240||local>312||Mathf.Abs(center.x-RoadX(center.z))>6)){
+  if(storm>.01f&&(IsAtlas?!InBore(center):local<240||local>312||Mathf.Abs(center.x-RoadX(center.z))>6)){
    bool flakes=temp<0;
    var mat=Paint(flakes?"Flakes":"Drops",flakes?Color.white:new Color(.63f,.77f,.83f),.54f);
    mat.SetColor("_EmissiveColor",Color.white*(flakes?400:120));
@@ -44,6 +44,7 @@ public partial class Lab {
    Graphics.RenderMeshInstanced(new RenderParams(edge){shadowCastingMode=ShadowCastingMode.Off},bead,0,drops,count);
   }
   if(!overlays)return;
+  if(IsAtlas){RegionOverlay();return;}
   for(int i=-5;i<=5;i++){
    float z=(sectorIndex+i)*80;
    drops[i+5]=Matrix4x4.TRS(new Vector3(RoadX(z),RoadY(z)+.08f,z),Quaternion.identity,new Vector3(23,.08f,.16f));

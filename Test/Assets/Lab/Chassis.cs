@@ -22,6 +22,7 @@ public partial class Lab{
  const int trackMask=1;
  public float Ground(float x,float z){
   if(fault)return -1000;
+  if(IsAtlas)return RegionGround(x,z);
   var p=new Vector3(x,RoadY(z)+1.6f,z);
   if(Mathf.Abs(x-RoadX(z))>5)p.y=Mathf.Max(p.y,TerrainY(x,z)+3);
   return Physics.Raycast(p,Vector3.down,out var hit,200,trackMask)?hit.point.y:-1000;
@@ -65,15 +66,16 @@ public partial class Lab{
   o.GetComponent<Collider>().enabled=false;Destroy(o.GetComponent<Collider>());o.GetComponent<Renderer>().sharedMaterial=m;return t;
  }
  public void Teleport(Vector3 p){
-  body.isKinematic=false;Stream(p);Physics.SyncTransforms();
+  body.isKinematic=false;if(IsAtlas)PrimeTiles(p);Stream(p);Physics.SyncTransforms();
   var h=Ground(p.x,p.z);
   p.y=Mathf.Max(p.y,h)+.075f;
-  var q=Quaternion.LookRotation(new Vector3(RoadX(p.z+1)-RoadX(p.z),RoadY(p.z+1)-RoadY(p.z),1));
+  var q=IsAtlas?RegionRotation(p):Quaternion.LookRotation(new Vector3(RoadX(p.z+1)-RoadX(p.z),RoadY(p.z+1)-RoadY(p.z),1));
   car.SetPositionAndRotation(p,q);body.position=p;body.rotation=q;body.linearVelocity=body.angularVelocity=Vector3.zero;
   speed=steer=0;crashed=false;player=p+Vector3.up*1.65f;
   Physics.SyncTransforms();
  }
  public void Recover(){
+  if(IsAtlas){RegionRecovery();return;}
   var z=car.position.z;
   float x=RoadX(z),spur=x+Branch(z);
   if(Mathf.Abs(spur-car.position.x)<Mathf.Abs(x-car.position.x))x=spur;
@@ -89,7 +91,8 @@ public partial class Lab{
   bool live=!seatPanel&&!guide&&mode=="drive"&&!DevBusy&&!DevPanel&&scene>0;
   float drive=live?Input.GetAxisRaw("Vertical"):0,turn=live?Input.GetAxisRaw("Horizontal"):0;
   bool brake=seatPanel||guide||handbrake||(live&&Input.GetKey(KeyCode.Space))||mode!="drive";
-  if(AutoDriving){
+  if(IsAtlas&&AutoDriving)Pilot(ref drive,ref turn,ref brake);
+  else if(AutoDriving){
    float look=5+Mathf.Abs(speed)*.52f,z=body.position.z+look;
    var point=new Vector3(RouteX(z),RoadY(z),z);
    turn=Mathf.Clamp(Vector3.SignedAngle(car.forward,point-car.position,Vector3.up)/14,-1,1);

@@ -25,9 +25,13 @@
     "hook_resume": "/root/hook_resume 01a2b632-5d31-7583-8962-87c527a6bfc5",
     "lead2": "/root 01a2b635-fff1-7863-bc40-7c353c04c375",
     "receipt": "/root/receipt 01a2b636-76e0-72d3-95d7-3be0c30ce49d",
-    "civil": "/root/civil",
-    "flora": "/root/flora",
-    "instrument": "/root/instrument"
+    "civil": "/root/civil 01a2b639-0546-78a3-b4b8-2c038a1313a7",
+    "flora": "/root/flora 01a2b639-3d7e-7f80-8235-028794d95d7a",
+    "instrument": "/root/instrument 01a2b639-6da7-7ad0-b14b-56b877eba4d1",
+    "sight": "/root/sight 01a2b642-6748-73a2-8728-099eeba5bd30",
+    "sound2": "/root/sound2",
+    "audit": "/root/audit",
+    "metrics": "/root/metrics"
   },
   "decisions": [
     {
@@ -1288,6 +1292,129 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T06:43:37.823704+00:00"
+    },
+    {
+      "id": "NIP-0050",
+      "topic": "Road alignment",
+      "decision": "Use cubic arcs and protected collision strips",
+      "rationale": "The offline seed pairs had connected seams. Unity tried to cook inaccessible visuals when adding the collider second.",
+      "alternatives": [
+        "Quadratic",
+        "Cubic"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "civil",
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "civil",
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Reports/Phase2/Civil.md",
+        "evidence/phase2/loop01/"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:52:05.257170+00:00"
+    },
+    {
+      "id": "NIP-0051",
+      "topic": "Botany",
+      "decision": "Seed jittered cells by tile and scatter on workers",
+      "rationale": "Pair crowding fell and main thread only needs the placements",
+      "alternatives": [
+        "Uniform",
+        "Stratified"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "flora",
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "flora",
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Reports/Phase2/Botany.md",
+        "evidence/phase2/botany03/spacing.json"
+      ],
+      "reviewed_by": [
+        "sight"
+      ],
+      "utc": "2026-12-27T06:52:05.257170+00:00"
+    },
+    {
+      "id": "NIP-0052",
+      "topic": "Map and grips",
+      "decision": "Fit a central receiver on the dashboard and share physical contact points",
+      "rationale": "Instrument clearance study, then a player capture showed reset FOV required guarding",
+      "alternatives": [
+        "Passenger",
+        "Centre"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "instrument",
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "instrument",
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Reports/Phase2/Chart.md",
+        "Reports/Phase2/VisualReview.md"
+      ],
+      "reviewed_by": [
+        "sight"
+      ],
+      "utc": "2026-12-27T06:52:05.257170+00:00"
+    },
+    {
+      "id": "NIP-0053",
+      "topic": "Streaming",
+      "decision": "Retain low density distant terrain and all decks with a bounded near detail queue",
+      "rationale": "The first loop delivered the complete route, avoiding missing decks. Disposal order required a fix.",
+      "alternatives": [
+        "Full residence",
+        "Queued detail",
+        "Synchronous detail"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/loop01/",
+        "Test/Assets/Lab/AtlasStream.cs"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:52:05.257170+00:00"
     }
   ]
 }
