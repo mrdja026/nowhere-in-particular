@@ -21,7 +21,8 @@
     "audio1": "/root/audio1",
     "hook_baseline": "/root/hook_baseline 01a2b627-22cf-74e2-8133-c1f9ae327077",
     "hook_live": "/root/hook_live 01a2b628-08f4-7e20-a25b-dd5ff293bb88",
-    "hook_clean": "/root/hook_clean 01a2b629-a242-70a1-803c-7da8684013ff"
+    "hook_clean": "/root/hook_clean 01a2b629-a242-70a1-803c-7da8684013ff",
+    "hook_resume": "/root/hook_resume 01a2b632-5d31-7583-8962-87c527a6bfc5"
   },
   "decisions": [
     {
@@ -1157,8 +1158,15 @@
       ],
       "delivery_checks": [
         "hook_live",
-        "hook_clean"
-      ]
+        "hook_clean",
+        "hook_resume"
+      ],
+      "resume_verification": {
+        "checked_by": "lead",
+        "resume_utc": "2026-12-27T06:31:12.293777+00:00",
+        "stop_utc": "2026-12-27T06:31:26.642650+00:00",
+        "result": "Original thread received recovery context and matching agent report. No compaction since restart."
+      }
     }
   ]
 }

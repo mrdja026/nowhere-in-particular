@@ -44,3 +44,4 @@
 - NIP-0043 ADR-105 Quality (proposed) Default to cinematic native for this test hardware
 - NIP-0044 Isolated field handoff (implemented) Verify the archive and keep distribution local
 - NIP-0045 Desktop hook delivery (implemented) Compare directory identity and distinguish fresh trust checks from optional per-thread startup receipts.
+- NIP-0045 verification completed for resume and agent delivery in this conversation. See Reports/HookRepair.md.
