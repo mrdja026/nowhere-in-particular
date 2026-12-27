@@ -1,0 +1,24 @@
+# Independent Unity regression design
+
+The /root/audit specialist authored the checks below. The lead owns test execution and packaging. See [the handoff](../../PHASE_2.md) for the applicable player fingerprint, raw XML and verdicts. This plan alone supplies no passing result.
+
+## Reproduce
+
+Run `./tools/phase2/build.ps1 -Run qaRetry01 -OnlyTests` at the nested Git root with a fresh run name. The script writes Unity logs and NUnit XML under `evidence/phase2/qaRetry01`. Inspect both EditMode.xml and PlayMode.xml, including skipped cases, exceptions and failures. The new tests reuse the original editor test assemblies. The editor opens the Archipelago scene directly for each Play Mode case and leaves the nine-scene launcher list intact.
+
+| Test | Checks and boundaries |
+| --- | --- |
+| [EveryIslandHasTwoConnectedWaysAcrossAndDeckClearance](../../Test/Assets/Tests/EditMode/ArchipelagoChecks.cs) | Seeds 711, 1823, 4819, −16057 and 936229. Join both branch ends to each island, close all four main routes across water, test heading at joins, grades ≤12%, elevation clearance on a 5 m strip at approximately 4 m intervals, all surface types and five dominant biomes. This measures the analytical field. |
+| RoadAndTerrainRegenerationIsIndependentOfVisitOrder | Recreate seed 711 after generating 4819. Compare all graph points and four landmark identities and positions, plus 808 sampled heights in reverse order. Check seed variation against a 25 m road shift and 5 m relief difference to rule out sub-lane changes and cosmetic variation. |
+| CumulativeTravelDoesNotDegradeRegionalPositionOrRecovery | Round-trip local positions to projected road stations across 24 virtual circuits with a double-precision odometer. Require less than 1 mm error. Check nearest-station fallback from the central sea against a scan over every sampled vertex. This is a numerical exercise within one finite region. Actual driven distances come from standalone logs. |
+| [CollisionDeckSpansAllIslandsEvenBeyondTerrainWindow](../../Test/Assets/Tests/PlayMode/ArchipelagoRuns.cs) | At 7.65 m intervals and three offsets, require real physics support within 75 mm and check overhead obstacles up to 4 m. The tolerance is below the normal 170 mm terrain recess, so a missing deck should fail. Recover after a roll on the alpine pass. Reject invalid route and tile commands. |
+| CalibratedGpsUsesPhysicalControlsAtThreeSeatAndWheelPositions | Compare eight regional projections with the 16 m/pixel north-up specification and check inspection zoom. Project and pick the complete dashboard at both seat limits and a middle position with steering offset, then check an actual timed contact with each GPS key and heading-up calibration at 6 m/pixel. This tests contact selection and timing. Glove occlusion and visual quality require rendered review. |
+| OnlyAnUnobstructedLookRevealsAPlaceAndTheNextJourneyClearsIt | A developer flyover and an obscured walking view must leave the lodge hidden. A temporary opaque collider is removed in a finally block. Require sustained observation, unload and reinstantiate local terrain, retain the discovered name, regenerate the same seed and verify a fresh journey, full tank, clear weather, zero damage and hidden names. Position and heading are supplied by the test. |
+
+The Play Mode probes set developer-busy mode to suppress physical input. They use the real gameplay components and perform deliberate teleports for focused checks. They do not establish natural mouse usability, unassisted travel, absence of every possible geometry defect or owner approval.
+
+## Initial integration result
+
+I read the lead’s [Edit Mode XML](../../evidence/phase2/verify01/EditMode.xml) and [Play Mode XML](../../evidence/phase2/verify01/PlayMode.xml) for verify01. All 19 Edit Mode and 10 Play Mode cases passed, including the seven and three new cases respectively. The [run revision](../../evidence/phase2/verify01/head.txt) and [working tree record](../../evidence/phase2/verify01/changes.txt) belong together. Earlier [GPS inspection](../../evidence/phase2/firstview/chart.json) showed 77.56° instead of a close view. Camera follow reset the FOV each frame. The corrected integrated version passed the focus magnification assertion. See final player captures to judge text legibility.
+
+I separately inspected [loop01](../../evidence/phase2/loop01/frames.csv). All 47,544 rows reported four contacts. Live chunks ranged from 70 to 81, the queue peaked at nine, and the maximum recorded streaming work was 3.8648 ms. Three frames exceeded 8.33 ms, including one at 32.5957 ms. In these three rows and the preceding two rows, recorded streaming work stayed below 0.003 ms and the GC counter did not advance. This rules out direct coincidence in those rows, without establishing what caused the hitches. This accelerated first loop is separate from final benchmark evidence.
