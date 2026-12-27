@@ -197,7 +197,7 @@ public partial class Lab
         float distance=motion.magnitude;
         bool moving=distance>.00001f;
         float dt=Time.deltaTime;
-        const float pace=.78f;
+        const float pace=.735f;
         if(!inStride){
             // Turning in place and stopping both get short settling steps.
             Vector3 l=LeftBoot-leftHiker.Neutral(centre,facing);
@@ -220,7 +220,7 @@ public partial class Lab
             swingT=0;
             inStride=true;
         }
-        swingT=Min(1,swingT+(moving?distance/stepSpan:dt*5));
+        swingT=Min(1,swingT+(moving?distance/stepSpan:dt*3.45f));
         float p=SmoothStep(0,1,swingT);
         float arc=Sin(swingT*PI);
         Vector3 goal=swingFoot.Neutral(centre,facing);
@@ -238,6 +238,7 @@ public partial class Lab
         if(swingT<1)return;
         if(contact && (swingOrigin-swingFoot.shoe.position).sqrMagnitude>.0025f){
             WalkerSteps++;
+            stepWeight=moving?Lerp(.68f,1.04f,InverseLerp(.15f,1.6f,distance/Max(.001f,dt))):.46f;
             BootContact(swingFoot.shoe.position,swingFoot.shoe.rotation,swingFoot.sign<0);
         }
         swingFoot=swingFoot==leftHiker?rightHiker:leftHiker;

@@ -130,7 +130,7 @@ public partial class Lab
         float d=Vector3.Distance(cam.transform.position,a.at);
         if(d>82)return;
         float gain=1/(1+.077f*d)*(mode=="drive"&&cockpit?.32f:1);
-        motorSound.AnimalVoice(sound,gain);
+        if(sound!=3||motorSound.solo==3||!PlayGull(a.at,gain))motorSound.AnimalVoice(sound,gain);
         callTimer=sound==3?.29f:.89f;WildlifeCalls++;
     }
     void Frighten(Animal a,Vector3 from){

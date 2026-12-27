@@ -140,9 +140,10 @@ public partial class Lab {
         if(motorSound){
             var patch=basins.state[Catchments.Index(p)];
             motorSound.stepTone=patch.powder>.12f?1:patch.water>.34f?2:0;
-            motorSound.stepTrigger++;
+            if(motorSound.solo==3)motorSound.stepTrigger++;
+            else motorSound.Plant(SoleMaterial(p),left,p,Time.frameCount,Time.time,stepWeight);
         }
-        if((p-atlas.marks[0].position).sqrMagnitude>25)Stamp(p,q,.30f,true);
+        if(!OnTimber(p))Stamp(p,q,.30f,true);
     }
     void FlushPrints(int k){
         if(stampN[k]==0)return;

@@ -9,6 +9,7 @@ public partial class Lab {
   bool auto=id=="blade"||id=="bump";
   if(auto&&Time.time<protectCue)return;
   if(!auto)protectCue=Time.time+.32f;
+  if(IsAtlas&&motorSound.solo!=3&&PlayBed(id))return;
   motorSound.kind=id switch{"horn"=>1,"door"=>2,"shutter"=>3,"brake" or "gear"=>4,"blade"=>5,"bump"=>6,"ignition"=>8,"radio"=>9,"wipers"=>10,"lock"=>11,_=>7};
   motorSound.trigger++;
  }
@@ -60,6 +61,7 @@ public partial class Lab {
     listener.CrossJoint(id,u,contacts>1&&Mathf.Abs(speed)>1);
    }else listener.LeaveDeck();
   }
+  if(IsAtlas)UpdateBeds();
   int half=bladeSweep>Mathf.PI?1:0;
   if(wipers&&half!=wipeState)Foley("blade");wipeState=half;
   if(Mathf.Abs(priorTravel-travel)>.08f&&Mathf.Abs(speed)>4)Foley("bump");
@@ -349,7 +351,7 @@ public partial class MotorSound {
    Filter(ref receiver,a.tuner,48*dt);
    click*=1-232*dt;
    float staticBed=Filter(ref radioBand,Noise(),12700*dt)*(.066f*receiver+click*.106f);
-   return Math.Clamp(car+Outside()+Weather()+staticBed*level,-.87f,.87f);
+   return Math.Clamp(car*(a.solo==3?1:.5f)+(Outside()+Weather())*(a.solo==3?1:.17f)+staticBed*level,-.87f,.87f);
   }
  }
 }

@@ -2,20 +2,21 @@ using System;
 using System.IO;
 using UnityEngine;
 
-// The player and the audit sweep use the same mono combustion and surface mixer.
+// The player and the audit sweep use the same combustion and surface mixer. The Test callback records interleaved stereo.
 public partial class MotorSound:MonoBehaviour {
  public volatile float rev,air,load,rough,rain,tuner;
  public int hz;
  public volatile Soundings acoustics;
  public float[] tap;
  int cursor;
- public float TapeTime=>hz>0?(float)System.Threading.Volatile.Read(ref cursor)/hz:0;
+ public float TapeTime=>hz>0?(float)System.Threading.Volatile.Read(ref cursor)/(hz*2):0;
  public void SaveTap(string folder){
   int n=System.Threading.Volatile.Read(ref cursor);
+  SaveContacts(folder);
   if(n<1)return;
   using var w=new BinaryWriter(File.Create(Path.Combine(folder,"live-mix.wav")));
-  w.Write("RIFF".ToCharArray());w.Write(36+2*n);w.Write("WAVEfmt ".ToCharArray());w.Write(16);w.Write((short)1);w.Write((short)1);
-  w.Write(hz);w.Write(hz*2);w.Write((short)2);w.Write((short)16);w.Write("data".ToCharArray());w.Write(n*2);
+  w.Write("RIFF".ToCharArray());w.Write(36+2*n);w.Write("WAVEfmt ".ToCharArray());w.Write(16);w.Write((short)1);w.Write((short)2);
+  w.Write(hz);w.Write(hz*4);w.Write((short)4);w.Write((short)16);w.Write("data".ToCharArray());w.Write(n*2);
   for(int i=0;i<n;i++)w.Write((short)(tap[i]*32767));
  }
  public sealed class Voice {
@@ -55,19 +56,32 @@ public partial class MotorSound:MonoBehaviour {
  Voice voice=new Voice();
  void OnAudioFilterRead(float[] data,int channels){
   if(hz==0)return;
+  long began=System.Diagnostics.Stopwatch.GetTimestamp();
   for(int i=0;i<data.Length;i+=channels){
    var region=acoustics;
    var x=region!=null?region.Render(this):voice.Next(hz,rev,air,load,rough,rain,tuner);
    if(breeze>0)x=MixIsland(x);
-   if(region!=null)x=MixWildlife(x)+Footstep();
-   for(int k=0;k<channels;k++)data[i+k]=x;
-   if(tap!=null&&cursor<tap.Length){tap[cursor]=x;System.Threading.Volatile.Write(ref cursor,cursor+1);}
+   if(region!=null)x=MixWildlife(x)+(solo==3?Footstep():0);
+   float l=solo==1||solo==2?0:x,r=l;
+   if(region!=null&&solo!=3){
+    if(solo!=1)MixBeds(ref l,ref r);
+    MixSteps(ref l,ref r);
+   }
+   l=Math.Clamp(l,-1,1);r=Math.Clamp(r,-1,1);
+   data[i]=channels==1?(l+r)*.5f:l;
+   if(channels>1)data[i+1]=r;
+   for(int k=2;k<channels;k++)data[i+k]=0;
+   if(tap!=null&&cursor+1<tap.Length){tap[cursor]=l;tap[cursor+1]=r;System.Threading.Volatile.Write(ref cursor,cursor+2);}
+   samples++;
   }
+  audioMs=1000f*(System.Diagnostics.Stopwatch.GetTimestamp()-began)/System.Diagnostics.Stopwatch.Frequency;
+  if(audioMs>peakAudioMs)peakAudioMs=audioMs;
+  callbackChannels=channels;
  }
  public static void Audit(string folder){
   const int rate=48000,n=rate*12;
   using var w=new BinaryWriter(File.Create(Path.Combine(folder,"motor.wav")));
-  w.Write("RIFF".ToCharArray());w.Write(36+2*n);w.Write("WAVEfmt ".ToCharArray());w.Write(16);w.Write((short)1);w.Write((short)1);
+  w.Write("RIFF".ToCharArray());w.Write(36+2*n);w.Write("WAVEfmt ".ToCharArray());w.Write(16);w.Write((short)1);w.Write((short)2);
   w.Write(rate);w.Write(rate*2);w.Write((short)2);w.Write((short)16);w.Write("data".ToCharArray());w.Write(n*2);
   var v=new Voice();
   for(int i=0;i<n;i++){
@@ -85,8 +99,9 @@ public partial class Lab{
    var source=gameObject.AddComponent<AudioSource>();source.loop=true;
    motorSound=gameObject.AddComponent<MotorSound>();motorSound.hz=AudioSettings.outputSampleRate;
    if(IsAtlas&&Arg("-nipDry")!="1")motorSound.acoustics=new MotorSound.Soundings(motorSound.hz);
-   if(IsAtlas&&Arg("-nipTrial")!=null)motorSound.tap=new float[motorSound.hz*130];
+   if(IsAtlas&&Arg("-nipTrial")!=null)motorSound.tap=new float[motorSound.hz*2*(Arg("-nipTrial")=="alder"?300:130)];
    else if(Arg("-nipRun")!=null)motorSound.tap=new float[motorSound.hz*12];
+   if(IsAtlas){motorSound.PrepareSteps(seed);PrepareBeds(motorSound);}
    source.Play();
   }
   motorSound.rev=rpm;motorSound.air=Mathf.Abs(speed);motorSound.load=throttle;motorSound.rough=surface switch{"asphalt"=>.05f,"snow"=>.12f,"mud"=>.59f,"water"=>.35f,"dirt"=>.74f,_=>1};
