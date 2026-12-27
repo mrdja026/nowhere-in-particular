@@ -1,0 +1,24 @@
+# Soundings • receiver, observation and gloved controls
+
+Proposed prototype by /root/instrument, 27 December 2026. The lead supplies the graph, landmarks, journey, HUD call and tests. The owner retains design approval.
+
+**P** looks at the instrument. P or F faces forward. Click a key or press **O** for scale, **Y** for north or heading up, **Z** for recorded places. Keyboard and clicks share the same timed hand and physical button. The 320 × 200 screen shows a north-up regional overview at 16 m per pixel, heading-up overview at 22, followed island view at 6, and local view at 2. Pale main roads, cyan bridges and ochre tracks use actual graph points. The LCD samples the coast on an 8 m grid. Its waterline is a macro approximation. The red arrow follows the vehicle even on foot. A common transform maps world x and z into screen right and up at about 15 Hz. The overview caches land and roads. Other views redraw on demand.
+
+A visible landmark within 110 m in the central field for 0.4 s adds a gold circle, a six-second name and description, and a receiver card for 16 s. Z recalls discovered cards in geographical index order, then closes the last one. Names stay out of the undisturbed map. Free camera, map study, dashboard, menu and seat adjustment cannot discover. The sightline test excludes the final 10 m to tolerate the structure's own walls. Small occluders in this radius or foliage without collision can give false positives. Discovery stays on Lab across terrain unload and clears with the journey. The developer override changes this state explicitly.
+
+## Matched geometry checks
+
+Run python tools/art/chart_check.py from the repository with NumPy and SciPy. See [raw results](../../evidence/phase2/chart-placement/clearance.txt). At 2560 × 1440, 65° vertical field, 11° downward tilt, five seat distances and three eye heights, the passenger mount fit screen and keys in 9 of 15 views. Central mounts fit 15 of 15. Moving from 325 to 240 mm forward reduced worst shoulder advance from 331 to 248 mm and enlarged the projected width from 246–434 to 272–517 pixels. At 18° close inspection the selected mount spans 839–1,219 pixels. Its envelope crossed zero of 165 rays to switches, labels and gauges. Very narrow FOV can crop normal views.
+
+At five wheel angles from −70° to +70°, raising the left glove during console inspection reduced main-beam contact overlap with its projected convex outline from 13/75 to 0/75. Forty trials used three chart keys, two brake positions and three shift orientations over 61 progress samples each. Peak rim penetration fell from 16.943 mm direct to 3.429 mm staged, zero at full reach. Aligning the pointing finger with the keys reduced tip intrusion from 2.59 to 0.53 mm. Adapting the wheel grip to a 37 mm ball reduced peak overlap from 21.11 to 0.11 mm at contact. The brake grip turns with the lever.
+
+These are analytical proxies, separate from player captures and engine tests. They omit steering while reaching, inter-arm collision, occlusion by sleeves and exact spoke and handle geometry. The model still advances the shoulder. The button picker uses projected distance and can select through a hand. Inspect actual player captures for lighting and text readability.
+
+## Provenance
+
+Accessed 2026-12-27. Reference listings and documentation only, no external files included or modified.
+
+- Garmin [vehicle mounts and 5-inch handheld display](https://www.garmin.com.my/products/outdoor/montana-700/) and [map orientation](https://support.garmin.com/en-SG/?faq=RxvhkhPpDb3FxdchkmlO3A), proprietary reference. The fictional dashboard screen is enlarged to 196 × 122.5 mm with physical keys for seated use.
+- [GPS menu](https://commons.wikimedia.org/wiki/File:GPS_menu.jpg) by Vaughan Weather, GFDL 1.2 or later listing, and [vehicle navigator](https://commons.wikimedia.org/wiki/File:Garmin_n%C3%BCvi_255W.jpg) by Håkan Dahlström, CC BY 2.0. Equipment examples only.
+- [GPS breakout board](https://sketchfab.com/3d-models/ultimate-gps-breakout-v3-from-adafruit-d1aab20d8928401383f82ee4e1ed7ff1) by Sylvain, Astoria CanSat, CC Attribution listing, version unverified. Electronics only. Unsuitable as a cased instrument.
+- Project original [Blender generator](../../tools/art/chart.py), Blender 5.3.1 background factory startup, [export](../../Test/Assets/Resources/Chart.bytes) and [generator log](../../evidence/phase2/chart-placement/generator.txt). Four pieces, 12,976 triangles. Reuses the custom CabCoach layout and original materials in [IslandCab](../../Test/Assets/Lab/IslandCab.cs). [Receiver](../../Test/Assets/Lab/Chart.cs), [map and original dot lettering](../../Test/Assets/Lab/ChartMap.cs), [contact](../../Test/Assets/Lab/IslandDrive.cs) and [grasp](../../Test/Assets/Lab/IslandHands.cs) adapt the project’s [existing geometry](../Phase1/Provenance.md). No font, manufacturer logo or map imported.

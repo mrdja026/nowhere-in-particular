@@ -153,7 +153,7 @@ public partial class Lab {
    }
    return;
   }
-  cam.fieldOfView=photo?zoom:cockpit?78:60;
+  if(!IsAtlas||!ChartFocus||photo)cam.fieldOfView=photo?zoom:cockpit?78:60;
   Quaternion look=Quaternion.Euler(pitch,yaw,0);
   if(mode=="walk"){
    if(input){

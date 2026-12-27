@@ -46,10 +46,11 @@ public partial class Lab {
   }else if(guide){
    float x=60,y=(h-695)*.5f;
    Fill(28,y,482,695,panelColor);Fill(x,y+33,30,3,amber);
-   TypeAt("S I L V E R   I N L E T     /     "+seed,x+45,y+23,14,seaGlass,true);
+   TypeAt((IsAtlas?"S O U N D I N G S     /     ":"S I L V E R   I N L E T     /     ")+seed,x+45,y+23,14,seaGlass,true);
    TypeAt("Nowhere in Particular",x,y+50,34,cream,true);
    string[] lines={"WASD      Drive or walk      /      Space   Brake","Hold right mouse to look     /     F   Face ahead","C   Console view     /     Click a switch or lever","Tab   Adjust seat     /     Wheel   Change view","V   Chase view    Q   Get in or out    R   Recover","I   Ignition   H   Lamps   J   Wipers   K   Radio","B   Park   N   Horn   L   Diff   M   Auto   [ ]   Shift","G   Weather   T   Time   U   HUD   F1   Tools","1   Camera      2   Wrench      3   Fuel can","X   Focus   , .   Fine focus   – +   EV   Click   Save"};
    for(int i=0;i<lines.Length;i++)TypeAt(lines[i],x,y+123+31*i,16,cream);
+   if(IsAtlas)TypeAt("P   GPS      O   Scale      Y   North      Z   Places",x,y+429,16,seaGlass,true);
    if(IslandButton("Back to road   /   Esc",x,y+461,218,true))guide=false;
    if(IslandButton("Last photograph",x+229,y+461,188))LastPrint();
    if(IslandButton(cinematic?"Quality   /   Film":"Quality   /   Fast",x,y+516,218)){cinematic=!cinematic;ApplyLook();}
@@ -84,8 +85,9 @@ public partial class Lab {
     Fill(26,h-62,264,38,hintColor);
     TypeAt($"{Mathf.Abs(speed)*3.6f:0} km/h      {(manual?"M":"A")}{gear}      {fuel:0}%      {(handbrake?"PARK":!ignition?"OFF":diff?"4WD":"")}",42,h-56,17,cream,true);
    }
+   if(!photo&&IsAtlas)ChartToast(w,h);
    if(!photo&&Time.unscaledTime<hintUntil){
-    Fill(w-564,24,539,40,hintColor);TypeAt("Tab   Seat    C   Console    RMB   Look    Click   Use    Esc   Guide",w-548,31,16,cream,true);
+    Fill(w-564,24,539,40,hintColor);TypeAt(IsAtlas?"P   GPS     Tab   Seat     C   Console     RMB   Look     Esc   Guide":"Tab   Seat    C   Console    RMB   Look    Click   Use    Esc   Guide",w-548,31,16,cream,true);
    }
    if(tool=="wrench"||tool=="can"){Fill(24,25,320,38,hintColor);TypeAt("Click by vehicle   /   "+tool,40,32,16,cream);}
   }

@@ -54,10 +54,10 @@ public partial class Lab
         return result;
     }
 
-    static void ReadCoach()
+    static void ReadCoach(string resource, List<CoachPart> destination)
     {
-        fittings.Clear();
-        var asset = Resources.Load<TextAsset>("CabCoach");
+        destination.Clear();
+        var asset = Resources.Load<TextAsset>(resource);
         using var reader = new BinaryReader(new MemoryStream(asset.bytes));
         Vector3 Triple() => new(reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle());
         while (reader.BaseStream.Position < reader.BaseStream.Length)
@@ -93,13 +93,13 @@ public partial class Lab
             mesh.RecalculateBounds();
             mesh.RecalculateTangents();
             mesh.UploadMeshData(true);
-            fittings.Add(new CoachPart { mesh = mesh, id = id, slots = slots, origin = origin });
+            destination.Add(new CoachPart { mesh = mesh, id = id, slots = slots, origin = origin });
         }
     }
 
     void BuildIslandCab()
     {
-        if (fittings.Count == 0 || !fittings[0].mesh || !printedFaces || !lacqueredPointers) ReadCoach();
+        if (fittings.Count == 0 || !fittings[0].mesh || !printedFaces || !lacqueredPointers) ReadCoach("CabCoach", fittings);
         coach.Clear();gloveOpen=highBeams=false;
         bladeSweep = hornPressedUntil = dashRPM = 0;
         bladeMotor = false;
@@ -134,11 +134,12 @@ public partial class Lab
         }
         Handle("ignition", Vector3.back * .019f);
         Handle("radio", Vector3.back * .020f);
-        Handle("gear", Vector3.up * .145f);
-        Handle("brake", Vector3.back * .137f + Vector3.up * .015f);
+        Handle("gear", Vector3.up * (IsAtlas ? .120f : .145f));
+        Handle("brake", IsAtlas ? Vector3.back * .116f : Vector3.back * .137f + Vector3.up * .015f);
         Handle("locker",new Vector3(-.118f,.103f,-.089f));
         Handle("beam",new Vector3(-.224f,0,-.015f));
         Handle("horn", Vector3.back * .005f);
+        if (IsAtlas) BuildChart();
         TickIslandCab();
     }
 

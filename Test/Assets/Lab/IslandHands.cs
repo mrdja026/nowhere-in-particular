@@ -72,6 +72,20 @@ public partial class Lab
     }
 
     static GlovePart hide, forearm, upperArm;
+    static Vector3[] gearGrip;
+
+    // Fit the authored grip to a 37 mm shift ball. Fade the widening out
+    // before the cuff so the wrist still joins the original sleeve.
+    static Vector3[] FitBall(Vector3[] grip)
+    {
+        var fitted = new Vector3[grip.Length];
+        for(int i=0;i<fitted.Length;i++){
+            float radius=grip[i].magnitude;
+            float weight=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.018f,.084f,radius));
+            fitted[i]=grip[i]+grip[i].normalized*(.021f*weight);
+        }
+        return fitted;
+    }
 
     sealed class DriverArm
     {
@@ -98,15 +112,16 @@ public partial class Lab
         static float Ease(float a, float b, float x) =>
             Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,x));
 
-        void Flex(float reach)
+        void Flex(float reach,int lever)
         {
-            float pose=Ease(0,.2f,reach)+Ease(.32f,.78f,reach);
+            float pose=Ease(0,.2f,reach)+(lever==0?Ease(.32f,.78f,reach):Ease(.79f,1,reach));
             if (pose==lastPose) return;
             lastPose=pose;
             int i=pose>1?1:0;
+            int key=i>0&&lever!=0 ? 0 : i+1;
             float blend=pose-i;
-            var a=hide.positions[i]; var b=hide.positions[i+1];
-            var c=hide.normals[i]; var d=hide.normals[i+1];
+            var a=hide.positions[i]; var b=i>0&&lever==1?gearGrip:hide.positions[key];
+            var c=hide.normals[i]; var d=hide.normals[key];
             for(int j=0;j<xyz.Length;j++)
             {
                 xyz[j]=Vector3.LerpUnclamped(a[j],b[j],blend);
@@ -123,10 +138,12 @@ public partial class Lab
             sleeve.localScale=new Vector3(1,1,line.magnitude/length);
         }
 
-        public void Animate(Vector3 center, Quaternion wheel, Vector3 eye, Vector3 contact, float reach, float clear=0)
+        public void Animate(Vector3 center, Quaternion wheel, Vector3 eye, Vector3 contact, float reach,
+                            float clear=0,int lever=0,Quaternion grasp=default,bool chartKey=false)
         {
-            Flex(reach);
+            Flex(reach,lever);
             Quaternion angle=wheel*Quaternion.AngleAxis(side*(10-77*clear),Vector3.forward);
+            if(side<0&&clear>0)angle=Quaternion.Slerp(angle,Quaternion.Euler(18,0,-42),clear);
             Vector3 position=center+angle*new Vector3(side*.177f,0,0);
             if (reach>0)
             {
@@ -134,11 +151,13 @@ public partial class Lab
                 bool behind=contact.z>center.z+.035f;
                 bool low=contact.y<1.16f;
                 Vector3 aim=new Vector3(behind?-side*.25f:0,low?-.86f:-.12f,1);
+                if(chartKey)aim=new Vector3(.52f,-.20f,1);
                 if(contact.x>.28f)aim=new Vector3(.89f,-.12f,.56f);
                 if(contact.x<-.63f) aim=new Vector3(-1,-.43f,.56f);
                 Quaternion pointing=Quaternion.LookRotation(aim,new Vector3(-side*.48f,1,0));
                 Vector3 tip=new Vector3(side*.031f,.03616f,.07488f);
                 Vector3 end=contact-pointing*tip;
+                if(lever!=0){pointing=grasp;end=contact;}
                 float f=Ease(.23f,1,reach);
                 Vector3 around=behind
                     ? new Vector3(center.x+side*.365f,center.y,center.z-.145f)
@@ -186,6 +205,7 @@ public partial class Lab
             };
             using var file=new BinaryReader(new MemoryStream(Resources.Load<TextAsset>("Glove").bytes));
             hide=new GlovePart(file,"Cedar gloves",palette);
+            gearGrip=FitBall(hide.positions[0]);
             forearm=new GlovePart(file,"Jacket sleeve",palette);
             upperArm=new GlovePart(file,"Jacket shoulder",palette);
         }
@@ -202,7 +222,12 @@ public partial class Lab
         if (!armsRoot || !armsRoot.gameObject.activeSelf || !helm) return;
         Vector3 hub=car.InverseTransformPoint(helm.position);
         Quaternion rotation=Quaternion.Inverse(car.rotation)*helm.rotation;
-        leftArm.Animate(hub,rotation,SeatEye,contact,left?reach:0);
-        rightArm.Animate(hub,rotation,SeatEye,contact,left?0:reach,consoleGrip*(1-Mathf.SmoothStep(0,1,reach)));
+        float clear=consoleGrip*(1-Mathf.SmoothStep(0,1,reach));
+        int lever=!IsAtlas?0:reaching=="gear"?1:reaching=="brake"?2:0;
+        Quaternion grasp=lever==1?coach["gear"].localRotation:
+                         lever==2?coach["brake"].localRotation*Quaternion.Euler(90,0,0):Quaternion.identity;
+        leftArm.Animate(hub,rotation,SeatEye,contact,left?reach:0,IsAtlas?clear:0);
+        bool chartKey=IsAtlas&&(reaching=="scale"||reaching=="north"||reaching=="places");
+        rightArm.Animate(hub,rotation,SeatEye,contact,left?0:reach,clear,lever,grasp,chartKey);
     }
 }
