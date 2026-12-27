@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_handoff",
+  "status": "phase_4_1_active",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Watershed Windows Test player from 7426964, c1f07ba8. Alder-Test-x64.zip 28fcc8ae, 160 identical files in AlderCopy. Read PHASE_4.md. 28 Edit and 13 Play passed twice including EditorIsolation. 63/64 predefined runs passed, 710 checks in successful subset. double07 and reDouble failed on wet second lap. Separate Brake12 succeeded. 113.903 km across 8 circuits. Recorded stereo and independent reviews complete. Visual realism and strict timing FAIL, 209 native and 126 scaled misses. Initial editor profile discrepancy recovered and archived, all 15563 protected file hashes identical. No active player or test queues.",
-  "next": "Stop at Phase 4 Test. Wait for owner playtest and explicit direction. No Phase 5 work, production approval, promotion, distribution, publication or push.",
-  "utc": "2026-12-27T13:01:19.189763+00:00",
-  "live_hooks": "Live startup and first cutbank verified. Synthetic 13 pass, discovery 4 enabled trusted. recovery1 and recovery2 verify 11:26:10 -> 11:28:17 and 11:56:26 -> 11:58:08 UTC natural Pre/Post pairs same turn. 20 objects hashes matched, warnings empty. Recovery text delivered and curated memory reread twice.",
+  "progress": "Owner requested Phase 4.1 through Test, following delivered Phase 4. Baseline clean 16d7b28. Verified 48397 protected files before changes. See Reports/Phase41/Plan.md.",
+  "next": "Integrate coachwork body, upholstery interior, porter cargo. Lead owns finishes, integration, trials and Test. Track Phase 4 misses and new holdouts. No active player queues.",
+  "utc": "2026-12-27T13:16:08.017708+00:00",
+  "live_hooks": "Discovery 4 trusted and enabled, synthetic hook and QA checks passed. recovery1 verifies all 12 live manifests with 5 hashes each, 20 past receipts. Recovery at 13:15:18 read. Phase 4 stop superseded only by owner's Phase 4.1 follow-up.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,
@@ -27,7 +27,8 @@
     "phase": 4,
     "file": "GOAL_PHASE_4.md",
     "launch": "START_PHASE_4.txt",
-    "status": "invoked",
+    "status": "delivered",
     "roadmap_decision": "NIP-0103"
-  }
+  },
+  "subphase": "4.1"
 }

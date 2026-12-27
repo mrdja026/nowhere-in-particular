@@ -19,11 +19,11 @@ public static class AtlasBuild {
   var target=UnityEditor.Build.NamedBuildTarget.Standalone;
   string id=PlayerSettings.GetApplicationIdentifier(target);
   try{
-   PlayerSettings.productName="NowherePhaseFourTest";
-   PlayerSettings.SetApplicationIdentifier(target,"org.niplab.phasefour.test");
+   PlayerSettings.productName="NowherePhaseFourOneTest";
+   PlayerSettings.SetApplicationIdentifier(target,"org.niplab.phasefourone.test");
    var run=Environment.GetEnvironmentVariable("NIP_BUILD");
-   if(string.IsNullOrEmpty(run)||!System.Text.RegularExpressions.Regex.IsMatch(run,@"\A[A-Za-z0-9_-]+\z"))throw new IOException("Use tools/phase4/build.ps1 with fresh name");
-   var path=Path.GetFullPath("../Builds/Test/Phase4/"+run+"/Nowhere.exe");
+   if(string.IsNullOrEmpty(run)||!System.Text.RegularExpressions.Regex.IsMatch(run,@"\A[A-Za-z0-9_-]+\z"))throw new IOException("Use tools/phase41/build.ps1 with fresh name");
+   var path=Path.GetFullPath("../Builds/Test/Phase41/"+run+"/Nowhere.exe");
    if(Directory.Exists(Path.GetDirectoryName(path)))throw new IOException("Preserve delivered test player. Choose a fresh build destination.");
    Directory.CreateDirectory(Path.GetDirectoryName(path));
    var r=BuildPipeline.BuildPlayer(new[]{Scene},path,BuildTarget.StandaloneWindows64,BuildOptions.CompressWithLz4);

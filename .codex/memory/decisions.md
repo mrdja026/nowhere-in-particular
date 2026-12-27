@@ -137,3 +137,5 @@
 - NIP-0135 Rain control (implemented) Keep Brake12 as a diagnostic only
 - NIP-0136 Recovery verified (implemented) Retain five editor suites under Phase 4 evidence and use separate profile
 - NIP-0137 Alder handoff (implemented) Stop at local Phase 4 Test with failed criteria retained
+- NIP-0138 Phase 4.1 scope (accepted) Revisit vehicle and remaining Phase 4 failures in an isolated Test
+- NIP-0139 Fell protocol (implemented) Freeze both new holdouts and original thresholds before review

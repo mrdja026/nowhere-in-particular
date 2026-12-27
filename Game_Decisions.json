@@ -50,7 +50,11 @@
     "lens": "/root/lens",
     "ears": "/root/ears",
     "qa4": "/root/qa",
-    "hart": "/root/hart"
+    "hart": "/root/hart",
+    "lead41": "/root",
+    "coachwork": "/root/coachwork",
+    "porter": "/root/porter",
+    "upholstery": "/root/upholstery"
   },
   "decisions": [
     {
@@ -3867,6 +3871,59 @@
         "ears"
       ],
       "utc": "2026-12-27T13:01:19.189763+00:00"
+    },
+    {
+      "id": "NIP-0138",
+      "topic": "Phase 4.1 scope",
+      "decision": "Revisit vehicle and remaining Phase 4 failures in an isolated Test",
+      "rationale": "Owner explicitly requested the work",
+      "alternatives": [
+        "Keep Alder unchanged",
+        "New Test"
+      ],
+      "scope": "owner",
+      "status": "accepted",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "owner"
+      ],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase41/Plan.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T13:16:08.017708+00:00"
+    },
+    {
+      "id": "NIP-0139",
+      "topic": "Fell protocol",
+      "decision": "Freeze both new holdouts and original thresholds before review",
+      "rationale": "Avoid selecting flattering views or moving a goalpost",
+      "alternatives": [
+        "Repeat only",
+        "Repeat and hold out"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Reports/Phase41/Plan.md",
+        "evidence/phase41/start/protection.txt"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T13:16:08.017708+00:00"
     }
   ]
 }
