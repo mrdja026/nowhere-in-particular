@@ -23,6 +23,7 @@ public partial class Lab {
             yield return Plate("boots");
             Verify(WalkerVisible&&Vector3.Distance(LeftBoot,RightBoot)>.1f,"both feet visible");
             var origin=player;
+            yaw-=59; // Walk out across the shoulder onto soft ground.
             var direction=Quaternion.Euler(0,yaw,0)*Vector3.forward;
             bool seen=false;
             float deadline=Time.time+4;
@@ -34,6 +35,13 @@ public partial class Lab {
             Verify((player-origin).magnitude>3&&bootStamps>=4,"walk leaves prints "+bootStamps);
             yaw+=180;pitch=36;
             yield return Plate("prints");
+            float Indentation(){
+                float depth=0;
+                foreach(var t in nearTiles.Values)depth=Max(depth,t.rutDepth);
+                return depth;
+            }
+            float beforeUnload=Indentation();
+            Verify(beforeUnload>.001f,"terrain vertices compressed by boots "+beforeUnload+" m");
             var home=car.position;
             int prior=TrailCount;
             SetMode("drive");leaves[exitPanel].open=false;
@@ -41,6 +49,7 @@ public partial class Lab {
             Verify(!WalkerVisible&&!nearTiles.ContainsKey(TileKey(origin)),"footprint terrain evicted, body hidden");
             Teleport(Shoulder(startupIsland));yield return RestRegion();
             Verify(Vector3.Distance(home,car.position)<1&&TrailCount>=prior&&prior>0&&snow>.45f,"unloaded water and boot state retained");
+            Verify(Indentation()>.001f,"deformed bank republished "+Indentation()+" m");
             SetMode("free");cam.transform.position=origin+Vector3.up*.7f;
             cam.transform.LookAt(origin+direction*3-Vector3.up*1.65f);
             yield return Plate("return");
@@ -50,15 +59,18 @@ public partial class Lab {
             Verify(wet>.42f&&mud>.15f&&PoolDepth>0,"rain and mud");
             SetMode("drive");cockpit=false;
             Run("route 4 240");yield return RestRegion();
-            Run("soil 0 0.92 0.62");
+            Run("weather clear");Run("soil 0 0.92 0.62");Run("coat 0 0 0");
             handbrake=false;pedalOverride=1;
             yield return new WaitForSeconds(3);
             pedalOverride=0;handbrake=true;
             yield return new WaitForSeconds(2);
             FrameCar(new Vector3(-2,2.4f,-7),54);yield return Plate("ruts");
             Verify(wheelStamps>8&&rut>0&&traction<.65f,"tyre pressure and mud grip "+wheelStamps);
+            Verify(CoatMud>.001f,"driving picks up mud "+CoatMud);
+            float dirt=CoatDirt;
             Run("weather clear");Run("temp 30");Run("advance 600");yield return Settle(12);
-            Verify(TrailCount==0&&wet<.01f&&mud<.02f&&rut<.01f,"surface dries and impressions weather away");
+            Verify(CoatMud<.01f&&CoatDirt>dirt+.001f,"mud dries into dirt "+CoatDirt);
+            Verify(Indentation()==0&&TrailCount==0&&wet<.01f&&mud<.02f&&rut<.01f,"surface dries and impressions weather away");
         }else if(name=="glass"){
             Run("weather snow");Run("temp -7");
             foreach(string model in new[]{"coarse","fine"}){
@@ -73,6 +85,14 @@ public partial class Lab {
                 Verify(GlassCover<opaque-.08f,"blade clears "+model+" "+opaque+" to "+GlassCover);
             }
             FrameCar(new Vector3(-4,3.3f,5),46);yield return Plate("snowcoat");
+            Run("weather clear");Run("temp -8");Run("route 0 390");yield return RestRegion();
+            Run("coat 0.78 0.85 0.65");Run("soil 0 0 0");
+            float load=CoatSnow;
+            handbrake=false;pedalOverride=1;
+            yield return new WaitForSeconds(3.7f);
+            Verify(speed>6&&CoatSnow<load-.008f&&temp<0,"cold shedding at "+speed+" m/s from "+load+" to "+CoatSnow);
+            pedalOverride=0;handbrake=true;
+            FrameCar(new Vector3(4,3.3f,-5),46);yield return Plate("shed");
             Run("temp 15");Run("weather rain");Run("advance 16");yield return Settle(15);
             yield return Plate("wash");Verify(CoatSnow<.05f&&CoatFrost<.08f,"warm rinse");
             SetMode("drive");cockpit=true;yield return Plate("beads");
@@ -105,7 +125,20 @@ public partial class Lab {
                 yield return Plate(effect);
                 Verify(polar&&polar.shader.isSupported&&rare==effect,"sky renderer "+effect);
             }
-            Run("rare auto");
+            Run("island 1");yield return RestRegion();
+            Run("time 23");Run("cloud 0.11");Run("rare auto");
+            int epoch=1;
+            while(epoch<50&&ForecastEvent(seed,epoch*155,23,localSite,.11f,wind,99)!="aurora")epoch++;
+            // Advance the simulation to the sampled forecast window without forcing the effect.
+            while(epoch*155+5-age>900)Run("advance 900");
+            Run("advance "+CeilToInt(epoch*155+5-age));Run("time 23");
+            yield return Settle(12);
+            Verify(skyAuto&&rare=="aurora","forecast at epoch "+epoch+" in "+localSite.biome);
+            SetMode("walk");tool="camera";pitch=-27;yaw=0;zoom=65;focus=130;
+            yield return new WaitForSeconds(.5f);
+            yield return Plate("forecast");
+            TakePlate();yield return new WaitUntil(()=>!PhotoPending);
+            Verify(platePath!=null&&JsonUtility.FromJson<DevState>(File.ReadAllText(Path.ChangeExtension(platePath,"json"))).rare=="aurora","optics recorded on exported print");
         }else if(name=="soak"||name=="ab"){
             using var table=new StreamWriter(Path.Combine(output,"hydro.csv"));
             table.WriteLine("method,step,seconds,ms,snow,wet,mud,runoff,filling,marks,rss");

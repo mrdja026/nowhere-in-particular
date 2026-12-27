@@ -77,9 +77,11 @@ public partial class Lab
         return Physics.Raycast(new Vector3(x,y,z),Vector3.down,out var hit,300,trackMask)?hit.point.y:-1000;
     }
     void RegionRecovery(){
+        bool submerged=body.isKinematic&&car.position.y<-.76f;
         var n=atlas.Nearest(car.position.x,car.position.z);
         SetMode("drive");
         Teleport(atlas.roads[n.road].At(n.station));
+        if(submerged)ignition=true;
         Note("Back on the road");
     }
     bool InBore(Vector3 p){
@@ -107,7 +109,14 @@ public partial class Lab
         }else surface=pos.y<.02f?"water":wet>.36f?"mud":"dirt";
         if(snow>.24f||p.snow>.55f)surface="snow";
         if((wet>.43f||mud>.34f)&&surface=="dirt")surface="mud";
-        if(pos.y< -1.2f||Abs(pos.x)>2880||Abs(pos.z)>2880){
+        // A submerged vehicle stops at the bank until recovered. The wheel
+        // controller remains untouched. Only deep submersion parks the body.
+        if(pos.y<-.76f&&!body.isKinematic){
+            body.linearVelocity=body.angularVelocity=Vector3.zero;
+            body.isKinematic=true;ignition=false;handbrake=true;speed=0;
+            Note("Deep water   /   R to recover");
+        }
+        if(Abs(pos.x)>2880||Abs(pos.z)>2880){
             Rescues++;RegionRecovery();
         }
 

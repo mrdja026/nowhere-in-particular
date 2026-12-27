@@ -1,6 +1,6 @@
 {
   "phase": 3,
-  "status": "phase_3_refinement",
+  "status": "phase_3_candidate",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "9950d6f regional weather and 1b8eb7c sound and cockpit. Cirrus pass03 completed 19.87km and 17 gates, hand03 and roe03 pass. Spindrift 6eda0921 built with uncommitted improvements. 22 Edit Mode, 11 Play Mode passed. snow04, pane04, look04 corrected powder, windshield and lighthouse. tide04 failed to find walkable shallows.",
-  "next": "Session 24237 runs Spindrift ab/tide04, pane04, look04, sky04, snow04, tune04, old04, staged04 and atomic04 uploads, reverse04 backroads 1823. Check results. Fix shallows, test deeper deformation, audio A/B re-review listen3, independent sight3. Complete tests, real drives both ways, 6 paired 1440p profiles, film, soak, protection, archive, extraction, docs. See GOAL_PHASE_3.md. Never overwrite earlier runs. Use tools/phase3 only.",
-  "utc": "2026-12-27T09:54:50.519724+00:00",
-  "live_hooks": "Parent startup and reference return verified in evidence/phase3/start and first. middle audit found 9 deliveries and 2 good manifests. Recheck for parent vs specialist pairing.",
+  "progress": "3d66bfd Spindrift pass reverse04. Flurry d4d13b02 tide05 wades, pane05 sheds and sky05 auto photograph passed. Film door clip, snow05 hard shoulder and mud drying failures addressed. Thaw 633e6351 snow06 10.68 mm before and after eviction, mud pickup, tide06 walking and driving plus deep recovery passed. Candidate 28cb9451 extends exit, door collision and fixes weather advance pickup.",
+  "next": "Build Firth -Tests and qualify, batch7 and profiles7 stored. Check motion frames 14\u201324, snow, tide and herd after changing exit. Complete comparisons, packaging, verifications, PHASE_3.md.",
+  "utc": "2026-12-27T10:05:10.840575+00:00",
+  "live_hooks": "Parent startup, SubagentStop and natural parent Pre/Post 09:55:16\u201309:57:42 observed. 13 receipts and six valid snapshot manifests at close-review including other turns. Automatic only.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,

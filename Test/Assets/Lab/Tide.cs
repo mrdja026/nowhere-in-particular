@@ -235,10 +235,9 @@ public partial class Lab
         // A shallow stream flows out of the upper ravine. Terrain blends across
         // the last few metres of the source. Reuse the lower edge at the crest.
         Vector3 Rill(float x,float v){
-            float w=1-.36f*v+.09f*Sin(v*11);
-            float across=x*w+v*(1.9f*Sin(v*6)-2.7f);
-            float y=37.12f+1.73f*v+.32f*v*Sin(12*v)+.066f*Sin(x*4+v*9);
-            return Channel(across,51+19*v,y);
+            float across=x*Atlas.StreamWidth(v)/8.46f+Atlas.StreamBend(v);
+            float y=37.12f+2.32f*v+.23f*v*Sin(12*v)+.066f*Sin(x*4+v*9);
+            return Channel(across,51+27*v+.53f*(1-v)*Sin(x*1.51f),y);
         }
         for(int i=-18;i<18;i++){
             float x=i*.47f;

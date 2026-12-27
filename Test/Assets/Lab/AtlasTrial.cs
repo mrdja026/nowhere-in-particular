@@ -85,7 +85,11 @@ public partial class Lab
             yield return Plate("verge");
             Verify(TryStepOut(),"leave car on verge");StartPedal(1);
             Verify(handbrake&&!Operating,"parking retained on foot");
-            leaves[exitPanel].open=false;SetMode("drive");StartPedal(1);yield return new WaitUntil(()=>!Operating);
+            yield return Settle(6);
+            Verify(WalkerVisible&&Vector3.Distance(player,car.position)<3.7f,"walker in range of door");
+            ReturnToCab();yield return Settle(6);
+            Verify(!WalkerVisible&&cockpit&&!leaves[exitPanel].open,"body hidden after return to cockpit");
+            StartPedal(1);yield return new WaitUntil(()=>!Operating);
             Verify(!handbrake,"parking grip released");
             pedalOverride=1;yield return new WaitForSeconds(.9f);pedalOverride=0;
             Verify(speed>1&&!crashed,"move off");

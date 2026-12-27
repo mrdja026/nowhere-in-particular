@@ -164,7 +164,7 @@ public partial class Lab
                 float angle=Roll()*360, roll=0;
                 Species type;
                 if (outcrop) {
-                    if (up<.68f || Roll()>.7f) continue;
+                    if (up<.68f || Roll()>.7f || (p.pad<65 && p.snow>.25f)) continue;
                     type=dry ? Species.Ochre : Species.Stone;
                     float limit=Mathf.Min((p.distance-4)*.51f,y<2.2f?3.9f:dry?3.2f:2.4f);
                     size=.38f+(limit-.38f)*Roll()*Roll();

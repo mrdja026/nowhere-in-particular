@@ -90,6 +90,25 @@ public partial class Lab
             var delta=Vector3.ProjectOnPlane(player-start,Vector3.up);
             Verify(WaterContacts>before&&delta.magnitude>.6f,
                 "walking in shallows "+delta.magnitude+" m, water impulses "+(WaterContacts-before));
+            SetMode("drive");cockpit=false;handbrake=true;
+            // Use the road-facing shelf and the ordinary drivetrain for the crossing.
+            var bank=atlas.pool-atlas.drain*44;
+            bank.y=TreadFloor(bank);
+            Teleport(bank);
+            yield return new WaitForSeconds(.85f);
+            var departure=car.position;
+            before=WaterContacts;
+            handbrake=false;pedalOverride=1;
+            yield return new WaitForSeconds(1.45f);
+            pedalOverride=0;handbrake=true;
+            var travel=Vector3.Distance(car.position,departure);
+            Verify(travel>1&&WaterContacts>before&&contacts>=3,"wheels forded "+travel+" m and made "+(WaterContacts-before)+" wakes");
+            yield return Plate("ford");
+            Teleport(atlas.pool-Vector3.up*4);
+            yield return Settle(12);
+            Verify(body.isKinematic&&!ignition&&speed==0,"deep water stalls vehicle");
+            Recover();yield return RestRegion();
+            Verify(!body.isKinematic&&ignition&&car.position.y>0,"recovery from deep water");
         }finally{
             TideDetail=detail;
             Time.captureDeltaTime=initial;

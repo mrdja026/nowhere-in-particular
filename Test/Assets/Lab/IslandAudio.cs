@@ -269,6 +269,8 @@ public partial class MotorSound {
     waves=sea*(roll*.43f+washLow*.16f)*(.52f+.85f*foam)+
           beach*(washHigh-washLow)*(.013f+.082f*foam+.038f*backwash);
 
+    // Roll off reflected surf as road speed and drivetrain load rise.
+    waves*=1-.45f*Math.Min(1,velocity/13)*(.5f+.5f*force);
     // Fast grains against a quieter, intermittent desert breeze.
     float loose=Noise();
     Filter(ref scour,Math.Clamp(.41f+gust*47+slow*90,0,1),8*dt);

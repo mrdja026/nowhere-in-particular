@@ -2370,6 +2370,184 @@
         "listen3"
       ],
       "utc": "2026-12-27T09:54:50.519724+00:00"
+    },
+    {
+      "id": "NIP-0087",
+      "topic": "Staged publication",
+      "decision": "Prepare render resources one frame before distant collision",
+      "rationale": "Peak 2.69 vs 3.01 ms on 711 and 1.88 vs 3.04 ms on 1823. Longer queue latency. Publish close tiles immediately.",
+      "alternatives": [
+        "single publication",
+        "split distant publication"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/eval04/table.md",
+        "evidence/phase3/eval05/table.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:05:10.840575+00:00"
+    },
+    {
+      "id": "NIP-0088",
+      "topic": "Field comparisons",
+      "decision": "Add diagnostic cohorts and measured raw player comparisons",
+      "rationale": "Capture streaming, latency, pressure, residency and A/B cost without scoring accelerated drives as real time.",
+      "alternatives": [
+        "pool all drives",
+        "separate by mode"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "metrics3",
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "metrics3",
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Reports/Phase3/Metrics.md",
+        "evidence/phase3/metrics3-flurry/table.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:05:10.840575+00:00"
+    },
+    {
+      "id": "NIP-0089",
+      "topic": "Shoreline and flood",
+      "decision": "Incise the upper stream and grade a shallow lake bank. Stop when submerged and allow R recovery.",
+      "rationale": "The first test had no walkable shelf. Thaw drove through water and stalled at depth.",
+      "alternatives": [
+        "abrupt shore",
+        "shingle shelf"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/tide04",
+        "evidence/phase3/tide06"
+      ],
+      "reviewed_by": [
+        "sight3"
+      ],
+      "utc": "2026-12-27T10:05:10.840575+00:00"
+    },
+    {
+      "id": "NIP-0090",
+      "topic": "Terrain deformation",
+      "decision": "Bind visible off-road compression to the footprint record and keep support fixed",
+      "rationale": "Thaw measured 10.68 mm on a soft bank. The road shoulder supports an uncompressed rigid deck.",
+      "alternatives": [
+        "print overlay only",
+        "deform soft surface vertices"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/snow05/checks.tsv",
+        "evidence/phase3/snow06/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:05:10.840575+00:00"
+    },
+    {
+      "id": "NIP-0091",
+      "topic": "Independent playback",
+      "decision": "Prefer revised motor and water. Ease swell under load and break up deer bark.",
+      "rationale": "Original player mix masked details. Jogging and vocal timbre still sound synthetic.",
+      "alternatives": [
+        "legacy mixer",
+        "updated spatial cues"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3",
+        "coat3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3",
+        "coat3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "Reports/Phase3/AudioReview.md",
+        "evidence/phase3/tune04",
+        "evidence/phase3/old04"
+      ],
+      "reviewed_by": [
+        "listen3"
+      ],
+      "utc": "2026-12-27T10:05:10.840575+00:00"
+    },
+    {
+      "id": "NIP-0092",
+      "topic": "Door clearance",
+      "decision": "Prefer exit beyond moving front door and block approach to swinging panel",
+      "rationale": "Film showed intersection at frame 19 for parallel steps at the former 1.85 m offset.",
+      "alternatives": [
+        "close exit",
+        "clear exit where available"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [
+        "lead3"
+      ],
+      "implemented_by": [
+        "lead3"
+      ],
+      "resolve_with": "lead3",
+      "evidence": [
+        "evidence/phase3/film05/motion/00019.jpg"
+      ],
+      "reviewed_by": [
+        "sight3"
+      ],
+      "utc": "2026-12-27T10:05:10.840575+00:00"
     }
   ]
 }

@@ -67,12 +67,12 @@ Shader "Rime/Weather optics" {
        if(eventId==3)light+=.022*glow((angle-51)*.56);else light+=float3(1.35,1.08,.69)*(.36*glow(angle*.072)+2*glow(angle*1.4));
      }else if(eventId==4){
        [unroll] for(int k=0;k<4;k++){
-         float2 p=uv-float2(.06+.072*k,.315+.047*k);
-         float y=p.y+.019*sin(5*p.x+t*.07)+.14*p.x*p.x;
-         float r=length(float2(p.x/(.55-.073*k),y/.054));
+         float2 p=uv-float2(.04+.038*k,.305+.063*k-.004*k*k);
+         float y=p.y+.009*sin(6*p.x+t*.07)+.29*p.x*p.x+.012*grain(uv*29+t*.012);
+         float r=length(float2(p.x/(.62-.092*k),y/(.076-.009*k)));
          float g=grain(uv*float2(8,23)+k+.022*t)+.31*grain(uv*float2(39,112));
-         float w=(1-smoothstep(.57,1.13,r+.23*g))*(.55+.27*g);
-         float3 cloud=lerp(float3(.28,.29,.37),float3(1.25,.91,.65),smoothstep(-.014,.061,y));
+         float w=(1-smoothstep(.76,1.05,r+.16*g))*(.68+.29*g);
+         float3 cloud=lerp(float3(.18,.21,.32),float3(1.36,1.05,.72),smoothstep(-.036,.033,y+.029*g));
          light=lerp(light,cloud,w);alpha=lerp(alpha,1,w);
        }
      }

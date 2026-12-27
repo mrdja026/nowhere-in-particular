@@ -64,10 +64,14 @@ public partial class Lab {
   // Check the body path as well as the footprint. A deck can still be
   // below the player on the wrong side of a rail.
   var center=car.TransformPoint(0,0,-.78f);
+  // Prefer a landing beyond the swept edge of a fully open front door.
+  // On narrow verges retain the close landing only where the capsule fits.
+  for(int pass=0;pass<2;pass++)
   for(int side=-1;side<=1;side+=2){
+   float reach=pass==0?2.68f:1.85f;
    var delta=car.right*side;
-   var landing=center+delta*1.85f;
-   if(Physics.CapsuleCast(center+Vector3.up*.48f,center+Vector3.up*1.48f,.21f,delta,1.85f,trackMask,QueryTriggerInteraction.Ignore))continue;
+   var landing=center+delta*reach;
+   if(Physics.CapsuleCast(center+Vector3.up*.48f,center+Vector3.up*1.48f,.21f,delta,reach,trackMask,QueryTriggerInteraction.Ignore))continue;
    if(!Physics.Raycast(landing+Vector3.up*.43f,Vector3.down,out var floor,1.06f,trackMask)||
       floor.normal.y<.65f||floor.point.y<-.46f)continue;
    if(Physics.CheckCapsule(floor.point+Vector3.up*.3f,floor.point+Vector3.up*1.48f,.21f,trackMask,QueryTriggerInteraction.Ignore))continue;
@@ -77,6 +81,10 @@ public partial class Lab {
   }
   Note("Move to clear ground before stepping out");
   return false;
+ }
+ void ReturnToCab(){
+  leaves[IsAtlas?exitPanel:"door"].open=false;
+  SetMode("drive");cockpit=true;
  }
  void StartPedal(float axis){
   if(!handbrake)parkedAtStart=false;
@@ -104,7 +112,7 @@ public partial class Lab {
    if(mode=="drive"){
     if(IsAtlas){if(!TryStepOut())return;}
     else{leaves["door"].open=true;SetMode("walk");}
-   }else{leaves[IsAtlas?exitPanel:"door"].open=false;SetMode("drive");cockpit=true;}
+   }else ReturnToCab();
    Foley("door");
   }
   if(Key(KeyCode.G)){Weather(weather=="clear"?"rain":weather=="rain"?"snow":weather=="snow"?"fog":"clear");forecast=120;}

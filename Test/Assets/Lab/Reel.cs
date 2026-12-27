@@ -32,6 +32,7 @@ public partial class Lab {
                 if(t>.35f&&t<3.6f)WalkStep(move*(3.4f*Time.deltaTime));
                 pitch=85-30*SmoothStep(0,1,t/4);
             });
+            Verify((player-car.position).sqrMagnitude>55,"walked clear of open door");
             Verify(bootStamps>6,"timed boot stamps "+bootStamps);
             yaw+=180;pitch=24;
             yield return Clip("snow",2);

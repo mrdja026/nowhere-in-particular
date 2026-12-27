@@ -79,6 +79,15 @@ public partial class Lab
             if(p.y>0)p.y-=size*.44f;
             crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(-12+R()*24,R()*360,-18+R()*36),new Vector3(size*1.6f,size,size*1.3f)));
         }
+        for(int i=0;i<40;i++){
+            float v=R()*.94f;
+            float u=Atlas.StreamBend(v)+(i%2==0?-1:1)*(Atlas.StreamWidth(v)-.7f+1.6f*R());
+            if(i<7){v=.79f+.05f*R();u=Atlas.StreamBend(v)+1.78f*(i-3);}
+            var p=atlas.pool+side*u+atlas.drain*(51+27*v);
+            float size=i<7?2.3f+2*R():.5f+1.38f*R();
+            p.y=Min(37+v*2.3f,atlas.Height(p.x,p.z))-.43f*size;
+            crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(R()*18,R()*360,-11+R()*22),new Vector3(size*1.4f,size,size)));
+        }
         waterfallRock=crags.ToArray();
     }
     // A continuous cap joins the horseshoe lining to the cut slopes. Edge vertices

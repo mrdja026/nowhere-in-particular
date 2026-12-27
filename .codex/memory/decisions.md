@@ -86,3 +86,9 @@
 - NIP-0084 Rare events (implemented) Use sky directions and environmental windows with rare override
 - NIP-0085 Water (implemented) Follow shoreline triangles and react to wading and driving
 - NIP-0086 Response to review (implemented) Improve deck powder, stalk clearance, rain, footsteps and wildlife sound
+- NIP-0087 Staged publication (implemented) Prepare render resources one frame before distant collision
+- NIP-0088 Field comparisons (implemented) Add diagnostic cohorts and measured raw player comparisons
+- NIP-0089 Shoreline and flood (implemented) Incise the upper stream and grade a shallow lake bank. Stop when submerged and allow R recovery.
+- NIP-0090 Terrain deformation (implemented) Bind visible off-road compression to the footprint record and keep support fixed
+- NIP-0091 Independent playback (implemented) Prefer revised motor and water. Ease swell under load and break up deer bark.
+- NIP-0092 Door clearance (implemented) Prefer exit beyond moving front door and block approach to swinging panel

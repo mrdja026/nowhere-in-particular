@@ -8,15 +8,64 @@ public partial class Lab {
     // record. Circular storage per occupied patch bounds stationary churn.
     struct Press {
         public Vector3 at; public Quaternion angle;
-        public float born,depth,length;
+        public float born,depth,length,settle;
         public int kind;
     }
     sealed class Impressions {
         public readonly Press[] records=new Press[1024];
-        public int first,count;
+        public int first,count,version;
         public void Append(Press p){
-            records[(first+count)%records.Length]=p;
+            version++;records[(first+count)%records.Length]=p;
             if(count==records.Length)first=(first+1)%records.Length;else count++;
+        }
+    }
+    // Deform the visible, soft top layer. Keep the load-bearing collider
+    // unchanged and the outside vertex ring fixed at its neighbour's datum.
+    partial class Tile {
+        Mesh support;
+        Vector3[] skin;
+        Impressions remembered;
+        int lastVersion;
+        float atWeather;
+        public float rutDepth;
+        public void Compact(Impressions patch,float now){
+            if(patch==null){
+                if(remembered!=null){if(rutDepth>0)mesh.vertices=points;remembered=null;rutDepth=0;}
+                return;
+            }
+            if(patch==remembered&&patch.version==lastVersion&&now-atWeather<4)return;
+            remembered=patch;lastVersion=patch.version;atWeather=now;
+            float previous=rutDepth;rutDepth=0;
+            if(skin!=null)points.CopyTo(skin,0);
+            for(int n=0;n<patch.count;n++){
+                ref var p=ref patch.records[(patch.first+n)%patch.records.Length];
+                if(p.settle<=0)continue;
+                if(!support){
+                    support=mesh;mesh=Object.Instantiate(support);mesh.MarkDynamic();
+                    root.GetComponent<MeshFilter>().sharedMesh=mesh;
+                    skin=(Vector3[])points.Clone();
+                }
+                int i=FloorToInt((p.at.x-x*Span)*size/Span),j=FloorToInt((p.at.z-z*Span)*size/Span);
+                float depth=p.settle*Clamp01((900-now+p.born)/240);
+                for(int a=Max(1,i);a<=Min(i+1,size-1);a++)
+                for(int b=Max(1,j);b<=Min(j+1,size-1);b++){
+                    int k=b*(size+1)+a;
+                    var diff=points[k]-p.at;
+                    float press=depth*Max(0,1-(diff.x*diff.x+diff.z*diff.z)/2.35f);
+                    skin[k].y=Min(skin[k].y,points[k].y-press);
+                    rutDepth=Max(rutDepth,press);
+                }
+            }
+            if(previous>0||rutDepth>0)mesh.vertices=skin;
+        }
+        public float Indent(Vector3 p){
+            if(rutDepth==0)return 0;
+            float u=Clamp((p.x-x*Span)*size/Span,0,size),v=Clamp((p.z-z*Span)*size/Span,0,size);
+            int i=Min(size-1,(int)u),j=Min(size-1,(int)v);
+            int a=j*(size+1)+i;
+            u-=i;v-=j;
+            float Drop(int k)=>points[k].y-skin[k].y;
+            return Drop(a)*(1-Max(u,v))+Drop(a+size+2)*Min(u,v)+Drop(a+(u>v?1:size+1))*Abs(u-v);
         }
     }
     readonly Dictionary<int,Impressions> trail=new();
@@ -50,12 +99,12 @@ public partial class Lab {
         }else{
             // Cross-section of the depressed bed and two broken pressure lips.
             float[] widths={-.5f,-.405f,-.345f,-.26f,0,.26f,.345f,.405f,.5f};
-            float[] raised={0,.72f,.23f,.035f,.025f,.035f,.23f,.72f,0};
+            float[] raised={0,.58f,.23f,.035f,.025f,.035f,.23f,.58f,0};
             int n=foot?20:24;
             Vector3 At(int j,int i){
                 float t=j/(float)n;
                 float w=foot?Min(1,Sqrt(Max(0,1-Pow(2*t-1,2)))*1.68f)*(.87f+.11f*Sin(t*10)) : 1;
-                float h=i==1||i==7?raised[i]*(1+.25f*Sin(j*7.8f+i)):raised[i]+(i>2&&i<6&&j%3==1?.14f:0);
+                float h=i==1||i==7?raised[i]*(1+.25f*Sin(j*7.8f+i)):raised[i]+(i>2&&i<6&&(j+i/3)%5==1?.09f:0);
                 return new Vector3(widths[i]*w,h,t-.5f);
             }
             for(int j=0;j<n;j++)for(int i=0;i<8;i++)Face(At(j,i),At(j+1,i),At(j+1,i+1),At(j,i+1));
@@ -69,20 +118,22 @@ public partial class Lab {
         if(tread)return;
         tread=Relief(false,false);sole=Relief(true,false);pond=Relief(false,true);
         for(int i=0;i<4;i++)stampBatch[i]=new Matrix4x4[511];
-        mudPrint=Paint("Peat compression",new Color(.205f,.139f,.089f),.69f);
+        mudPrint=Paint("Peat compression",new Color(.284f,.211f,.143f),.69f);
         snowPrint=Paint("Ice compression",new Color(.425f,.508f,.58f),.42f);
         poolMat=Paint("Rill",new Color(.205f,.287f,.32f),.96f,.32f);
     }
     void Stamp(Vector3 p,Quaternion q,float length,bool foot){
         ref var s=ref basins.state[Catchments.Index(p)];
-        float depth=Max(s.powder,s.soil,s.water*.52f);
+        float depth=Max(Max(s.powder,s.soil),s.water*.52f);
         if(depth<.045f||p.y<.015f||InBore(p))return;
         int key=TileKey(p);
         if(!trail.TryGetValue(key,out var patch))trail[key]=patch=new Impressions();
         if(patch.count<patch.records.Length)TrailCount++;
         if(foot)bootStamps++;else wheelStamps++;
         s.drift=Min(1,s.drift+depth*(foot?.018f:.042f));
-        patch.Append(new Press{at=p,angle=q,born=erosion,depth=depth,length=length,kind=(foot?2:0)+(s.powder>.15f?1:0)});
+        float drop=atlas.Nearest(p.x,p.z).distance>4.65f&&Abs(TreadFloor(p)-p.y)<.09f?
+            (foot?.016f:.049f)*Max(s.soil,s.powder):0;
+        patch.Append(new Press{at=p,settle=drop,angle=q,born=erosion,depth=depth,length=length,kind=(foot?2:0)+(s.powder>.15f?1:0)});
     }
     void BootContact(Vector3 p,Quaternion q,bool left){
         if(!IsAtlas||mode!="walk")return;
@@ -104,13 +155,13 @@ public partial class Lab {
             foreach(var pair in trail){
                 var q=pair.Value;
                 while(q.count>0&&erosion-q.records[q.first].born>=900){
-                    q.first=(q.first+1)%q.records.Length;q.count--;TrailCount--;
+                    q.first=(q.first+1)%q.records.Length;q.count--;q.version++;TrailCount--;
                 }
                 if(q.count==0)washed.Add(pair.Key);
             }
             foreach(int key in washed)trail.Remove(key);
         }
-        if(contacts>0&&Max(wet,snow,mud)>.04f){
+        if(contacts>0&&Max(Max(wet,snow),mud)>.04f){
             for(int i=2;i<4;i++){
                 if(!axles[i].GetGroundHit(out var h))continue;
                 var d=h.point-lastContact[i];
@@ -125,13 +176,16 @@ public partial class Lab {
         foreach(var pair in trail){
             if(Range2(focus,pair.Key)>1)continue;
             var q=pair.Value;
+            nearTiles.TryGetValue(pair.Key,out var tile);
             for(int j=0;j<q.count;j++){
                 ref var t=ref q.records[(q.first+j)%q.records.Length];
                 if((eye-t.at).sqrMagnitude>47*47)continue;
                 int k=t.kind;
                 float fade=Clamp01((900-erosion+t.born)/240);
-                var size=new Vector3((k>=2?.14f:.3f)*fade,.046f*t.depth*fade,t.length);
-                stampBatch[k][stampN[k]++]=Matrix4x4.TRS(t.at+Vector3.up*.009f,t.angle,size);
+                float grit=k>=2?1:.73f+.19f*Sin(t.at.x*3+t.at.z*7)+.12f*Cos(t.at.x*9);
+                var size=new Vector3((k>=2?.14f:.308f)*fade*(.72f+.28f*grit),(k>=2?.04f:.022f)*grit*t.depth*fade,t.length);
+                float drop=t.settle>0&&tile!=null?tile.Indent(t.at):0;
+                stampBatch[k][stampN[k]++]=Matrix4x4.TRS(t.at+Vector3.up*(.008f-drop),t.angle,size);
                 if(stampN[k]==511)FlushPrints(k);
             }
         }
@@ -161,6 +215,10 @@ public partial class Lab {
         if(n>0)Graphics.RenderMeshInstanced(new RenderParams(poolMat){shadowCastingMode=ShadowCastingMode.Off},pond,0,poolBatch,n);
     }
     void TintBank(Tile t){
+        if(t.rutDepth>0||trail.Count!=0){
+            trail.TryGetValue(t.key,out var stamps);
+            t.Compact(stamps,erosion);
+        }
         DrawMantle(t.mesh,0,t.center,true);
         if((Time.frameCount+t.key)%13!=0)return;
         var s=basins.state[Catchments.Index(t.center)];

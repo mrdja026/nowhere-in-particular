@@ -217,8 +217,20 @@ public partial class Lab {
   }
   if(visible)TickIslandHands(reachPoint,HandProgress,reachLeft);
  }
+ bool DoorBlocksStep(Panel panel,Vector3 step){
+  if(panel.swing<.005f)return false;
+  float Clearance(Vector3 eye){
+   var p=panel.pivot.InverseTransformPoint(eye);
+   float dz=p.z-Mathf.Clamp(p.z,-1.39f,0);
+   return p.y<-.42f||p.y>2.3f?100:p.x*p.x+dz*dz;
+  }
+  float next=Clearance(player+step);
+  return next<.32f*.32f&&next<Clearance(player);
+ }
  bool WalkClear(Vector3 step){
   if(step.sqrMagnitude<.0000001f)return true;
+  if(IsAtlas&&(player-car.position).sqrMagnitude<16&&
+     (DoorBlocksStep(leaves["door"],step)||DoorBlocksStep(leaves["passenger"],step)))return false;
   if(Physics.CapsuleCast(player-Vector3.up*.12f,player-Vector3.up*1.18f,.204f,step.normalized,out _,step.magnitude+.018f,trackMask|(1<<8),QueryTriggerInteraction.Ignore))return false;
   if(!Physics.Raycast(player+step+Vector3.up*.16f,Vector3.down,out var hit,2.48f,trackMask))return false;
   return hit.normal.y>.63f&&hit.point.y-player.y< -1.24f&&hit.point.y>-.46f;

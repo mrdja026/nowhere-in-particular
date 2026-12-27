@@ -23,7 +23,10 @@ public partial class Lab {
     Vector3 OpticalAxis=>rare=="halo"?-atelierSun.transform.forward:rare=="rainbow"?atelierSun.transform.forward:Vector3.forward;
     void SkyEvents(){
         if(weather=="rain"&&precip>.15f)clearing=age;
-        if(skyAuto)rare=ForecastEvent(seed,age,hour,localSite,cloud,wind,age-clearing);
+        if(skyAuto){
+            var place=mode=="walk"?atlas.Sample(player.x,player.z):localSite;
+            rare=ForecastEvent(seed,age,hour,place,cloud,wind,age-clearing);
+        }
         float night=InverseLerp(.05f,-.31f,Sin((hour-6)*PI/12))*(1-cloud);
         if(rare=="none"&&night==0)return;
         if(!polar){

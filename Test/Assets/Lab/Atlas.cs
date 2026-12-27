@@ -7,6 +7,8 @@ using static UnityEngine.Mathf;
 // The graph, spatial index and scalar fields can be read from worker threads.
 public sealed class Atlas
 {
+    public static float StreamBend(float v)=>v*(2.8f*Sin(v*6)-3.1f);
+    public static float StreamWidth(float v)=>8.46f*(1-.44f*v+.09f*Sin(v*11));
     public const string Version="rime.3";
     public readonly int seed;
     readonly float shift;
@@ -199,7 +201,19 @@ public sealed class Atlas
             h=Lerp(h,-4,blend);
             float ledge=Fade(26,45,along+5*(g-.5f))*Fade(98,64,along)*Fade(47,22,across);
             h=Lerp(h,38+6*g,ledge);
-            h=Lerp(h,-3+39*Fade(36,51,along),Fade(17,10,across)*Fade(18,32,along)*Fade(70,57,along));
+            // Shingle beach on the road bank, opposite the waterfall.
+            float shore=Fade(-12,-29,along)*Fade(42,24,across)*Fade(32,40,lake)*Fade(59,49,lake)*Fade(5,11,p.distance);
+            h=Lerp(h,(lake-44)*.135f-.15f+.18f*(g-.5f),shore);
+            if(along>18 && along<90 && across<25){
+                float v=Clamp01((along-51)/27);
+                float signed=(x-pool.x)*drain.z-(z-pool.z)*drain.x;
+                float edge=Abs(signed-StreamBend(v))-StreamWidth(v);
+                float bank=Fade(-2.8f,1.4f,edge+2*(f-.5f));
+                float spring=Fade(72,77,along+2*(g-.5f));
+                float bed=-3+(38.8f+2.32f*v)*Fade(36,51,along)+3.8f*spring;
+                float channel=bed+bank*(3.7f+1.5f*g)*Fade(31,48,along);
+                h=Lerp(h,channel,Fade(10,2,edge)*Fade(18,32,along)*Fade(89,78,along));
+            }
         }
         p.height=h;
         float exposed=land+40*(n-.5f);

@@ -120,7 +120,9 @@ public partial class Lab
         float warm = Clamp01(temp/14), cold = Clamp01(-temp/7);
         float dry = (1-input)*(.001f+.014f*warm+.011f*rush);
         float thaw = Min(CoatSnow, dt*(.023f*warm + .055f*rain));
-        float shed = Min(CoatSnow-thaw, dt*rush*rush*.093f);
+        // Advancing weather by minutes does not advance wheel travel.
+        float motion = Min(Time.deltaTime,dt);
+        float shed = Min(CoatSnow-thaw, motion*rush*rush*.093f);
         CoatSnow = Clamp01(CoatSnow-thaw-shed + flakes*dt*.033f*(1-.78f*rush));
         CoatWet = Clamp01(CoatWet + dt*(rain*.21f-dry) + thaw);
 
@@ -128,9 +130,10 @@ public partial class Lab
         float soil = surface=="mud" ? 1 : surface=="dirt" ? .78f : surface=="gravel" ? .4f : .025f;
         float muck = Max(mud, surface=="mud" ? .6f : wet*.35f);
         float rinse = dt*(rain*.011f + (surface=="water" ? drive*.11f : 0));
-        float crust = Min(CoatMud,dt*dry*.75f);
-        CoatMud = Clamp01(CoatMud-crust-rinse + dt*drive*soil*muck*.15f);
-        CoatDirt = Clamp01(CoatDirt+crust-rinse + dt*drive*soil*(1-muck)*.035f);
+        // The lower panels stay damp in spray, even after the rain ends.
+        float crust = Min(CoatMud,dt*dry*.42f*(1-.85f*drive*wet));
+        CoatMud = Clamp01(CoatMud-crust-rinse + motion*drive*soil*muck*.15f);
+        CoatDirt = Clamp01(CoatDirt+crust-rinse + motion*drive*soil*(1-muck)*.035f);
         DrawPanels();
         shedPower = Max(shed>0 ? rush : 0, shedPower-Time.deltaTime*2.5f);
         if (shedPower>.12f) DrawShedding();

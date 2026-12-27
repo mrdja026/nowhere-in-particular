@@ -171,13 +171,13 @@ public partial class Lab
                 lab.Grow(this);
                 root.gameObject.SetActive(true);
             }
-            mesh.UploadMeshData(true);
+            mesh.UploadMeshData(!detailed);
             pigment=null;normals=null;tex=null;
             if(!detailed)points=null;
         }
         public void Dispose(){
             if(root){root.gameObject.SetActive(false);Destroy(root.gameObject);}
-            Destroy(mesh);Destroy(image);Destroy(mat);
+            if(support)Destroy(support);Destroy(mesh);Destroy(image);Destroy(mat);
         }
     }
 
