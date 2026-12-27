@@ -162,7 +162,8 @@ public partial class Lab
         Add("inside","","",a=>{ SetMode("walk");player=IsAtlas?atlas.marks[0].position+Vector3.up*1.65f:FindSite("cabin")+new Vector3(14,1.65f,0); });
         Add("photo","","",a=>Photo());
         Add("capture","","",a=>DevCapture());
-        Add("run","suite:smoke|road|bench|looks|video|suite|experiments","smoke",a=>DevStart(a[1],null,false));
+        if(IsAtlas)Add("run","suite:cross|loop|reverse|passes|backroads|views|field|brake|fault","cross",a=>StartRegionTest(a[1]));
+        else Add("run","suite:smoke|road|bench|looks|video|suite|experiments","smoke",a=>DevStart(a[1],null,false));
         File.WriteAllText(Path.Combine(output,"catalogue.json"),JsonUtility.ToJson(catalogue,true));
     }
 
@@ -226,6 +227,7 @@ public partial class Lab
         if(devPage==9) GUILayout.Label(DevProfileText());
         if(devPage==10) {
             GUILayout.Label(devLast??"Run smoke to create a reproduction.");
+            if(IsAtlas)GUILayout.Label("Replay a run with tools/phase2/ride.ps1 -Replay <run> in a new output folder.");
             if(devLast!=null&&GUILayout.Button("Replay export"))DevStart("",devLast,false);
         }
         GUILayout.BeginHorizontal();

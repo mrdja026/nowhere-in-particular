@@ -91,7 +91,8 @@ public partial class Lab{
   bool live=!seatPanel&&!guide&&mode=="drive"&&!DevBusy&&!DevPanel&&scene>0;
   float drive=live?Input.GetAxisRaw("Vertical"):0,turn=live?Input.GetAxisRaw("Horizontal"):0;
   bool brake=seatPanel||guide||handbrake||(live&&Input.GetKey(KeyCode.Space))||mode!="drive";
-  if(IsAtlas&&AutoDriving)Pilot(ref drive,ref turn,ref brake);
+  if(IsAtlas&&pedalOverride!=0){drive=pedalOverride;turn=0;brake=false;}
+  else if(IsAtlas&&AutoDriving)Pilot(ref drive,ref turn,ref brake);
   else if(AutoDriving){
    float look=5+Mathf.Abs(speed)*.52f,z=body.position.z+look;
    var point=new Vector3(RouteX(z),RoadY(z),z);

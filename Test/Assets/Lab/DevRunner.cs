@@ -73,6 +73,7 @@ public partial class Lab
             else yield return next;
         }
         Time.captureDeltaTime=initialTime;
+        if(IsAtlas){pedalOverride=0;Time.timeScale=1;handbrake=true;}
         fault=false;AutoDriving=false;AutoTarget=0;DevBusy=SuppressUI=false;
         devRecord=null;devCase="manual";
         devMessage=devFailed?"Review failed checks in "+output:"Complete   "+output;

@@ -25,8 +25,18 @@ public partial class Lab
         deviation=Vector3.Cross(way.normalized,p-path[cursor2]).magnitude;
         turn=Clamp(Atan2(5.36f*Sin(angle*Deg2Rad),near.magnitude)*Rad2Deg/Lerp(31,10,v/30)*1.28f,-1,1);
         float goal=Min(AutoTarget,Clamp(24-curvature*.61f,9,25));
-        if(surface=="snow")goal=Min(goal,14);
-        drive=Clamp01((goal-speed)*.51f);brake=speed>goal+1.4f;
+        // Preview the next bends before committing to a junction. Leave braking
+        // room on ice even for a sharp change just beyond the immediate target.
+        bool winter=surface=="snow";
+        for(int k=0;k<=30;k+=5){
+            int j=cursor2+k;
+            if(j+5>=path.Count)break;
+            var a=path[j]-path[Max(0,j-5)];var b=path[j+5]-path[j];
+            float bend=Vector3.Angle(a,b);
+            float safe=Clamp(Sqrt((winter?1.18f:4.9f)*573/Max(1,bend)),winter?5.2f:7.5f,winter?12:25);
+            goal=Min(goal,Sqrt(safe*safe+Max(0,k*2-4)*(winter?2.9f:6.8f)));
+        }
+        drive=Clamp01((goal-speed)*.51f);brake=speed>goal+.85f;
     }
     void Course(string trial){
         path.Clear();cursor2=0;
@@ -35,9 +45,9 @@ public partial class Lab
             for(float s=start;s<end;s+=2)path.Add(r.At(s));
         }
         bool passes=trial=="passes"||trial=="backroads";
-        if(trial=="cross"||trial=="sound"){
+        if(trial=="cross"||trial=="sound"||trial=="upload"){
             Leg(0,atlas.roads[0].length-365,atlas.roads[0].length);
-            Leg(1,0,atlas.roads[1].length-278);
+            Leg(1,0,trial=="upload"?405:atlas.roads[1].length-278);
         }else{
             for(int k=0;k<4;k++){
                 var r=atlas.roads[k];
@@ -60,11 +70,13 @@ public partial class Lab
         handbrake=true;
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
-        if(trial=="survey"){
-            ExportGraph();
+        if(trial=="survey"||trial=="views"){
+            ExportGraph();OriginSurvey();
             yield return Scenic();
-            Strait.Survey(output);
-        }else if(trial=="restart"){
+            if(trial=="survey")Strait.Survey(output);
+        }else if(trial=="fault"||trial=="video")yield return DeckProof(trial=="video");
+        else if(trial=="brake")yield return Reversal();
+        else if(trial=="restart"){
             LastPrint();
             Verify(albumPreview&&File.Exists(platePath),"print restored on restart");
             if(platePath!=null){
@@ -72,7 +84,9 @@ public partial class Lab
                 Verify(photo.journey!=journey&&photo.width==albumPreview.width&&photo.height==albumPreview.height&&photo.generator==Atlas.Version,"metadata across restart");
             }
             Verify(Array.IndexOf(discovered,true)<0,"locations hidden in new journey");
-        }else yield return RunCourse(trial);
+        }else if(trial=="field")yield return FieldChecks();
+        else yield return RunCourse(trial);
+        transitions?.Flush();
         Verify(!devLogs.Exists(x=>x.StartsWith("Error")||x.StartsWith("Exception")),"no player errors");
     }
     IEnumerator Scenic(){
@@ -122,7 +136,7 @@ public partial class Lab
         AutoTarget=trial=="sound"?22:24;handbrake=false;AutoDriving=true;
         File.WriteAllText(Path.Combine(output,"initial.json"),JsonUtility.ToJson(InspectDev(),true));
         using var log=new StreamWriter(Path.Combine(output,"frames.csv"));
-        log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour");
+        log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour,simTime");
         double rss=0;
         int n=0,last=0;
         while(cursor2<path.Count-6&&Time.realtimeSinceStartup-began<480){
@@ -130,11 +144,11 @@ public partial class Lab
             var p=car.position;var hit=localSite;
             var r=hit.road<0?null:atlas.roads[hit.road];
             var alloc=devAlloc.Valid&&devAlloc.Count>0?devAlloc.LastValue:-1;
-            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3}"));
+            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3},{Time.time:F3}"));
             if(cursor2>last+3){prev=Time.realtimeSinceStartup;last=cursor2;}
             if(contacts==0)stretch+=Time.deltaTime;else stretch=0;
             peak=Max(peak,deviation);
-            if(fast){
+            if(fast&&trial!="upload"){
                 float progress=(float)cursor2/path.Count;
                 hour=Repeat(14+progress*21,24);lights=true;
                 string w=progress<.23f?"clear":progress<.34f?"snow":progress<.47f?"fog":progress<.69f?"rain":"clear";
