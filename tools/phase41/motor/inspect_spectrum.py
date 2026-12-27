@@ -11,4 +11,3 @@ for name in ['1145','1146']:
         a=abs(np.fft.rfft(t*np.hanning(len(t)),fs))[:350]
         pk=find_peaks(a,distance=8)[0]
         print(f'{n/fs:4.1f}',round(20*np.log10(np.std(t))),*sorted(pk,key=lambda j:-a[j])[:4])
-

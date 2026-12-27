@@ -47,4 +47,3 @@ for k in (1,-1):
                 result.append(entry)
                 print(entry)
 (out/'travel.json').write_text(json.dumps(result,indent=2)+'\n')
-

@@ -1,0 +1,63 @@
+NOWHERE IN PARTICULAR   /   FELL
+Phase 4.1   •   Windows x64   •   Isolated test
+
+Extract the whole folder. Keep Nowhere_Data, MonoBleedingEdge, D3D12 and the
+DLLs together with Nowhere.exe. Launch Nowhere.exe for a fresh road trip.
+For a repeatable start run .\Nowhere.exe -nipSeed 711 in PowerShell here.
+No installer. Personal photographs go into the separate test profile.
+
+For the new details, step out and walk around the truck. Look at the
+roof straps, seat seams, lamps and wheel arches. Try the doors, boot and
+bonnet. Park with the brake on for reflections of the surrounding trees.
+
+You are parked beside the road. W or S releases the initial parking brake.
+Give the driver a moment to reach down. Use B for the handbrake thereafter.
+WASD drives or walks. Space brakes. Right mouse looks. F recentres.
+C looks down at the controls. Click to operate. Tab adjusts the seat.
+V changes view. R returns the car to the nearest road. Q steps out when
+stopped or gets back in beside the car. E or click to use a nearby control.
+I ignition    H lamps    J wipers    K radio    N horn    L diff lock
+M automatic/manual    [ and ] gears    G weather    T time    U HUD
+P looks at the GPS. O changes scale. Y rotates the map. Z recalls places.
+Pale roads cross the islands. Blue spans cross water. Gold roads are passes.
+On 711 keep straight through the first fork for a bridge and a tunnel.
+Slow down well before forks and icy descents. Try the gold roads on return.
+
+1 raises or lowers the camera. Wheel zooms. X focuses. Comma and period
+fine-tune focus. Minus and plus adjust exposure. Y toggles a tilt-shift
+effect on the exported print. Click to print. Esc opens the guide and last
+photograph. 2 selects the wrench. 3 selects the fuel can.
+Esc also changes quality, starts another trip or quits. F1 opens test tools.
+Only prints and their metadata are intended to survive a fresh journey.
+
+Right mouse and look down on foot to see your boots and walking gear.
+Try F1 then enter weather snow, temp -7 and advance 50 as separate commands.
+Walk out into the fresh snow. Look back at your prints. Return to the car
+and operate the blades. In deep water use R for recovery, then B to release.
+For the northern lights enter island 1, weather clear, time 23 and rare aurora.
+Look north and upwards. Use rare auto to restore the regional forecast.
+
+This test has four islands and a finite circuit. There are no objectives.
+
+ALDER PASS    /    First five minutes
+Use F1. Enter seed 711 in the field and click Run. Press F1 to dismiss.
+F7 offers Alder start, bend, lodge, lookout and dirt. Close with F7.
+At start, release the brake and drive forward. About 100 m later listen
+for gravel. Follow the pass for another 1.55 km. Stop by the cabin on
+the right. The opposite bank looks out across the pool. The driving
+sample ends after 2.48 km. The road itself continues to the next fork.
+For a shorter test use F7 and choose Alder lodge. Turn off the engine,
+step out with Q, hold right mouse to look down and cross behind the car.
+Try weather rain then advance 45 using F1. Listen across the wet ground,
+sill and boards. Step just inside and use E near the jamb, clear of the
+swing. Look away from the lamp switch when trying the door. Open again
+before leaving. Use 1 and X to photograph the falls from the road bank.
+
+Use stereo headphones or two speakers. Start at a comfortable low level.
+F1 accepts mix boots, mix field, mix legacy and mix all. Switch back to
+mix all for normal play. Field includes recorded engine and effects.
+Pace is 1.42 metres per second. Try pace 0.9 for a slower walk.
+F2 and F5 display material, sound and rendering data. F8 saves a test
+capture. The F1 trials can relocate you. Run formal tests separately.
+
+See NOTICES.txt for credits. Local owner test only.

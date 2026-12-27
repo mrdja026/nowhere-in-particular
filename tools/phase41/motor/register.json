@@ -1,0 +1,217 @@
+{
+  "1145": {
+    "author": "Joseph SARDIN",
+    "accessed": "2026-12-27T13:28:18.572592+00:00",
+    "page": "https://bigsoundbank.com/truck-engine-s1145.html",
+    "source": "https://bigsoundbank.com/UPLOAD/flac/1145.flac",
+    "licence": "CC0 1.0 Universal",
+    "terms": "https://bigsoundbank.com/licenses.html",
+    "evidence": "1145.html",
+    "credit": "optional",
+    "path": "evidence/phase41/motor/1145.flac",
+    "sha256": "d7db1dee33724da7df081463888dca11629d13281af99c7a4f8ac350ecb176fe",
+    "trim": [
+      9,
+      23.8278125
+    ],
+    "crossfade": 0.3333333333333333,
+    "highpass": 38,
+    "lowpass": 6400
+  },
+  "1146": {
+    "author": "Joseph SARDIN",
+    "accessed": "2026-12-27T13:28:18.687613+00:00",
+    "page": "https://bigsoundbank.com/truck-engine-small-accelerations-s1146.html",
+    "source": "https://bigsoundbank.com/UPLOAD/flac/1146.flac",
+    "licence": "CC0 1.0 Universal",
+    "terms": "https://bigsoundbank.com/licenses.html",
+    "evidence": "1146.html",
+    "credit": "optional",
+    "path": "evidence/phase41/motor/1146.flac",
+    "sha256": "0ac349a0b265327b207a128212ec763888c5cab1b3777ae61c126fcdf82eecdc",
+    "power": [
+      [
+        14.02,
+        14.25,
+        8800
+      ],
+      [
+        15.89,
+        16.11,
+        7200
+      ],
+      [
+        16.42,
+        16.62,
+        7200
+      ],
+      [
+        17.3,
+        17.58,
+        11200
+      ],
+      [
+        17.94,
+        18.29,
+        17600
+      ],
+      [
+        19.32,
+        19.62,
+        12800
+      ],
+      [
+        20.05,
+        20.36,
+        15200
+      ],
+      [
+        24.2,
+        24.45,
+        9600
+      ],
+      [
+        25.16,
+        25.39,
+        8800
+      ],
+      [
+        26.36,
+        26.58,
+        8800
+      ],
+      [
+        27.09,
+        27.33,
+        10400
+      ],
+      [
+        28.03,
+        28.25,
+        8800
+      ],
+      [
+        29.89,
+        30.08,
+        6400
+      ],
+      [
+        30.37,
+        30.58,
+        8800
+      ],
+      [
+        30.88,
+        31.18,
+        15200
+      ]
+    ],
+    "lift": [
+      [
+        16.64,
+        16.96,
+        12000
+      ],
+      [
+        17.57,
+        17.89,
+        12800
+      ],
+      [
+        18.3,
+        18.96,
+        30400
+      ],
+      [
+        19.58,
+        19.96,
+        17600
+      ],
+      [
+        20.39,
+        20.95,
+        26400
+      ],
+      [
+        21.35,
+        21.73,
+        16000
+      ],
+      [
+        24.45,
+        24.87,
+        16800
+      ],
+      [
+        25.38,
+        25.69,
+        11200
+      ],
+      [
+        26.57,
+        26.94,
+        15200
+      ],
+      [
+        27.33,
+        27.82,
+        20800
+      ],
+      [
+        28.29,
+        28.72,
+        17600
+      ],
+      [
+        30.54,
+        30.82,
+        13600
+      ],
+      [
+        31.18,
+        31.69,
+        22400
+      ]
+    ],
+    "crossfade_samples": 3200,
+    "period": 800,
+    "highpass": 46,
+    "lowpass": 260,
+    "mechanical": [
+      290,
+      5300
+    ],
+    "notch": 684
+  },
+  "import": {
+    "path": "Test/Assets/Resources/Engine41/Clatter.bytes",
+    "sha256": "f4c7c09897a64ce86c6bf73cc204fe1764b829cd89331113b8690f8a7f876c50",
+    "format": "E411, three lengths i32le, mono at 48000 Hz PCM16 little endian",
+    "metrics": {
+      "idle": {
+        "samples": 695735,
+        "duration": 14.494479166666666,
+        "peak_db": -3.412920844348786,
+        "rms_db": -14.160822639941728,
+        "seam_delta": 0.010103435176139985,
+        "median_delta": 0.011058227702814422
+      },
+      "pull": {
+        "samples": 108800,
+        "duration": 2.2666666666666666,
+        "peak_db": -4.465289065018288,
+        "rms_db": -14.154251272994427,
+        "seam_delta": 0.019886505666170107,
+        "median_delta": 0.015478286281531278
+      },
+      "lift": {
+        "samples": 191200,
+        "duration": 3.9833333333333334,
+        "peak_db": -4.9640839279974545,
+        "rms_db": -14.158423244081206,
+        "seam_delta": 0.02778275568836197,
+        "median_delta": 0.01607115010873998
+      }
+    }
+  }
+}

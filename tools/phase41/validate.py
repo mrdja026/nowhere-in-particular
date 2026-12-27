@@ -212,7 +212,7 @@ def drive(folder, info, fingerprint, spec, start, checks):
 def run(folder, record, fingerprint, hashes, selected):
     spec = load(folder / "scenario.json")
     trial = spec["trial"]
-    require(trial in "alder nostalgia footing ramble squall listenbank wear repeat stride passage contact survey4 repair park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
+    require(trial in "garage winter alder nostalgia footing ramble squall listenbank wear repeat stride passage contact survey4 repair park survey views fault video brake restart field cross sound upload passes backroads loop reverse depth body glass ab soak sky wild listen film".split(),
             "unknown trial")
     record.update(trial=trial, seed=spec["seed"], player=spec["build"], startUTC=spec["startUTC"])
     require(spec["build"] in selected, "scenario names a different player")
@@ -303,6 +303,15 @@ def run(folder, record, fingerprint, hashes, selected):
         require(any(c.startswith("completed chapters ") for c in passed), "missing reel end")
         if trial == "film":
             require(len(list((folder / "motion").glob("*.jpg"))) == 780, "missing frames")
+    elif trial=="garage":
+        expected=set("wheel fascia chase nose tail profile frontaxle rack detail open boot step low low-rear rain rain-rear night night-rear snow snow-rear".split())
+        require({"hinge bonnet","hinge door","hinge passenger","hinge boot","parked environment probe","pressed shell present","tied load present","automotive material maps"}<=passed,"garage")
+        require((folder/"vehicle.tsv").stat().st_size>1024,"no materials")
+    elif trial=="winter":
+        expected={"dry","basin","mountain","return","edge"}
+        require({"same population after eviction","same population in snowfall basin","no cactus slots basin","no cactus slots mountain","no cactus slots return"}<=passed,"succulent regression")
+        observations=list(csv.DictReader((folder/"boundary.csv").open()))
+        require(len(observations)==333 and all(x['expected']==x['material'] for x in observations),"crossing mismatch")
     elif trial == "survey4":
         expected={w+'-'+v for w in ('day','low','rain','fog','snow','night') for v in ('cab','chase','eye','ground')}
         require("scanned material set" in passed, "missing maps")

@@ -1,0 +1,19 @@
+# Phase 4.1 | Woodland, shore and basin
+
+27 December 2026. Test implementation review. [Planting](../../Test/Assets/Lab/Botany.cs) and [mesh preparation](../../Test/Assets/Lab/Silva.cs) reuse existing [Silva sources and CC0 register](../../tools/phase4/silva/register.json) and [notices](../../tools/phase4/silva/NOTICE.txt). The juniper is an original five-stem, 180-triangle mesh with bark and paired needle sprays. No new third-party distribution terms.
+
+## Winter planting
+
+The earlier terrain generator assigned desert weight before allocating high-altitude snow. Scatter selected dry plants probabilistically by that weight. The resulting resident transforms outlived weather changes. A patch could contain columnar cacti even during forced snowfall. Both old cacti and the rosette are now unbound in all weather. Their reserved slots stay empty and are skipped by the renderer. The old binary assets may remain in Resources. Cold-tolerant junipers, weathered short snags and grasses persist through snow. Placement, obstacle and collision data use the replacement forms. The skyline uses Ridge only. ResidentSucculents counts the three dormant slots across all local tiles. ResidentJunipers counts visible-species placements in streamed tiles, including shore scrub, irrespective of the camera frustum.
+
+## Structure and evidence
+
+The old cut-bank row projected independent short rocks out from steep walls. Scatter now rejects those slopes. Supported talus forms at gentler changes of grade and on flatter ground or beaches. Each large rock and its smaller neighbours require eight local terrain samples. Each sample must remain inside the source tile. Placement uses the detected drop to embed the base. [Plane stress check](../../evidence/phase41/forest/support01.txt) from [support.py](../../tools/phase41/forest/support.py) exercised 10,000 randomized planes per real mesh. The 3,104 Joint and 3,094 Shelf admissible planes kept all sampled low vertices below ground. This synthetic check excludes nonlinear triangle breaks and the separate waterfall rock wall.
+
+Near trees use crown taper, lateral asymmetry, varied age, aspect and selective planting near patch edges. Horizon trees check the underlying coarse terrain and the sampled height before settling. The same root checks apply at generation time with no new per-frame rays. Transforms remain instanced. Grass tufts use narrower bases and uneven tips. Frond cards, repeated canopy shapes and smooth exposed slopes still read as constructed.
+
+On build 6fa46792 [63817 lodge](../../evidence/phase41/cliff02/mark4.png) no longer shows the [old wedge and hovering slab chain](../../evidence/phase4/wildA/mark4.png). The [road view](../../evidence/phase41/cliff02/road4.png) still shows a heavy left wall of stacked waterfall stone. [Basin windmill](../../evidence/phase41/cliff02/mark6.png) shows small scrub and isolated stones against very broad, smooth slopes. [97531 lighthouse](../../evidence/phase41/beacon02/mark7.png) has clear water, with an implausibly regular line of pine crowns. A near branch crossed the [63817 lighthouse](../../evidence/phase41/cliff02/mark7.png) foreground.
+
+## Follow-up
+
+After those frames, permanent maintenance approaches reserve the landmark frontage for 42 m with a 5.5 m half-width plus crown allowance. Both skyline and local trees respect it. Coastal pines now share the headlands with lower junipers, snags and firs. Exposure bends growth inland. [Offline C# compilation](../../evidence/phase41/forest/status.txt) passed with current player references and all Lab sources. The earlier run omitted the new Strata source from a cached response file. The lead's follow-up player captures govern runtime verification and frame time. Photographic realism remains below the requested standard.

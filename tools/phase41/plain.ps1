@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][ValidateSet('Watershed','AlderCopy')][string]$Build,
+param([Parameter(Mandatory)][ValidateSet('Cairn','FellCopy')][string]$Build,
  [Parameter(Mandatory)][ValidatePattern('^plain[A-Za-z0-9]+$')][string]$Run)
 # Ordinary interactive entry. No seed, pilot, trial, replay or saved journey.
 $ErrorActionPreference='Stop'
@@ -24,12 +24,12 @@ $player.Refresh()
 $open=(-not $player.HasExited) -and ($player.Path -eq $exe)
 $alive=$open -and $player.Responding
 . "$PSScriptRoot/window.ps1"
-$message=$open -and (Request-AlderWindowClose $player.Id $Build $Run)
+$message=$open -and (Request-FellWindowClose $player.Id $Build $Run)
 $end=$player.WaitForExit(20000)
 $code=if($end){$player.ExitCode}else{$null}
 @{pid=$player.Id;build=$Build;started=$start.ToString("o");observed=[DateTime]::UtcNow.ToString("o");ready=$ready;responding=$alive;closed=$message;exited=$end;exitCode=$code;parameters=$arguments} | ConvertTo-Json | Tee-Object -FilePath "$folder/startup.json"
 if(!$end -or !$alive -or !$ready -or $code -ne 0){throw "Check $Run, PID $($player.Id)"}
-foreach($line in 'Silva loaded. 10 meshes','Cutbank: 15 road maps loaded','FieldBeds loaded 30/30','Input System module state changed to: Shutdown.'){
+foreach($line in 'Silva loaded. 11 meshes','Cutbank: 15 road maps loaded','FieldBeds loaded 30/30','Engine41 loaded idle, pull and lift','Input System module state changed to: Shutdown.'){
  if(!(Select-String -Path $log -Quiet -SimpleMatch $line)){throw "Missing $line"}
 }
 if(Select-String -Path $log -Pattern 'Exception:|Fatal error|Assertion failed|CollisionMeshData|Shader error'){throw 'Player log errors'}

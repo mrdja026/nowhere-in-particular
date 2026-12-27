@@ -54,7 +54,10 @@
     "lead41": "/root",
     "coachwork": "/root/coachwork",
     "porter": "/root/porter",
-    "upholstery": "/root/upholstery"
+    "upholstery": "/root/upholstery",
+    "axleqa": "/root/axleqa",
+    "optics": "/root/optics",
+    "audition": "/root/audition"
   },
   "decisions": [
     {
@@ -3924,6 +3927,197 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T13:16:08.017708+00:00"
+    },
+    {
+      "id": "NIP-0140",
+      "topic": "Coach integration",
+      "decision": "Use a fitted original Blender body, ArtisanCab instruments and Porter load",
+      "rationale": "Stock options did not match articulated dimensions, fittings and licensing needs",
+      "alternatives": [
+        "Adapt free complete model",
+        "Build around retained Kestrel pivots"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41",
+        "coachwork",
+        "porter",
+        "upholstery"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41",
+        "coachwork",
+        "porter",
+        "upholstery"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Test/Assets/Lab/CoachSurface.cs",
+        "Test/Assets/Lab/ArtisanCab.cs",
+        "Test/Assets/Lab/Porter.cs",
+        "evidence/phase41/steel01/vehicle.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T13:24:01.532349+00:00"
+    },
+    {
+      "id": "NIP-0141",
+      "topic": "Driving checks",
+      "decision": "Use grip-aware arrival speeds on wet approaches in the test driver",
+      "rationale": "Phase 4 residual snow appeared beyond an already committed bend",
+      "alternatives": [
+        "Fixed 12 m/s",
+        "Wet cap with preview"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Test/Assets/Lab/AtlasTrial.cs",
+        "Reports/Phase4/Endurance.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T13:24:01.532349+00:00"
+    },
+    {
+      "id": "NIP-0142",
+      "topic": "Basin vegetation",
+      "decision": "Retire both cactus meshes and agave from resident planting. Reserve cold climate before desert.",
+      "rationale": "The owner spotted cacti during snow. Preserve persistent silhouettes and collision through storms.",
+      "alternatives": [
+        "Hide in snowfall",
+        "Persistent juniper, snags and grasses"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41",
+        "upholstery"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41",
+        "upholstery"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Reports/Phase41/Forest.md",
+        "evidence/phase41/freeze03/checks.tsv",
+        "evidence/phase41/freezeB03/checks.tsv"
+      ],
+      "reviewed_by": [
+        "optics",
+        "axleqa"
+      ],
+      "utc": "2026-12-27T13:37:09.378339+00:00"
+    },
+    {
+      "id": "NIP-0143",
+      "topic": "Physical approach",
+      "decision": "Keep weather-sensitive pilot and unchanged wheel model",
+      "rationale": "Both laps cleared all ordered gates on seed 4819",
+      "alternatives": [
+        "Fixed cruise",
+        "Approach speed based on weather"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "evidence/phase41/rainGates01/gates.md"
+      ],
+      "reviewed_by": [
+        "axleqa"
+      ],
+      "utc": "2026-12-27T13:37:09.378339+00:00"
+    },
+    {
+      "id": "NIP-0144",
+      "topic": "Mirror and coast",
+      "decision": "Use time-sliced stop probe, culling and depth rejection at shore",
+      "rationale": "Keep reflection direction without dragging a whole image across the sea",
+      "alternatives": [
+        "Opaque screen samples",
+        "Bounded depth sampling"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41",
+        "porter"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41",
+        "porter"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Reports/Phase41/Water.md",
+        "evidence/phase41/cliff02/mark7.png"
+      ],
+      "reviewed_by": [
+        "optics"
+      ],
+      "utc": "2026-12-27T13:37:09.378339+00:00"
+    },
+    {
+      "id": "NIP-0145",
+      "topic": "Recorded layers",
+      "decision": "Use idle, pull and lift transfers at 48 kHz with load control",
+      "rationale": "Add real mechanical variation and preserve distance processing",
+      "alternatives": [
+        "Previous field mix",
+        "New recorded layers"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "coachwork",
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "coachwork",
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Reports/Phase41/Motor.md",
+        "evidence/phase41/motor03/live-mix.wav"
+      ],
+      "reviewed_by": [
+        "audition"
+      ],
+      "utc": "2026-12-27T13:37:09.378339+00:00"
     }
   ]
 }

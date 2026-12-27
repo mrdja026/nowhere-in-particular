@@ -29,4 +29,3 @@ for target,buf in stage.items():
         target.write_bytes(buf)
     assert target.read_bytes()==buf
     print(target.name,sha256(buf).hexdigest())
-

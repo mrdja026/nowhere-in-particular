@@ -109,4 +109,3 @@ path.write_bytes(pack)
 register['import']=dict(path=path.relative_to(base).as_posix(),sha256=hashlib.sha256(pack).hexdigest(),format='E411, three lengths i32le, mono at 48000 Hz PCM16 little endian',metrics=metrics)
 (src/'register.json').write_text(json.dumps(register,indent=2)+'\n')
 sf.write(src/'solo.wav',np.r_[x[:fs*2:3],y[::3],z[::3]],16000)
-

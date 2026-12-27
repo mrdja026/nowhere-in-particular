@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_1_active",
+  "status": "phase_4_1_refine",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,9 +12,9 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Owner requested Phase 4.1 through Test, following delivered Phase 4. Baseline clean 16d7b28. Verified 48397 protected files before changes. See Reports/Phase41/Plan.md.",
-  "next": "Integrate coachwork body, upholstery interior, porter cargo. Lead owns finishes, integration, trials and Test. Track Phase 4 misses and new holdouts. No active player queues.",
-  "utc": "2026-12-27T13:16:08.017708+00:00",
+  "progress": "5b43fea integrated fitted body, juniper substitution for cactus and agave at owner's request, diesel, water and strata. Press rain01 4819 repeat passed 33/33 at 1.852 m max. Estuary passed 36 Edit and 13 Play. Knoll typo fixed in Knoll2, 8 player runs passed including freeze03 and freezeB03. Review calls for glazing, paint, lens, layered rock transition, engine rasp and shoulder work.",
+  "next": "Glint pilot of review fixes, short queue A/B, inspect geometry, camera and framerate. Then commit clean sources, build final named Cairn -Tests, full qualification, new package and fresh FellCopy, physical circuits, profiles, reviews and PHASE_4_1.md. Other sessions collected. See tools/phase41. No push.",
+  "utc": "2026-12-27T13:37:09.378339+00:00",
   "live_hooks": "Discovery 4 trusted and enabled, synthetic hook and QA checks passed. recovery1 verifies all 12 live manifests with 5 hashes each, 20 past receipts. Recovery at 13:15:18 read. Phase 4 stop superseded only by owner's Phase 4.1 follow-up.",
   "promotion_scope": {
     "channel": "Latest",

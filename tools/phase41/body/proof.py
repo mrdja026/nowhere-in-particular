@@ -95,4 +95,3 @@ cam.rotation_euler=(Vector((.414,.460,1.17))-cam.location).to_track_quat('-Z','Y
 cam.data.lens=43
 scene.render.filepath=str(out/'seat.png')
 bpy.ops.render.render(write_still=True)
-

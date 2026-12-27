@@ -139,3 +139,9 @@
 - NIP-0137 Alder handoff (implemented) Stop at local Phase 4 Test with failed criteria retained
 - NIP-0138 Phase 4.1 scope (accepted) Revisit vehicle and remaining Phase 4 failures in an isolated Test
 - NIP-0139 Fell protocol (implemented) Freeze both new holdouts and original thresholds before review
+- NIP-0140 Coach integration (implemented) Use a fitted original Blender body, ArtisanCab instruments and Porter load
+- NIP-0141 Driving checks (implemented) Use grip-aware arrival speeds on wet approaches in the test driver
+- NIP-0142 Basin vegetation (implemented) Retire both cactus meshes and agave from resident planting. Reserve cold climate before desert.
+- NIP-0143 Physical approach (implemented) Keep weather-sensitive pilot and unchanged wheel model
+- NIP-0144 Mirror and coast (implemented) Use time-sliced stop probe, culling and depth rejection at shore
+- NIP-0145 Recorded layers (implemented) Use idle, pull and lift transfers at 48 kHz with load control

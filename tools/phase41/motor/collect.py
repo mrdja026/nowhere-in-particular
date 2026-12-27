@@ -37,4 +37,3 @@ for name,path in [('1145','truck-engine-s1145.html'),('1146','truck-engine-small
         (out/(name+'.json')).write_text(json.dumps(record,indent=2)+'\n')
         print(record,flush=True)
         break
-
