@@ -74,3 +74,4 @@
 - NIP-0072 Traversal proof (implemented) Measure gate positions and direct vehicle displacements on top of player checks
 - NIP-0073 Qualification (implemented) Keep original failures alongside extracted diagnostics
 - NIP-0074 Phase 2 test handoff (implemented) Stop after local Windows archive and evidence delivery
+- NIP-0075 Phase 2 promotion (implemented, owner) Soundings ff21779d to Latest. Next phase builds in Test.

@@ -1,8 +1,10 @@
 # Nowhere in Particular · Soundings
 
-**[Play on Windows x64](Builds/Test/Phase2/Breakwater/Nowhere.exe)** · [Portable ZIP](Builds/Test/Phase2/Soundings-Windows-x64.zip) · [Play the verified extraction](Builds/Test/Phase2/Portable/Nowhere.exe) · [Browse the offline field guide](Reports/Phase2/FieldGuide.html)
+**[Play Latest on Windows x64](Builds/Latest/Nowhere.exe)** · [Latest portable ZIP](Builds/Latest/Soundings-Windows-x64.zip) · [Play the verified extraction](Builds/Test/Phase2/Portable/Nowhere.exe) · [Browse the offline field guide](Reports/Phase2/FieldGuide.html)
 
-Phase 2 test build **Breakwater · ff21779d**. Launch Nowhere.exe for a new journey. For portable use extract the entire ZIP first and leave the executable beside its data folder and libraries. The field guide uses local captures outside the ZIP. [Watch the restored crossing](evidence/phase2/crossing-movie/Crossing.mp4) in a silent 17.8-second player recording.
+**Latest · Phase 2 · Breakwater ff21779d**. After the initial handoff, the owner requested “promote it to latest, next phase goes into test”. NIP-0075 records that instruction. The [promotion audit](evidence/phase2/latest-continuity/promotion.json) matched the ZIP and 158 files against the [original player](Builds/Test/Phase2/Breakwater/Nowhere.exe) package. The [Latest launch](evidence/phase2/latest-start/checks.tsv) passed all eight checks. The unchanged player retains the Phase 2 profile and original test labelling.
+
+Launch Nowhere.exe for a new journey. For portable use extract the entire ZIP first and leave the executable beside its data folder and libraries. The field guide uses local captures outside the ZIP. [Watch the restored crossing](evidence/phase2/crossing-movie/Crossing.mp4) in a silent 17.8-second player recording.
 
 ![Silver Inlet from the driving seat](evidence/phase2/survey07/wheel.png)
 
@@ -11,7 +13,7 @@ Phase 2 test build **Breakwater · ff21779d**. Launch Nowhere.exe for a new jour
 From PowerShell in this repository, start in Silver Inlet with a reproducible landscape.
 
 ```powershell
-& ".\Builds\Test\Phase2\Breakwater\Nowhere.exe" -nipSeed 711
+& ".\Builds\Latest\Nowhere.exe" -nipSeed 711
 ```
 
 1. Adjust the seat with **Tab**. Look down with **C** and try a switch. **F** returns your eyes to the road. Hold **W** for a moment while the driver reaches for the parking brake.
@@ -67,4 +69,4 @@ The new conversation received automatic startup context and real agent returns. 
 
 **Recommendations for a separately authorized phase.** Test longer quiet stretches before increasing landmark density. Compare far vegetation treatments in motion at the same crossings. Investigate rare frame misses with an OS scheduling trace and a single long run. Review hand visibility and the mix in the driving seat before choosing receiver placement or recording new audio.
 
-**Stopped at Phase 2.** Owner playtesting, production architecture, promotion and further development remain open. No push, release promotion or Phase 3 work.
+**Phase 2 is now Latest.** The next phase belongs in Test. Stable remains untouched. No push, production approval or Phase 3 implementation.

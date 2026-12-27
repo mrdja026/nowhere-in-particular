@@ -2014,6 +2014,35 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T07:48:27.212954+00:00"
+    },
+    {
+      "id": "NIP-0075",
+      "topic": "Phase 2 promotion to Latest",
+      "decision": "Promote the reviewed Phase 2 build ff21779d and portable ZIP to local Latest. Keep the next phase in Test.",
+      "rationale": "Owner instruction after the Phase 2 handoff. This supersedes the promotion hold in NIP-0074 only for this build and channel. Stable, production decisions and phase execution remain separate.",
+      "alternatives": [
+        "Retain only in Test",
+        "Copy the verified package to Latest"
+      ],
+      "scope": "promotion",
+      "status": "implemented",
+      "proposed_by": [
+        "owner"
+      ],
+      "decided_by": [
+        "owner"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "owner",
+      "evidence": [
+        "PHASE_2.md",
+        "evidence/phase2/latest-continuity/promotion.json",
+        "evidence/phase2/latest-start/checks.tsv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T09:26:36.420249+00:00"
     }
   ]
 }
