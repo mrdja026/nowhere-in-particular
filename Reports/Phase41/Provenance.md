@@ -1,8 +1,8 @@
 # Fell asset register
 
-**PASS for receipt integrity, credits and player inclusion.** [Machine register](../../evidence/phase41/licences08/audit.json) · [Audit code](../../tools/phase41/rights.py) · [Credits](../../Builds/Test/Phase41/Moraine/NOTICES.txt) · [ZIP record](../../evidence/phase41/Fell-Test-x64/archive.json)
+**PASS for receipt integrity, credits and player inclusion.** [Machine register](../../evidence/phase41/licences09/audit.json) · [Audit code](../../tools/phase41/rights.py) · [Credits](../../Builds/Test/Phase41/Talus/NOTICES.txt) · [ZIP record](../../evidence/phase41/Fell-Rev2-x64/archive.json)
 
-The audit read 140 different stock source files or ZIP members and checked their SHA-256 digests. These supplied 145 Unity inputs. It checked a total of 177 asset paths in the Moraine packing log, including 32 project-authored assets. Six legacy Grove texture digests are checked separately. The count describes the audited subset of Unity inputs. The runtime loads a selection at any given time. A shipped dormant resource can still appear in the packing table.
+The audit read 140 different stock source files or ZIP members and checked their SHA-256 digests. These supplied 145 Unity inputs. It checked a total of 177 asset paths in the Talus packing log, including 32 project-authored assets. Six legacy Grove texture digests are checked separately. The count describes the audited subset of Unity inputs. The runtime loads a selection at any given time. A shipped dormant resource can still appear in the packing table.
 
 We compared all 16 changed resource paths other than revision text and import sidecars to Git commit `c765d49`, including their metadata. Only the engine bank added outside source material. The other checked files matched [Watershed's previous register](../../evidence/phase4/licences03/audit.json). [Earlier attribution and receipts](../Phase4/Provenance.md) describe each texture channel, edit and inherited reference. The test carries its attribution into both executable folders and the archive. The stock sources below carry CC0 dedications. Unity, its packages and their dependencies retain their own terms. This review covers the local Test.
 
@@ -10,7 +10,7 @@ We compared all 16 changed resource paths other than revision text and import si
 
 | Component | What shipped | Records and alternatives |
 |---|---|---|
-| Exterior | Original formed shell, bonnet and front doors with separate pivots, revised hardware. Existing vehicle controls and collision remain. | [Coachwork](Body.md) · [Build scripts](../../tools/phase41/body/) · [Measured vehicle](../../evidence/phase41/garage08/vehicle.tsv) |
+| Exterior | Original formed shell, bonnet and front doors with separate pivots, revised hardware. Existing vehicle controls and collision remain. | [Coachwork](Body.md) · [Build scripts](../../tools/phase41/body/) · [Measured vehicle](../../evidence/phase41/garage09/vehicle.tsv) |
 | Cabin | Original seat shells, fascia, gauges, controls and wheel. Original patina maps with existing Rob Tuytel brown leather. | [Cabin](Cab.md) · [Blender and texture scripts](../../tools/phase41/cab/) · [Earlier material credits](../../tools/phase4/coach/NOTICE.txt) |
 | Paint and glass | Original coatings, masks, pane shader, lamp details and simulated wear. | [Finish generation](../../tools/phase41/enamel.py) · [Lamps](../../tools/phase41/lamps.py) · [Triplex](../../Test/Assets/Resources/Coach/Triplex.shader) |
 | Carrier | Original rails, straps, case, bedroll and duffel. | [Load](Porter.md) · [Model tools](../../tools/phase41/porter/) |

@@ -1,7 +1,7 @@
 # .NET's MainWindowHandle can be zero for the hidden test player.
 # Only close a Unity window owned by this local diagnostic instance.
 function Request-FellWindowClose([int]$ProcessId,[string]$Build,[string]$Run){
- if($Build -notin 'Moraine','FellCopy' -or $Run -notmatch '^plain[A-Za-z0-9]+$'){throw 'Test launch required'}
+ if($Build -notin 'Talus','RidgeCopy' -or $Run -notmatch '^plain[A-Za-z0-9]+$'){throw 'Test launch required'}
  $root=Split-Path (Split-Path $PSScriptRoot)
  $log=Join-Path $root "evidence\phase41\$Run\player.log"
  $path=Join-Path $root "Builds\Test\Phase41\$Build\Nowhere.exe"

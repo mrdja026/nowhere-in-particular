@@ -251,7 +251,7 @@ public partial class Lab
         if(devPage==9) GUILayout.Label(DevProfileText());
         if(devPage==10) {
             GUILayout.Label(devLast??"Run smoke to create a reproduction.");
-            if(IsAtlas)GUILayout.Label("Replay a run with tools/phase4/ride.ps1 -Replay <run> in a new output folder.");
+            if(IsAtlas)GUILayout.Label("Replay a run with tools/phase41/ride.ps1 -Replay <run> in a new output folder.");
             if(devLast!=null&&GUILayout.Button("Replay export"))DevStart("",devLast,false);
         }
         GUILayout.BeginHorizontal();

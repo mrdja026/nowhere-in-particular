@@ -1,11 +1,11 @@
 # A first drive in Fell
 
-[Playable Windows x64 Test](../../Builds/Test/Phase41/Moraine/Nowhere.exe) · [Extracted Test](../../Builds/Test/Phase41/FellCopy/Nowhere.exe) · [Portable ZIP](../../Builds/Test/Phase41/Fell-Test-x64.zip) · [Controls](../../Builds/Test/Phase41/Moraine/START.txt) · [Pictures, films and stereo](Fell.html)
+[Playable Windows x64 Test](../../Builds/Test/Phase41/Talus/Nowhere.exe) · [Extracted Test](../../Builds/Test/Phase41/RidgeCopy/Nowhere.exe) · [Portable ZIP](../../Builds/Test/Phase41/Fell-Rev2-x64.zip) · [Controls](../../Builds/Test/Phase41/Talus/START.txt) · [Pictures, films and stereo](Fell.html)
 
 Run one player at a time. For the ZIP, extract the entire folder first. An ordinary launch starts a fresh trip, parked with the brake on. To reproduce the forest start, use this command from the nested project root.
 
 ```powershell
-.\Builds\Test\Phase41\Moraine\Nowhere.exe -nipSeed 711
+.\Builds\Test\Phase41\Talus\Nowhere.exe -nipSeed 711
 ```
 
 ## First five minutes
@@ -18,7 +18,7 @@ Run one player at a time. For the ZIP, extract the entire folder first. An ordin
 
 ## Developer panel
 
-**F1** accepts one command per invocation. Relocations and test suites can interrupt a trip. Save any prints first. The [command list for Alder](../Phase4/Runner.md) describes the inherited shortcuts. One developer panel replay hint still points to the previous runner. Use the Phase 4.1 path below.
+**F1** accepts one command per invocation. Relocations and test suites can interrupt a trip. Save any prints first. The [command list for Alder](../Phase4/Runner.md) describes the inherited shortcuts. The replay hint in this player uses the Phase 4.1 runner.
 
 | Purpose | Commands |
 |---|---|
@@ -33,10 +33,10 @@ Run one player at a time. For the ZIP, extract the entire folder first. An ordin
 Use [ride.ps1](../../tools/phase41/ride.ps1) at the nested project root. The first argument is a build folder and the second a **new** evidence folder. A replay uses prior settings and fresh simulation. Exact frame timing, contact clocks and pixels vary.
 
 ```powershell
-.\tools\phase41\ride.ps1 Moraine ownerSnow winter 1920 1080 711
-.\tools\phase41\ride.ps1 FellCopy ownerTruck garage 2560 1440 35479
-.\tools\phase41\ride.ps1 FellCopy ownerWet -Replay double08
-.\tools\phase41\ride.ps1 FellCopy ownerPrint -Replay returnprint08
+.\tools\phase41\ride.ps1 Talus ownerSnow winter 1920 1080 711
+.\tools\phase41\ride.ps1 RidgeCopy ownerTruck garage 2560 1440 35479
+.\tools\phase41\ride.ps1 RidgeCopy ownerWet -Replay double09
+.\tools\phase41\ride.ps1 RidgeCopy ownerPrint -Replay returnprint09
 ```
 
 [Series](../../tools/phase41/series.json) lists 77 launches in five groups. Execution order was safety, journeys, profiles, extra and external. Profiles are the six scored runs on the original crossing. Extra reuses 4819, adds an Alder pair and the wet two-lap stress run. External runs use the unpacked ZIP, including restarts with isolated copies of saved PNG and JSON pairs. [Launch catalogue](../../evidence/phase41/launch-index/players.md) links the actual command settings, logs, PCM and checks. The controlled [fault test](../../tools/phase41/faults.ps1) is separate and expects two nonzero exits. The no-trial launches use [plain.ps1](../../tools/phase41/plain.ps1). Neither chooses a journey seed.

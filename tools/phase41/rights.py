@@ -12,16 +12,16 @@ name=sys.argv[1]
 require(re.fullmatch('[A-Za-z0-9_-]+',name),'new name')
 out=BASE/name
 out.mkdir()
-build=BASE/'Moraine'
+build=BASE/'Talus'
 commit=(build/'head.txt').read_text(encoding='utf-8-sig').strip()
-require(commit=='c765d499c26ae54111b63da4a8162f10aaf6acd3','unexpected build')
+require(re.fullmatch('[0-9a-f]{40}',commit) and not git('diff','--name-only',commit,'--','Test'),'unexpected build')
 prior=read(ROOT/'evidence/phase4/licences03/audit.json')
 motor=read(BASE/'motor/register.json')
 sources=prior['sources'].copy()
 require(not prior['failures'] and len(sources)==138,'prior register')
-notes=(BIN/'Moraine/NOTICES.txt').read_bytes()
-require(notes==(BIN/'FellCopy/NOTICES.txt').read_bytes(),'fresh copy')
-with zipfile.ZipFile(BIN/'Fell-Test-x64.zip') as z:
+notes=(BIN/'Talus/NOTICES.txt').read_bytes()
+require(notes==(BIN/'RidgeCopy/NOTICES.txt').read_bytes(),'fresh copy')
+with zipfile.ZipFile(BIN/'Fell-Rev2-x64.zip') as z:
     require(z.read('NOTICES.txt')==notes,'ZIP')
 lines=notes.decode('utf8').splitlines()
 earlier=(ROOT/'Builds/Test/Phase4/Watershed/NOTICES.txt').read_text(encoding='utf-8-sig').splitlines()
@@ -68,6 +68,6 @@ require(media-imports.keys()==prior['originalGrove'].keys(),'unregistered media'
 for p,d in prior['originalGrove'].items():
     require(sha(ROOT/p)==d,p)
 report=dict(commit=commit,sources=sources,imports=imports,stock=len(stock),
-            notices=sha(BIN/'FellCopy/NOTICES.txt'),grove=prior['originalGrove'])
+            notices=sha(BIN/'RidgeCopy/NOTICES.txt'),grove=prior['originalGrove'])
 (out/'audit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
 print('PASS',len(sources),'sources',len(stock),'stock imports',len(imports),'packed inputs',len(changed),'changed')

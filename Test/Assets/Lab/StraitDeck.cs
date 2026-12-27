@@ -34,7 +34,9 @@ public partial class Lab
                 // Let the exposed earth take over at the outside vertex.
                 layers.Add(i==9 && cut.spur
                     ? new Color32(204,4,3,255)
-                    : cut.Mixture(x,sign));
+                    : i==8 && cut.spur && cut.loose>.5f
+                        ? new Color(.82f,.26f+.14f*Mathf.PerlinNoise(sign+44,cut.at.s*.4f),.18f,1)
+                        : cut.Mixture(x,sign));
             }
             return first;
         }

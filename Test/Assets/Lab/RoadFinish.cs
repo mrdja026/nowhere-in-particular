@@ -100,13 +100,15 @@ public partial class Lab
                     _=>m==oldWhite?new Color(.76f,.745f,.70f):m==oldYellow?new Color(.94f,.69f,.22f):new Color(1.12f,1.27f,1.46f)
                 };
                 c*=1-wet*(i==0?.19f:.24f);
+                // Saturated fines at the lip darken toward the adjoining soil.
+                if(i==1&&!scree)c*=Color.Lerp(Color.white,new Color(.66f,.71f,.75f),wet);
                 c=Color.Lerp(c,new Color(1.34f,1.45f,1.56f),.48f*snow);
                 c.a=1;
                 m.SetColor("_BaseColor"+i,c);
                 // Roughness was imported into alpha. HDRP remaps alpha from
                 // smooth to rough, preserving spatial variance even in rain.
                 m.SetFloat("_SmoothnessRemapMin"+i,.77f+wet*.18f);
-                m.SetFloat("_SmoothnessRemapMax"+i,.065f+wet*(i==0?.52f:i==3?.38f:.45f));
+                m.SetFloat("_SmoothnessRemapMax"+i,.065f+wet*(i==0?.52f:i==3?.38f:i==1?.64f:.45f));
             }
         }
         Wash(packedLane);Wash(highLane);Wash(chipSeal);Wash(oldWhite);Wash(oldYellow);

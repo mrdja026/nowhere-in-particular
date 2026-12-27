@@ -58,7 +58,7 @@ figcaption{margin:.75rem 0;color:var(--soft)}#title{font-weight:600;color:var(--
 <section>
 <span class="slug">01 &nbsp; / &nbsp; Matched views</span>
 <div class="chooser"><h2>Slide through the changes</h2><select id="views" aria-label="Comparison scene"></select></div>
-<div id="pair"><img id="before" alt="Earlier player"><img id="after" alt="Moraine player"><span id="left" class="tag">Alder</span><span class="tag">Fell</span></div>
+<div id="pair"><img id="before" alt="Earlier player"><img id="after" alt="Talus player"><span id="left" class="tag">Alder</span><span class="tag">Fell</span></div>
 <input id="wipe" type="range" min="0" max="100" value="43" aria-label="Amount of earlier image visible">
 <p id="note"></p>
 </section>
@@ -75,16 +75,16 @@ figcaption{margin:.75rem 0;color:var(--soft)}#title{font-weight:600;color:var(--
 <div id="tapes" class="tabs"></div><audio controls preload="none" aria-label="Source and mixed audio"></audio><p id="tapenote"></p>
 </section>
 </main>
-<footer><div class="line"><small>Local owner playtest · Moraine · 853bc638</small><a href="../../Builds/Test/Phase41/Moraine/START.txt">Driving controls</a><a href="../../Builds/Test/Phase41/Moraine/NOTICES.txt">Credits</a><a href="../../evidence/phase41/launch-index/players.md">Test catalogue</a></div></footer>
+<footer><div class="line"><small>Local owner playtest · Talus · e0584a4c</small><a href="../../Builds/Test/Phase41/Talus/START.txt">Driving controls</a><a href="../../Builds/Test/Phase41/Talus/NOTICES.txt">Credits</a><a href="../../evidence/phase41/launch-index/players.md">Test catalogue</a></div></footer>
 <script>
 const $=x=>document.getElementById(x),root="../../evidence/phase41/",old="../../evidence/phase4/";
 const gallery={
-"Body":["garage08","nose:Front|tail:Rear|profile:Side|frontaxle:Tread|detail:Latch|rack:Roof load"],
-"Open panels":["garage08","open:Bonnet|step:Door|boot:Boot|fascia:Controls|wheel:Wheel|chase:Chase"],
-"Rain and snow":["garage08","low:Low sun|rain:Rain|night:Halogens|rain-rear:Mud|night-rear:Brake lamps|snow-rear:Snow"],
-"From the seat":["pilot08","day-cab:Day|low-cab:Low sun|rain-cab:Rain|fog-cab:Fog|snow-cab:Snow|night-cab:Night"],
-"Winter test":["winter08","dry:Before snow|basin:Snow|mountain:High pass|return:Return|edge:Road edge"],
-"Seed 63817":["lodgeVista","mark4:Lodge|road4:Approach|mark7:Light|mark6:Basin|road6:Dry road|overlook:Falls"],
+"Body":["garage09","nose:Front|tail:Rear|profile:Side|frontaxle:Tread|detail:Latch|rack:Roof load"],
+"Open panels":["garage09","open:Bonnet|step:Door|boot:Boot|fascia:Controls|wheel:Wheel|chase:Chase"],
+"Rain and snow":["garage09","low:Low sun|rain:Rain|night:Halogens|rain-rear:Mud|night-rear:Brake lamps|snow-rear:Snow"],
+"From the seat":["pilot09","day-cab:Day|low-cab:Low sun|rain-cab:Rain|fog-cab:Fog|snow-cab:Snow|night-cab:Night"],
+"Winter test":["winter09","dry:Before snow|basin:Snow|mountain:High pass|return:Return|edge:Road edge"],
+"Seed 63817":["lodgeVista9","mark4:Lodge|road4:Approach|mark7:Light|mark6:Basin|road6:Dry road|overlook:Falls"],
 "Seed 35479":["guestCoast","mark4:Lodge|mark7:Light|mark6:Basin|overlook:Falls|road5:High road|road6:Dry road"],
 "Seed 84203":["guestRidge","mark4:Lodge|mark7:Light|mark6:Basin|overlook:Falls|road5:High road|road6:Dry road"]};
 function tab(parent,label,select){
@@ -102,29 +102,30 @@ for(const [label,[dir,items]] of Object.entries(gallery))tab($("sets"),label,()=
 });
 $("sets").firstChild.click();
 const pairs=[
-["Roof and spare","pilot07/day-chase","pilot08/day-chase","Compare the tie-downs, curved roof corners, spare and rear glazing."],
-["Driver’s eye","pilot07/day-cab","pilot08/day-cab","Look at the steering wheel, gauge bezels and changes in light across the bonnet."],
-["Wet windscreen","pilot07/rain-cab","pilot08/rain-cab","Droplet patterns and moving blades vary between takes."],
-["Lodge cutting","wildA/mark4","lodgeVista/mark4","Seed 63817. Look behind the roof at the old wedge, rock placement and snow adhesion."],
-["Coastal light","wildA/mark7","lodgeVista/mark7","Seed 63817. Compare the horizon beneath the trees."],
-["Fall and pool","wildA/overlook","lodgeVista/overlook","Seed 63817. Inspect the lip, spray, repeated rock shapes and water colour."],
-["Basin vegetation","wildA/road6","lodgeVista/road6","The original dry planting included cacti. Fell uses juniper, snags and grass."],
-["Winter persistence","winter08/dry","winter08/basin","Seed 711. Same resident plants before and during the weather change.","Dry"],
-["Exterior finishes","glassB/nose","garage08/nose","The control uses simpler finishes and the earlier cabin on the same fitted body. The control is 1080p. The final image is 1440p.","Control"]];
+["Roof and spare","pilot07/day-chase","pilot09/day-chase","Compare the tie-downs, curved roof corners, spare and rear glazing."],
+["Driver’s eye","pilot07/day-cab","pilot09/day-cab","Look at the steering wheel, gauge bezels and changes in light across the bonnet."],
+["Wet windscreen","pilot07/rain-cab","pilot09/rain-cab","Droplet patterns and moving blades vary between takes."],
+["Lodge cutting","wildA/mark4","lodgeVista9/mark4","Seed 63817. Look behind the roof at the old wedge, rock placement and snow adhesion."],
+["Coastal light","wildA/mark7","lodgeVista9/mark7","Seed 63817. Compare the horizon beneath the trees."],
+["Fall and pool","wildA/overlook","lodgeVista9/overlook","Seed 63817. Inspect the lip, spray, repeated rock shapes and water colour."],
+["Basin vegetation","wildA/road6","lodgeVista9/road6","The original dry planting included cacti. Fell uses juniper, snags and grass."],
+["Wet shoulder","winter08/edge","winter09/edge","A dark fringe of grit bridges the wet shoulder. Check the remaining line in the highlights.","Moraine"],
+["Winter persistence","winter09/dry","winter09/basin","Seed 711. Same resident plants before and during the weather change.","Dry"],
+["Exterior finishes","glassB9/nose","garage09/nose","The control uses simpler finishes and the earlier cabin on the same fitted body. The control is 1080p. The final image is 1440p.","Control"]];
 pairs.forEach(([label],i)=>$("views").add(new Option(label,i)));
 $("views").onchange=()=>{const [,a,b,text,left]=pairs[$("views").selectedIndex];$("before").src=(left?root:old)+a+".png";$("after").src=root+b+".png";$("left").textContent=left||"Alder";$("note").textContent=text};
 $("views").onchange();$("wipe").oninput=()=>$("pair").style.setProperty("--cut",$("wipe").value+"%");
 const video=document.querySelector("video"),audio=document.querySelector("audio");
 video.onplay=()=>audio.pause();audio.onplay=()=>video.pause();
-for(const [name,film,run] of [["Lodge walk","threshold","lodge08"],["Drive","drive","drive08"],["Earlier engine","previous","drivePrior"],["Ascent","ascent","grade08"],["Water turn","water","turn08"],["Six skies on foot","ramble","ramble08"],["Storm drive","squall","storm08"],["Legacy mix","synthetic","synth08"],["63817 walk","returnA","listenA"],["97531 drive","returnB","listenB"]]){
+for(const [name,film,run] of [["Lodge walk","threshold9","lodge09"],["Drive","drive9","drive09"],["Earlier engine","previous9","drivePrior9"],["Ascent","ascent9","grade09"],["Water turn","water9","turn09"],["Six skies on foot","ramble9","ramble09"],["Storm drive","squall9","storm09"],["Legacy mix","synthetic9","synth09"],["63817 walk","returnA9","listenA"],["97531 drive","returnB9","listenB"]]){
  tab($("movies"),name,()=>{video.pause();$("cues").replaceChildren();
- if(film==="threshold")for(const [surface,sec] of [["Gravel",1.27],["Mud",7.83],["Timber",14.67],["Outside",24.37],["Road",30.6]]){
+ if(film==="threshold9")for(const [surface,sec] of [["Gravel",1.27],["Mud",7.83],["Timber",14.67],["Outside",24.37],["Road",30.6]]){
   tab($("cues"),surface+" · "+sec.toFixed(2)+" s",()=>{video.currentTime=sec-1;video.play()});
  }
  video.src=root+film+"/play.mp4";$("source").href=root+run+"/live-mix.wav";$("sync").href=root+film+"/sync.json"});
 }
 $("movies").firstChild.click();
-for(const [label,file,caption] of [["Idle","motor/idle","Edited idle from the first recording."],["Pull","motor/pull","Mechanical and combustion bands under load."],["Lift","motor/lift","Deceleration band from the second recording."],["Before","audition/gain02/drivePrior","Earlier engine layers in the current build."],["After","audition/gain02/drive08","New engine layers in the same driving scenario."],["Footfalls","contact08/live-mix","Six contacts per material across eleven surfaces."],["Water","turn08/live-mix","Field mix with a stationary listener turning near the falls."]]){
+for(const [label,file,caption] of [["Idle","motor/idle","Edited idle from the first recording."],["Pull","motor/pull","Mechanical and combustion bands under load."],["Lift","motor/lift","Deceleration band from the second recording."],["Before","audition/gain09/drivePrior9","Earlier engine layers in the current build."],["After","audition/gain09/drive09","New engine layers in the same driving scenario."],["Footfalls","contact09/live-mix","Six contacts per material across eleven surfaces."],["Water","turn09/live-mix","Field mix with a stationary listener turning near the falls."]]){
  tab($("tapes"),label,()=>{audio.pause();audio.src=root+file+".wav";$("tapenote").textContent=caption});
 }
 $("tapes").firstChild.click();

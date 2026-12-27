@@ -270,6 +270,16 @@ public partial class Lab
                         p+=side*(.78f*Sin(i*.62f+u*4));
                         Ribbon(p,Quaternion.Euler(0,45*Sin(i*1.6f),0)*facing,.24f+1.16f*spread,
                             (.12f+.6f*spread)*(1-u),.28f*(1-u)*(1-u),true);
+                        // Beyond the aerated core each impulse loses its white
+                        // cap but still displaces a widening front of water.
+                        if(u>.28f && i%2==0){
+                            float age=InverseLerp(.28f,1,u);
+                            var ripple=p-atlas.drain*(.45f+4.2f*age)+side*(1.6f*age*Sin(i*1.757f));
+                            ripple.y=.025f;
+                            float energy=Sin(PI*age);
+                            Ribbon(ripple,Quaternion.Euler(0,23*Sin(i*.76f+age),0)*facing,
+                                (.7f+2.4f*age)*energy,.18f+.35f*age,.087f*energy,false);
+                        }
                     }else Ribbon(p,facing,(.93f+2.71f*spread),(.14f+.57f*spread)*(1-u),.48f*(1-u)*(1-u),u<.53f);
                 }
             }

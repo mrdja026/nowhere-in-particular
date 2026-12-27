@@ -14,7 +14,7 @@ public partial class Lab
     readonly List<GravelPocket> gravelPatches=new();
     readonly Matrix4x4[] gravelInstances=new Matrix4x4[511];
 
-    static Mesh StoneCluster(){
+    static Mesh StoneCluster(bool wash=false){
         var points=new List<Vector3>();var colors=new List<Color32>();
         var uv=new List<Vector2>();var tris=new List<int>();
         var rng=new System.Random(2953);
@@ -23,7 +23,7 @@ public partial class Lab
             float size=j==0?1:.16f+.53f*R();
             var p=j==0?Vector3.zero:new Vector3(R()-.5f,0,R()-.5f)*.26f;
             var cap=p+new Vector3(.006f,.021f,-.003f)*size;
-            var color=new Color(.92f,.064f,.16f+.153f*R(),1);
+            var color=wash?new Color(.83f,.06f+.42f*R(),.05f+.23f*R(),1):new Color(.92f,.064f,.16f+.153f*R(),1);
             var shape=new Vector3[6];
             for(int k=0;k<6;k++){
                 float a=PI*k/3;
@@ -62,6 +62,9 @@ public partial class Lab
             RoadScatterCount+=5;
         }
     }
+    static Mesh washCluster;
+    readonly Matrix4x4[] fines=new Matrix4x4[440];
+    int washCount;
     readonly Matrix4x4[] edgeChips=new Matrix4x4[440];
     int chipCount,chipZone;
     Atlas lastAggregateMap;
@@ -77,10 +80,39 @@ public partial class Lab
         int zone=FloorToInt(site.station/2);
         int key=100000*site.road+zone*sign;
         if(chipZone!=key||lastAggregateMap!=atlas){
-            chipZone=key;lastAggregateMap=atlas;chipCount=0;
+            chipZone=key;lastAggregateMap=atlas;chipCount=washCount=0;
+            if(!washCluster)washCluster=StoneCluster(true);
+            var roadName="Causeway "+site.road+" ";
             for(int j=zone-4;j<=zone+4;j++){
                 var rand=new System.Random(seed^((j+1)*31741*sign));
                 float Rand()=>(float)rand.NextDouble();
+                // A very shallow scattering of fines spans the actual road
+                // intersection. Cache ten metres around the boots. Anchor
+                // each cluster separately so the deposits follow the bank.
+                if(Abs(j-zone)<=2){
+                    for(int slice=0;slice<14;slice++){
+                        float u=(j+(slice+.5f)/14)*2;
+                        if(u<15||u>r.length-15||r.SurfaceAt(u)!="gravel")continue;
+                        var right=r.Right(u)*sign;
+                        var origin=r.At(u)+right*RoadHalfWidth(r,u);
+                        bool Floor(Vector3 q,out RaycastHit hit)=>Physics.Raycast(q+Vector3.up,Vector3.down,out hit,1.65f,trackMask);
+                        float lo=-.22f,hi=3.12f;
+                        if(!Floor(origin+right*lo,out var inner)||!inner.collider.name.StartsWith(roadName,System.StringComparison.Ordinal))continue;
+                        for(int step=0;step<6;step++){
+                            float mid=(lo+hi)*.5f;
+                            if(Floor(origin+right*mid,out var h)&&h.collider==inner.collider)lo=mid;else hi=mid;
+                        }
+                        if(hi>3.06f)continue;
+                        for(int n=0;n<6;n++){
+                            float spread=n<2?.085f:.58f;
+                            var q=origin+right*(lo+(Rand()-.43f)*spread)+r.Forward(u)*(.16f*(Rand()-.5f));
+                            if(!Floor(q,out var h)||h.normal.y<.86f)continue;
+                            var rot=Quaternion.FromToRotation(Vector3.up,h.normal)*Quaternion.Euler(0,360*Rand(),0);
+                            float size=(n<2?2.45f:.75f)+1.66f*Rand();
+                            fines[washCount++]=Matrix4x4.TRS(h.point-h.normal*.0007f,rot,new Vector3(size,.19f+.27f*Rand(),size));
+                        }
+                    }
+                }
                 for(int k=0;k<47;k++){
                     float s=(j+Rand())*2;
                     if(s<15||s>r.length-15||r.SurfaceAt(s)!="gravel")continue;
@@ -96,6 +128,8 @@ public partial class Lab
                 }
             }
         }
+        if(washCount>0)Graphics.RenderMeshInstanced(new RenderParams(packedLane){
+            shadowCastingMode=ShadowCastingMode.Off},washCluster,0,fines,washCount);
         if(chipCount>0)Graphics.RenderMeshInstanced(new RenderParams(packedLane){
             shadowCastingMode=ShadowCastingMode.Off},looseStone,0,edgeChips,chipCount);
     }

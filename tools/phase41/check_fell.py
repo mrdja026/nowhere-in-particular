@@ -73,5 +73,5 @@ with sync_playwright() as pw:
     browser.close()
 report=dict(errors=errors,plates=plates,pairs=pairs,durations=durations,narrow=width)
 (out/'result.json').write_text(json.dumps(report,indent=2))
-require(not errors and width<=390 and pairs==9 and plates==47 and len(durations)==17,report)
+require(not errors and width<=390 and pairs==10 and plates==47 and len(durations)==17,report)
 print('PASS',pairs,plates,len(durations))
