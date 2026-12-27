@@ -42,12 +42,21 @@ public partial class Lab
     void ScatterStone(GravelPocket patch,CrossCut a,CrossCut b,System.Random rng){
         if(a.flange<.97f||b.flange<.97f)return;
         float R()=>(float)rng.NextDouble();
-        int n=a.loose<.5f?4:4+(int)(11*R());
+        // Gravel is thrown beyond the shoulder in pockets at the outside of bends.
+        float pile=PerlinNoise(.092f*a.at.s,patch.center.x*.05f);
+        int n=a.loose<.5f?4:6+(int)(17*R());
         for(int k=0;k<n;k++){
             float sign=R()<.5f?-1:1;
             float d=R()<.7f||a.loose<.5f?1-.24f*R()*R():R();
             float t=R(),scale=.42f+R()*R()*(d>.74f?2.31f:.71f);
             var p=Vector3.Lerp(a.Point(a.Edge(sign)*d),b.Point(b.Edge(sign)*d),t);
+            if(k<4&&a.loose>.49f&&pile>.22f){
+                float spread=.18f+R()*R()*(.7f+pile*2.4f);
+                p=Vector3.Lerp(a.Point(a.Edge(sign)+sign*spread),b.Point(b.Edge(sign)+sign*spread),t);
+                float y=atlas.Height(p.x,p.z);
+                p.y=Max(y-.009f,p.y-spread*.22f);
+                scale=1.2f+R()*R()*3.6f*pile;
+            }
             var angle=Quaternion.Euler(0,360*R(),0);
             patch.chips.Add(Matrix4x4.TRS(p,angle,new Vector3(scale,scale*(.57f+.44f*R()),scale)));
             RoadScatterCount+=5;

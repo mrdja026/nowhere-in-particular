@@ -72,17 +72,21 @@ public partial class Lab
         }
         static Color GroundTint(Atlas.Site s,Vector3 p,float up){
             float a=PerlinNoise(p.x*.062f,p.z*.052f);
-            float stone=Clamp01((.88f-up)*3.6f);
-            var grass=Color.Lerp(new Color(.14f,.235f,.16f),new Color(.59f,.57f,.265f),a);
-            var rock=Color.Lerp(new Color(.225f,.249f,.294f),new Color(.55f,.51f,.46f),a);
+            float stone=Clamp01((.87f-up)*4.1f+.68f*(a-.5f));
+            float strata=PerlinNoise(.092f*p.x+.073f*p.z,.61f*p.y+.029f*p.x+.66f*a);
+            float pocket=PerlinNoise(.25f*p.x+.08f*p.y,.28f*p.z-.17f*p.y);
+            float moss=SmoothStep(0,1,InverseLerp(.16f,.96f,.49f*a+.41f*pocket+.28f*s.moisture));
+            var grass=Color.Lerp(new Color(.245f,.19f,.136f),new Color(.436f,.476f,.22f),moss);
+            var rock=Color.Lerp(new Color(.172f,.169f,.163f),new Color(.587f,.578f,.555f),.56f*strata+.44f*a);
+            rock*=.91f+.22f*pocket;
             var dune=Color.Lerp(new Color(.62f,.31f,.185f),new Color(.937f,.718f,.443f),a);
             float band=.5f+.5f*Sin(p.y*.83f+.026f*p.x+2*a);
             var cliff=Color.Lerp(new Color(.388f,.172f,.115f),new Color(.788f,.427f,.244f),band);
             var mix=(grass* (s.forest+s.coast)+Color.Lerp(grass,rock,.64f)*s.alpine+new Color(.83f,.903f,.965f)*s.snow+dune*s.desert);
             mix=Color.Lerp(mix,Color.Lerp(rock,cliff,s.desert),stone);
-            float shoulder=InverseLerp(8,4,s.distance+1.8f*a);
+            float shoulder=SmoothStep(0,1,InverseLerp(6.7f+3.6f*a,4.7f,s.distance+.94f*(pocket-.5f)));
             float shore=InverseLerp(3,-.25f,p.y+a);
-            mix=Color.Lerp(mix,new Color(.59f,.505f,.356f),Max(shore,shoulder*.62f)*(1-s.snow));
+            mix=Color.Lerp(mix,new Color(.374f,.304f,.234f)*(.79f+pocket*.4f),Max(shore,shoulder)*(1-s.snow));
             mix*=.86f+.27f*a;mix.a=1;
             return mix;
         }
@@ -154,8 +158,25 @@ public partial class Lab
             image.SetPixels32(pigment);image.Apply(true,true);
             mat=new Material(lab.groundPrototype);
             mat.SetTexture("_BaseColorMap",image);
-            mat.SetTextureScale("_DetailMap",Vector2.one*(8f*res/(res-1)));
-            mat.SetTextureOffset("_DetailMap",-Vector2.one*(4f/(res-1)));
+            if(detailed){
+                // Preserve UV0 for per-tile pigment and snow. Project the 2 m
+                // scan obliquely into UV1 so a cutting has vertical detail.
+                var grain=new Vector2[points.Length];
+                for(int i=0;i<grain.Length;i++){
+                    var p=points[i];
+                    grain[i]=new Vector2(p.x-x*Span+.43f*p.y,p.z-z*Span+.73f*p.y)*.5f;
+                }
+                mesh.uv2=grain;
+                mat.SetFloat("_UVDetail",1);
+                mat.SetFloat("_LinkDetailsWithBase",0);
+                mat.SetVector("_UVDetailsMappingMask",new Vector4(0,1,0,0));
+                mat.SetTexture("_DetailMap",lab.forestFloor);
+                mat.SetFloat("_DetailAlbedoScale",.91f);
+                mat.SetFloat("_DetailNormalScale",.97f);
+            }else{
+                mat.SetTextureScale("_DetailMap",Vector2.one*(8f*res/(res-1)));
+                mat.SetTextureOffset("_DetailMap",-Vector2.one*(4f/(res-1)));
+            }
             root.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
             var renderer=root.gameObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterial=mat;

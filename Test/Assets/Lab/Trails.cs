@@ -104,13 +104,23 @@ public partial class Lab {
             Vector3 At(int j,int i){
                 float t=j/(float)n;
                 float w=foot?Min(1,Sqrt(Max(0,1-Pow(2*t-1,2)))*1.68f)*(.87f+.11f*Sin(t*10)) : 1;
-                float h=i==1||i==7?raised[i]*(1+.25f*Sin(j*7.8f+i)):raised[i]+(i>2&&i<6&&(j+i/3)%5==1?.09f:0);
+                float bite=(j+(i>4?8-i:i))%4==0?.18f:0;
+                float h=i==1||i==7?raised[i]*(.77f+.36f*Sin(j*7.8f+i)):raised[i]+(i>2&&i<6?bite:0);
+                if(i==0||i==8)w*=.96f+.085f*Sin(i*7+j*23);
+                if(foot)w*=1-.23f*Exp(-90*(t-.36f)*(t-.36f));
                 return new Vector3(widths[i]*w,h,t-.5f);
             }
-            for(int j=0;j<n;j++)for(int i=0;i<8;i++)Face(At(j,i),At(j+1,i),At(j+1,i+1),At(j,i+1));
+            for(int j=0;j<n;j++)for(int i=0;i<8;i++){
+                if(foot&&j>=6&&j<=7&&i>0&&i<7)continue;
+                if(!foot&&(i==0||i==7)&&(j*5+i)%7<2)continue;
+                Face(At(j,i),At(j+1,i),At(j+1,i+1),At(j,i+1));
+            }
         }
         var m=new Mesh{name=pool?"Rain pool":foot?"Hiker tread":"Tyre furrow"};
-        m.SetVertices(v);m.SetTriangles(tris,0);m.RecalculateNormals();m.RecalculateBounds();return m;
+        m.SetVertices(v);m.SetTriangles(tris,0);
+        var uv=new List<Vector2>(v.Count);
+        foreach(var p in v)uv.Add(new Vector2(p.x,p.z*2));
+        m.SetUVs(0,uv);m.RecalculateNormals();m.RecalculateTangents();m.RecalculateBounds();return m;
     }
     void ResetTrails(){
         trail.Clear();TrailCount=bootStamps=wheelStamps=0;lastWash=0;
@@ -118,7 +128,8 @@ public partial class Lab {
         if(tread)return;
         tread=Relief(false,false);sole=Relief(true,false);pond=Relief(false,true);
         for(int i=0;i<4;i++)stampBatch[i]=new Matrix4x4[511];
-        mudPrint=Paint("Peat compression",new Color(.284f,.211f,.143f),.69f);
+        mudPrint=Paint("Peat compression",new Color(.56f,.49f,.43f),.36f);
+        mudPrint.SetTexture("_BaseColorMap",Resources.Load<Texture2D>("Cutbank/gravel_road_diff"));
         snowPrint=Paint("Ice compression",new Color(.425f,.508f,.58f),.42f);
         poolMat=Paint("Rill",new Color(.205f,.287f,.32f),.96f,.32f);
     }
@@ -126,6 +137,14 @@ public partial class Lab {
         ref var s=ref basins.state[Catchments.Index(p)];
         float depth=Max(Max(s.powder,s.soil),s.water*.52f);
         if(depth<.045f||p.y<.015f||InBore(p))return;
+        if(s.powder<=.15f){
+            string media=SoleMaterial(p);
+            if(media=="stone"||media=="asphalt"||media=="timber"||media=="water")return;
+            if(media=="gravel"){
+                if(foot||s.soil<.18f)return;
+                depth*=.56f;
+            }
+        }
         int key=TileKey(p);
         if(!trail.TryGetValue(key,out var patch))trail[key]=patch=new Impressions();
         if(patch.count<patch.records.Length)TrailCount++;
@@ -184,7 +203,7 @@ public partial class Lab {
                 int k=t.kind;
                 float fade=Clamp01((900-erosion+t.born)/240);
                 float grit=k>=2?1:.73f+.19f*Sin(t.at.x*3+t.at.z*7)+.12f*Cos(t.at.x*9);
-                var size=new Vector3((k>=2?.14f:.308f)*fade*(.72f+.28f*grit),(k>=2?.04f:.022f)*grit*t.depth*fade,t.length);
+                var size=new Vector3((k>=2?.132f:.271f)*fade*(.68f+.32f*grit),(k>=2?.028f:.019f)*grit*t.depth*fade,t.length);
                 float drop=t.settle>0&&tile!=null?tile.Indent(t.at):0;
                 stampBatch[k][stampN[k]++]=Matrix4x4.TRS(t.at+Vector3.up*(.008f-drop),t.angle,size);
                 if(stampN[k]==511)FlushPrints(k);
@@ -210,7 +229,10 @@ public partial class Lab {
         }
         int n=0;
         foreach(var p in ponds){
-            float f=basins.state[Catchments.Index(p.GetColumn(3))].Pool;
+            Vector3 point=p.GetColumn(3);
+            float f=basins.state[Catchments.Index(point)].Pool;
+            var grade=atlas.Nearest(point.x,point.z,false);
+            if(grade.distance<3.7f)f*=InverseLerp(.9f,3.5f,grade.distance);
             if(f>.01f)poolBatch[n++]=p*Matrix4x4.Scale(new Vector3(f,1,f*(1+flow)));
         }
         if(n>0)Graphics.RenderMeshInstanced(new RenderParams(poolMat){shadowCastingMode=ShadowCastingMode.Off},pond,0,poolBatch,n);

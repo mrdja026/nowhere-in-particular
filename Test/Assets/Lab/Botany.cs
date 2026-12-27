@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-// Phase 2. The first two indices share the Phase 1 bough texture and use
-// distance from the road corridor, not the moving observer, to choose detail.
+// Static road-distance detail tiers remain stable under camera motion.
 public partial class Lab
 {
-    enum Species { Fir, FirFar, Hoarfrost, SaltPine, Column, Young, Agave, Stone, Ochre, Sedge, Straw, Count }
+    enum Species { Fir, FirFar, Hemlock, Pine, Hoarfrost, Snag, Deadfall, Column, Young, Agave, Stone, Ochre, Scree, Sedge, Straw, Fern, Count }
 
     static readonly Dictionary<string,Prop> pressed = new();
     readonly Prop[] species = new Prop[(int)Species.Count];
@@ -52,21 +51,10 @@ public partial class Lab
     void PrepareBotany()
     {
         if (species[0]!=null && species[0].mesh && species[0].slots[0]) return;
-        species[(int)Species.Fir] = new Prop{mesh=fernFir,slots=fernNeedles};
-        species[(int)Species.FirFar] = new Prop{mesh=fernFar,slots=fernNeedles};
-        var frost = PaintLeaves("Bough","Rime / ice",.18f,new Color(2.61f,1.89f,1.84f));
-        species[(int)Species.Hoarfrost] = new Prop{mesh=fernFir,slots=new[]{fernNeedles[0],frost}};
-        species[(int)Species.SaltPine] = Herbarium("Flag");
+        PrepareSilva();
         species[(int)Species.Column] = Herbarium("Column");
         species[(int)Species.Young] = Herbarium("Young");
         species[(int)Species.Agave] = Herbarium("Rosette");
-        species[(int)Species.Stone] = new Prop{mesh=fernStone,slots=fernBasalt};
-        var ochre = Paint("Cross-bedded sandstone",new Color(.93f,.481f,.293f),.21f);
-        FernMap(ochre,"Schist",.47f);
-        species[(int)Species.Ochre] = new Prop{mesh=fernStone,slots=new[]{ochre}};
-        species[(int)Species.Sedge] = new Prop{mesh=fernTuft,slots=fernMeadow};
-        var straw = PaintLeaves("Heath","Wind / bent grass",.35f,new Color(.73f,.71f,.59f));
-        species[(int)Species.Straw] = new Prop{mesh=fernTuft,slots=new[]{straw}};
     }
 
     static Material PaintLeaves(string texture,string name,float cut,Color tint)
@@ -94,9 +82,9 @@ public partial class Lab
                 float y=Ground(px,pz,out float up);
                 if(y<2||y>128||up<.73f)continue;
                 var s=atlas.Sample(px,pz);
-                if(s.pad<37||s.distance<26||R()>.43f*s.forest+.11f*(s.alpine+s.coast))continue;
+                if(s.pad<37||s.distance<78||R()>.43f*s.forest+.11f*(s.alpine+s.coast))continue;
                 var h=.78f+.77f*R();
-                trees.Add(Matrix4x4.TRS(new Vector3(px,y-.61f,pz),Quaternion.Euler(0,360*R(),0),new Vector3(h*.88f,h,h*.88f)));
+                trees.Add(Matrix4x4.TRS(new Vector3(px,y-.61f,pz),Quaternion.Euler(0,360*R(),0),new Vector3(h*.93f,h,h*.93f)));
             }
             if(trees.Count>0)skyline=trees.ToArray();
         }
@@ -118,7 +106,40 @@ public partial class Lab
             }
             foreach (var batch in sow) batch.Clear();
             float x0=this.x*Span, z0=this.z*Span;
-            const int cells=18;
+            // Denser irregular ground cover on the narrow strip along both road
+            // edges. Sampling independently preserves close detail at clearings.
+            // Walk the lattice in a coprime stride so capped instance lists
+            // cover the entire tile, including its furthest row.
+            for(int candidate=0;candidate<4096;candidate++){
+                int index=(candidate*1597)&4095;
+                int i=index&63,j=index>>6;
+                float a=x0+1.5f*(i+Roll()),b=z0+1.5f*(j+Roll());
+                float h=Ground(a,b,out float up);
+                if(h<.24f||up<.71f)continue;
+                var p=atlas.Sample(a,b);
+                if(p.distance>12||p.distance<3.91f||p.pad<12||p.snow>.68f)continue;
+                float edge=p.road>=0&&atlas.roads[p.road].branch?3.94f:4.85f;
+                if(p.distance<edge||p.road>=0&&atlas.roads[p.road].Tunnel(p.station))continue;
+                float shade=Mathf.PerlinNoise(.23f*a,.23f*b);
+                float band=Mathf.InverseLerp(edge,edge+2.7f,p.distance);
+                int n=(int)((2+shade*6)*(1-.78f*p.desert));
+                for(int k=0;k<n;k++){
+                    float u=a+.88f*(Roll()-.5f),v=b+.88f*(Roll()-.5f);
+                    if(u<x0||u>=x0+Span||v<z0||v>=z0+Span)continue;
+                    float floor=Ground(u,v,out _);
+                    float r=Roll();
+                    bool chip=r<.12f;
+                    var kind=chip?Species.Scree:r<.23f&&band>.53f&&p.moisture>.54f?
+                        Species.Fern:shade>.57f||p.desert>.24f?Species.Straw:Species.Sedge;
+                    var list=sow[(int)kind];
+                    if(list.Count>=494)continue;
+                    float width=chip?.036f+Roll()*.19f:.62f+Roll()*1.02f;
+                    float high=chip?width*.71f:(.31f+band*.76f)*(.38f+Roll()*.94f);
+                    list.Add(Matrix4x4.TRS(new Vector3(u,floor-(chip?.28f*high:.023f),v),
+                        Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,width)));
+                }
+            }
+            const int cells=20;
             for (int i=0;i<cells*cells;i++) {
                 float x=x0+(Span/(float)cells)*((i%cells)+.15f+.7f*Roll());
                 float z=z0+(Span/(float)cells)*((i/cells)+.15f+.7f*Roll());
@@ -133,6 +154,8 @@ public partial class Lab
                 if (bore) continue;
 
                 float patch=Mathf.PerlinNoise(x*.049f,z*.056f);
+                float aspect=Ground(x,z+1,out _)-Ground(x,z-1,out _);
+                float shelter=Mathf.Clamp01(p.moisture-.19f*aspect-.0018f*y);
                 float lottery=Roll();
                 bool dry=lottery<p.desert, salt=!dry&&lottery<p.desert+p.coast;
                 bool frost=lottery>1-p.snow;
@@ -140,8 +163,8 @@ public partial class Lab
 
                 // Short plants grow in clumps, not an unbroken carpet. Stay in the
                 // tile whose triangles were sampled even where the ground is steep.
-                if (y>.16f && up>.66f && p.distance<58 && !frost && patch>.29f) {
-                    int n=p.distance<21 ? 11 : 4;
+                if (y>.16f && up>.66f && p.distance<76 && !frost && patch>.29f) {
+                    int n=p.distance<21 ? 14 : 7;
                     for (int j=0;j<n;j++) {
                         float a=x+6*Roll()-3, b=z+6*Roll()-3;
                         if (a<x0 || a>=x0+Span || b<z0 || b>=z0+Span) continue;
@@ -151,11 +174,12 @@ public partial class Lab
                             var edge=atlas.Sample(a,b);
                             if (edge.pad<20 || edge.distance<7) continue;
                         }
-                        var kind=dry&&j==0 ? Species.Agave : salt||dry||patch>.68f&&j%3==0 ? Species.Straw : Species.Sedge;
+                        var kind=dry&&j==0 ? Species.Agave : salt||dry||patch>.68f&&j%3==0 ? Species.Straw :
+                            shelter>.46f&&j%3==0?Species.Fern:Species.Sedge;
                         float width=.61f+.94f*Roll(), high=(.28f+patch*Roll()*1.26f)*(dry?.69f:1);
                         var tuft=sow[(int)kind];
                         if (tuft.Count<492)
-                            tuft.Add(Matrix4x4.TRS(new Vector3(a,h-.097f,b),Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,width)));
+                            tuft.Add(Matrix4x4.TRS(new Vector3(a,h-.024f,b),Quaternion.Euler(0,Roll()*360,0),new Vector3(width,high,width)));
                     }
                 }
 
@@ -163,40 +187,67 @@ public partial class Lab
                 float size, height, sink;
                 float angle=Roll()*360, roll=0;
                 Species type;
+                if(up<.51f&&p.distance>12&&p.distance<110&&patch>.39f){
+                    // Bedded rock on a scarp. Project the root into the hillside
+                    // and orient the longest axis along the contour.
+                    float dx=Ground(x-.58f,z,out _)-Ground(x+.58f,z,out _);
+                    float dz=Ground(x,z-.58f,out _)-Ground(x,z+.58f,out _);
+                    var outward=new Vector3(dx,1.16f,dz).normalized;
+                    float extent=1.38f+Roll()*2.26f;
+                    var seat=new Vector3(x,y,z)-outward*(extent*.29f);
+                    var along=Quaternion.LookRotation(new Vector3(dx,0,dz)+Vector3.forward*.0001f);
+                    var dims=new Vector3(extent*1.48f,extent*(.63f+patch),extent*.89f);
+                    sow[(int)(dry?Species.Ochre:Species.Stone)].Add(Matrix4x4.TRS(seat,along,dims));
+                    continue;
+                }
                 if (outcrop) {
-                    if (up<.68f || Roll()>.7f || (p.pad<65 && p.snow>.25f)) continue;
+                    if (up<.29f || Roll()>.81f || (p.pad<65 && p.snow>.25f)) continue;
                     type=dry ? Species.Ochre : Species.Stone;
                     float limit=Mathf.Min((p.distance-4)*.51f,y<2.2f?3.9f:dry?3.2f:2.4f);
                     size=.38f+(limit-.38f)*Roll()*Roll();
                     height=size*(.59f+.77f*Roll());
-                    roll=Roll()*34-17;
-                    sink=(.64f+.52f*(1-up))*height;
+                    roll=Roll()*27-13.5f;
+                    sink=(.22f+.47f*(1-up))*height;
                     // Reject unsupported ledges rather than placing a lone block
                     // across the air below the convex edge of a cutting.
                     float bearing=size*.56f;
                     if(x-x0<bearing||x0+Span-x<bearing||z-z0<bearing||z0+Span-z<bearing)continue;
                     if(Mathf.Min(Mathf.Min(Ground(x-bearing,z,out _),Ground(x+bearing,z,out _)),
-                        Mathf.Min(Ground(x,z-bearing,out _),Ground(x,z+bearing,out _)))<y-sink*.76f)continue;
+                        Mathf.Min(Ground(x,z-bearing,out _),Ground(x,z+bearing,out _)))<y-sink-height*.31f)continue;
                 } else {
-                    if (patch<.285f || up<.63f) continue;
+                    if (patch<.31f || up<.58f) continue;
                     float chance = dry ? .153f : salt ? .176f : frost ? .128f :
-                        mountain ? .411f : .35f+p.moisture*.59f;
+                        mountain ? .38f : .27f+shelter*.54f;
                     if (Roll()>chance || y>109 && !frost) continue;
                     float age=Roll();
-                    type=dry ? (age<.51f ? Species.Young : Species.Column) : salt ? Species.SaltPine : frost ? Species.Hoarfrost :
-                        p.distance<42 ? Species.Fir : Species.FirFar;
-                    if (salt) {angle=18+Roll()*126; if(Roll()<.40f)type=Species.Fir;}
-                    size=.48f+age*.89f;
-                    height=(.53f+age*.82f)*(.8f+.49f*Roll());
-                    if (frost) {size*=.62f; height*=.32f;}
-                    if (mountain) height*=.76f;
-                    roll=Roll()*5-2.5f;
-                    // Keep the entire leeward crown away from the swept road
-                    // volume. Include the most tilted tree's vertical projection.
-                    float crown=salt?7.8f:dry?1.38f:4.2f;
-                    float reach=crown*size+height*(dry||salt?.36f:.62f);
+                    float lottery2=Roll();
+                    type=dry ? (age<.51f ? Species.Young : Species.Column) :
+                        p.distance>73?Species.FirFar : frost ? Species.Hoarfrost :
+                        lottery2<.045f?Species.Snag : salt||lottery2>.76f?Species.Pine :
+                        shelter>.44f&&lottery2<.43f?Species.Hemlock:Species.Fir;
+                    size=.38f+age*1.02f;
+                    height=(.33f+age*.99f)*(.83f+.4f*Roll());
+                    if (frost) {size*=.68f; height*=.45f;}
+                    if (mountain) height*=.81f;
+                    roll=Roll()*7-3.5f;
+                    float reach=(dry?1.38f:4.2f)*size+height*(dry?.36f:1);
                     if (reach>p.distance-4.1f) continue;
-                    sink=height*.179f;
+                    sink=dry?height*.179f:.036f;
+                    if(!dry&&!frost&&up>.87f&&p.distance<67&&Roll()<.17f){
+                        var f=Quaternion.Euler(0,angle,0);
+                        var centerLog=new Vector3(x,y,z)+f*Vector3.forward*1.49f;
+                        var a=centerLog+f*Vector3.right*1.76f;
+                        var b=centerLog-f*Vector3.right*1.76f;
+                        if(x>x0+3&&x<x0+Span-3&&z>z0+3&&z<z0+Span-3){
+                            a.y=Ground(a.x,a.z,out _);b.y=Ground(b.x,b.z,out _);
+                            var mid=(a+b)*.5f;
+                            if(Mathf.Abs(mid.y-Ground(mid.x,mid.z,out _))<.105f){
+                                mid.y+=.073f;
+                                var look=Quaternion.FromToRotation(Vector3.right,(a-b).normalized);
+                                sow[(int)Species.Deadfall].Add(Matrix4x4.TRS(mid,look,new Vector3((a-b).magnitude/3.2f,1,1)));
+                            }
+                        }
+                    }
                 }
                 var position=new Vector3(x,y-sink,z);
                 var rotation=Quaternion.Euler(0,angle,roll);
@@ -230,10 +281,15 @@ public partial class Lab
         for (int i=0;i<tile.growth.Length;i++) {
             if (tile.growth[i]==null) continue;
             if (!vegetation && i!=(int)Species.Stone && i!=(int)Species.Ochre) continue;
-            if (i>=(int)Species.Sedge && distance>192) continue;
+            if (i>=(int)Species.Sedge && distance>162) continue;
+            if(i==(int)Species.Scree&&distance>125)continue;
             if (i==(int)Species.Agave && distance>230) continue;
             var p=species[i];
-            FirBatch(p.mesh,p.slots,tile.growth[i],distance<217 && i<(int)Species.Sedge);
+            bool ground=i>=(int)Species.Sedge;
+            bool shade=distance<204&&(!ground||distance<105);
+            if(ground||i<=(int)Species.Hoarfrost)
+                DrawStand(p,tile.growth[i],ground,shade,distance);
+            else FirBatch(p.mesh,p.slots,tile.growth[i],shade);
         }
     }
 

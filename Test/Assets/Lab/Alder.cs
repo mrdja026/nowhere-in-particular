@@ -110,6 +110,7 @@ public partial class Lab {
             foreach(var weatherId in new[]{"day","low","rain","fog","night","snow"}){
                 SetMode("drive");Teleport(r.At(mid-58));cockpit=true;
                 FitWeather(weatherId);yield return RestRegion();
+                if(wipers)yield return new WaitForSeconds(1.45f);
                 yield return Plate(weatherId+"-cab");
                 cockpit=false;yield return Plate(weatherId+"-chase");
                 Verify(TryStepOut(),"step out "+weatherId);pitch=14;
