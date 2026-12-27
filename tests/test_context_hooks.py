@@ -2,6 +2,7 @@
 import concurrent.futures
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -66,6 +67,31 @@ class Hooks(unittest.TestCase):
         self.assertEqual(before, list(self.out.rglob("*")))
         for source in ("startup", "resume", "clear", "fork"):
             self.assertIn("hookSpecificOutput", self.call("SessionStart", source=source))
+
+    def test_start_receipt_scoped_and_optional(self):
+        self.out.mkdir(parents=True)
+        (self.out / "observe-starts").touch()
+        self.call("SessionStart", source="invalid")
+        self.call("SessionStart", source="resume", cwd=str(self.root.parent))
+        self.assertFalse(self.session.exists())
+        self.assertIn("hookSpecificOutput", self.call("SessionStart", source="resume"))
+        self.assertEqual(list(self.session.glob("*.checkpoint.json")), [])
+        receipt, = (self.session / "starts").glob("*.json")
+        fields = json.loads(receipt.read_bytes())
+        self.assertEqual(set(fields), {"source", "registration", "extended_cwd", "observed_at_utc"})
+        self.assertEqual(fields["source"], "resume")
+        for tid in ("session-1", "another"):
+            status = json.loads(subprocess.check_output(
+                [sys.executable, "-I", "-B", str(self.script), "--status"],
+                env={**os.environ, "CODEX_THREAD_ID": tid}))
+            row, = status["sessions"]
+            self.assertEqual(row["current"], tid == "session-1")
+            self.assertEqual(row["starts"], 1)
+        (self.session / "starts").rename(self.session / "old")
+        (self.session / "starts").touch()
+        result = self.call("SessionStart", source="startup")
+        self.assertIn("hookSpecificOutput", result)
+        self.assertIn("systemMessage", result)
 
     def test_concurrency_and_report_privacy(self):
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
@@ -156,6 +182,35 @@ class Hooks(unittest.TestCase):
         self.assertEqual(len(list((self.session / "agents").glob("*.json"))), 1)
         self.assertEqual(len(list(self.session.glob("*.checkpoint.json"))), 2)
         self.assertEqual(len(list((self.out / "objects").iterdir())), 5)
+
+    @unittest.skipUnless(sys.platform == "win32", "Desktop Windows extended paths")
+    def test_desktop_extended_cwd(self):
+        parent = self.root.parent.resolve()
+        sibling = parent / "other"
+        sibling.mkdir()
+        def send(name, cwd, outer=True, **fields):
+            args = [sys.executable, "-I", "-B", str(self.script)]
+            if outer:
+                args += ["--parent-project", str(parent)]
+            event = {**self.base, "hook_event_name": name,
+                     "cwd": "\\\\?\\" + str(cwd.resolve()), **fields}
+            out = subprocess.run(args, input=json.dumps(event), text=True,
+                                 capture_output=True, check=True)
+            return json.loads(out.stdout)
+        for cwd in (sibling, parent.parent, self.root, self.root / "tools"):
+            self.assertEqual(send("PreCompact", cwd, trigger="auto"), {})
+        for cwd in (sibling, parent):
+            self.assertEqual(send("PreCompact", cwd, outer=False, trigger="auto"), {})
+        self.assertFalse(self.out.exists())
+        self.assertEqual(send("PreCompact", parent, trigger="auto"), {})
+        self.assertEqual(send("PostCompact", parent, trigger="auto"), {})
+        self.assertEqual(send("SubagentStop", parent, agent_id="fixture"), {})
+        self.assertEqual(len(list(self.session.glob("*.checkpoint.json"))), 2)
+        self.assertEqual(len(list((self.session / "agents").glob("*.json"))), 1)
+        self.assertIn("session: 1", send("SessionStart", parent, source="compact")
+                      ["hookSpecificOutput"]["additionalContext"])
+        for cwd in (self.root, self.root / "tools"):
+            self.assertIn("hookSpecificOutput", send("SessionStart", cwd, outer=False, source="resume"))
 
     def test_parent_scope_rejects_siblings_and_duplicate_events(self):
         parent = self.root.parent

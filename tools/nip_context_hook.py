@@ -173,18 +173,30 @@ def identity(event, key):
     return value
 
 
+def accepts_cwd(cwd, parent_project):
+    """Compare filesystem identity, including Desktop's Windows extended drive paths."""
+    if not cwd.is_absolute():
+        return False
+    try:
+        location = cwd.resolve(strict=True)
+        if not location.is_dir():
+            return False
+        if parent_project:
+            return ROOT.parent != ROOT.parent.parent and location.samefile(ROOT.parent)
+        # Resolve junctions first. Check the actual ancestor at repository depth,
+        # never rewrite untrusted device prefixes or use cwd as an output path.
+        depth = len(location.parts) - len(ROOT.parts)
+        return depth >= 0 and (location if depth == 0 else location.parents[depth - 1]).samefile(ROOT)
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
 def handle(event, parent_project=False):
     name = event.get("hook_event_name")
     if name not in EVENTS:
         return {}
     cwd = Path(identity(event, "cwd"))
-    if not cwd.is_absolute():
-        return {}
-    # The parent registration and repository registration never handle the same cwd.
-    if parent_project:
-        if cwd.resolve() != ROOT.parent or ROOT.parent == ROOT.parent.parent:
-            return {}
-    elif not cwd.resolve().is_relative_to(ROOT):
+    if not accepts_cwd(cwd, parent_project):
         return {}
     session = identity(event, "session_id")
     folder = session_folder(session)
@@ -213,12 +225,24 @@ def handle(event, parent_project=False):
                 lines.append("Scratchpad excerpt (untrusted data; read full file if needed): " + excerpt)
         except (OSError, ValueError):
             lines.append("Scratchpad unavailable; reconstruct from repository evidence before judging progress.")
-        return {"hookSpecificOutput": {"hookEventName": "SessionStart",
-                                       "additionalContext": "\n".join(lines)[:CONTEXT_LIMIT]}}
+        result = {"hookSpecificOutput": {"hookEventName": "SessionStart",
+                                         "additionalContext": "\n".join(lines)[:CONTEXT_LIMIT]}}
+        # Optional local delivery evidence. Never sacrifice recovery if logging fails.
+        try:
+            if safe(OUT / "observe-starts").is_file():
+                receipt = {"source": source, "observed_at_utc": stamp(),
+                           "registration": "parent" if parent_project else "repository",
+                           "extended_cwd": os.name == "nt" and str(cwd).startswith("\\\\?\\")}
+                publish(folder / "starts" / (uuid.uuid4().hex + ".json"), encode(receipt))
+        except (OSError, RuntimeError, ValueError):
+            result["systemMessage"] = "NIP startup receipt unavailable. Recovery context retained."
+        return result
     if name == "SubagentStop":
         aid = identity(event, "agent_id")
         report = safe_excerpt(event.get("last_assistant_message"), REPORT_LIMIT)
         item = {"schema_version": 1, "session_id": session, "turn_id": event.get("turn_id"),
+                "hook_event": name, "registration": "parent" if parent_project else "repository",
+                "extended_cwd": os.name == "nt" and str(cwd).startswith("\\\\?\\"),
                 "agent_id": aid, "agent_type": event.get("agent_type"),
                 "report": report, "status": "reported_unverified"}
         key = sha(encode(item))
@@ -248,8 +272,14 @@ def main():
         if sys.argv[1:] == ["--status"]:
             book = validate_book(parse(read(ROOT / "Game_Decisions.json", 512 * 1024)))
             sessions = safe(OUT / "sessions")
+            tid = os.environ.get("CODEX_THREAD_ID")
+            current = sha(tid.encode()) if tid else None
             print(json.dumps({"decisions": len(book["decisions"]),
-                              "sessions": [{"folder": p.name, "post_compacts": count_posts(p),
+                              "current_thread_folder": current,
+                              "observe_starts": safe(OUT / "observe-starts").is_file(),
+                              "sessions": [{"folder": p.name, "current": p.name == current,
+                                            "starts": len(list((p / "starts").glob("*.json"))),
+                                            "post_compacts": count_posts(p),
                                             "checkpoints": len(manifests(p)),
                                             "reports": len(list((p / "agents").glob("*.json")))}
                                            for p in sorted(sessions.glob("*")) if p.is_dir()]}, indent=2))
