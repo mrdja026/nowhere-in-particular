@@ -103,3 +103,5 @@
 - NIP-0101 Benchmark gate (implemented) Keep separate native and scaled failures and repeat 4819 without memory sampler
 - NIP-0102 Headland Test handoff (implemented) Deliver the verified Headland build and fresh FieldCopy for local playtest, with frame-time and memory findings open
 - NIP-0103 Roadmap (owner accepted) Phase 4 Photorealism & Immersion, Phase 5 Complete Journey, Phase 6 Polish. Prepared goal only. No launch or promotion.
+- NIP-0104 Phase 4 invocation (accepted) Execute Photorealism and Immersion in Test
+- NIP-0105 Baseline (implemented) Protect all previous builds, evidence and NIPLab files

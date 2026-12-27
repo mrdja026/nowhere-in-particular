@@ -1,0 +1,18 @@
+# Phase 4 · Alder · Test only
+
+The owner invoked [GOAL_PHASE_4.md](../../GOAL_PHASE_4.md) in full on 27 December 2026. Work began on clean master 4aff6fe. This authorizes a local Test build and supporting experiments only. D003 and D074 yield to full-scale photorealism. Production, promotion, external distribution, push and Phase 5 remain outside scope. Phase 3 was stopped. Ledger validated 103 consecutive IDs including NIP-0075 and 0103.
+
+## Recovery
+
+Parent startup 11:03:20.477304 UTC supplied the stopped scratchpad and zero PostCompacts. The thread SHA-256 folder in [startup](../../evidence/phase4/start/startup.txt) matches [initial status](../../evidence/phase4/start/status.txt) with zero reports and [first agent](../../evidence/phase4/first/manifest.json) with one. At 11:04:35.259801 UTC cutbank returned P4-CUTBANK-0938-1104 for the FHWA and Forest Service road search. Read the report in the matching live receipt. Sandboxed discovery returned no response. [Host discovery](../../evidence/phase4/start/discovery-host.txt) found four enabled and trusted. [Synthetic regression](../../evidence/phase4/start/tests.txt) passed 13 independently. No trust change.
+
+[Protection](../../evidence/phase4/start/protection.txt) covers 3801 build files, 11278 previous evidence files and 484 NIPLab files. Both packages agreed with Phase 3 History, including reconstructed member comparisons and physical copies. Phase 3 handoff f841de9 and source a32b0fb are ancestors. Soundings ff21779d alone is Latest. No previous process to resume. Initial disk free 307.65 GB. i9-14900KS, RTX 4080 SUPER 16376 MiB driver 621.47, Unity 6000.3.20f1 HDRP 17.3, current CLI 1.4.0, Blender 5.3 installed, Blender MCP tools advertised, no Unity MCP or connected editor. Use serialized CLI batch jobs per unity-cli.md, build-run-test.md and diagnostics-maintenance.md.
+
+## Baseline and sequence
+
+[Actual player views](../../evidence/phase4/start/baseline.jpg) in row order from survey08/road4, snow08/ruts, boots and stride, survey08/rise4, tide08/source, survey08/wheel and road0. Seed 711, Headland, 1920×1080. Nearly uniform stripes, razor margins, repeated conical boughs and spiked ridges, smooth waterfall strips, segmented powder. The [mono tap](../../evidence/phase3/tune08/live-mix.wav) at 1.25, 17.4 and 29 s has very rapid percussive steps, engine and broad rushing noise. Preserve these controls and rerun their scenarios. Holdouts selected before evaluation are 63817 and 97531.
+
+1. Lead owns profile, player, shared controls, integration, qualified cohort and commitments. Build route and synchronized capture first. Cutbank owns civil works and scans. Foley owns recorded boots. Field owns mechanical and environmental sources. No shared editor changes from specialists.
+2. Compare representative forest road in six conditions on foot and by car. Commission separate vegetation, atmosphere and water, cockpit and body, spatial audio and QA passes. Use independent visual and listening reviews and repeat after corrections. Keep failed trials.
+3. Apply verified improvements to ordinary routes and test holdouts. Qualify a source-identified player and fresh extraction. Preserve Phase 3 trials, blind listening, fault replay, endurance, six original scored crossings and separate diagnostics. Strict timing and independent perceptual grades remain distinct.
+4. Finalize notices, hashes, ledger and proposed decisions. Recheck links, hooks, threads and protected inventories before local handoff. Stop.

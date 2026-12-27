@@ -1,6 +1,6 @@
 {
-  "phase": 3,
-  "status": "phase_3_handoff",
+  "phase": 4,
+  "status": "phase_4_active",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Rime Headland e80893c5 at a32b0fb is ready for owner playtesting in Test. Read PHASE_3.md. Rime-Test-x64.zip 73e0fb19 and FieldCopy matched 158 files. 22 Edit, 11 Play and 468 checks across 37 launches passed. Six uninterrupted circuits covered 91.55 km. Visible walking body and boots checked at rest, in motion and on return. Both strict 1440p gates failed two intervals each. Native 4819 working set +155.95 MiB. Two separate repeats kept the scaled spike and reduced the measured memory change. Streaming below 4 ms. Finite world, visual soil deformation over fixed support and remaining review concerns in Verification and Performance. All player queues collected. Guide verified offline. All 2217 protected files matched.",
-  "next": "Await explicit Phase 4 invocation. On invocation read GOAL_PHASE_4.md first and apply its Test-only authority. Phase 2 remains Latest. Do not reuse Phase 3 processes or receipts as current evidence.",
-  "utc": "2026-12-27T11:02:16.904732+00:00",
-  "live_hooks": "SessionStart and 18 agent deliveries verified in the parent thread. Five natural Pre/Post pairs with verified manifests, including parent recovery at 09:57:42 and 10:45:46 UTC. Four hooks enabled and trusted. 13 tests passed again at handoff. See Reports/Phase3/History.md.",
+  "progress": "Clean 4aff6fe, 15563 protected files verified. Owner invoked Test only. Holdouts 63817 and 97531. See Reports/Phase4/Plan.md.",
+  "next": "Isolate Alder player, build reference route and replay tooling. cutbank road, foley boots, field ambience. Lead integrates.",
+  "utc": "2026-12-27T11:07:04.158302+00:00",
+  "live_hooks": "Parent startup and first agent verified. 13 tests passed. See evidence/phase4/start and first.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,
@@ -27,7 +27,7 @@
     "phase": 4,
     "file": "GOAL_PHASE_4.md",
     "launch": "START_PHASE_4.txt",
-    "status": "prepared_only",
+    "status": "invoked",
     "roadmap_decision": "NIP-0103"
   }
 }

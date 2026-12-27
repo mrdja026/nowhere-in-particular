@@ -39,7 +39,11 @@
     "coat3": "/root/weatherref 01a2b6d8-020d-7113-8bef-837e630554f0 stock reference vehicle and audio",
     "sight3": "/root/sight3 01a2b6e5-a4aa-7e51-b8fa-9b8fe5fcb745 visual review",
     "listen3": "/root/listen3 01a2b6e7-5a3e-7ff0-a8a4-3e909bccce9f audio review",
-    "metrics3": "/root/metrics3 01a2b6e7-daee-7f52-837c-46f3860d17aa telemetry analysis"
+    "metrics3": "/root/metrics3 01a2b6e7-daee-7f52-837c-46f3860d17aa telemetry analysis",
+    "lead4": "/root 01a2b72b-4e2c-7992-85c7-25ecbd62201e",
+    "cutbank": "/root/cutbank",
+    "foley": "/root/foley",
+    "field": "/root/field"
   },
   "decisions": [
     {
@@ -2865,6 +2869,60 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T11:02:16.904732+00:00"
+    },
+    {
+      "id": "NIP-0104",
+      "topic": "Phase 4 invocation",
+      "decision": "Execute Photorealism and Immersion in Test",
+      "rationale": "Owner explicitly invoked the prepared goal",
+      "alternatives": [
+        "Remain at Phase 3",
+        "Run Phase 4 in Test"
+      ],
+      "scope": "owner",
+      "status": "accepted",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "owner"
+      ],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "GOAL_PHASE_4.md",
+        "Reports/Phase4/Plan.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:07:04.158302+00:00"
+    },
+    {
+      "id": "NIP-0105",
+      "topic": "Baseline",
+      "decision": "Protect all previous builds, evidence and NIPLab files",
+      "rationale": "Detect drift before delivery",
+      "alternatives": [
+        "Build hashes only",
+        "Full inventory"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/start/protected.json",
+        "evidence/phase4/first/manifest.json"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T11:07:04.158302+00:00"
     }
   ]
 }
