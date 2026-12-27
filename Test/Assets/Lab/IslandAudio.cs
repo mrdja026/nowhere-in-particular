@@ -87,6 +87,7 @@ public partial class MotorSound {
    >=7=>(env+(t>.032f?.57f*Mathf.Exp(-129*(t-.032f)):0))*(.106f*Mathf.Sin(k*note)+.22f*resonance+.21f*airy),
    _=>env*(.19f*Mathf.Sin(k*note)+.34f*resonance+.14f*airy)
   };
+  if(acoustics!=null)burst*=acoustics.ListenerGain*(playing==5?.46f:1);
   return Mathf.Clamp(signal+burst,-.98f,.98f);
  }
 }
@@ -117,6 +118,7 @@ public partial class MotorSound {
   readonly float[] early,late;
   int writeA,writeB,heard;
   uint rand=283799;
+  public float ListenerGain=>level;
   float smoothRev,velocity,force,power,inside,level=1,speedNoise;
   float bridge,tunnel,snow,grit,dirt,wet,contact,rain,spray,mist,sand,pine,air,wind,sea,waterfall;
   float crank,charge,fire,block,whir,intake,throb,rumble,grain,stone,slap,jointLow;

@@ -29,9 +29,10 @@
     "flora": "/root/flora 01a2b639-3d7e-7f80-8235-028794d95d7a",
     "instrument": "/root/instrument 01a2b639-6da7-7ad0-b14b-56b877eba4d1",
     "sight": "/root/sight 01a2b642-6748-73a2-8728-099eeba5bd30",
-    "sound2": "/root/sound2",
-    "audit": "/root/audit",
-    "metrics": "/root/metrics"
+    "sound2": "/root/sound2 01a2b642-263f-7390-b5cd-4e87cfbc487c",
+    "audit": "/root/audit 01a2b642-5213-7871-9d95-b3354a90e6fd",
+    "metrics": "/root/metrics 01a2b643-e755-7b73-9c26-77eab0e5591e",
+    "listen": "/root/listen 01a2b648-3b38-7281-8600-6d9d33c0650b"
   },
   "decisions": [
     {
@@ -1415,6 +1416,99 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T06:52:05.257170+00:00"
+    },
+    {
+      "id": "NIP-0054",
+      "topic": "QA",
+      "decision": "Exercise real colliders in Play Mode and validate after process exit",
+      "rationale": "A successful runner missed log errors on shutdown",
+      "alternatives": [
+        "Trust status",
+        "Cross-check photos logs and traces"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "audit",
+        "metrics",
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "audit",
+        "metrics",
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Reports/Phase2/QA.md",
+        "Reports/Phase2/Metrics.md",
+        "evidence/phase2/verify01/"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:59:28.570714+00:00"
+    },
+    {
+      "id": "NIP-0055",
+      "topic": "Sound",
+      "decision": "Blend surface, speed and weather with joint impulses and a damped tunnel",
+      "rationale": "The paired drive has less tonal cruise and stronger bore contrast",
+      "alternatives": [
+        "Phase 1 mixer",
+        "Regional response"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "sound2",
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "sound2",
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "Reports/Phase2/AudioReview.md",
+        "evidence/phase2/sound-main/live-mix.wav"
+      ],
+      "reviewed_by": [
+        "listen"
+      ],
+      "utc": "2026-12-27T06:59:28.570714+00:00"
+    },
+    {
+      "id": "NIP-0056",
+      "topic": "Driving automation",
+      "decision": "Reduce test driver speed before snowy bends and forks",
+      "rationale": "Pass at 12.9 m/s exceeded five metres deviation. Preserve player wheel solver.",
+      "alternatives": [
+        "Change grip",
+        "Preview curvature"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [
+        "lead2"
+      ],
+      "implemented_by": [
+        "lead2"
+      ],
+      "resolve_with": "lead2",
+      "evidence": [
+        "evidence/phase2/passes02/frames.csv",
+        "Test/Assets/Lab/AtlasTrial.cs"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T06:59:28.570714+00:00"
     }
   ]
 }

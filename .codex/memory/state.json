@@ -1,6 +1,6 @@
 {
   "phase": 2,
-  "status": "phase_2_integrated",
+  "status": "phase_2_iteration",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Regional atlas 729ccd1, decks 31a78e2, vegetation 1ab90c8, GPS 01a802b. First standalone captures firstview. Pilot loop01 completed 5.2km, no rescue or crash but shutdown exception. Guard added. Unity verify01 in progress.",
-  "next": "Review tests and recapture. Complete fault, audio variants, seat/observation checks, profiles, full courses, extraction, documentation. See Reports/Phase2.",
-  "utc": "2026-12-27T06:52:05.257170+00:00",
+  "progress": "49ec573 integration. 04079eb added tests, verify01 passed 19 Edit and 10 Play. 151fd85 mixer. Build staging passed views02, field02 incl 45 contacts and 4 discoveries and sound-main/dry. passes02 left path on snowy curve at 12.9 m/s, added driver bend preview. See Reports/Phase2. crest compile typo fixed.",
+  "next": "Monitor crest2 trials check03, brake03, fault03, field03, passes03. Get independent sight and listen re-reviews. Complete matched profiles, real drives both ways, video, evidence, final build/ZIP, documentation. Never overwrite prior trials.",
+  "utc": "2026-12-27T06:59:28.570714+00:00",
   "live_hooks": "Parent startup and agent delivery confirmed here in e752c927. See Reports/Phase2/Protocol.md."
 }

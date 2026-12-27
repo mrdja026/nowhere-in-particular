@@ -53,3 +53,6 @@
 - NIP-0051 Botany (implemented) Seed jittered cells by tile and scatter on workers
 - NIP-0052 Map and grips (implemented) Fit a central receiver on the dashboard and share physical contact points
 - NIP-0053 Streaming (implemented) Retain low density distant terrain and all decks with a bounded near detail queue
+- NIP-0054 QA (implemented) Exercise real colliders in Play Mode and validate after process exit
+- NIP-0055 Sound (implemented) Blend surface, speed and weather with joint impulses and a damped tunnel
+- NIP-0056 Driving automation (implemented) Reduce test driver speed before snowy bends and forks
