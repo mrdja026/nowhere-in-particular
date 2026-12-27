@@ -121,7 +121,7 @@ video.onplay=()=>audio.pause();audio.onplay=()=>video.pause();
 for(const [name,film,run] of [["Lodge walk","threshold9","lodge09"],["Drive","drive9","drive09"],["Earlier engine","previous9","drivePrior9"],["Ascent","ascent9","grade09"],["Water turn","water9","turn09"],["Six skies on foot","ramble9","ramble09"],["Storm drive","squall9","storm09"],["Legacy mix","synthetic9","synth09"],["63817 walk","returnA9","listenA"],["97531 drive","returnB9","listenB"]]){
  tab($("movies"),name,()=>{video.pause();$("cues").replaceChildren();
  if(film==="threshold9")for(const [surface,sec] of [["Gravel",1.27],["Mud",8.33],["Timber",14.6],["Outside",24.37],["Road",31.17]]){
-  tab($("cues"),surface+" · "+sec.toFixed(2)+" s",()=>{video.currentTime=sec-1;video.play()});
+  tab($("cues"),surface+" · "+sec.toFixed(2)+" s",()=>{video.currentTime=sec-1;video.play().catch(error=>{if(error.name!=="AbortError")throw error})});
  }
  video.src=root+film+"/play.mp4";$("source").href=root+run+"/live-mix.wav";$("sync").href=root+film+"/sync.json"});
 }

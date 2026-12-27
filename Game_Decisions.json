@@ -4297,6 +4297,65 @@
         "audition"
       ],
       "utc": "2026-12-27T14:28:15.138479+00:00"
+    },
+    {
+      "id": "NIP-0152",
+      "topic": "Endurance and timing",
+      "decision": "Retain the new test driver and both strict timing failures",
+      "rationale": "Two-lap wet 4819 passes twice. Native and scaled average 212.7 and 305.3, 142 and 55 misses. Streaming exceeds 4 ms native and memory attribution remains open.",
+      "alternatives": [
+        "Use improved averages only",
+        "Keep strict failures and publish both traces locally"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [
+        "lead41"
+      ],
+      "implemented_by": [
+        "lead41"
+      ],
+      "resolve_with": "lead41",
+      "evidence": [
+        "Reports/Phase41/Performance.md",
+        "Reports/Phase41/QA.md",
+        "evidence/phase41/qualification/validation.json"
+      ],
+      "reviewed_by": [
+        "axleqa"
+      ],
+      "utc": "2026-12-27T15:23:00.560363+00:00"
+    },
+    {
+      "id": "NIP-0153",
+      "topic": "Phase 4.1 vehicle and presentation",
+      "decision": "Review the original fitted Kestrel, recorded diesel layers and persistent winter population before any future use",
+      "rationale": "The Test improves recognition and stability but the tyre contact, lamp optics, cliffs, ford, snow and vegetation still miss reference. Nine of eleven surfaces identified.",
+      "alternatives": [
+        "Retain test-only assets",
+        "Consider after additional material and geometry work"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead41"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase41/Decisions.md",
+        "Reports/Phase41/Listening.md",
+        "Reports/Phase41/Visual.md"
+      ],
+      "reviewed_by": [
+        "optics",
+        "audition"
+      ],
+      "utc": "2026-12-27T15:23:00.560363+00:00"
     }
   ]
 }

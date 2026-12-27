@@ -61,8 +61,9 @@ with sync_playwright() as pw:
         play('video')
         if n==0:
             require(page.locator('#cues button').count()==5,'lodge contacts')
-            page.locator('#cues button').nth(3).click()
-            page.wait_for_function('document.querySelector("video").currentTime>23.36')
+            for j,stamp in enumerate((1.27,8.33,14.60,24.37,31.17)):
+                page.locator('#cues button').nth(j).click()
+                page.wait_for_function('t=>{const v=document.querySelector("video");return !v.paused && !v.seeking && v.currentTime>t-.84 && v.currentTime<t+.5}',arg=stamp)
     for button in page.locator('#tapes button').all():
         button.click()
         play('audio')

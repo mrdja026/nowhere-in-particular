@@ -1,10 +1,10 @@
 # Fell · Independent listening and surface review
 
-27 December 2026. One AI listener, aware of the variants. I reviewed exported Unity callback audio, rendered frames, source licences and contact logs. Listening used a 24 kHz stereo conversion with identical gain within each pair. Measurements use the original 48 kHz stereo PCM. Neither device latency nor a human playtest was measured.
+27 December 2026. One AI listener, aware of the variants. I reviewed exported Unity callback audio, rendered frames, source licences and contact logs. Listening used a 24 kHz stereo conversion. I matched whole-take loudness for the Talus and Moraine controls and used a common gain for each earlier pilot pair. Measurements use the original 48 kHz stereo PCM. Neither device latency nor a human playtest was measured.
 
 ## Talus · Windows Test e0584a4c
 
-**The diesel, spatial pan and step timing pass this check. Surface identification still fails on two hard materials.** I listened to the actual player exports from seed 711. The earlier pilot reviews below explain the changes. The performance samples here are audio samples from the built-in tap. Device latency and human preference remain unmeasured.
+**The diesel, spatial pan and step timing pass this check. Surface identification still fails on two hard materials.** I listened to the actual player exports from seed 711. The earlier pilot reviews below explain the changes. The software timestamps describe the built-in audio tap. Across the seven filmed takes, the range of callback time minus wall time per take was 55–63 ms. The contact frames support comparisons at step scale, without proving sample-accurate frame alignment.
 
 ### Listen to the controls
 
@@ -44,7 +44,7 @@ Gains refer to the 48 kHz listening copies targeting −24 LUFS. The engine and 
 
 The cabin line at 117.4 Hz measures −42.2 dB on the same FFT scale as Knoll2, a 2.6 dB reduction. The launch band from 2.2 to 6 kHz measures −50.20 dBFS versus −56.64 for the prior mix. The chase switch changes half-second broadband RMS by only +0.26 dB in the diesel version. The continuing wind jump is mainly a timbre change.
 
-[Coverage and channel measurements](../../evidence/phase41/audition/scope09/summary.json) · [Band and position measurements](../../evidence/phase41/audition/ride09/audit.json) · [Primary gain and hashes](../../evidence/phase41/audition/gain09/loudness.json) · [Additional gain and hashes](../../evidence/phase41/audition/stage09/loudness.json). I rehashed the primary raw and matched files against the saved manifest. The four comparisons above use the same build fingerprint. All results below this section are from earlier iterations.
+[Coverage and channel measurements](../../evidence/phase41/audition/scope09/summary.json) · [Band and position measurements](../../evidence/phase41/audition/ride09/audit.json) · [Primary gain and hashes](../../evidence/phase41/audition/gain09/loudness.json) · [Additional gain and hashes](../../evidence/phase41/audition/stage09/loudness.json). I rehashed the primary raw and matched files against the saved manifest. All eight Talus takes share the same build fingerprint. All results below this section are from earlier iterations.
 
 Reproduce from the project root using fresh output names and [coverage.py](../../tools/phase41/audition/coverage.py), [cards.py](../../tools/phase41/audition/cards.py), [inspect_mix.py](../../tools/phase41/audition/inspect_mix.py) and [compare.py](../../tools/phase41/audition/compare.py). The card utility requires SoundFile. It draws a fresh permutation each time.
 
@@ -115,3 +115,11 @@ The 117.4 Hz cabin line fell 2.4 dB and launch-band energy fell 1.66 dB between 
 python -B tools/phase41/audition/inspect_mix.py fresh02 phase41/drive08 phase41/drivePrior phase41/lodge08
 python -B tools/phase41/audition/compare.py gain03 drive08 drivePrior lodge08
 ```
+
+
+## RidgeCopy · Extracted Windows Test e0584a4c
+
+I replayed excerpts from two additional seeds, with [fixed gains to −24 LUFS](../../evidence/phase41/audition/copyGain/loudness.json). Both raw mixes had zero full-scale samples. The [timing log](../../evidence/phase41/audition/scopeCopy/summary.json) shows a 61.8 ms range of callback time minus wall time over the walk and 56.6 ms on the drive. These runs confirm the earlier findings at step scale.
+
+- [Walk, seed 63817](../../evidence/phase41/audition/copyGain/listenA.wav), raw −29.9 LUFS and −7.9 dBTP. At 8–13, 15–20 and 31–36 s I heard the crunch turn to wet suction, the hollow timber knocks, then the return from mud to gravel. [All 66 plants](../../evidence/phase41/listenA/contacts.csv) logged OK with no adjacent clip repeats. Maximum logged callback offset was 0.042 ms. [Frame 238](../../evidence/phase41/audition/copyRide/listenA.jpg) shows the right foot crossing the sharp wet edge at the first squelch, step 15 at 10.797 s. The return view hides the feet.
+- [Drive, seed 97531](../../evidence/phase41/audition/copyGain/listenB.wav), raw −32.6 LUFS and −20.4 dBTP. At 2–8, 15–21 and 25–31 s I heard a convincing rise and drop under load, a steady low cabin note and a sudden rush of air in chase view. I heard no click. The [strongest cabin line](../../evidence/phase41/audition/copyRide/audit.json) remains 117.4 Hz. The view changed at 18.091 s and the half-second RMS rose just 0.21 dB. The change in tone remains conspicuous despite similar levels.

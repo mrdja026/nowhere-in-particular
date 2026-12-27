@@ -151,3 +151,5 @@
 - NIP-0149 Requalification (implemented) Retire Moraine after films and verify separate crests and wet shoulder
 - NIP-0150 Talus Test (implemented) Use two distinct crests, damp fines, local support and Phase 4.1 replay hint
 - NIP-0151 Controlled retest (implemented) Keep residual edge and listening findings visible in the handoff
+- NIP-0152 Endurance and timing (implemented) Retain the new test driver and both strict timing failures
+- NIP-0153 Phase 4.1 vehicle and presentation (proposed) Review the original fitted Kestrel, recorded diesel layers and persistent winter population before any future use

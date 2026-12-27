@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_1_talus_endurance",
+  "status": "phase_4_1_delivery_check",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Talus clean 5f6825247c848842d72834d8aafc31bf05fce013 e0584a4c6ed0d133a2615a6d816d72be45a0387c77be51cf8dd898b328b791ba. 36 Edit and 14 Play passed. Fell-Rev2-x64.zip 467e8363f7830b61353d48d4464b714541e60c36be203fa03d5ee50a36500bef, RidgeCopy all 160 verified. licences09 140 stock sources confirmed. Shingle surf restored 27-33 secondary crests every sampled frame. Supersedes Moraine pool08 (zero). Previous sessions collected. All first 38 Talus runs thru trip09 passed, first 8 films encoded. Verified crest fix 27-33 incl 240 enabled frames. Reviewer noted hard ford edge, mud highlights, 9/11 shuffle. Holdouts not yet evaluated.",
-  "next": "9579 load('test9') now through fresh qualification 77 launches in tools/phase41/series.json via qualify.ps1, then plainSource and plainCopy, faults.ps1 09 and delivery.py seal09. 85977 collected. Eight films and gain09 ready, 62751 load('anscript9') waits double09/process.log then load('score9') and films returnA9 returnB9 then after reDouble load('analyse9'). Avoid heavy work native711 to double09. New names load('full9'). Followup optics audition axleqa re Talus and RidgeCopy. Remaining docs, Fell.html 10 pairs 52 plates 17 clips, cues already updated, run check_fell.py after movies. screening.py stereo09. protect.py finish, live hooks, ledger, PHASE_4_1.md, link audit and final local commit, stop. No promotion or push.",
-  "utc": "2026-12-27T14:28:15.138479+00:00",
-  "live_hooks": "4 trusted and enabled. 13 tests and 3 QA. At 13:49:29 PostCompact #7, recovery2 14 verified manifests and 26 receipts. Reconciled stale task entries.",
+  "progress": "Talus 5f68252 e0584a4c, RidgeCopy, seal09 all 160 verified, 77/77 functional, 896 checks, 427 image checks, 50 Unity tests. Four winter seeds zero cacti. Wet two laps passed twice. Both timing and photorealism FAIL. 142 native and 55 scaled misses. Guide10 passed. All reviews complete.",
+  "next": "Only 45017 remaining. It is hashing all 48397 previous files into evidence/phase41/finish. Finalize Reports/Phase41/History.md, audit_links.py finalLinks, ledger, handoff and git. Stop at Phase 4.1. No promotion, production, push or Phase 5.",
+  "utc": "2026-12-27T15:23:00.560363+00:00",
+  "live_hooks": "Final discovery confirmed 4 trusted live hooks. 13 hook, 3 previous QA and 4 current reader tests passed. delivery verified 20 manifests including three new agent pairs and 34 receipts.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,
