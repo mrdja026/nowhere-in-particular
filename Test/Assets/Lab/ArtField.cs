@@ -74,6 +74,7 @@ public partial class Lab
         var asset=Resources.Load<TextAsset>("Art/"+id);
         if(!asset) throw new FileNotFoundException("Missing P07 geometry "+id);
         using var r=new BinaryReader(new MemoryStream(asset.bytes));
+        bool truck=id is "Kestrel" or "Bonnet" or "LeftLeaf" or "RightLeaf";
         int count=r.ReadInt32();
         var mats=new Material[count];
         var vertices=new List<Vector3>();
@@ -82,7 +83,7 @@ public partial class Lab
         for (int s=0;s<count;s++)
         {
             string tag=new string(r.ReadChars(7));
-            mats[s]=FinishFor(tag);
+            mats[s]=truck?CoachSkin(tag):FinishFor(tag);
             int vc=r.ReadInt32()*3;
             indices[s]=new int[vc];
             for(int i=0;i<vc;i+=3)
@@ -98,17 +99,19 @@ public partial class Lab
                 for(int j=0;j<3;j++)
                 {
                     var p=vertices[k+j];
-                    uv.Add(b>Mathf.Max(a,c)?new Vector2(p.x,p.z):new Vector2(a>c?p.z:p.x,p.y));
+                    uv.Add(truck && tag[6]=='p'?PanelUV(p,n):b>Mathf.Max(a,c)?new Vector2(p.x,p.z):new Vector2(a>c?p.z:p.x,p.y));
                 }
             }
         }
         var mesh=new Mesh{name="Field / "+id};
+        if(vertices.Count>65535)mesh.indexFormat=IndexFormat.UInt32;
         mesh.SetVertices(vertices);
         mesh.SetUVs(0,uv);
         mesh.subMeshCount=count;
         for(int i=0;i<count;i++) mesh.SetTriangles(indices[i],i,false);
         mesh.RecalculateBounds();
         mesh.RecalculateNormals();
+        if(truck)PressedNormals(mesh,vertices,indices);
         mesh.RecalculateTangents();
         return new Prop{mesh=mesh,slots=mats};
     }

@@ -10,7 +10,7 @@ public partial class Lab {
  float raiseLens,forecast,hintUntil;
  bool exposing,writing,hud=true;
  string journey;
- public string Album=>Arg("-nipAlbum")??(IsAtlas&&DevBusy?Path.Combine(output,"prints"):Path.Combine(Application.persistentDataPath,IsAtlas?"Alder":"Silver Inlet","Prints"));
+ public string Album=>Arg("-nipAlbum")??(IsAtlas&&DevBusy?Path.Combine(output,"prints"):Path.Combine(Application.persistentDataPath,IsAtlas?"Fell":"Silver Inlet","Prints"));
  void InitIsland(){
   if(!int.TryParse(Arg("-nipSeed"),out seed))seed=Application.isEditor||Arg("-nipRun")!=null?711:UnityEngine.Random.Range(1,99999);
   cam.nearClipPlane=.022f;

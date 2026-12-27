@@ -48,7 +48,7 @@ public partial class Lab
                 bool snowLayer=layer==1;
                 string key=panel.name+(snowLayer?" • snow":" • spatter");
                 if(!panelSkins.TryGetValue(key,out var skin) || !skin)
-                    panelSkins[key]=skin=PanelSkin(source,key,snowLayer);
+                    panelSkins[key]=skin=PanelSkin(source,key,snowLayer,slots);
                 if(skin.vertexCount==0) continue;
                 var t=Knob(panel,Vector3.zero,key);
                 t.gameObject.AddComponent<MeshFilter>().sharedMesh=skin;
@@ -96,14 +96,18 @@ public partial class Lab
         return map;
     }
 
-    static Mesh PanelSkin(Mesh source,string name,bool frost)
+    static Mesh PanelSkin(Mesh source,string name,bool frost,Material[] slots)
     {
         // ReadProp imports unique vertices in triangle order and preserves the
         // common vehicle frame across door, bonnet, tailgate and fixed shell.
         var points=source.vertices;
         var verts=new List<Vector3>();
         var tex=new List<Vector2>();
-        for(int i=0;i<points.Length;i+=3)
+        for(int slot=0;slot<slots.Length;slot++)
+        {
+        if(slots[slot].name.StartsWith("Laminated "))continue;
+        var range=source.GetSubMesh(slot);
+        for(int i=range.firstVertex;i<range.firstVertex+range.vertexCount;i+=3)
         {
             var p=(points[i]+points[i+1]+points[i+2])/3;
             var n=Vector3.Cross(points[i+1]-points[i],points[i+2]-points[i]).normalized;
@@ -128,7 +132,9 @@ public partial class Lab
                 }
             }
         }
+        }
         var mesh=new Mesh{name=name};
+        if(verts.Count>65535)mesh.indexFormat=IndexFormat.UInt32;
         if(verts.Count==0) return mesh;
         int[] order=new int[verts.Count];
         for(int i=0;i<order.Length;i++) order[i]=i;
@@ -142,8 +148,7 @@ public partial class Lab
     {
         float stain=Clamp01(CoatMud+CoatDirt);
         float damp=Clamp01(CoatWet+CoatMud*1.4f);
-        wetTrim.SetFloat("_Smoothness",.62f+CoatWet*.27f);
-        wetEnamel.SetFloat("_Smoothness",.62f+CoatWet*.27f);
+        SetPolish(wetTrim,CoatWet);SetPolish(wetEnamel,CoatWet);
         roadSpray.SetColor("_BaseColor",Color.Lerp(new Color(.73f,.56f,.36f),new Color(.36f,.21f,.104f),damp));
         roadSpray.SetFloat("_Smoothness",.14f+.47f*damp);
         roadSpray.SetFloat("_AlphaCutoff",.965f-.53f*Sqrt(stain));

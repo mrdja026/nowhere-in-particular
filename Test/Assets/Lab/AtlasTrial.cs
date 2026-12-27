@@ -30,6 +30,10 @@ public partial class Lab
         bool winter=surface=="snow";
         float grip=Grip(surface,snow,wet,mud);
         if(grip<.55f)goal=Min(goal,Lerp(6.8f,12,InverseLerp(.16f,.55f,grip)));
+        // Keep headroom before entering a saturated bend. Grip at the current
+        // tyre alone misses a muddy verge several seconds down the road.
+        if(weather=="rain"||weather=="snow"||wet>.28f||snow>.08f)
+            goal=Min(goal,Lerp(16,11.75f,Clamp01(Max(wet*1.65f,snow*4))));
         if(localSite.road>=4)goal=Min(goal,13.5f);
         for(int k=0;k<=30;k+=5){
             int j=cursor2+k;
@@ -79,7 +83,8 @@ public partial class Lab
         handbrake=true;
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
-        if(trial=="alder")yield return RunCourse(trial);
+        if(trial=="garage")yield return Garage();
+        else if(trial=="alder")yield return RunCourse(trial);
         else if(trial is "nostalgia" or "stride" or "footing" or "wear" or "listenbank" or "ramble" or "squall" or "passage" or "contact" or "survey4" or "sabotage" or "repair")yield return AlderTrial(trial);
         else if(trial is "depth" or "sky" or "wild" or "body" or "soak" or "glass" or "ab" or "listen" or "film")yield return DepthTrial(trial);
         else if(trial=="park"){
@@ -174,13 +179,26 @@ public partial class Lab
         using var log=new StreamWriter(Path.Combine(output,"frames.csv"));
         log.WriteLine("frame,ms,cpu,render,gpu,unity,rss,z,speed,contacts,chunks,chunkMs,physicsMs,x,y,surface,index,offset,loads,evictions,queued,alloc,gc,biome,road,bridge,tunnel,weather,hour,simTime,environmentMs,wildlifeMs,coatMs,marks,snow,wet,mud,flow,rut,animals,waterMs,audioMs,audioPeakMs,presentMs,mainMs,frameStart,allocatedBytes,tapSec");
         double rss=0;
+        var row=new FrameRow();
         int n=0,last=0;
         while(cursor2<path.Count-6&&Time.realtimeSinceStartup-began<480){
             if(n%120==0)rss=WorkingSetBytes()/1048576.0;
             var p=car.position;var hit=localSite;
             var r=hit.road<0?null:atlas.roads[hit.road];
             var alloc=devAlloc.Valid&&devAlloc.Count>0?devAlloc.LastValue:-1;
-            log.WriteLine(FormattableString.Invariant($"{n},{Time.unscaledDeltaTime*1000:F4},{devCPU:F4},{devRenderCPU:F4},{devGPU:F4},{Profiler.GetTotalAllocatedMemoryLong()/1048576.0:F1},{rss:F1},{p.z:F3},{speed:F2},{contacts},{chunks},{chunkMs:F4},{physicsMs:F4},{p.x:F3},{p.y:F3},{surface},{cursor2},{deviation:F2},{Loads},{Evictions},{Pending},{alloc},{GC.CollectionCount(0)},{hit.biome},{hit.road},{r?.Bridge(hit.station)},{r?.Tunnel(hit.station)},{weather},{hour:F3},{Time.time:F3},{envMs:F4},{WildlifeMs:F4},{CoatMs:F4},{TrailCount},{snow:F3},{wet:F3},{mud:F3},{flow:F3},{rut:F3},{WildlifeCount},{WaterDetailMs:F4},{motorSound.audioMs:F4},{motorSound.peakAudioMs:F4},{devPresent:F4},{devMain:F4},{devFrameStart},{GC.GetAllocatedBytesForCurrentThread()},{motorSound.TapeTime:F6}"));
+            row.Put(n);row.Put(Time.unscaledDeltaTime*1000,"F4");row.Put(devCPU,"F4");row.Put(devRenderCPU,"F4");
+            row.Put(devGPU,"F4");row.Put(Profiler.GetTotalAllocatedMemoryLong()/1048576.0,"F1");row.Put(rss,"F1");row.Put(p.z,"F3");
+            row.Put(speed,"F2");row.Put(contacts);row.Put(chunks);row.Put(chunkMs,"F4");
+            row.Put(physicsMs,"F4");row.Put(p.x,"F3");row.Put(p.y,"F3");row.Put(surface);
+            row.Put(cursor2);row.Put(deviation,"F2");row.Put(Loads);row.Put(Evictions);
+            row.Put(Pending);row.Put(alloc);row.Put(GC.CollectionCount(0));row.Put(hit.biome);
+            row.Put(hit.road);row.Put(r?.Bridge(hit.station));row.Put(r?.Tunnel(hit.station));row.Put(weather);
+            row.Put(hour,"F3");row.Put(Time.time,"F3");row.Put(envMs,"F4");row.Put(WildlifeMs,"F4");
+            row.Put(CoatMs,"F4");row.Put(TrailCount);row.Put(snow,"F3");row.Put(wet,"F3");
+            row.Put(mud,"F3");row.Put(flow,"F3");row.Put(rut,"F3");row.Put(WildlifeCount);
+            row.Put(WaterDetailMs,"F4");row.Put(motorSound.audioMs,"F4");row.Put(motorSound.peakAudioMs,"F4");row.Put(devPresent,"F4");
+            row.Put(devMain,"F4");row.Put(devFrameStart);row.Put(GC.GetAllocatedBytesForCurrentThread());row.Put(motorSound.TapeTime,"F6");
+            row.Write(log);
             if(cursor2>last+3){prev=Time.realtimeSinceStartup;last=cursor2;}
             if(contacts==0)stretch+=Time.deltaTime;else stretch=0;
             peak=Max(peak,deviation);

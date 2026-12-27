@@ -23,7 +23,14 @@ public partial class Lab {
         if(!cover&&patch.powder>.115f)return "snow";
         if(site.road>=0){
             var road=atlas.roads[site.road];
-            if(site.distance<RoadHalfWidth(road,site.station)){
+            // The feathered road triangles extend a variable distance past
+            // the nominal wheel lane. Follow the actual support at each sole.
+            float edge=RoadHalfWidth(road,site.station);
+            bool aggregate=site.distance<edge;
+            if(!aggregate && site.distance<edge+3.4f && road.branch &&
+                Physics.Raycast(at+Vector3.up*.33f,Vector3.down,out var support,.62f,trackMask))
+                aggregate=support.collider.name.StartsWith("Causeway "+site.road+" ",StringComparison.Ordinal);
+            if(aggregate){
                 string top=road.SurfaceAt(site.station);
                 if(top=="dirt"&&(patch.soil>.26f||patch.water>.42f))return "mud";
                 return top=="track"?"stone":top;

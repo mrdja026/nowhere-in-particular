@@ -31,7 +31,10 @@ public partial class Lab
                 // frequency warp breaks rows without stretching the local stones.
                 uv.Add(new Vector2(.8f*p.x+.6f*p.z+.19f*Mathf.Sin(.27f*p.z),
                     -.6f*p.x+.8f*p.z+.21f*Mathf.Cos(p.x*.21f)));
-                layers.Add(cut.Mixture(x,sign));
+                // Let the exposed earth take over at the outside vertex.
+                layers.Add(i==9 && cut.spur
+                    ? new Color32(204,4,3,255)
+                    : cut.Mixture(x,sign));
             }
             return first;
         }

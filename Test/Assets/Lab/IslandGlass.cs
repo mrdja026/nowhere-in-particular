@@ -64,6 +64,7 @@ public partial class Lab {
   var rearHD=rear.gameObject.AddComponent<HDAdditionalCameraData>();
   rearHD.volumeLayerMask=1;rearHD.clearColorMode=HDAdditionalCameraData.ClearColorMode.Sky;
   rearHD.antialiasing=HDAdditionalCameraData.AntialiasingMode.FastApproximateAntialiasing;
+  if(IsAtlas)SetMirrorBudget(rearHD);
   if(IsAtlas)for(int i=0;i<2;i++){
    var c=wingCams[i]=Instantiate(glassCam,car);
    float side=i==0?-1:1;
@@ -78,7 +79,7 @@ public partial class Lab {
   light.gameObject.AddComponent<HDAdditionalLightData>();courtesy.color=new Color(1,.68f,.43f);
   courtesy.range=1.1f;courtesy.shadows=LightShadows.None;
   wetDrop=Paint("Rain on glass",new Color(.33f,.47f,.55f),.99f,.46f);
-  if(IsAtlas){wetDrop.SetColor("_EmissiveColor",new Color(63,91,108));BuildCoat();}
+  if(IsAtlas){wetDrop.SetColor("_EmissiveColor",new Color(63,91,108));BuildCoat();MountPorter();}
   if(!unitDrop){
    var sphere=GameObject.CreatePrimitive(PrimitiveType.Sphere);unitDrop=sphere.GetComponent<MeshFilter>().sharedMesh;
    sphere.SetActive(false);Destroy(sphere);
@@ -98,7 +99,7 @@ public partial class Lab {
   }
   glassFinish.SetColor("_EmissiveColor",Color.white*Mathf.Lerp(88,470,Mathf.Clamp01(Mathf.Sin((hour-6)*Mathf.PI/12))));
   courtesy.enabled=inside;courtesy.intensity=lights?158:43;
-  if(IsAtlas){TickCoat();return;}
+  if(IsAtlas){TickCoat();TickPorter();return;}
   int n=0;float dt=Time.deltaTime;
   if(!inside||weather!="rain")return;
   var matrix=car.localToWorldMatrix;

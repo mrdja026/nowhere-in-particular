@@ -29,7 +29,7 @@ public partial class Lab
 
     static Material CoachFinish(string tag)
     {
-        if(tag[6]=='g')return Resources.Load<Material>("Coach/CoachGlass");
+        if(tag[6]=='g')return CoachSkin(tag);
         string name = "Coach / " + tag;
         if (paints.TryGetValue(name, out var cached) && cached) return cached;
         var kind = tag[6];
@@ -38,13 +38,10 @@ public partial class Lab
             kind switch { 'm'=> .82f, 's'=> .57f, 'p'=> .50f, 't'=> .24f, 'l'=> .38f, _=> .31f },
             kind switch { 'm'=> .76f, 's'=> .56f, _=>0 });
         result.SetFloat("_AlbedoAffectEmissive", 1);
-        result.SetColor("_EmissiveColor", Color.white * (kind=='u' ? 0 : 12));
+        result.SetColor("_EmissiveColor", Color.black);
         if(kind=='u')result.SetTexture("_BaseColorMap",Grain('r'));
         if(kind=='l' || kind=='t')CoachStock(result,false,125,kind=='l' ? .96f : .46f);
-        if(kind=='p' || kind=='s'){
-            CoachStock(result,false,125,.12f);
-            result.SetTexture("_BaseColorMap",Texture2D.whiteTexture);
-        }
+
         if(kind=='f')CoachStock(result,true,400,.66f);
         if (kind == 'n') lacqueredPointers = result;
         if (kind == 'a')
@@ -81,7 +78,7 @@ public partial class Lab
             for (int s = 0; s < count; s++)
             {
                 var tag = new string(reader.ReadChars(7));
-                slots[s] = id=="Gate" && tag[6]=='p' ? FinishFor(tag) : CoachFinish(tag);
+                slots[s] = id=="Gate" && tag[6]=='p' ? CoachSkin(tag) : CoachFinish(tag);
                 int n = reader.ReadInt32();
                 var part = indices[s] = new int[n];
                 for (int i = 0; i < n; ++i)
@@ -89,7 +86,8 @@ public partial class Lab
                     part[i] = pos.Count;
                     pos.Add(Triple() * .001f);
                     normals.Add(Triple());
-                    uv.Add(new Vector2(reader.ReadSingle(), reader.ReadSingle()));
+                    var coords=new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                    uv.Add(id=="Gate" && tag[6]=='p'?PanelUV(pos[^1],normals[^1]):coords);
                 }
             }
             var mesh = new Mesh { name = "Coach / " + id };
@@ -163,6 +161,7 @@ public partial class Lab
         if (IsAtlas) {
             BuildChart();
             MountRunningGear();
+            FitArtisanCab();
         }
         TickIslandCab();
     }

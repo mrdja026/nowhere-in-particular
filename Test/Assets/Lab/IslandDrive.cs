@@ -74,8 +74,8 @@ public partial class Lab {
   lampGlow=Paint("Kestrel fluted crystal",new Color(.95f,.87f,.64f),.7f);
   for(int i=0;i<2;i++){
    int side=i*2-1;
-   Box("Stop lens",car,new Vector3(.728f*side,.945f,-2.101f),new Vector3(.144f,.085f,.012f),tailGlow);
-   Disc("Halogen",car,new Vector3(.603f*side,1.032f,2.163f),.134f,.014f,lampGlow,Vector3.right*90);
+   Disc("Stop lens",car,new Vector3(.743f*side,.920f,-2.078f),.096f,.012f,tailGlow,Vector3.right*90);
+   Disc("Halogen",car,new Vector3(.603f*side,1.032f,2.163f),.243f,.010f,lampGlow,Vector3.right*90);
    var t=Knob(car,new Vector3(.603f*side,1.032f,2.214f),"Dipped beam");
    t.localRotation=Quaternion.Euler(6,side*4,0);
    var l=beams[i]=t.gameObject.AddComponent<Light>();l.type=LightType.Spot;t.gameObject.AddComponent<HDAdditionalLightData>();
@@ -184,13 +184,13 @@ public partial class Lab {
   }
   foreach(var l in beams){
    l.enabled=lights;
-   l.intensity=highBeams?480000:245000;
+   l.intensity=highBeams?342000:154000;
    l.range=highBeams?110:66;
    l.spotAngle=highBeams?37:56;
    l.transform.localRotation=Quaternion.Euler(highBeams?1.5f:6,l.transform.localPosition.x*5,0);
   }
   tailGlow.SetColor("_EmissiveColor",new Color(1,.028f,.003f)*(handbrake||Input.GetKey(KeyCode.Space)?3400:lights?1100:5));
-  lampGlow.SetColor("_EmissiveColor",new Color(1,.87f,.55f)*(lights?4100:0));
+  lampGlow.SetColor("_EmissiveColor",new Color(1,.87f,.55f)*(lights?2370:0));
   TickIslandCab();
   TickGlass();
   if(!Operating){

@@ -192,10 +192,18 @@ public partial class Lab
             pigment=null;normals=null;tex=null;
         }
         public double prepMs;
+        public bool supported;
+        public void FitSupport(){
+            // Cook while this tile is hidden. Keep the live terrain unchanged
+            // until the next slice has attached the trunk proxies as well.
+            if(supported)return;
+            root.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
+            supported=true;
+        }
         public void Publish(Lab lab,bool detailed){
             if(!root)Prepare(lab,detailed);
             if(detailed){
-                root.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh;
+                FitSupport();
                 lab.Grow(this);
                 root.gameObject.SetActive(true);
             }
@@ -303,7 +311,11 @@ public partial class Lab
         long start=Watch.GetTimestamp();
         FocusTiles(pos);
         int done=int.MinValue;
-        if(staged!=null){
+        if(staged!=null && !staged.supported && Range2(focusKey,staged.key)>1){
+            var timer=Watch.StartNew();
+            staged.FitSupport();
+            staged.prepMs+=timer.Elapsed.TotalMilliseconds;
+        }else if(staged!=null){
             Publish(staged);staged=null;
         }else foreach(var kv in cooking){
             if(!kv.Value.IsCompleted)continue;

@@ -339,7 +339,7 @@ public partial class Lab {
                 var pos=cam.transform.position;
                 var groundSpeed=mode=="walk"?(player-previousEye).magnitude/Max(.00001f,(float)(now-previousAt)):speed;
                 previousEye=player;previousAt=now;
-                log.WriteLine(FormattableString.Invariant($"{i},{now:F6},{motorSound.TapeTime:F6},{AudioSettings.dspTime:F6},{pos.x:F3},{pos.y:F3},{pos.z:F3},{yaw:F2},{pitch:F2},{groundSpeed:F3},{mode},{cockpit},{lodgeClosed},{motorSound.StepCount}"));
+                log.WriteLine(FormattableString.Invariant($"{i},{now:F6},{motorSound.TapeTime:F6},{AudioSettings.dspTime:F6},{pos.x:F3},{pos.y:F3},{pos.z:F3},{cam.transform.eulerAngles.y:F2},{DeltaAngle(0,cam.transform.eulerAngles.x):F2},{groundSpeed:F3},{mode},{cockpit},{lodgeClosed},{motorSound.StepCount}"));
                 DevVideoFrame(dest,i++);next=now+1.0/30;
             }
             yield return null;

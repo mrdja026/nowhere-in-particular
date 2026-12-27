@@ -1,4 +1,4 @@
-"""Verify Phase 4 runtime payloads and named player runs. Writes a single new report."""
+"""Verify Phase 4.1 runtime payloads and named player runs. Writes a single new report."""
 import argparse
 import csv
 import hashlib
@@ -88,8 +88,8 @@ def payload(folder):
 
 def previous(report):
     baseline = load(BASE / "start/protected.json")
-    expected = {f"Builds/{phase}{part}" for phase in ("Latest/", "Test/", "Test/Phase1/", "Test/Phase2/Breakwater/","Test/Phase3/Headland/") for part in (EXE, DLL)}
-    expected.update(["Builds/Test/Phase3/Rime-Test-x64.zip", "Builds/Test/Nowhere-Phase0-Windows-x64.zip", "Builds/Test/Phase1/Silver-Inlet-Windows-x64.zip",
+    expected = {f"Builds/{phase}{part}" for phase in ("Latest/", "Test/", "Test/Phase1/", "Test/Phase2/Breakwater/","Test/Phase3/Headland/","Test/Phase4/Watershed/") for part in (EXE, DLL)}
+    expected.update(["Builds/Test/Phase4/Alder-Test-x64.zip","Builds/Test/Phase3/Rime-Test-x64.zip", "Builds/Test/Nowhere-Phase0-Windows-x64.zip", "Builds/Test/Phase1/Silver-Inlet-Windows-x64.zip",
                      "Builds/Test/Phase2/Soundings-Windows-x64.zip", "Builds/Latest/Soundings-Windows-x64.zip"])
     prior = report["protected"] = {}
     for item in sorted(expected):
@@ -391,7 +391,7 @@ def main():
     for base, names in ((BASE, (args.output, args.build, *args.runs)), (BIN, selected)):
         for name in names:
             if not re.fullmatch(r"[A-Za-z0-9_-]+", name) or (base / name).resolve().parent != base.resolve():
-                parser.error("Use folder names inside the requested Phase 4 roots")
+                parser.error("Use folder names inside the requested Phase 4.1 roots")
     output = BASE / args.output
     if (output.exists() or len(set(args.runs)) != len(args.runs) or args.output in (*selected, *args.runs)):
         parser.error("Choose a fresh output and distinct input runs")
