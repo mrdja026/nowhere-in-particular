@@ -23,10 +23,19 @@ if($PrintSource){
  Copy-Item -LiteralPath "$root/evidence/phase2/$PrintSource/prints" -Destination $prints -Recurse
 }
 @{seed=$Seed;trial=$Trial;width=$Width;height=$Height;scaled=[bool]$Scaled;sync=[bool]$Sync;dry=[bool]$Dry;build=$Build;startUTC=[DateTime]::UtcNow.ToString('o')} | ConvertTo-Json | Set-Content "$dir/scenario.json"
+$sample=$null
+if($Trial -in 'upload','cross','loop','reverse','passes','backroads'){
+ $sample=Start-Job -FilePath "$PSScriptRoot/memory.ps1" -ArgumentList $dir,$exe
+}
 $watch=[Diagnostics.Stopwatch]::StartNew()
 & $exe -screen-width $Width -screen-height $Height -screen-fullscreen 0 -popupwindow -logFile "$dir/player.log" -nipOut $dir -nipAlbum $prints -nipSeed $Seed -nipTrial $Trial -nipDry ([int][bool]$Dry) -nipScale ([int][bool]$Scaled) -nipSync ([int][bool]$Sync) | Out-Host
 $code=$LASTEXITCODE
 "Exit $code after $($watch.Elapsed.TotalSeconds) s" | Tee-Object "$dir/process.log"
+if($sample){
+ Wait-Job $sample -Timeout 4 | Out-Null
+ Receive-Job $sample -ErrorAction Continue | Set-Content "$dir/sampler.log"
+ Remove-Job $sample -Force
+}
 if(!(Test-Path "$dir/checks.tsv")){throw 'No assertions'}
 Get-Content "$dir/checks.tsv" | Select-Object -Last 5
 if(Select-String -Path "$dir/player.log" -Pattern "Exception:|CollisionMeshData|Fatal error|Assertion failed"){throw "Review player log"}
