@@ -95,3 +95,8 @@
 - NIP-0093 Qualification candidate (implemented) Use Firth 28cb9451 as the isolated Windows candidate
 - NIP-0094 Bridge regression (implemented) Require actual road support and a second gap over open water
 - NIP-0095 Correction replay (implemented) Use Headland for final acceptance
+- NIP-0096 Regional ground and collision (proposed) Propose retaining routed stores with deformable appearance and fixed wheel support
+- NIP-0097 Vehicle and walking (proposed) Propose fixed boot support and sector-based glass
+- NIP-0098 Wildlife and water (proposed) Propose distance scheduling and local crests
+- NIP-0099 Regional streaming (proposed) Propose keeping cubic routes and staged publication
+- NIP-0100 Sky and sound (proposed) Propose a directional sky and the load-sensitive procedural mixer

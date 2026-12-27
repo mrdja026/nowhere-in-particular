@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rime • Nowhere in Particular</title>
+<style>
+:root{color-scheme:dark;--paper:#ece8da;--light:#afc1bd;--line:#39484a;--warm:#efae68;--sea:#102025}
+*{box-sizing:border-box}body{margin:0;background:#0c171c;color:var(--paper);font:16px/1.55 "Segoe UI",sans-serif}
+main,header,footer{width:min(1200px,92vw);margin:auto}header,nav,.row{display:flex;gap:1.2em;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+a{color:#d2e3de;text-underline-offset:.3em}nav a{text-decoration:none}
+.eyebrow,small,.label{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--warm)}
+h1,h2,h3{font:normal clamp(2.05rem,4vw,3.4rem)/1.08 Georgia,serif;margin:14px 0}
+h1{font-size:clamp(3.7rem,7.7vw,6.8rem);margin:0}h3{font-size:1.55rem}
+p{margin:.7em 0 1.2em;color:var(--light);max-width:68ch}
+section{margin:44px 0 64px;scroll-margin:28px}
+.intro{display:flex;align-items:end;gap:2.4em;margin:40px 0 24px}.intro p{margin:0;max-width:51ch}
+video,img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#091216}
+video{max-height:68vh}button,select{font:inherit;cursor:pointer;color:inherit;padding:.54em .94em;border:1px solid #476065;border-radius:4px;background:var(--sea)}
+button:hover,select:hover{border-color:var(--warm)}button[aria-pressed=true]{background:var(--paper);color:#102025}
+:focus-visible{outline:3px solid var(--warm);outline-offset:4px}
+.row{gap:10px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 16px}figure{margin:0}
+figcaption{padding-top:.65em}figcaption a{display:block;color:var(--light);font-size:.87rem}
+aside{border-top:1px solid var(--line);padding-top:18px}
+#comparison{position:relative;isolation:isolate;margin:16px 0}
+#comparison img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,50%))}
+#boundary{position:absolute;left:var(--split,50%);top:0;height:100%;width:2px;background:#fff9df;box-shadow:0 0 6px #000}
+.label{position:absolute;top:10px;background:#081417e8;color:white;padding:6px 10px}
+#leftLabel{left:10px}#rightLabel{right:10px}
+input{width:100%;accent-color:var(--warm);cursor:ew-resize;margin:0}
+audio{width:100%;margin:10px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+footer{border-top:1px solid var(--line);padding:22px 0 60px}
+@media(max-width:740px){.grid,.two{grid-template-columns:1fr 1fr}.intro{display:block}.intro p{margin-top:12px}nav{gap:12px}video{max-height:none}}
+@media(max-width:480px){.grid,.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><span class="eyebrow">Nowhere in Particular &nbsp; / &nbsp; 03</span>
+<nav><a href="#reel">Film</a><a href="#plates">Photographs</a><a href="#then">Compare</a><a href="#sound">Listen</a><a href="#road">Routes</a></nav></header>
+<main>
+<div class="intro"><h1>Rime</h1><p>A walk in fresh snow, a cold start and a crossing to the north. Field notes from the Headland test build.</p></div>
+<small>Windows x64 &nbsp; · &nbsp; e80893c5 &nbsp; · &nbsp; Unity HDRP</small>
+<section id="reel" style="margin-top:15px">
+<video controls preload="metadata" playsinline poster="../../evidence/phase3/sky08/aurora.png" src="../../evidence/phase3/screen08/Rime-field-notes.mp4"></video>
+<div class="row" id="seek"></div>
+<p>26 seconds of in-game footage. The cuts move between staged locations. Sound comes from a separate real-time pass, aligned by chapter. <a href="../../evidence/phase3/feature08/Rime.mp4">Silent master</a> · <a href="../../evidence/phase3/screen08/edit.json">Edit record</a></p>
+</section>
+<section id="plates"><aside class="eyebrow">01 &nbsp; / &nbsp; Contact sheets</aside><h2>From the verge to the sky</h2>
+<p>Open a frame at its original size or read the camera and journey data below it. The wildlife portraits and first five sky views use developer staging.</p>
+<div class="row" id="scenes"></div><div class="grid" id="photos" aria-live="polite"></div></section>
+<section id="then"><aside class="eyebrow">02 &nbsp; / &nbsp; Field comparisons</aside><h2>Move the dividing line</h2>
+<div class="row"><label for="pair">Compare</label><select id="pair"></select></div>
+<div id="comparison"><img id="left" alt=""><img id="right" alt=""><div id="boundary"></div><span class="label" id="leftLabel"></span><span class="label" id="rightLabel"></span></div>
+<input aria-label="Move dividing line" id="wipe" type="range" min="0" max="100" value="50">
+<div class="row"><a id="a">Open left frame</a> · <a id="b">Open right frame</a></div>
+<p id="note"></p>
+</section>
+<section id="sound"><aside class="eyebrow">03 &nbsp; / &nbsp; From the player mixer</aside><h2>Listen from the driver's seat</h2>
+<p>Start quietly. These are unmastered mono PCM recordings captured in the player. Use the chapters to jump to a particular effect.</p>
+<audio controls preload="metadata" id="mix" src="../../evidence/phase3/tune08/live-mix.wav"></audio>
+<div id="cues" class="row"></div><a href="../../evidence/phase3/tune08/cue.csv">Cue times</a>
+<div class="two" style="margin-top:22px"><div><h3>Earlier mix</h3><audio controls preload="none" src="../../evidence/phase3/old04/live-mix.wav"></audio></div>
+<div><h3>Revised mix</h3><audio controls preload="none" src="../../evidence/phase3/tune04/live-mix.wav"></audio></div></div>
+<p>These paired recordings use the same Spindrift build and route. The Headland recording above includes the subsequent changes to surf and deer calls.</p></section>
+<section id="road"><aside class="eyebrow">04 &nbsp; / &nbsp; Travel</aside><h2>Four islands, two ways around</h2>
+<p>These maps come from measured road coordinates. Gold marks the inland alternatives, blue the bridges and rust the tunnel. The maps omit undiscovered places.</p>
+<div class="grid" id="maps"></div>
+<h3 style="margin-top:40px">Across the repaired span</h3>
+<p>The test disabled a bridge section, checked the resulting gap and restored it. This silent sequence follows the subsequent drive.</p>
+<video controls preload="metadata" poster="../../evidence/phase3/deck08/restored.png" src="../../evidence/phase3/repair08/Crossing.mp4"></video></section>
+</main><footer>Isolated Test &nbsp; · &nbsp; <a href="Runner.md">Controls</a> &nbsp; · &nbsp; <a href="../../PHASE_3.md">Full handoff</a> &nbsp; · &nbsp; <a href="Provenance.md">Credits</a></footer>
+<script>
+const el=id=>document.getElementById(id), base='../../evidence/phase3/'
+const chapters=[['Walk',0],['Prints',4],['Ice',6],['Rain',9],['Roe',12],['Bridge',15],['Falls',19],['Aurora',22]]
+function button(parent,name,action){const item=document.createElement('button');item.textContent=name;item.onclick=action;el(parent).append(item);return item}
+const film=document.querySelector('video')
+for (const [label,t] of chapters) button('seek',label,()=>{film.currentTime=t;film.play()})
+for (const [label,t] of [["Walk", 1.2587], ["Snow", 5.248], ["Ice", 7.2533], ["Rain", 10.2827], ["Roe", 13.8027], ["Bridge", 17.3653], ["Falls", 28.935], ["Sand", 32.448], ["Surf", 36.928], ["Lights", 40.9813]]) button('cues',label,()=>{const m=el('mix');m.currentTime=t;m.play()})
+const sheets={
+'On foot':['snow08/boots|Looking down','snow08/stride|Mid-stride','snow08/prints|Looking back','snow08/return|After eviction and return','tide08/wade|Walking the shallows','walk08/interior|Inside the lodge'],
+'Weather':['glass08/snowcoat|Cold soak','glass08/fine-ice|Before the blades','glass08/fine-clear|Cleared arcs','glass08/shed|Shedding at speed','glass08/wash|Warm rinse','snow08/ruts|Wet gravel'],
+'Wildlife':['roe08/deer|Roe','roe08/hare|Hare','roe08/gull|Gull','roe08/walk-away|Approached on foot','roe08/drive-away|Approached by car','roe08/herd|Density test'],
+'Skies':['sky08/aurora|Aurora','sky08/meteor|Meteor shower','sky08/rainbow|Primary bow','sky08/lenticular|Lenticular cloud','sky08/halo|Solar halo','sky08/forecast|Automatic forecast'],
+'Water':['tide08/source|Above the crest','survey08/finder|The cascade','tide08/estuary-on|Plunge pool','tide08/ford|Driving the shallows','survey08/rise7|Cape Dory','survey08/mark7|The light'],
+'Cabin':['survey08/wheel|At rest','walk08/reach-beam|High beam','walk08/reach-scale|Map scale','walk08/reach-brake|Handbrake','walk08/night|Rain after dark','walk08/nightgps|Night map'],
+'Prints':['survey08/prints/20261227-101907-3067300-68a20555|Printed at the falls','walk08/prints/20261227-101831-6690381-26863ed7|Red Basin · miniature print','sky08/prints/20261227-101738-2504363-01ef1526|Rime Sound · 23:01'],
+'Roads':Array.from({length:8},(_,i)=>'survey08/rise'+i+'|Road '+i+' · '+['Silver Inlet','Rime Sound','Red Basin','Cape Dory'][i%4])
+}
+function photo(parent,name,path,meta){
+ const figure=document.createElement('figure'),link=document.createElement('a'),pic=document.createElement('img'),cap=document.createElement('figcaption')
+ pic.loading='lazy';pic.src=path;pic.alt=name;link.href=path;link.append(pic);cap.textContent=name
+ if(meta){const m=document.createElement('a');m.href=path.replace('.png','.json');m.textContent='Frame data ↗';cap.append(m)}
+ figure.append(link,cap);el(parent).append(figure)
+}
+for(const [key,list] of Object.entries(sheets)){
+ const tab=button('scenes',key,()=>{
+  for(const t of el('scenes').children)t.setAttribute('aria-pressed',String(t===tab))
+  el('photos').replaceChildren()
+  for(const entry of list){const [path,label]=entry.split('|');photo('photos',label,base+path+'.png',true)}
+ })
+}
+el('scenes').firstChild.click()
+const before='Seed 711 in both builds. The route, landform, camera and light can differ between phases.'
+const ab='Same build and location, sequential captures. Weather, moving surfaces and temporal rendering can also change pixels.'
+const pairs=[
+...['finder','wheel','rise7','mark5','rise6','road0'].map((s,i)=>[['Falls','Wheel and gloves','Lighthouse','Observatory','Red Basin','Forest road'][i],'../phase2/survey07/'+s,'survey08/'+s,'Phase 2','Phase 3',before]),
+['Clearing the screen','glass08/fine-ice','glass08/fine-clear','Frost','Wiped','Inspect the edges of the two blade paths. The corners retain a layer of frost.'],
+['Distant vegetation','tide08/near','tide08/layered','Near only','Layered',ab],
+['Water detail','tide08/estuary-off','tide08/estuary-on','Off','On',ab],
+['Water routing','tide08/local','tide08/routed','Local','Routed',ab],
+['Bridge check','deck08/fault','deck08/restored','Missing','Restored','The bank lies 17 cm under the road here. A second probe checks open water.']]
+pairs.forEach(([label],i)=>el('pair').add(new Option(label,i)))
+function compare(){
+ const [,a,b,al,bl,n]=pairs[+el('pair').value]
+ el('left').src=el('a').href=base+a+'.png';el('right').src=el('b').href=base+b+'.png'
+ el('left').alt=el('leftLabel').textContent=al;el('right').alt=el('rightLabel').textContent=bl;el('note').textContent=n
+}
+el('pair').onchange=compare;compare()
+el('wipe').oninput=()=>el('comparison').style.setProperty('--split',el('wipe').value+'%')
+for(const seed of [711,1823,4819])photo('maps','Seed '+seed,base+'network/route-'+seed+'.svg',false)
+document.querySelectorAll('audio,video').forEach(p=>p.addEventListener('play',()=>document.querySelectorAll('audio,video').forEach(q=>{if(q!==p)q.pause()})))
+</script></body></html>

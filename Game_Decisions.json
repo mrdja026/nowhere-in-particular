@@ -2638,6 +2638,141 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T10:16:41.498023+00:00"
+    },
+    {
+      "id": "NIP-0096",
+      "topic": "Regional ground and collision",
+      "decision": "Propose retaining routed stores with deformable appearance and fixed wheel support",
+      "rationale": "72-cycle model comparison +0.00328 ms per sampled step, sustained return of impressions. No conservation claim.",
+      "alternatives": [
+        "local independent stores",
+        "routed finite catchments"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase3/Decisions.md",
+        "evidence/phase3/env08/table.md"
+      ],
+      "reviewed_by": [
+        "metrics3"
+      ],
+      "utc": "2026-12-27T10:23:44.589161+00:00"
+    },
+    {
+      "id": "NIP-0097",
+      "topic": "Vehicle and walking",
+      "decision": "Propose fixed boot support and sector-based glass",
+      "rationale": "Flat support drift eliminated in offline test, closer angular fit and direct in-game evidence.",
+      "alternatives": [
+        "oscillating pose and bulk clearing",
+        "planted soles and angular film"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "stock3",
+        "coat3",
+        "lead3"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase3/Walker.md",
+        "Reports/Phase3/VehicleWeather.md",
+        "Reports/Phase3/VisualReview.md"
+      ],
+      "reviewed_by": [
+        "sight3"
+      ],
+      "utc": "2026-12-27T10:23:44.589161+00:00"
+    },
+    {
+      "id": "NIP-0098",
+      "topic": "Wildlife and water",
+      "decision": "Propose distance scheduling and local crests",
+      "rationale": "Lower mean animal work under 24 subjects. Water cues cost extra CPU and need visual refinement.",
+      "alternatives": [
+        "full simulation and flat sheet",
+        "distance updates with local wave detail"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "fauna3",
+        "lead3"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase3/Decisions.md",
+        "evidence/phase3/env08/table.md"
+      ],
+      "reviewed_by": [
+        "sight3",
+        "metrics3"
+      ],
+      "utc": "2026-12-27T10:23:44.589161+00:00"
+    },
+    {
+      "id": "NIP-0099",
+      "topic": "Regional streaming",
+      "decision": "Propose keeping cubic routes and staged publication",
+      "rationale": "Matched short tests reduce publication peaks with longer request latency. Region-relative origin for this map only.",
+      "alternatives": [
+        "quadratic atomic",
+        "cubic staged"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead3"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase3/Decisions.md",
+        "evidence/phase3/survey08/civil.csv"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T10:23:44.589161+00:00"
+    },
+    {
+      "id": "NIP-0100",
+      "topic": "Sky and sound",
+      "decision": "Propose a directional sky and the load-sensitive procedural mixer",
+      "rationale": "Actual observation and listening show clear skies and improved engine clarity. Shortcomings are tracked.",
+      "alternatives": [
+        "local geometry and earlier mix",
+        "directional sky and revised synthesis"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead3",
+        "coat3"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase3/Decisions.md",
+        "Reports/Phase3/AudioReview.md"
+      ],
+      "reviewed_by": [
+        "listen3",
+        "sight3"
+      ],
+      "utc": "2026-12-27T10:23:44.589161+00:00"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "phase": 3,
-  "status": "phase_3_acceptance",
+  "status": "phase_3_travel",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,10 +12,10 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Headland e80893c5 built at a32b0fb. PASS 22 Edit and 11 Play. deck08/video08 replayed Firth failures and passed 11 checks each, Bank 85 measured 0.1700001 m below and no support over open water, restored and drove. Fresh ZIP Rime-Test-x64 73e0fb19 and FieldCopy 158 files verified. Firth superseded.",
-  "next": "Session 69491 runs Headland load('batch8') then load('profiles8') serially. Session 92019 waits until scaled4819/process.log then runs FieldCopy load('ex8') then load('extra8'). No overlapping players or heavy load during profiles. Use eval(load('names'))('batch8','profiles8','ex8','extra8') to validate all 37 players. Complete comparisons, hook and protection recheck, handoff. Never rerun existing name.",
-  "utc": "2026-12-27T10:16:41.498023+00:00",
-  "live_hooks": "Parent startup, SubagentStop and natural parent Pre/Post 09:55:16\u201309:57:42 observed. 13 receipts and six valid snapshot manifests at close-review including other turns. Automatic only.",
+  "progress": "Headland a32b0fb e80893c5. All short tests, five parked departures, soak08 (six simulated hours per model), trip08 and editor suites passed. Environment analysis env08. Independent sight3 and listen3 checked final captures including film08 and screen08. Read Protocol, Runner, Decisions, Regression, Provenance. ZIP Rime-Test-x64 73e0fb19 FieldCopy verified.",
+  "next": "69491 running remaining load('batch8') then load('profiles8') serially. 92019 waits scaled4819 then FieldCopy ex8 and extra8. 90523 waits guestC then runs load('finaljobs') with profiles, endurance, digest, transit, geography and 37 player validator. Avoid heavy work during benchmarks. Need check_guide.py (after network maps), Performance/Verification, reference link checks, owner handoff PHASE_3.md, hooks and protect.py finish. Do not overwrite previous runs.",
+  "utc": "2026-12-27T10:23:44.589161+00:00",
+  "live_hooks": "17 real SubagentStop receipts at qualified. Three verified automatic Pre/Post pairs, including parent 09:55:16\u201309:57:42 with the recovery shown after compaction. Others match specialist turns. Recheck at finish.",
   "promotion_scope": {
     "channel": "Latest",
     "phase": 2,
