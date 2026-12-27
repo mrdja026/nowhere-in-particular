@@ -68,11 +68,11 @@ public partial class Lab
         for(int j=-1;j<=1;j+=2)
         for(int i=0;i<25;i++){
             float across=12+R()*18;
-            float f=26+18*R();
+            float f=i%3==0?26+6*R():40+8*R();
             var p=atlas.pool+side*(across*j)+atlas.drain*f;
-            float size=1.4f+3.8f*R();
+            float size=1.2f+2.8f*R();
             p.y=atlas.Height(p.x,p.z)-size*.56f;
-            p+=atlas.drain*size*.46f;
+            p+=atlas.drain*size*.68f;
             crags.Add(Matrix4x4.TRS(p,Quaternion.Euler(-12+R()*24,R()*360,-18+R()*36),new Vector3(size*1.6f,size,size*1.3f)));
         }
         waterfallRock=crags.ToArray();

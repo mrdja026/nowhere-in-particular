@@ -80,6 +80,7 @@ public partial class Lab {
    }
    if(photo){
     Fill(28,28,489,63,hintColor);TypeAt($"{zoom:0}°     /     {focus:0.0} m     /     EV  {artExposure:+0.0;-0.0;0}",43,32,18,cream,true);
+    if(IsAtlas)TypeAt(tiltPrint?"Y    Tilt-shift print":"Y    Standard print",43,98,16,amber,true);
     TypeAt("Wheel  Zoom      X  Focus      – +  Exposure      Click  Save",43,61,14,seaGlass);
    }else if(mode=="drive"){
     Fill(26,h-62,264,38,hintColor);

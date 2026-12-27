@@ -60,7 +60,14 @@ public partial class Lab {
   if(tool=="camera"&&lens!=null)lens.active=true;
  }
  void IslandInput(){
-  if(IsAtlas)ChartInput();
+  if(IsAtlas){
+   ChartInput();
+   if(tool=="camera"&&Input.GetKeyDown(KeyCode.Y))tiltPrint=!tiltPrint;
+   if(parkedAtStart&&(!handbrake||mode!="drive"||Input.GetKeyDown(KeyCode.B)))parkedAtStart=false;
+   if(parkedAtStart&&!Operating&&tool=="none"&&Input.GetAxisRaw("Vertical")!=0){
+    RequestCab("brake");parkedAtStart=false;
+   }
+  }
   bool Key(KeyCode k)=>Input.GetKeyDown(k);
   if(Input.GetMouseButtonDown(1)){Cursor.lockState=CursorLockMode.Locked;Cursor.visible=false;}
   if(Key(KeyCode.C)&&mode=="drive"){study=!study;cockpit=true;tool="none";if(!study)yaw=pitch=0;}
@@ -124,6 +131,7 @@ public partial class Lab {
   uint w=(uint)shot.width,h=(uint)shot.height;
   var fmt=shot.graphicsFormat;Destroy(shot);
   var task=Task.Run(()=>{
+   if(state.tiltShift)TiltPrint(raw,(int)w,(int)h);
    byte[] image=ImageConversion.EncodeArrayToPNG(raw,fmt,w,h);
    Directory.CreateDirectory(Path.GetDirectoryName(path));
    File.WriteAllBytes(path+".tmp",image);
@@ -133,6 +141,33 @@ public partial class Lab {
   writing=false;
   if(task.IsFaulted){Debug.LogWarning(task.Exception.Message);Note("Could not write photograph");yield break;}
   platePath=path+".png";Note("Print saved   /   Esc to view");
+ }
+ // Optional miniature-print treatment. Two variable-radius separable passes
+ // soften the foreground and background outside an oblique band of focus.
+ // Only the exported copy is filtered. The finder retains the live HDRP lens.
+ static void TiltPrint(byte[] raw,int width,int height){
+  int stride=raw.Length/(width*height);
+  if(stride!=3&&stride!=4)return;
+  byte[] temp=new byte[raw.Length];
+  for(int pass=0;pass<2;pass++){
+   byte[] src=pass==0?raw:temp,dst=pass==0?temp:raw;
+   for(int y=0;y<height;y++)for(int x=0;x<width;x++){
+    float d=Mathf.Abs(y-height*.49f-(x-width*.5f)*.046f);
+    int k=(y*width+x)*stride;
+    int radius=(int)(Mathf.Max(0,d-height*.078f)*.031f);
+    if(radius<1){for(int c=0;c<stride;c++)dst[k+c]=src[k+c];continue;}
+    int delta=pass==0?stride:stride*width;
+    int a=pass==0?x:y,b=(pass==0?width:height)-1-a;
+    int left=Math.Min(radius,a),right=Math.Min(radius,b);
+    int red=0,green=0,blue=0,total=0;
+    for(int j=-left;j<=right;j++){
+     int idx=k+j*delta,weight=radius+1-Math.Abs(j);
+     red+=src[idx]*weight;green+=src[idx+1]*weight;blue+=src[idx+2]*weight;total+=weight;
+    }
+    dst[k]=(byte)(red/total);dst[k+1]=(byte)(green/total);dst[k+2]=(byte)(blue/total);
+    if(stride==4)dst[k+3]=src[k+3];
+   }
+  }
  }
  void LastPrint(){
   if(!Directory.Exists(Album)){Note("No prints yet");return;}

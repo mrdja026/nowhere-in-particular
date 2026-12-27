@@ -16,7 +16,7 @@ public partial class Lab
         public int frame, seed, scene, gear, contacts, chunks, width, height;
         public string journey,build, scenario, weather, surface, preset, scaling, mode, tool, biome, graph, rare, candidates;
         public Vector3 car, player, camera, angles;
-        public bool branch,manual, diff, ignition, lights, radio, wipers, handbrake, collision, fault, cockpit, crashed, shadows, vegetation;
+        public bool tiltShift,branch,manual, diff, ignition, lights, radio, wipers, handbrake, collision, fault, cockpit, crashed, shadows, vegetation;
         public float grooveMetres,focusMetres,exposureEV,fov, speed, travel, traction, torque, rpm, fuel, damage, hour, temp, wind, cloud, precip, snow, wet, mud, flow, rut, rate, terrainY, roadY;
         public double cpuMs, gpuMs, frameMs, chunkMs, memoryMiB, vramMiB=-1;
     }
@@ -47,7 +47,7 @@ public partial class Lab
             biome="coastal forest", graph=graphInfo, rare=rare, mode=mode,tool=tool, car=p,player=player,
             camera=cam.transform.position,angles=cam.transform.eulerAngles,fov=cam.fieldOfView,
             candidates=string.Concat(Array.ConvertAll(new[]{geoB,roadB,vehicleB,streamB,envB,interactB,artB},v=>v?"B":"A")),
-            branch=branchRoute,manual=manual,diff=diff,ignition=ignition,lights=lights,wipers=wipers,radio=radio,handbrake=handbrake,
+            tiltShift=IsAtlas&&tiltPrint,branch=branchRoute,manual=manual,diff=diff,ignition=ignition,lights=lights,wipers=wipers,radio=radio,handbrake=handbrake,
             collision=collision, fault=fault,cockpit=cockpit,crashed=crashed,shadows=shadows,vegetation=vegetation,
             speed=speed,travel=travel,traction=traction,torque=torque,rpm=rpm,fuel=fuel,damage=damage,hour=hour,temp=temp,
             wind=wind,cloud=cloud,precip=precip,snow=snow,wet=wet,mud=mud,flow=flow,rut=rut,rate=rate,

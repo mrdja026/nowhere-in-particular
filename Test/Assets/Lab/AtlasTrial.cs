@@ -69,12 +69,21 @@ public partial class Lab
     }
     IEnumerator RegionTrial(string trial){
         devCase=trial;
-        Verify(IsAtlas&&fuel==100&&ignition,"journey starts ready with full tank");
+        Verify(IsAtlas&&fuel==100&&ignition&&handbrake,"journey starts ready with full tank");
         File.WriteAllText(Path.Combine(output,"startup.json"),JsonUtility.ToJson(InspectDev(),true));
         handbrake=true;
         yield return Settle(120);
         Verify(contacts>=3&&chunks>0,"shoulder contact");
-        if(trial=="survey"||trial=="views"){
+        if(trial=="park"){
+            var begin=body.position;
+            yield return new WaitForSeconds(3);
+            Verify(!crashed&&Rescues==0&&contacts==4&&Vector3.Distance(begin,body.position)<.45f&&localSite.distance>=4.2f,"rest on verge "+localSite.biome);
+            yield return Plate("verge");
+            RequestCab("brake");yield return new WaitUntil(()=>!Operating);
+            Verify(!handbrake,"parking grip released");
+            pedalOverride=1;yield return new WaitForSeconds(.9f);pedalOverride=0;
+            Verify(speed>1&&!crashed,"move off");
+        }else if(trial=="survey"||trial=="views"){
             ExportGraph();OriginSurvey();
             yield return Scenic();
             if(trial=="survey")Strait.Survey(output);

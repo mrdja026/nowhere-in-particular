@@ -11,6 +11,7 @@ public partial class Lab
     float drying;
     bool manualTemp;
     int startupIsland;
+    bool parkedAtStart,tiltPrint;
     void BuildRegion(){
         atlas=new Atlas(seed,roadB);
         startupIsland=(int)(((uint)seed+4)%5);
@@ -25,6 +26,8 @@ public partial class Lab
     }
     void ResetRegion(){
         ChartReset();
+        handbrake=parkedAtStart=true;
+        tiltPrint=false;
         AutoDriving=false;manualTemp=false;
         gloveOpen=highBeams=shiftDown=false;
         regionAir=0;

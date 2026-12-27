@@ -85,6 +85,9 @@ public partial class Lab
             mix*=.86f+.27f*a;mix.a=1;
             return mix;
         }
+        // Never expose worker scratch through a published tile.
+        [ThreadStatic] static Atlas.Site[] sampleBuffer;
+        [ThreadStatic] static Color[] colorBuffer;
         public static Tile Make(Atlas map,int key,bool fine,long start=0)
         {
             var timer=Watch.StartNew();
@@ -95,7 +98,7 @@ public partial class Lab
             var pos=t.points=new Vector3[w*w];
             var uv=t.tex=new Vector2[w*w];
             var norm=t.normals=new Vector3[w*w];
-            var sites=new Atlas.Site[w*w];
+            var sites=sampleBuffer??=new Atlas.Site[(Fine+1)*(Fine+1)];
             float delta=Span/(float)n;
             for(int j=0;j<w;j++)for(int i=0;i<w;i++){
                 int k=i+w*j;
@@ -108,7 +111,7 @@ public partial class Lab
                 void Split(int k,int offset)=>pos[k].y=(pos[k-offset].y+pos[k+offset].y)*.5f;
                 Split(i,1);Split(i+n*w,1);Split(i*w,w);Split(i*w+n,w);
             }
-            var shades=new Color[pos.Length];
+            var shades=colorBuffer??=new Color[(Fine+1)*(Fine+1)];
             for(int j=0;j<w;j++)for(int i=0;i<w;i++){
                 int k=i+w*j;
                 var p=pos[k];

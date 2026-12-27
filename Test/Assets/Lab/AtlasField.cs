@@ -73,11 +73,11 @@ public partial class Lab
             SetMode("drive");cockpit=true;ChartFocus=true;
             yield return new WaitForSeconds(.65f);yield return Plate("card"+k);ChartFocus=false;
             if(k==2){
-                tool="camera";SetMode("walk");player=at+Vector3.up*1.65f;yaw=rot.y;pitch=-10;zoom=50;focus=19;
+                tool="camera";SetMode("walk");player=at+Vector3.up*1.65f;yaw=rot.y;pitch=-10;zoom=50;focus=19;tiltPrint=true;
                 yield return new WaitForSeconds(.65f);TakePlate();yield return new WaitUntil(()=>!PhotoPending);
                 Verify(platePath!=null&&File.Exists(platePath),"photo file");
                 var photo=JsonUtility.FromJson<DevState>(File.ReadAllText(Path.ChangeExtension(platePath,"json")));
-                Verify(photo.region==atlas.names[2]&&photo.biome=="desert"&&photo.journey==journey&&photo.hour>0&&photo.weather=="clear"&&Vector3.Distance(photo.camera,player)<.1f,"journey photo metadata");
+                Verify(photo.tiltShift&&photo.region==atlas.names[2]&&photo.biome=="desert"&&photo.journey==journey&&photo.hour>0&&photo.weather=="clear"&&Vector3.Distance(photo.camera,player)<.1f,"journey photo metadata");
                 tool="none";SetMode("drive");
             }
         }
