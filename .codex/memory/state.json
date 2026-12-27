@@ -1,6 +1,6 @@
 {
   "phase": 1,
-  "status": "verified_player",
+  "status": "phase_1_handoff",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Unity passed 12 Edit Mode and 7 Play Mode tests. Standalone passed 41 checks on seed 711 including all 12 targets at both seat limits. Corrected foliage, arm occlusion, tunnel and falls. No promotion.",
-  "next": "Finish paired profile, photo restart and extracted archive verification.",
-  "utc": "2026-12-27T06:10:54.377006+00:00",
+  "progress": "Silver Inlet 9cc2df2e ready for owner playtest. Read PHASE_1.md and Reports/Phase1/Verification.md. Unity 19 tests, player 41 checks, extracted restart 6 checks and six 1440p benchmark drives passed. Driving unchanged. Phase 0 hashes matched.",
+  "next": "Await owner playtest. No promotion, production adoption or Phase 2 approval.",
+  "utc": "2026-12-27T06:17:37.410462+00:00",
   "live_hooks": "Codex hooks/list returned enabled and trusted for all four parent hooks. 11 synthetic tests and read-only pointer check passed. Automatic event delivery unobserved. Keep manual persistence."
 }

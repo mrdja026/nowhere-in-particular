@@ -16,7 +16,7 @@ def report(run):
  seconds=sum(frames)*.001
  v=sorted(frames,reverse=True)
  n=math.ceil(.01*len(v))
- return dict(run=run,build=first["build"],preset=first["preset"],scale=first["scaling"],display=[first["width"],first["height"]],
+ return dict(run=run,seed=first['seed'],build=first["build"],preset=first["preset"],scale=first["scaling"],display=[first["width"],first["height"]],
     checks=(folder/'checks.tsv').read_text().splitlines(),frames=len(rows),seconds=seconds,fps=len(rows)/seconds,
     worstPercentFps=1000/statistics.mean(v[:n]),misses=sum(x>1000/120 for x in v),frameMs=costs("ms"),
     cpuMs=costs("cpuMs"),gpuMs=costs("gpuMs"),renderCpuMs=costs("renderMs"),physicsMs=costs("physicsMs"),

@@ -971,6 +971,153 @@
         "evidence/phase1/candidate/PlayMode.xml"
       ],
       "utc": "2026-12-27T06:10:54.377006+00:00"
+    },
+    {
+      "id": "NIP-0039",
+      "topic": "ADR-101 Driver boundary",
+      "decision": "Keep wheel physics independent of control presentation",
+      "rationale": "Protect the accepted handling and test camera changes independently",
+      "alternatives": [
+        "Rewrite vehicle physics",
+        "adapt the existing wheel controller"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase1/Decisions.md",
+        "evidence/phase1/candidate/PlayMode.xml"
+      ],
+      "utc": "2026-12-27T06:17:37.410462+00:00"
+    },
+    {
+      "id": "NIP-0040",
+      "topic": "ADR-102 Contact points",
+      "decision": "Use common contact transforms for projection and animation",
+      "rationale": "Twelve targets passed at both seat limits",
+      "alternatives": [
+        "Centre trigger ray",
+        "projected contact with depth tolerance"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "cabin1",
+        "hands1",
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase1/Decisions.md",
+        "evidence/phase1/journey/checks.tsv"
+      ],
+      "utc": "2026-12-27T06:17:37.410462+00:00"
+    },
+    {
+      "id": "NIP-0041",
+      "topic": "ADR-103 Finite strips",
+      "decision": "Use resident collision for this island and range-cull detail",
+      "rationale": "Every route held fourteen strips with no mid-drive loading",
+      "alternatives": [
+        "Sliding sector window",
+        "full residency"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "forest1",
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Land1.md",
+        "evidence/phase1/benchmark.json"
+      ],
+      "utc": "2026-12-27T06:17:37.410462+00:00"
+    },
+    {
+      "id": "NIP-0042",
+      "topic": "ADR-104 Photo lifetime",
+      "decision": "Write prints and metadata outside the disposable journey",
+      "rationale": "A new process recovered the previous print",
+      "alternatives": [
+        "Synchronous encode",
+        "worker encode",
+        "async readback queue"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase1/Decisions.md",
+        "evidence/phase1/restart/checks.tsv"
+      ],
+      "utc": "2026-12-27T06:17:37.410462+00:00"
+    },
+    {
+      "id": "NIP-0043",
+      "topic": "ADR-105 Quality",
+      "decision": "Default to cinematic native for this test hardware",
+      "rationale": "Three paired routes supported the target with room for mirrors",
+      "alternatives": [
+        "Fast render preset",
+        "bilinear upscaling"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase1/Verification.md",
+        "evidence/phase1/benchmark.json"
+      ],
+      "utc": "2026-12-27T06:17:37.410462+00:00"
+    },
+    {
+      "id": "NIP-0044",
+      "topic": "Isolated field handoff",
+      "decision": "Verify the archive and keep distribution local",
+      "rationale": "Owner requested test-only milestones without promotion",
+      "alternatives": [
+        "In-place build only",
+        "hash checked extraction"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead"
+      ],
+      "decided_by": [
+        "lead"
+      ],
+      "implemented_by": [
+        "lead"
+      ],
+      "resolve_with": "lead",
+      "evidence": [
+        "evidence/phase1/archive.json",
+        "evidence/phase1/handoff.txt",
+        "PHASE_1.md"
+      ],
+      "utc": "2026-12-27T06:17:37.410462+00:00"
     }
   ]
 }

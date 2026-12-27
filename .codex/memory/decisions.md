@@ -37,3 +37,9 @@
 - NIP-0036 Island residency (implemented) Keep 14 finite terrain strips with static tree detail and distance culled grass
 - NIP-0037 Cabin audio (implemented) Procedural interior filter, transient priority and quieter friction sweeps
 - NIP-0038 Play Mode timing (implemented) Sample camera and car in the same late frame
+- NIP-0039 ADR-101 Driver boundary (proposed) Keep wheel physics independent of control presentation
+- NIP-0040 ADR-102 Contact points (proposed) Use common contact transforms for projection and animation
+- NIP-0041 ADR-103 Finite strips (proposed) Use resident collision for this island and range-cull detail
+- NIP-0042 ADR-104 Photo lifetime (proposed) Write prints and metadata outside the disposable journey
+- NIP-0043 ADR-105 Quality (proposed) Default to cinematic native for this test hardware
+- NIP-0044 Isolated field handoff (implemented) Verify the archive and keep distribution local

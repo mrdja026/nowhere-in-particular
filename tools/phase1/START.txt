@@ -1,0 +1,40 @@
+NOWHERE IN PARTICULAR     /     SILVER INLET
+Phase 1  |  Isolated Windows x64 test  |  NIPLab / NowherePhaseOneTest
+
+Run Nowhere.exe with the adjacent data and library folders. Each trip begins
+in the driver's seat with the ignition on. Play at your own pace. You can
+follow the inlet across the bridge and look for the right gravel fork after
+the tunnel. Stop near the lake for a walk to the lodge or the waterfall.
+
+IN THE CAB
+  Tab         Seat setback, eye height, tilt and field of view
+  C           Look down at the console and move your hand aside. C returns.
+  Mouse       Hover over a control to see its function. Click to reach.
+  Hold RMB    Look around. Aim the centre at a control and press E.
+  F           Face the road. Shift leans left. Wheel changes field of view.
+  WASD        Drive, brake/reverse and turn. Space is the service brake.
+  V           Chase view. R recovers the vehicle. Q gets in or out at rest.
+  I / H       Ignition / lamps. Click the left steering stalk for high beam.
+  J / K       Wipers / radio receiver. The receiver plays static only.
+  M / L       Gearbox mode / differential. [ and ] change manual gears.
+  B / N       Parking brake / horn. Try opening the glovebox.
+  Esc         Guide, quality, latest print, new journey or quit
+
+ON FOOT
+  WASD and RMB move and look. Click a nearby door handle, bonnet or rear latch.
+  Return to the vehicle and press Q. Press 2 for the wrench or 3 for the can.
+  Click while beside the vehicle. Press the same number to put the tool away.
+
+FIELD CAMERA
+  1           Raise or lower the camera. Click to make a print.
+  Wheel       Zoom. X focuses on a surface. Comma and period fine tune.
+  - / +       Decrease / increase exposure.
+  Prints and JSON metadata are written to
+  %USERPROFILE%\AppData\LocalLow\NIPLab\NowherePhaseOneTest\Silver Inlet\Prints
+  No journey save. Pictures survive. Settings apply for the running session.
+
+TEST CONTROLS
+  G weather   T time   U hide HUD   F1 developer console   F6 fly   F7 sites
+  Commands include seed 711, site lake, seat 52 164 11 65, press wipers
+  and preset cinematic native. No frame generation.
+

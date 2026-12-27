@@ -1,8 +1,8 @@
-# Phase 1 / verified_player
+# Phase 1 / phase_1_handoff
 
-Unity passed 12 Edit Mode and 7 Play Mode tests. Standalone passed 41 checks on seed 711 including all 12 targets at both seat limits. Corrected foliage, arm occlusion, tunnel and falls. No promotion.
+Silver Inlet 9cc2df2e ready for owner playtest. Read PHASE_1.md and Reports/Phase1/Verification.md. Unity 19 tests, player 41 checks, extracted restart 6 checks and six 1440p benchmark drives passed. Driving unchanged. Phase 0 hashes matched.
 
-Next — Finish paired profile, photo restart and extracted archive verification.
+Next — Await owner playtest. No promotion, production adoption or Phase 2 approval.
 
 Hooks — Codex hooks/list returned enabled and trusted for all four parent hooks. 11 synthetic tests and read-only pointer check passed. Automatic event delivery unobserved. Keep manual persistence.
 

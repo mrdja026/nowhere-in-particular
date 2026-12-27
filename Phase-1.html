@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silver Inlet • Nowhere in Particular</title>
+<style>
+*{box-sizing:border-box}body{background:#142723;color:#f7f0d9;font:16px/1.45 system-ui;margin:auto;padding:3.5vw 4vw;max-width:1600px}header,nav,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.bar{justify-content:space-between}header{padding-bottom:22px}h1{font:normal clamp(42px,6vw,96px)/1 Georgia;margin:12px 0}h2{font-size:20px;margin:0}small,.tag{letter-spacing:.18em;font-size:12px;font-weight:700;color:#acd9c5;text-transform:uppercase}a{color:#ffc077;text-underline-offset:4px}button,.go{border:1px solid #63847a;border-radius:4px;color:inherit;text-decoration:none;background:#1d3530;cursor:pointer;padding:10px 15px;font:600 14px system-ui}button:hover,button[aria-pressed=true],.go{background:#ffc077;color:#132721;border-color:#ffc077}figure{margin:18px 0}#stage{aspect-ratio:16/9;overflow:hidden;position:relative;background:#0a1613}#stage img{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}#before{clip-path:inset(0 100% 0 0)}#line{position:absolute;height:100%;width:2px;top:0;background:white}figcaption{margin:16px 0;padding-bottom:15px;border-bottom:1px solid #55796c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}section{background:#1d3530;padding:22px}p{margin:10px 0}kbd{background:#0e201c;padding:3px 7px;border-radius:4px;font-size:14px}input{width:220px;max-width:45vw;accent-color:#ffc077;vertical-align:middle}audio{width:100%;margin:10px 0}footer{margin-top:22px}label{font-size:14px}#caption{margin-right:8px}#caption a{margin-left:10px}#raw{white-space:nowrap}#gallery{gap:6px}#gallery button{padding:8px 12px}
+</style>
+<header><div><small>Nowhere in Particular &nbsp; / &nbsp; Forest island &nbsp; 01</small><h1>Silver Inlet</h1><span class="tag">Windows test build · Seed 711 · Unity HDRP</span></div>
+<nav><a class="go" href="Builds/Test/Phase1/Silver-Inlet-Windows-x64.zip">Windows archive ↓</a><a href="Builds/Test/Phase1/START.txt">Controls</a></nav></header>
+<nav id="gallery" aria-label="Choose a capture"></nav>
+<figure><div id="stage"><img id="photo" alt="Windows player capture" src="evidence/phase1/journey/wheel.png"><img alt="Original Phase 0 driving view" id="before" src="evidence/phase0/menu/instruments.png"><div id="line"></div></div>
+<figcaption class="bar"><span id="caption"></span><label id="compare">Phase 1 <input type="range" min="0" max="100" value="0" id="slider" aria-label="Reveal previous prototype"> Phase 0</label><a id="raw" href="evidence/phase1/journey/wheel.png">Full resolution ↗</a></figcaption></figure>
+<div class="grid"><section><small>Behind the wheel</small><p><kbd>Tab</kbd> Adjust eye height, seat position, tilt and FOV.</p><p><kbd>C</kbd> Lower the right hand and inspect the centre console. Click a switch or lever to operate it.</p><p>Hold the right mouse button to look around. <kbd>F</kbd> faces the road again.</p></section>
+<section><small>Out on the inlet</small><p>Take the gravel fork after the station. Stop and press <kbd>Q</kbd> to walk. Look for the timber bench at the water's edge.</p><p><kbd>1</kbd> Camera &nbsp; <kbd>X</kbd> Focus &nbsp; <kbd>Click</kbd> Save</p><p><a href="evidence/phase1/journey/prints/20261227-060956-2678615-38002bd2.png">See the exported photograph</a></p></section>
+<section><small>Engine and road · native run</small><audio controls preload="none" src="evidence/phase1/final-film/live-mix.wav"></audio>
+<p>Recorded from the player's own mono mixer. The route crosses asphalt and gravel.</p><a href="Reports/Phase1/AudioReview.md">Listening notes</a> &nbsp; <a href="Reports/Phase1/VisualReview.md">Visual review</a></section></div>
+<footer><nav><a href="PHASE_1.md">Handoff</a><a href="evidence/phase1/benchmark.json">Frame results</a><a href="evidence/phase1/journey/checks.tsv">Interaction checks</a><a href="Reports/Phase1/Decisions.md">Proposals</a><a href="Reports/Phase1/Provenance.md">Asset register</a></nav></footer>
+<script>
+const items=[
+["wheel","Drive","Drag the slider to compare the original and revised driver views."],
+["adjust","Seat","Live seat and lens adjustment."],
+["controls","Console","Coloured marks indicate clickable targets."],
+["reach","Reach","An articulated hand reaches for the lamp switch."],
+["locker","Glovebox","A hinged compartment beneath the passenger rail."],
+["night","Night","Lit instruments and rain on the windscreen."],
+["rain","Rain","Twin wipers clear droplets in a moving arc."],
+["chase","Chase","Compare the forest approach with Phase 0."],
+["panels","Bonnet","The parked vehicle with its panels open."],
+["tail","Rear","Hinged rear gate and wheel carrier."],
+["tunnel","Tunnel","The pass under the ridge."],
+["porch","Lodge","The open doorway is wide enough for the walking capsule."],
+["finder","Falls","Viewfinder at the lake. The exported print drops the interface and camera."],
+["inlet","Inlet","Survey camera above the headland."]];
+const $=id=>document.getElementById(id);
+function reveal(){
+ const x=Number($("slider").value);
+ $("before").style.clipPath="inset(0 "+(100-x)+"% 0 0)";
+ $("line").style.left=x+"%";$("line").hidden=x===0||x===100;
+}
+function show(i){
+ const [key,label,caption]=items[i];
+ $("photo").src=$("raw").href="evidence/phase1/journey/"+key+".png";
+ $("photo").alt=caption;
+ $("caption").textContent=caption;
+ $("before").src="evidence/phase0/menu/"+(key==="wheel"?"instruments":"playground")+".png";
+ $("compare").hidden=!["wheel","chase"].includes(key);
+ $("slider").value=0;reveal();
+ Array.from($("gallery").children).forEach((b,j)=>b.setAttribute("aria-pressed",String(j===i)));
+}
+items.forEach((item,i)=>{const b=document.createElement("button");b.textContent=item[1];b.onclick=()=>show(i);$("gallery").appendChild(b)});
+$("slider").oninput=reveal;show(0);
+</script></html>
