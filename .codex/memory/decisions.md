@@ -128,3 +128,6 @@
 - NIP-0126 ADR-404 (proposed) Preserve reach timings and use the planted sole for sound and marks
 - NIP-0127 ADR-405 (proposed) Separate recorded step and field playback with procedural comparison
 - NIP-0128 ADR-406 (proposed) Keep a primary cohort with independent analysis of repeats
+- NIP-0129 Cohort (implemented) Retain original interval and stream failures
+- NIP-0130 Aural review (implemented) Keep recorded banks and disclose telemetry limits
+- NIP-0131 Repeat failure (implemented) Keep shipped build fixed and isolate a lower pilot target for comparison

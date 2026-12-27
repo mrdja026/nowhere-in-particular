@@ -1,6 +1,6 @@
 {
   "phase": 4,
-  "status": "phase_4_measurement",
+  "status": "phase_4_diagnosis",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,9 +12,9 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "Watershed 7426964, c1f07ba8. Verify Reports/Phase4/Decisions.md and Experiments.md. Unity suites, short trials through synth07 passed including two climate schemes, 72 cycles each. 50495 collected seven stereo films. 11/11 shuffled recognition retest (same listener). Failures include shoulder discontinuity, hard cut geometry and vertical reflections. Sound plugin generated swish transfer unavailable, excluded. No owner decisions changed.",
-  "next": "87243 serial Watershed through double07, 13631 waits then external AlderCopy through driveB. 96456 waits for listenA/B to encode returnA/B. 52306 and 31615 await double07 and driveB for analysis (load postprimary, finishjobs). Other sessions collected. No load during benchmarks. After double07 follow up with qa, after listenB follow up with ears and lens. Need events.py events07, media.py stereo07 and check_guide.py then plain launches, performance, history, verification, protection and hooks, PHASE_4.md and audit_links.py. Stop at Phase 4.",
-  "utc": "2026-12-27T12:02:25.904673+00:00",
+  "progress": "Watershed passes 4 uninterrupted 17-gate laps and Alder drive. Primary 1440p average native 198.2, scaled 280.3 but FAIL 209 and 126 slow. Scaled Alder stream 4.97. See Performance.md QA.md Listening.md. Double07 failure retained at 5.01 m offset in rain on lap two. 19/33. External replay, restart and parking passed so far. No promotion.",
+  "next": "Sessions 13631 external AlderCopy through driveB, 96456 films returnA/B, 31615 finishjobs after driveB, 50696 waits driveB then exact replay reDouble on AlderCopy, long711 on Watershed, Brake12 separate conditional repeat speed control auto restores sources and runs rain12. Check each. Other jobs collected. Original series 64 incl failed double07. Keep full FAIL qualification, run validator again for successful subset using unique ID and acceptance.py launch-index; include all failures prominently. Need followup lens and ears after listenA/B, media.py stereo07, events.py events07, check_guide.py, plain.ps1 on both, rehash payload, protect, hooks, links and reports. No further runtime changes. Stop after Test.",
+  "utc": "2026-12-27T12:42:52.212436+00:00",
   "live_hooks": "Live startup and first cutbank verified. Synthetic 13 pass, discovery 4 enabled trusted. recovery1 and recovery2 verify 11:26:10 -> 11:28:17 and 11:56:26 -> 11:58:08 UTC natural Pre/Post pairs same turn. 20 objects hashes matched, warnings empty. Recovery text delivered and curated memory reread twice.",
   "promotion_scope": {
     "channel": "Latest",

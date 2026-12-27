@@ -3595,6 +3595,96 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T12:02:25.904673+00:00"
+    },
+    {
+      "id": "NIP-0129",
+      "topic": "Cohort",
+      "decision": "Retain original interval and stream failures",
+      "rationale": "Matched Phase 3 protocol",
+      "alternatives": [
+        "Mean only",
+        "Strict interval and mean gates"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Performance.md",
+        "Reports/Phase4/QA.md"
+      ],
+      "reviewed_by": [
+        "qa4"
+      ],
+      "utc": "2026-12-27T12:42:52.212436+00:00"
+    },
+    {
+      "id": "NIP-0130",
+      "topic": "Aural review",
+      "decision": "Keep recorded banks and disclose telemetry limits",
+      "rationale": "Learned 11/11, clearer closed door, yaw telemetry failed",
+      "alternatives": [
+        "Synthetic steps",
+        "Recorded plants and field mix"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "Reports/Phase4/Listening.md",
+        "evidence/phase4/ears03/results.txt"
+      ],
+      "reviewed_by": [
+        "ears"
+      ],
+      "utc": "2026-12-27T12:42:52.212436+00:00"
+    },
+    {
+      "id": "NIP-0131",
+      "topic": "Repeat failure",
+      "decision": "Keep shipped build fixed and isolate a lower pilot target for comparison",
+      "rationale": "5.01 m offset during advanced rain and residual snow",
+      "alternatives": [
+        "Change solver",
+        "Test pilot only"
+      ],
+      "scope": "reversible_prototype",
+      "status": "implemented",
+      "proposed_by": [
+        "lead4"
+      ],
+      "decided_by": [
+        "lead4"
+      ],
+      "implemented_by": [
+        "lead4"
+      ],
+      "resolve_with": "lead4",
+      "evidence": [
+        "evidence/phase4/double07/checks.tsv",
+        "tools/phase4/speed_control.py"
+      ],
+      "reviewed_by": [
+        "qa4"
+      ],
+      "utc": "2026-12-27T12:42:52.212436+00:00"
     }
   ]
 }
