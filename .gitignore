@@ -1,12 +1,68 @@
-# Local recovery history and interpreter cache; do not commit session records.
-.codex/checkpoints/
-.codex/hooks.json
-.codex/hooks.before-nip.json
-__pycache__/
-/Builds
-
+# Local test players, captures, raw downloads and benchmark results
+/Builds/
 /evidence/
-*.log
-*.blend1
+/Fell-*-x64.zip
+/Nowhere*.zip
+/Nowhere.exe
+/Nowhere_Data/
 /tools/art/first/
+/TestResults*.xml
+*.log
+
+# Local Codex configuration and recovery snapshots.
+# Only the four curated project records are versioned in this working repository.
+/.codex/*
+!/.codex/memory/
+/.codex/memory/*
+!/.codex/memory/decisions.md
+!/.codex/memory/scratchpad.md
+!/.codex/memory/state.json
+!/.codex/memory/tasks.md
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.secrets/
+*.key
+*.pem
+*.ppk
+*.snk
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+*.ulf
+.upmconfig.toml
+.npmrc
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+/venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Keep editable Blender sources, skip numbered backups and crash saves
+*.blend[0-9]*
+*.blend@
+
+# Workstation and editor state
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userprefs
+*.sln.DotSettings.user
+*.swp
 
