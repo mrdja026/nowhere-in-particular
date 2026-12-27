@@ -1742,6 +1742,164 @@
       ],
       "reviewed_by": [],
       "utc": "2026-12-27T07:23:36.948021+00:00"
+    },
+    {
+      "id": "NIP-0065",
+      "topic": "ADR-201",
+      "decision": "Prefer cubic alignment with fixed station contracts",
+      "rationale": "Wider worst bend across 256 seeds",
+      "alternatives": [
+        "Cubic",
+        "Quadratic"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "civil",
+        "lead2"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase2/Decisions.md",
+        "evidence/phase2/civil-stress1/"
+      ],
+      "reviewed_by": [
+        "audit"
+      ],
+      "utc": "2026-12-27T07:26:18.914202+00:00"
+    },
+    {
+      "id": "NIP-0066",
+      "topic": "ADR-202",
+      "decision": "Evaluate worker-built detail over resident roads",
+      "rationale": "No 8.33 ms misses on three short samples versus 205 synchronous",
+      "alternatives": [
+        "Inline computation",
+        "Worker generation"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead2",
+        "metrics"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase2/Decisions.md",
+        "evidence/phase2/tile-comparison/table.md"
+      ],
+      "reviewed_by": [],
+      "utc": "2026-12-27T07:26:18.914202+00:00"
+    },
+    {
+      "id": "NIP-0067",
+      "topic": "ADR-203",
+      "decision": "Use region-relative metres with versioned feature identities",
+      "rationale": "Sub-millimetre local precision through simulated translations",
+      "alternatives": [
+        "Global float",
+        "Local float",
+        "Global double"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "lead2"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase2/Decisions.md",
+        "evidence/phase2/survey07/precision.csv"
+      ],
+      "reviewed_by": [
+        "audit"
+      ],
+      "utc": "2026-12-27T07:26:18.914202+00:00"
+    },
+    {
+      "id": "NIP-0068",
+      "topic": "ADR-204",
+      "decision": "Evaluate the central physical receiver with a staged grip",
+      "rationale": "15 of 15 seated views and lower reach intrusion",
+      "alternatives": [
+        "Passenger mount",
+        "Central mount"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "instrument",
+        "lead2"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase2/Chart.md",
+        "Reports/Phase2/VisualReview.md"
+      ],
+      "reviewed_by": [
+        "sight"
+      ],
+      "utc": "2026-12-27T07:26:18.914202+00:00"
+    },
+    {
+      "id": "NIP-0069",
+      "topic": "ADR-205",
+      "decision": "Use jittered local vegetation candidates",
+      "rationale": "No close pairs in matched spacing samples",
+      "alternatives": [
+        "Uniform",
+        "Stratified"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "flora",
+        "lead2"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase2/Botany.md"
+      ],
+      "reviewed_by": [
+        "sight"
+      ],
+      "utc": "2026-12-27T07:26:18.914202+00:00"
+    },
+    {
+      "id": "NIP-0070",
+      "topic": "ADR-206",
+      "decision": "Keep speed and surface synthesis with environmental sends",
+      "rationale": "Matched bridge recordings have a less dominant fundamental",
+      "alternatives": [
+        "Legacy",
+        "Regional"
+      ],
+      "scope": "production",
+      "status": "proposed",
+      "proposed_by": [
+        "sound2",
+        "lead2"
+      ],
+      "decided_by": [],
+      "implemented_by": [],
+      "resolve_with": "owner",
+      "evidence": [
+        "Reports/Phase2/AudioReview.md"
+      ],
+      "reviewed_by": [
+        "listen"
+      ],
+      "utc": "2026-12-27T07:26:18.914202+00:00"
     }
   ]
 }

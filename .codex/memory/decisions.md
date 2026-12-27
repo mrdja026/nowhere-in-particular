@@ -64,3 +64,9 @@
 - NIP-0062 Verification (implemented) Exercise a continuous path through the lodge and print after a full lap
 - NIP-0063 Exit and tools (implemented) Check the landing on both sides and separate F1 photos and tests from personal prints
 - NIP-0064 Return stop (implemented) Start braking on approach to the photo stop
+- NIP-0065 ADR-201 (proposed) Prefer cubic alignment with fixed station contracts
+- NIP-0066 ADR-202 (proposed) Evaluate worker-built detail over resident roads
+- NIP-0067 ADR-203 (proposed) Use region-relative metres with versioned feature identities
+- NIP-0068 ADR-204 (proposed) Evaluate the central physical receiver with a staged grip
+- NIP-0069 ADR-205 (proposed) Use jittered local vegetation candidates
+- NIP-0070 ADR-206 (proposed) Keep speed and surface synthesis with environmental sends

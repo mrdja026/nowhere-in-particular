@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soundings • Nowhere in Particular</title>
+<style>
+:root{color-scheme:dark;--paper:#fff4dd;--muted:#bbccc9;--sea:#0e2329;--sun:#f8bd75;--line:#344b4e}
+*{box-sizing:border-box}
+body{background:var(--sea);color:var(--paper);margin:0 auto;padding:30px clamp(20px,4vw,88px) 70px;font:17px/1.55 "Segoe UI",sans-serif;max-width:1780px}
+h1,h2{font:normal clamp(48px,5.2vw,94px)/1.08 Georgia,serif;margin:10px 0 15px;letter-spacing:-.04em}
+h2{font-size:clamp(32px,3.3vw,62px)}
+h3,.kicker,button,.num{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.15em;text-transform:uppercase}
+header,.bar,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:26px}
+header span,.num,h3{color:var(--sun)}
+main{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(270px,1fr);gap:clamp(18px,3vw,65px);align-items:start}
+section{min-width:0}
+a{color:var(--sun);text-decoration-thickness:1px;text-underline-offset:5px}
+p{color:var(--muted);max-width:60ch;margin:0 0 18px} strong{color:var(--paper)}
+img{display:block;width:100%;height:auto}
+#large{aspect-ratio:16/9;background:#112e39;object-fit:contain}
+#strip{display:flex;overflow:auto;gap:10px;padding:13px 0 10px}
+button{color:var(--paper);background:none;border:1px solid var(--line);padding:10px 13px;cursor:pointer}
+button:hover,button[aria-pressed=true],button:focus-visible{border-color:var(--sun);color:var(--sun)}
+#strip button{flex:0 0 112px;padding:2px;opacity:.63;border:2px solid transparent}
+#strip button[aria-pressed=true],#strip button:hover{opacity:1;border-color:var(--sun)}
+#strip img{width:100%;aspect-ratio:16/9;object-fit:cover}
+#legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:16px 0}
+#legend i{display:inline-block;width:16px;height:4px;vertical-align:middle;margin-right:5px}
+#caption{min-height:5.5em}#credit{font-size:14px;margin-bottom:20px}
+.map{border-top:1px solid var(--line);padding-top:35px;margin-top:44px;grid-template-columns:minmax(270px,1fr) minmax(0,1.4fr);align-items:center}
+.map img{max-width:550px;margin:auto}
+#seeds{display:flex;gap:12px;margin:20px 0}
+#dist{color:var(--paper);font:normal 26px/1.5 Georgia,serif}
+details{margin:25px 0;border-top:1px solid var(--line);padding-top:15px}
+summary{cursor:pointer;color:var(--sun)}
+footer{padding-top:26px;border-top:1px solid var(--line);margin-top:42px;font-size:14px;color:var(--muted)}
+kbd{font:inherit;color:var(--paper);border:1px solid var(--line);border-radius:3px;padding:0 5px}
+@media(max-width:850px){main,.map{grid-template-columns:1fr}body{font-size:16px}.map img{max-width:430px}#caption{min-height:0}}
+</style>
+<header class="kicker"><div>Nowhere in Particular &nbsp; / &nbsp; <span>Field guide</span></div><div>Phase 2 &nbsp; · &nbsp; Windows test &nbsp; · &nbsp; ff21779d</div></header>
+<main>
+<section>
+<a id="full" href="../../evidence/phase2/survey07/road0.png"><img id="large" src="../../evidence/phase2/survey07/road0.png" alt="The Kestrel approaches a red arch bridge"></a>
+<div id="strip" aria-label="Player screenshots"></div>
+<div class="bar"><div class="controls"><button id="prev" aria-label="Previous photograph">← Prev</button><span class="num" id="count"></span><button id="next" aria-label="Next photograph">Next →</button></div><div class="controls"><a id="raw" href="../../evidence/phase2/survey07/road0.png">Full frame</a><a id="meta" href="../../evidence/phase2/survey07/road0.json">Camera record</a></div></div>
+</section>
+<section>
+<div class="kicker">Silver Inlet &nbsp; / &nbsp; Seed 711</div>
+<h1>Soundings</h1>
+<div aria-live="polite"><h3 id="where">Across the strait</h3><p id="caption"></p></div>
+<p id="credit">Captured in the player at 1920 × 1080. The survey includes positioned viewpoints. Open a frame for the original pixels.</p>
+<h3>First drive</h3>
+<p>Use seed 711 for this drive. Take the main road at the first fork. Follow the white lines to the bridge, then watch for a tunnel in the far valley.</p>
+<p><kbd>P</kbd> looks down at the map. <kbd>O</kbd> changes scale. <kbd>Y</kbd> switches orientation. <kbd>F</kbd> brings your eyes back to the road.</p>
+<details><summary>Include landmark photographs</summary>
+<p>These frames reveal four places you can find on your own. Point the camera toward a building and hold the view until its name appears.</p>
+<button id="spoilers" aria-pressed="false">Show discoveries</button>
+</details>
+</section>
+</main>
+<main class="map">
+<section><a id="graph" href="../../evidence/phase2/geography/route-711.svg"><img id="map" src="../../evidence/phase2/geography/route-711.svg" alt="Survey of the eight roads, north up"></a></section>
+<section><div class="kicker">Road survey &nbsp; / &nbsp; North up</div>
+<h2>Two ways across each island</h2>
+<p>Each island has an asphalt road and a longer pass. The straits stay in the same places. Switch seeds to compare the bends and the lengths of the two circuits.</p>
+<div id="seeds"><button aria-pressed="true">711</button><button>1823</button><button>4819</button></div>
+<div id="dist" aria-live="polite">5.19 km main &nbsp; · &nbsp; 10.19 km via passes</div>
+<div id="legend"><span><i style="background:#f2eccf"></i>Main</span><span><i style="background:#d79a46"></i>Pass</span><span><i style="background:#4dc9db"></i>Bridge</span><span><i style="background:#be6a63"></i>Tunnel</span></div>
+<p>Distances follow the road centreline. The diagram plots survey points, omitting terrain and buildings. Photographs above stay on seed 711.</p>
+<p>On a pass, slow down before the bend. Snow and mud can carry the truck farther than you expect. If you pull over, set the parking brake with <kbd>B</kbd>, step out with <kbd>Q</kbd> and raise the camera with <kbd>1</kbd>.</p>
+<a href="../../evidence/phase2/geography/network.json">See all distances and biomes</a>
+</section>
+</main>
+<footer>Local test material &nbsp; / &nbsp; <a href="../../PHASE_2.md">Handoff</a> &nbsp; · &nbsp; <a href="Runner.md">Reproduce the route</a> &nbsp; · &nbsp; <a href="VisualReview.md">Independent review</a></footer>
+<script>
+const root='../../evidence/phase2/', el=id=>document.getElementById(id);
+const base=[
+['road0','Across the strait','The Kestrel leaves Silver Inlet. The red arch frames the road into Rime Sound.'],
+['wheel','The driver’s seat','The wing mirror looks down the verge. The centre glass faces the lane behind. Hold Shift to lean out.'],
+['controls','Dashboard','Press C for a closer look. Click an instrument and watch the hand reach the control before it changes.'],
+['reach-scale','Changing scale','The right hand taps the receiver while the left hand keeps its grip. The switch at the top cycles through three scales.',1],
+['chart','Regional chart','Pale lines trace the main circuit. Ochre lines leave the road at each fork and join it again before the next crossing.'],
+['nightgps','Night navigation','The rain is falling and the map is in heading-up mode. The N on the compass shows which way the chart has turned.',1],
+['road1','Under the ridge','From the bridge the asphalt climbs between pine trees. The short bore has a ribbed lining and a strip of sodium lights.'],
+['rise1','The cut','The overhead survey shows where the rock cover above the bore meets the flanks of the valley.'],
+['rise4','Silver Inlet','The gravel road threads through a pine valley. Wet ground and shade change the colour of the banks.'],
+['rise5','Rime Sound','Tree height falls away on the climb. Take the snowy hairpins in low gear.'],
+['rise6','Red Basin','Ochre sandstone and columnar cacti line the dirt road. After rain the road can turn to mud.'],
+['rise7','Cape Dory','The coastal gravel route circles the headland. Look for sparse wind-shaped trees along the drop.'],
+['panels','Stopped on the verge','Both side doors, the bonnet and the rear gate swing on separate hinges.',1],
+['night','Rain after dark','The illuminated gauges and switches stay in view under low light. J starts the wipers.',1]];
+const extra=[['mark4','Whistler Lodge','The first pass has a furnished timber lodge. Step through the opening to find a light switch.'],['finder','Above the pool','Standing on shore with the camera raised. The 42° lens takes in the full drop.'],['mark5','Sable Observatory','Survey instruments sit above the snowfields. Watch the cups turn in the wind.'],['mark6','Lantern Well','The wind pump and cistern stand in the dry basin.'],['mark7','Silver Light','The last headland carries a striped lighthouse.'],['card3','Field notes','After an observation the receiver keeps a short description for the rest of this journey. Use Z to browse.',1]];
+let shots=base,index=0;
+function src(item){return root+(item[3]?'walk07/':'survey07/')+item[0]}
+function show(i){
+ index=(i+shots.length)%shots.length;
+ const item=shots[index],url=src(item);
+ el('large').src=el('full').href=el('raw').href=url+'.png';
+ el('large').alt=item[1];el('meta').href=url+'.json';
+ el('count').textContent=(index+1)+' / '+shots.length;
+ el('caption').textContent=item[2];el('where').textContent=item[1];
+ const strip=el('strip');
+ [...strip.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===index));
+ const active=strip.children[index];
+ strip.scrollLeft+=active.getBoundingClientRect().left-strip.getBoundingClientRect().left-strip.clientWidth/2+active.clientWidth/2;
+}
+function load(){
+ el('strip').replaceChildren();
+ shots.forEach((item,i)=>{
+ const b=document.createElement('button'),im=document.createElement('img');
+ im.src=src(item)+'.png';im.alt=item[1];b.title=item[1];b.append(im);b.onclick=()=>show(i);el('strip').append(b);
+ });
+}
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+el('spoilers').onclick=()=>{
+ const reveal=shots===base;shots=reveal?base.concat(extra):base;
+ el('spoilers').textContent=reveal?'Hide discoveries':'Show discoveries';el('spoilers').setAttribute('aria-pressed',reveal);
+ load();show(reveal?base.length:0);
+};
+document.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)};
+const tabs=[...el('seeds').children];
+tabs.forEach((b,k)=>b.onclick=()=>{
+ tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));
+ el('map').src=el('graph').href=root+'geography/route-'+b.textContent+'.svg';
+ const [x,y]=[['5.19','10.19'],['5.05','10.27'],['5.48','10.22']][k];
+ el('dist').textContent=x+' km main   ·   '+y+' km via passes';
+});
+load();show(0);
+</script>
+</html>

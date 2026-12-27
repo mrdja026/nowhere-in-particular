@@ -1,6 +1,6 @@
 {
   "phase": 2,
-  "status": "phase_2_regression",
+  "status": "phase_2_qualification",
   "production_approved": false,
   "promotion_approved": false,
   "prototypes": {
@@ -12,8 +12,8 @@
     "P06": "verified_test_only",
     "P07": "verified_test_only"
   },
-  "progress": "be4cc86 Soundings passed Unity tests, walk06 including entrance, avoidance of bridge rail and 80 total checks, survey06. trip06 completed the loop without incident then failed the fixed four second photo stop from 23.34 m/s. Added advance braking to the test driver only and guard before exit. Reviewed end captures and adjusted foam, rock contact and lens.",
-  "next": "Build and qualify Breakwater with new suffix 07. Existing session 10529 finishing reverse, inland06, ridge06 on earlier Soundings. Run full acceptance including profiles from Breakwater only. Update Runner and gallery references to new run IDs then package and verify.",
-  "utc": "2026-12-27T07:23:36.948021+00:00",
+  "progress": "12678f7 Breakwater ff21779d built, 19 Edit and 10 Play passed. No further runtime edits planned. 157 payload files Beacon verified in beacon-check, 6 protected hashes matched, worker A/B complete. Reports/Phase2/Runner, Decisions and FieldGuide in progress.",
+  "next": "PowerShell 46261 is running Breakwater survey07 walk07 trip07 return07 inland07 ridge07 serially. 44136 waits for ridge07/process.log then runs six 1440p cross profiles, reversal07 deck07 film07 and five verge trials. Use load('all7'). Then package via python -B tools/phase2/package.py Breakwater Soundings-Windows-x64 Portable, run extracted replay of deck07 and restarts using walk07 and trip07 prints. Validate, analyze, digest, geography, encode film, finish docs and handoff. No push.",
+  "utc": "2026-12-27T07:26:18.914202+00:00",
   "live_hooks": "Parent startup, real agent delivery and first auto PreCompact/PostCompact observed. Both manifests, five sizes and SHA-256, live files and no warnings verified at recovery. See evidence/phase2/recovery-063535/compaction-2.json."
 }
